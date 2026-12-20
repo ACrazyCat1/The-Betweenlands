@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "thebetweenlands:block/phragmites_bottom"
+    },
+    "half=upper": {
+      "model": "thebetweenlands:block/phragmites_top"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "thebetweenlands:block/cardinal_flower_bottom"
+    },
+    "half=upper": {
+      "model": "thebetweenlands:block/cardinal_flower_top"
+    }
+  }
+}

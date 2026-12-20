@@ -1,0 +1,7 @@
+{
+  "parent": "thebetweenlands:block/log_hearthgrove_bark",
+  "textures": {
+    "side": "thebetweenlands:block/log_hearthgrove_tarred",
+    "all": "thebetweenlands:block/log_hearthgrove_tarred"
+  }
+}

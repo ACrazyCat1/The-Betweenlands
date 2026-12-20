@@ -1,0 +1,17 @@
+{
+  "parent": "thebetweenlands:item/blood_snail_shell",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "thebetweenlands:item/dry_bark"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 20
+      },
+      "model": "thebetweenlands:item/weedwood_stick"
+    }
+  ]
+}

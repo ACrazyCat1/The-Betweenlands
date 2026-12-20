@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "log": "thebetweenlands:block/log_spirit_tree",
+    "carved": "thebetweenlands:block/log_spirit_tree_carved_1",
+    "particle": "thebetweenlands:block/log_spirit_tree"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#carved",
+          "cullface": "west"
+        },
+        "north": {
+          "texture": "#log",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#log",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#log",
+          "cullface": "south"
+        },
+        "up": {
+          "texture": "#log",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#log",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

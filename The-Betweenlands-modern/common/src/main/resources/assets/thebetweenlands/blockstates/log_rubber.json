@@ -1,0 +1,464 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "AND": [
+          {
+            "natural": "true"
+          },
+          {
+            "OR": [
+              {
+                "down": "false",
+                "east": "false",
+                "north": "false",
+                "south": "false",
+                "up": "false",
+                "west": "false"
+              },
+              {
+                "down": "true",
+                "east": "true"
+              },
+              {
+                "down": "true",
+                "north": "true"
+              },
+              {
+                "down": "true",
+                "south": "true"
+              },
+              {
+                "down": "true",
+                "up": "true"
+              },
+              {
+                "down": "true",
+                "west": "true"
+              },
+              {
+                "east": "true",
+                "north": "true"
+              },
+              {
+                "east": "true",
+                "south": "true"
+              },
+              {
+                "east": "true",
+                "up": "true"
+              },
+              {
+                "east": "true",
+                "west": "true"
+              },
+              {
+                "north": "true",
+                "south": "true"
+              },
+              {
+                "north": "true",
+                "up": "true"
+              },
+              {
+                "north": "true",
+                "west": "true"
+              },
+              {
+                "south": "true",
+                "up": "true"
+              },
+              {
+                "south": "true",
+                "west": "true"
+              },
+              {
+                "up": "true",
+                "west": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_west"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_south"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_north"
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_down"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_east"
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "natural": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "natural": "false"
+          },
+          {
+            "OR": [
+              {
+                "down": "false",
+                "east": "false",
+                "north": "false",
+                "south": "false",
+                "up": "false",
+                "west": "false"
+              },
+              {
+                "down": "true",
+                "east": "true"
+              },
+              {
+                "down": "true",
+                "north": "true"
+              },
+              {
+                "down": "true",
+                "south": "true"
+              },
+              {
+                "down": "true",
+                "up": "true"
+              },
+              {
+                "down": "true",
+                "west": "true"
+              },
+              {
+                "east": "true",
+                "north": "true"
+              },
+              {
+                "east": "true",
+                "south": "true"
+              },
+              {
+                "east": "true",
+                "up": "true"
+              },
+              {
+                "east": "true",
+                "west": "true"
+              },
+              {
+                "north": "true",
+                "south": "true"
+              },
+              {
+                "north": "true",
+                "up": "true"
+              },
+              {
+                "north": "true",
+                "west": "true"
+              },
+              {
+                "south": "true",
+                "up": "true"
+              },
+              {
+                "south": "true",
+                "west": "true"
+              },
+              {
+                "up": "true",
+                "west": "true"
+              }
+            ]
+          }
+        ]
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_cut"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_cut_down"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection_cut",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_cut_east"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection_cut",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_cut_north"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection_cut",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_cut_south"
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection_cut",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_cut_up"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection_cut"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_center_cut_west"
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "natural": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/log_rubber_connection_cut",
+        "x": 90,
+        "y": 270
+      }
+    }
+  ]
+}

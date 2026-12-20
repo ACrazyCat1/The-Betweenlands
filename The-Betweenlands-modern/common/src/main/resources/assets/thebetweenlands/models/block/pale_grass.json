@@ -1,6 +1,7 @@
 {
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "thebetweenlands:block/pale_grass"
-	}
+  "render_type": "minecraft:translucent",
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "thebetweenlands:block/pale_grass"
+  }
 }

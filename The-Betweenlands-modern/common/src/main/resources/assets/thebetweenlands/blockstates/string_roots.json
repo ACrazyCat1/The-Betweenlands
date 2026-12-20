@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "is_bottom=true,is_top=true": {
+      "model": "thebetweenlands:block/string_roots_bottom"
+    },
+    "is_bottom=true,is_top=false": {
+      "model": "thebetweenlands:block/string_roots_bottom"
+    },
+    "is_bottom=false,is_top=true": {
+      "model": "thebetweenlands:block/string_roots"
+    },
+    "is_bottom=false,is_top=false": {
+      "model": "thebetweenlands:block/string_roots"
+    }
+  }
+}

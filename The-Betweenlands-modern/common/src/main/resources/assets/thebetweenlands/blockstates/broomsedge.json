@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "thebetweenlands:block/broomsedge_bottom"
+    },
+    "half=upper": {
+      "model": "thebetweenlands:block/broomsedge_top"
+    }
+  }
+}

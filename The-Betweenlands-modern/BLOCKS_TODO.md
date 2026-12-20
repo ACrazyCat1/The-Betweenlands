@@ -1,6 +1,6 @@
 # Betweenlands Block Registry TODO
 
-The legacy registry contains 581 block IDs. The modern registry contains 265 of those IDs. The 316 IDs below are still unregistered. Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation.
+The legacy registry contains 581 block IDs. The modern registry contains 315 of those IDs. The 266 IDs below are still unregistered. Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation.
 
 ## Registered blocks with parity work remaining
 
@@ -9,6 +9,7 @@ The legacy registry contains 581 block IDs. The modern registry contains 265 of 
 - **Ores and bedrock.** Octine Ore still needs its ambient flame particle. Check mining tiers and break statistics, including the disabled legacy break statistics for Betweenlands Bedrock.
 - **Drops and creative inventory.** Verify explosion drops across causes and gamerules. Port the legacy creative tabs, including the Swamp Grass icon.
 - **Client visuals.** Verify converted models in-game, including connected walls and fences, mirage blocks, and inventory models.
+- **Trees and plants.** Check seasonal and ambient-particle models, creative inventory variants, compost and fogged-soil farming, legacy plant support and log fire behavior, and nettle immunity once the corresponding entity and elixir systems are in place. Verify the sickle’s corrosion, the claw’s entity shearing, and Sap Balls’ decay healing with those systems. Cave Moss uses the legacy underground substrate set. Cryptweed and String Roots await the active dungeon fog source.
 
 ## Unregistered block IDs
 
@@ -77,46 +78,29 @@ Port growth, substrate checks, state variants, color providers, and sickle and s
 - **BlockBulbCappedMushroom** — `bulb_capped_mushroom`
 - **BlockBulbCappedMushroomCap** — `bulb_capped_mushroom_cap`
 - **BlockBulbCappedMushroomStalk** — `bulb_capped_mushroom_stalk`
-- **BlockCaveGrass** — `cave_grass`
-- **BlockCaveMoss** — `cave_moss`
-- **BlockDoublePlantBL** — `pitcher_plant`, `volarpad`, `broomsedge`, `cardinal_flower`, `swamp_double_tallgrass`, `tall_cattail`
+- **BlockDoublePlantBL** — `pitcher_plant`, `volarpad`
 - **BlockEdgePlant** — `edge_shroom`, `edge_moss`, `edge_leaf`
-- **BlockFallenLeaves** — `fallen_leaves`
 - **BlockFlatheadMushroom** — `flat_head_mushroom`
 - **BlockFungusCrop** — `fungus_crop`
-- **BlockGiantRoot** — `giant_root`
 - **BlockGoldenClubFlower** — `golden_club_flower`
 - **BlockGoldenClubStalk** — `golden_club_stalk`
 - **BlockHanger** — `hanger`
-- **BlockHearthgroveLog** — `log_hearthgrove`
-- **BlockHollowLog** — `hollow_log`
 - **BlockLeavesSpiritTree** — `leaves_spirit_tree_top`, `leaves_spirit_tree_middle`, `leaves_spirit_tree_bottom`
-- **BlockLichen** — `lichen`, `dead_lichen`
-- **BlockLogBetweenlands** — `log_weedwood`, `log_nibbletwig`, `log_spirit_tree`, `log_portal`
-- **BlockLogSap** — `log_sap`
 - **BlockMarshMarigoldFlower** — `marsh_marigold_flower`
 - **BlockMarshMarigoldStalk** — `marsh_marigold_stalk`
 - **BlockMiddleFruitBush** — `middle_fruit_bush`
-- **BlockMoss** — `moss`, `dead_moss`
 - **BlockNesting** — `nesting_block_sticks`, `nesting_block_bones`
-- **BlockNettle** — `nettle`
-- **BlockNettleFlowered** — `nettle_flowered`
-- **BlockPhragmites** — `phragmites`
-- **BlockPlant** — `swamp_plant`, `arrow_arum`, `blue_eyed_grass`, `blue_iris`, `boneset`, `bottle_brush_grass`, `button_bush`, `cattail`, `copper_iris`, `marsh_hibiscus`, `marsh_mallow`, `milkweed`, `pickerel_weed`, `shoots`, `sludgecreep`, `soft_rush`, `swamp_tallgrass`, `dead_weedwood_bush`
+- **BlockPlant** — `swamp_plant`
 - **BlockPoisonIvy** — `poison_ivy`
 - **BlockRoot** — `root`
 - **BlockRottenLog** — `log_rotten_bark`
-- **BlockRubberLog** — `log_rubber`
-- **BlockSaplingBetweenlands** — `sapling_weedwood`, `sapling_sap`, `sapling_rubber`, `sapling_hearthgrove`, `sapling_nibbletwig`, `root_pod`
+- **BlockSaplingBetweenlands** — `sapling_weedwood`, `sapling_hearthgrove`, `sapling_nibbletwig`, `root_pod`
 - **BlockSaplingSpiritTree** — `sapling_spirit_tree`
-- **BlockShelfFungus** — `shelf_fungus`
-- **BlockSludgeDungeonHangingPlant** — `cryptweed`, `string_roots`
-- **BlockSludgeDungeonPlant** — `tall_sludgecreep`, `pale_grass`, `rotbulb`
 - **BlockSpreadingRottenLog** — `log_spreading_rotten_bark`
 - **BlockSundew** — `sundew`
 - **BlockSwampReed** — `swamp_reed`
 - **BlockThorns** — `thorns`
-- **BlockTintedLeaves** — `leaves_weedwood_tree`, `leaves_sap_tree`, `leaves_rubber_tree`, `leaves_hearthgrove_tree`, `leaves_nibbletwig_tree`
+- **BlockTintedLeaves** — `leaves_weedwood_tree`, `leaves_hearthgrove_tree`, `leaves_nibbletwig_tree`
 - **BlockVenusFlyTrap** — `venus_fly_trap`
 - **BlockWeedwoodBush** — `weedwood_bush`
 - **BlockWeedwoodBushInfested** — `weedwood_bush_infested_0`, `weedwood_bush_infested_1`, `weedwood_bush_infested_2`, `weedwood_bush_infested_3`, `weedwood_bush_infested_4`

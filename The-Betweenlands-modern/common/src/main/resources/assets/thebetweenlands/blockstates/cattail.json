@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "thebetweenlands:block/cattail_untinted"
+      }
+    },
+    {
+      "apply": {
+        "model": "thebetweenlands:block/cattail_tinted"
+      }
+    }
+  ]
+}

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thebetweenlands:weedwood_ladder"
+    "thebetweenlands:weedwood_ladder",
+    "thebetweenlands:cave_moss",
+    "thebetweenlands:cryptweed",
+    "thebetweenlands:string_roots"
   ]
 }

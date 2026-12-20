@@ -1,0 +1,96 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "thebetweenlands:log_hearthgrove",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "thebetweenlands:log_hearthgrove",
+                  "properties": {
+                    "tarred": "true",
+                    "axis": "none"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_components",
+                  "components": {
+                    "minecraft:custom_model_data": 7,
+                    "minecraft:block_state": {
+                      "axis": "none",
+                      "tarred": "true"
+                    },
+                    "minecraft:item_name": "{\"translate\": \"block.thebetweenlands.log_hearthgrove_tarred\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "thebetweenlands:log_hearthgrove",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "thebetweenlands:log_hearthgrove",
+                  "properties": {
+                    "tarred": "true"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_components",
+                  "components": {
+                    "minecraft:custom_model_data": 5,
+                    "minecraft:block_state": {
+                      "tarred": "true"
+                    },
+                    "minecraft:item_name": "{\"translate\": \"block.thebetweenlands.log_hearthgrove_tarred\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "thebetweenlands:log_hearthgrove",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "thebetweenlands:log_hearthgrove",
+                  "properties": {
+                    "tarred": "false",
+                    "axis": "none"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_components",
+                  "components": {
+                    "minecraft:custom_model_data": 3,
+                    "minecraft:block_state": {
+                      "axis": "none"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "thebetweenlands:log_hearthgrove"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

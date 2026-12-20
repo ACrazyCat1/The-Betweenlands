@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Ported `generic_stone` as Corrupt Betweenstone, the sole legacy variant. Minecraft 1.21.1 requires multiple values for a blockstate property, so this block uses its default state directly. The modern registry now covers 265 of 581 legacy IDs.
-- **Verified** — The JDK 21 three-loader build passed. A Fabric dedicated-server check confirmed block item placement, pick-block, hardness, blast resistance, and the wooden-pickaxe drop. Breaking by hand yielded no item.
-- **Open** — In-game rendering remains unverified. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) lists the 316 unregistered IDs and the outstanding parity checks for registered families.
-- **Next** — Port the variants and subtype items in legacy `common/block/structure/BlockCarvedMudBrick.java`.
+- **Done** — Ported 50 of the 101 blocks in Trees and plants, including soil and support checks, single- and double-height harvesting, moss and lichen, fallen-leaf piles, log variants, and the Sap and Rubber Tree saplings and generators. Legacy block coverage is 315 of 581 IDs.
+- **Verified** — The JDK 21 build passed on all three loaders. Five Fabric dedicated-server checks covered placement, tool drops, log item round trips, moss support, leaf piles, Sap Tree obstruction retry, and Rubber Tree growth and connections. The Fabric client baked models for 290 blockstates and their block items.
+- **Open** — [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining IDs and parity gaps. Seasonal models, client visuals, farming and fog sources, tool integration, still need verification or implementation.
+- **Next** — Port Poison Ivy and Thorns from legacy `common/block/plant/BlockVineBL.java`, then wire Poison Ivy into the Nibbletwig and Weedwood Tree generators.
 
 ## Milestones
 

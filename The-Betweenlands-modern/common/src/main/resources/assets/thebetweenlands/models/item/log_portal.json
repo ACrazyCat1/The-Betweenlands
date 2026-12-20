@@ -1,0 +1,11 @@
+{
+  "parent": "thebetweenlands:block/log_portal",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "thebetweenlands:item/log_portal_full"
+    }
+  ]
+}

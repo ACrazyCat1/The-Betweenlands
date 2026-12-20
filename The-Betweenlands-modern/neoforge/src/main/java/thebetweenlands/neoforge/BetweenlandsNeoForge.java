@@ -11,6 +11,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.registries.PlantItems;
 import thebetweenlands.common.world.gen.BetweenlandsDebugLevelSource;
 
 @Mod(BlockRegistry.MOD_ID)
@@ -21,6 +22,7 @@ public final class BetweenlandsNeoForge {
             DeferredRegister.create(Registries.CHUNK_GENERATOR, BlockRegistry.MOD_ID);
 
     static {
+        PlantItems.register(ITEMS::register);
         BlockRegistry.register((name, factory, itemName) -> {
             DeferredHolder<Block, Block> block = BLOCKS.register(name, factory);
             ITEMS.register(itemName, () -> new BlockItem(block.get(), new Item.Properties()));

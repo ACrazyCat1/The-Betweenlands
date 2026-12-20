@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "axis=y,tarred=false": {
+      "model": "thebetweenlands:block/log_hearthgrove"
+    },
+    "axis=y,tarred=true": {
+      "model": "thebetweenlands:block/converted_blockstates/log_hearthgrove/0"
+    },
+    "axis=z,tarred=false": {
+      "model": "thebetweenlands:block/log_hearthgrove",
+      "x": 90
+    },
+    "axis=z,tarred=true": {
+      "model": "thebetweenlands:block/converted_blockstates/log_hearthgrove/0",
+      "x": 90
+    },
+    "axis=x,tarred=false": {
+      "model": "thebetweenlands:block/log_hearthgrove",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,tarred=true": {
+      "model": "thebetweenlands:block/converted_blockstates/log_hearthgrove/0",
+      "x": 90,
+      "y": 90
+    },
+    "axis=none,tarred=false": {
+      "model": "thebetweenlands:block/log_hearthgrove_bark"
+    },
+    "axis=none,tarred=true": {
+      "model": "thebetweenlands:block/converted_blockstates/log_hearthgrove/1"
+    }
+  }
+}

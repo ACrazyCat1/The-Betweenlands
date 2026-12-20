@@ -1,0 +1,23 @@
+{
+  "parent": "thebetweenlands:block/log_hearthgrove",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "thebetweenlands:item/log_hearthgrove_full"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "thebetweenlands:item/log_hearthgrove_tarred"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "thebetweenlands:item/log_hearthgrove_full_tarred"
+    }
+  ]
+}

@@ -28,6 +28,8 @@ public final class BlockRegistry {
 
     public static void register(Registrar registrar) {
         BetweenlandsBlocks.register(registrar);
+        PlantBlocks.register(registrar);
+        TreeBlocks.register(registrar);
     }
 
     @FunctionalInterface

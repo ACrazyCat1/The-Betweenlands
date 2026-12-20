@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "thebetweenlands:betweenstone",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:pitstone",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:limestone",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:octine_ore",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:scabyst_ore",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:slimy_bone_ore",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:sulfur_ore",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:syrmorite_ore",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:valonite_ore",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "axis=y": [
+      {
+        "model": "thebetweenlands:block/log_nibbletwig"
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/0"
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/1"
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/2"
+      }
+    ],
+    "axis=z": [
+      {
+        "model": "thebetweenlands:block/log_nibbletwig",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/0",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/1",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/2",
+        "x": 90
+      }
+    ],
+    "axis=x": [
+      {
+        "model": "thebetweenlands:block/log_nibbletwig",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/0",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/2",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=none": [
+      {
+        "model": "thebetweenlands:block/log_nibbletwig_bark"
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/3"
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/4"
+      },
+      {
+        "model": "thebetweenlands:block/converted_blockstates/log_nibbletwig/5"
+      }
+    ]
+  }
+}

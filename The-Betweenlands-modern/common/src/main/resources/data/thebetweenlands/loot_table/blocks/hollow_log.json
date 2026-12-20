@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 13,
+                "minecraft:item_name": "{\"translate\": \"item.thebetweenlands.dry_bark.name\"}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

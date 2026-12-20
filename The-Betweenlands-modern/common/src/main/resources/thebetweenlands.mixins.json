@@ -4,7 +4,7 @@
   "package": "thebetweenlands.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["LevelChunkMixin"],
-  "client": ["client.RenderChunkMixin"],
+  "client": ["client.RenderChunkMixin", "client.BlockColorsMixin"],
   "injectors": {
     "defaultRequire": 1
   }

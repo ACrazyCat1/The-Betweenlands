@@ -1,0 +1,148 @@
+{
+  "variants": {
+    "axis=y": [
+      {
+        "model": "thebetweenlands:block/log_weedwood"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_1"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_2"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_3"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_4"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_5"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_6"
+      }
+    ],
+    "axis=z": [
+      {
+        "model": "thebetweenlands:block/log_weedwood",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_1",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_2",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_3",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_4",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_5",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_6",
+        "x": 90
+      }
+    ],
+    "axis=x": [
+      {
+        "model": "thebetweenlands:block/log_weedwood",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_3",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_4",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_5",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_6",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=none": [
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark",
+        "weight": 100
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_1",
+        "weight": 100
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_2",
+        "weight": 100
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_3",
+        "weight": 10
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_4",
+        "weight": 10
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_5",
+        "weight": 5
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_6",
+        "weight": 5
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_7"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_8"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_9"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_10"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_11"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_12"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_13"
+      },
+      {
+        "model": "thebetweenlands:block/log_weedwood_bark_14"
+      }
+    ]
+  }
+}

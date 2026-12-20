@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "layers=1": [
+      {
+        "model": "thebetweenlands:block/fallen_leaves_1"
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_1",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_1",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_1",
+        "y": 270
+      }
+    ],
+    "layers=2": [
+      {
+        "model": "thebetweenlands:block/fallen_leaves_2"
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_2",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_2",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_2",
+        "y": 270
+      }
+    ],
+    "layers=3": [
+      {
+        "model": "thebetweenlands:block/fallen_leaves_3"
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_3",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_3",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_3",
+        "y": 270
+      }
+    ],
+    "layers=4": [
+      {
+        "model": "thebetweenlands:block/fallen_leaves_4"
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_4",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_4",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/fallen_leaves_4",
+        "y": 270
+      }
+    ]
+  }
+}

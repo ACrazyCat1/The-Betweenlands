@@ -1,0 +1,31 @@
+package thebetweenlands.fabric;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Block;
+import thebetweenlands.common.block.plant.BetweenlandsDoublePlantBlock;
+import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
+import thebetweenlands.common.block.plant.FallenLeavesBlock;
+import thebetweenlands.common.block.plant.HangingPlantBlock;
+import thebetweenlands.common.block.plant.HollowLogBlock;
+import thebetweenlands.common.block.plant.SurfaceMossBlock;
+import thebetweenlands.common.block.terrain.BetweenlandsLeavesBlock;
+import thebetweenlands.common.registries.BlockRegistry;
+
+public final class BetweenlandsFabricClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        for (Block block : BuiltInRegistries.BLOCK) {
+            if (BuiltInRegistries.BLOCK.getKey(block).equals(BlockRegistry.id("pale_grass"))) {
+                BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.translucent());
+            } else if (block instanceof SurfaceMossBlock || block instanceof BetweenlandsLeavesBlock) {
+                BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
+            } else if (block instanceof BetweenlandsPlantBlock || block instanceof BetweenlandsDoublePlantBlock
+                    || block instanceof FallenLeavesBlock || block instanceof HollowLogBlock || block instanceof HangingPlantBlock) {
+                BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
+            }
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "thebetweenlands:block/log_weedwood",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "thebetweenlands:item/log_weedwood_full"
+    }
+  ]
+}

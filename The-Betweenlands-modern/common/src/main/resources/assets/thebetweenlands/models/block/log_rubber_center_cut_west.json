@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/log_rubber_center_cut",
+  "textures": {
+    "east": "thebetweenlands:block/log_rubber_top_cut"
+  }
+}

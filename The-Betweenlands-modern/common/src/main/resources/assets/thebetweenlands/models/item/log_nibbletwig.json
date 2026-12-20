@@ -1,0 +1,11 @@
+{
+  "parent": "thebetweenlands:block/log_nibbletwig",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "thebetweenlands:item/log_nibbletwig_full"
+    }
+  ]
+}

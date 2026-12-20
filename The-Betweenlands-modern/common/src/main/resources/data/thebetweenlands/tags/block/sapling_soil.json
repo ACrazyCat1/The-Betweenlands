@@ -1,0 +1,70 @@
+{
+  "values": [
+    "minecraft:grass_block",
+    "minecraft:mycelium",
+    "minecraft:dirt",
+    "minecraft:coarse_dirt",
+    "minecraft:podzol",
+    "minecraft:farmland",
+    {
+      "id": "thebetweenlands:swamp_grass",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:dead_grass",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:swamp_dirt",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:purified_swamp_dirt",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:mud",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:compacted_mud",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:sludgy_dirt",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:peat",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:coarse_swamp_dirt",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:spreading_sludgy_dirt",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:dug_swamp_dirt",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:dug_purified_swamp_dirt",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:dug_swamp_grass",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:dug_purified_swamp_grass",
+      "required": false
+    },
+    {
+      "id": "thebetweenlands:giant_root",
+      "required": false
+    }
+  ]
+}

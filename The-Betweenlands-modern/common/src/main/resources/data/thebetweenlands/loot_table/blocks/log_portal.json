@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "thebetweenlands:log_portal",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "thebetweenlands:log_portal",
+                  "properties": {
+                    "axis": "none"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_components",
+                  "components": {
+                    "minecraft:custom_model_data": 12,
+                    "minecraft:block_state": {
+                      "axis": "none"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "thebetweenlands:log_portal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

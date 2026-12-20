@@ -1,0 +1,14 @@
+{
+  "parent": "thebetweenlands:block/log_rubber_connection",
+  "textures": {
+    "particle": "thebetweenlands:block/log_rubber_stump_cut",
+    "bark": "thebetweenlands:block/log_rubber_stump_cut",
+    "top": "thebetweenlands:block/log_rubber_top_cut",
+    "north": "thebetweenlands:block/log_rubber_stump_cut",
+    "south": "thebetweenlands:block/log_rubber_stump_cut",
+    "east": "thebetweenlands:block/log_rubber_stump_cut",
+    "west": "thebetweenlands:block/log_rubber_stump_cut",
+    "up": "thebetweenlands:block/log_rubber_stump_cut",
+    "down": "thebetweenlands:block/log_rubber_stump_cut"
+  }
+}

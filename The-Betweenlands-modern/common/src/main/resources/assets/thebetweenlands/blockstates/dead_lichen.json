@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "thebetweenlands:block/lichen_north",
+      "x": 90
+    },
+    "facing=down": {
+      "model": "thebetweenlands:block/lichen_north",
+      "x": 270
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/lichen_north"
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/lichen_north",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "thebetweenlands:block/lichen_north",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/lichen_north",
+      "y": 270
+    }
+  }
+}

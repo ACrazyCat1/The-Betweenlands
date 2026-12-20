@@ -1,0 +1,173 @@
+{
+  "parent": "thebetweenlands:item/generic_leaf",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "thebetweenlands:item/arrow_arum_leaf"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "thebetweenlands:item/blue_eyed_grass_flowers"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "thebetweenlands:item/blue_iris_petal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "thebetweenlands:item/boneset_flowers"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "thebetweenlands:item/bottle_brush_grass_blades"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "thebetweenlands:item/broom_sedge_leaves"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 11
+      },
+      "model": "thebetweenlands:item/button_bush_flowers"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "thebetweenlands:item/cardinal_flower_petals"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "thebetweenlands:item/cattail_head"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 14
+      },
+      "model": "thebetweenlands:item/cave_grass_blades"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 15
+      },
+      "model": "thebetweenlands:item/copper_iris_petals"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 17
+      },
+      "model": "thebetweenlands:item/lichen_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 18
+      },
+      "model": "thebetweenlands:item/marsh_hibiscus_flower"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 19
+      },
+      "model": "thebetweenlands:item/marsh_mallow_flower"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 21
+      },
+      "model": "thebetweenlands:item/nettle_leaf"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22
+      },
+      "model": "thebetweenlands:item/phragmite_stems"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 23
+      },
+      "model": "thebetweenlands:item/pickerel_weed_flower"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 24
+      },
+      "model": "thebetweenlands:item/shoot_leaves"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 25
+      },
+      "model": "thebetweenlands:item/sludgecreep_leaves"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 26
+      },
+      "model": "thebetweenlands:item/soft_rush_leaves"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 28
+      },
+      "model": "thebetweenlands:item/swamp_tall_grass_blades"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 29
+      },
+      "model": "thebetweenlands:item/cave_moss_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 30
+      },
+      "model": "thebetweenlands:item/moss_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 31
+      },
+      "model": "thebetweenlands:item/milkweed_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 44
+      },
+      "model": "thebetweenlands:item/rotbulb_stalk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 45
+      },
+      "model": "thebetweenlands:item/pale_grass_blades"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 46
+      },
+      "model": "thebetweenlands:item/string_root_fibers"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 47
+      },
+      "model": "thebetweenlands:item/cryptweed_blades"
+    }
+  ]
+}

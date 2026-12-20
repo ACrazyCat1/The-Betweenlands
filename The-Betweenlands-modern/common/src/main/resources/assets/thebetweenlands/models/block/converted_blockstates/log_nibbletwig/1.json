@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/log_nibbletwig",
+  "textures": {
+    "side": "thebetweenlands:block/log_nibbletwig_3"
+  }
+}

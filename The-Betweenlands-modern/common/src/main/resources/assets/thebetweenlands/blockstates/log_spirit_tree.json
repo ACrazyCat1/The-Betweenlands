@@ -1,0 +1,211 @@
+{
+  "variants": {
+    "axis=y": [
+      {
+        "model": "thebetweenlands:block/log_spirit_tree",
+        "weight": 60
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_0"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_1"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_2"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_3"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_0"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_1"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_2"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_3"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_0"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_1"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_2"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_3"
+      }
+    ],
+    "axis=z": [
+      {
+        "model": "thebetweenlands:block/log_spirit_tree",
+        "weight": 60,
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_0",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_1",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_2",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_3",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_0",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_1",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_2",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_3",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_0",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_1",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_2",
+        "x": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_3",
+        "x": 90
+      }
+    ],
+    "axis=x": [
+      {
+        "model": "thebetweenlands:block/log_spirit_tree",
+        "weight": 60,
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_0",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_3",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_0",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_3",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_0",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_3",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=none": [
+      {
+        "model": "thebetweenlands:block/log_spirit_tree",
+        "weight": 60
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_0"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_1"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_2"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_1_3"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_0"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_1"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_2"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_2_3"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_0"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_1"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_2"
+      },
+      {
+        "model": "thebetweenlands:block/log_spirit_tree_sides_carved_3_3"
+      }
+    ]
+  }
+}

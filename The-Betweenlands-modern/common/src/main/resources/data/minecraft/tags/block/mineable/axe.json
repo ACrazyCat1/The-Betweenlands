@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "thebetweenlands:giant_root",
     "thebetweenlands:giant_root_plank_door",
     "thebetweenlands:giant_root_plank_door_treated",
     "thebetweenlands:giant_root_plank_fence",
@@ -29,6 +30,13 @@
     "thebetweenlands:hearthgrove_plank_trapdoor_treated",
     "thebetweenlands:hearthgrove_planks",
     "thebetweenlands:hearthgrove_planks_treated",
+    "thebetweenlands:hollow_log",
+    "thebetweenlands:log_hearthgrove",
+    "thebetweenlands:log_nibbletwig",
+    "thebetweenlands:log_portal",
+    "thebetweenlands:log_sap",
+    "thebetweenlands:log_spirit_tree",
+    "thebetweenlands:log_weedwood",
     "thebetweenlands:nibbletwig_plank_door",
     "thebetweenlands:nibbletwig_plank_door_treated",
     "thebetweenlands:nibbletwig_plank_fence",
@@ -91,6 +99,7 @@
     "thebetweenlands:weedwood_planks",
     "thebetweenlands:weedwood_planks_treated",
     "thebetweenlands:weedwood_trapdoor",
-    "thebetweenlands:weedwood_trapdoor_treated"
+    "thebetweenlands:weedwood_trapdoor_treated",
+    "thebetweenlands:log_rubber"
   ]
 }
