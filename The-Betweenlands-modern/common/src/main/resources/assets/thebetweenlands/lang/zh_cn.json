@@ -55,7 +55,7 @@
   "tile.thebetweenlands.edge_moss.name": "边缘苔藓",
   "tile.thebetweenlands.edge_leaf.name": "边缘树叶",
   "tile.thebetweenlands.betweenlands_bedrock.name": "交错基岩",
-  "tile.thebetweenlands.betweenstone.name": "交错石",
+  "block.thebetweenlands.betweenstone": "交错石",
   "tile.thebetweenlands.betweenstone_wall.name": "交错石墙",
   "tile.thebetweenlands.betweenstone_stairs.name": "交错石楼梯",
   "tile.thebetweenlands.betweenstone_bricks.name": "交错石砖",

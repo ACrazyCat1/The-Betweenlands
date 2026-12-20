@@ -13,6 +13,8 @@ Make small, focused local commits often. Commit each coherent change after its r
 
 Open `The-Betweenlands-modern/` as a Gradle project in IntelliJ IDEA. Select **Play Betweenlands (Forge)**, **Play Betweenlands (NeoForge)**, or **Play Betweenlands (Fabric)** in the Run dropdown and press ▶.
 
+Fabric requires the matching Fabric API version from `gradle.properties`. Forge development runs load the mod classes and processed resources from the same output directory so Forge can discover them together.
+
 Use JDK 21 and run these commands from `The-Betweenlands-modern/`.
 
 - `./gradlew --version` checks the wrapper and JVM.

@@ -60,7 +60,7 @@
   "tile.thebetweenlands.edge_moss.name": "Mousse d’Encoignure",
   "tile.thebetweenlands.edge_leaf.name": "Feuille d’Encoignure",
   "tile.thebetweenlands.betweenlands_bedrock.name": "Bedrock des Betweenlands",
-  "tile.thebetweenlands.betweenstone.name": "Pierre des Betweenlands",
+  "block.thebetweenlands.betweenstone": "Pierre des Betweenlands",
   "tile.thebetweenlands.betweenstone_wall.name": "Mur en Pierre des Betweenlands",
   "tile.thebetweenlands.betweenstone_stairs.name": "Escalier en Pierre des Betweenlands",
   "tile.thebetweenlands.betweenstone_bricks.name": "Briques en Pierre des Betweenlands",

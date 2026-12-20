@@ -2,9 +2,9 @@
 
 ## Current Handoff
 
-- **Done** — Added `The-Betweenlands-modern/tools/convert_blockstates.py` and documented its preview command in `AGENTS.md`.
-- **Verified** — The Minecraft 1.21.1 parsers accepted 396 blockstates and 660 generated texture-override models. All model references resolve. The repeat dry run and JDK 21 three-loader build passed.
-- **Open** — The tool reports 224 blockstates that require manual work. Another 78 converted files contain legacy inventory variants. Preview assets still need integration with block registrations and in-game rendering checks. The model and texture gaps from the previous handoff are recorded in commit `727ba67`.
+- **Done** — Registered `thebetweenlands:betweenstone` and its block item on Forge, NeoForge, and Fabric. Integrated the converted blockstate, original texture, localized names, pickaxe tag, and self-drop loot table.
+- **Verified** — Dedicated GameTests passed on all three loaders for placement, stone hardness and blast resistance, no hand drop, and one drop with a wooden pickaxe. The Fabric client baked both models with the original texture and resolved the English name. The JDK 21 three-loader build passed.
+- **Open** — Betweenstone's creative tab depends on the legacy Swamp Grass icon. Explosion loot follows modern gamerules and still needs a parity decision. Save/reload and in-world visuals remain unverified. The converter in commit `6f62f27` has 395 more preview blockstates, 224 manual ports, and 78 inventory variants to review.
 - **Next** — Port the seven referenced PNGs and their metadata from legacy `assets/thebetweenlands/textures/fluids/` and `textures/tiles/`, add them to the blocks atlas, and verify block texture resolution.
 
 ## Milestones

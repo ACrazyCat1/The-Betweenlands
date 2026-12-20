@@ -43,7 +43,7 @@
   "tile.thebetweenlands.swamp_reed_underwater.name": "沼澤蘆葦(水下)",
   "tile.thebetweenlands.lichen.name": "地衣",
   "tile.thebetweenlands.betweenlands_bedrock.name": "交錯基岩",
-  "tile.thebetweenlands.betweenstone.name": "交錯石",
+  "block.thebetweenlands.betweenstone": "交錯石",
   "tile.thebetweenlands.betweenstone_wall.name": "交錯石牆",
   "tile.thebetweenlands.betweenstone_stairs.name": "交錯石階梯",
   "tile.thebetweenlands.betweenstone_bricks.name": "交錯石磚",

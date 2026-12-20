@@ -27,3 +27,10 @@ minecraft {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 }
+
+// Forge's development launcher discovers the mod from the directory containing mods.toml.
+sourceSets.main {
+    def modOutput = layout.buildDirectory.dir('forgeMod')
+    output.resourcesDir = modOutput
+    java.destinationDirectory = modOutput
+}

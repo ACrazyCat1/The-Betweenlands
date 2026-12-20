@@ -55,7 +55,7 @@
   "tile.thebetweenlands.edge_moss.name": "Muschio del bordo",
   "tile.thebetweenlands.edge_leaf.name": "Foglia del bordo",
   "tile.thebetweenlands.betweenlands_bedrock.name": "Bedrock delle Terre intermedie",
-  "tile.thebetweenlands.betweenstone.name": "Pietra intermedia",
+  "block.thebetweenlands.betweenstone": "Pietra intermedia",
   "tile.thebetweenlands.betweenstone_wall.name": "Muro di pietra intermedia",
   "tile.thebetweenlands.betweenstone_stairs.name": "Scalini di pietra intermedia",
   "tile.thebetweenlands.betweenstone_bricks.name": "Mattoni di pietra intermedia",

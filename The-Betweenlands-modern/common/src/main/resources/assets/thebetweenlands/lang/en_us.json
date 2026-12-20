@@ -60,7 +60,7 @@
   "tile.thebetweenlands.edge_moss.name": "Edge Moss",
   "tile.thebetweenlands.edge_leaf.name": "Edge Leaf",
   "tile.thebetweenlands.betweenlands_bedrock.name": "Betweenlands Bedrock",
-  "tile.thebetweenlands.betweenstone.name": "Betweenstone",
+  "block.thebetweenlands.betweenstone": "Betweenstone",
   "tile.thebetweenlands.betweenstone_wall.name": "Betweenstone Wall",
   "tile.thebetweenlands.betweenstone_stairs.name": "Betweenstone Stairs",
   "tile.thebetweenlands.betweenstone_bricks.name": "Betweenstone Bricks",

@@ -7,6 +7,11 @@ import sys
 from pathlib import Path
 
 
+BLOCK_TRANSLATION_KEYS = {
+    "tile.thebetweenlands.betweenstone.name": "block.thebetweenlands.betweenstone",
+}
+
+
 def read_translations(source: Path) -> dict[str, str]:
     translations: dict[str, str] = {}
     with source.open(encoding="utf-8-sig") as lines:
@@ -20,6 +25,7 @@ def read_translations(source: Path) -> dict[str, str]:
                 print(f"{source}:{line_number}: skipping line without '='", file=sys.stderr)
                 continue
 
+            key = BLOCK_TRANSLATION_KEYS.get(key, key)
             # Legacy language loading keeps the last value for duplicate keys.
             if key in translations and translations[key] != value:
                 print(f"{source}:{line_number}: replacing duplicate key {key!r}", file=sys.stderr)

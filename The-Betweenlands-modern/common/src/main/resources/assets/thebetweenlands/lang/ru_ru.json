@@ -55,7 +55,7 @@
   "tile.thebetweenlands.edge_moss.name": "Мох с угла",
   "tile.thebetweenlands.edge_leaf.name": "Листва с угла",
   "tile.thebetweenlands.betweenlands_bedrock.name": "Бедрок междуземья",
-  "tile.thebetweenlands.betweenstone.name": "Камень междуземья",
+  "block.thebetweenlands.betweenstone": "Камень междуземья",
   "tile.thebetweenlands.betweenstone_wall.name": "Ограда из камня междуземья",
   "tile.thebetweenlands.betweenstone_stairs.name": "Ступеньки из камня междуземья",
   "tile.thebetweenlands.betweenstone_bricks.name": "Кирпичи междуземья",

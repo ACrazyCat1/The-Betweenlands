@@ -55,7 +55,7 @@
   "tile.thebetweenlands.edge_moss.name": "ふちの苔",
   "tile.thebetweenlands.edge_leaf.name": "ふちの葉",
   "tile.thebetweenlands.betweenlands_bedrock.name": "ハザマの地の岩盤",
-  "tile.thebetweenlands.betweenstone.name": "ハザマ石",
+  "block.thebetweenlands.betweenstone": "ハザマ石",
   "tile.thebetweenlands.betweenstone_wall.name": "ハザマ石の壁",
   "tile.thebetweenlands.betweenstone_stairs.name": "ハザマ石の階段",
   "tile.thebetweenlands.betweenstone_bricks.name": "ハザマ石のレンガ",

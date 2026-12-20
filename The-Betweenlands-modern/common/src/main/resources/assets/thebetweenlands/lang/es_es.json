@@ -55,7 +55,7 @@
   "tile.thebetweenlands.edge_moss.name": "Musgo de rincon",
   "tile.thebetweenlands.edge_leaf.name": "Hierba de rincon",
   "tile.thebetweenlands.betweenlands_bedrock.name": "Roca Base de Betweenlands",
-  "tile.thebetweenlands.betweenstone.name": "Piedra de Betweenlands",
+  "block.thebetweenlands.betweenstone": "Piedra de Betweenlands",
   "tile.thebetweenlands.betweenstone_wall.name": "Muro de Piedra de Betweenlands",
   "tile.thebetweenlands.betweenstone_stairs.name": "Escaleras de Piedra de Betweenlands",
   "tile.thebetweenlands.betweenstone_bricks.name": "Ladrillos de Piedra de Betweenlands",
