@@ -6,24 +6,29 @@
     },
     "face=floor,facing=east,powered=false": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/0",
+      "y": 90,
       "uvlock": true
     },
     "face=floor,facing=south,powered=false": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/0",
+      "y": 180,
       "uvlock": true
     },
     "face=floor,facing=west,powered=false": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/0",
+      "y": 270,
       "uvlock": true
     },
     "face=ceiling,facing=north,powered=false": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/0",
       "x": 180,
+      "y": 180,
       "uvlock": true
     },
     "face=ceiling,facing=east,powered=false": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/0",
       "x": 180,
+      "y": 270,
       "uvlock": true
     },
     "face=ceiling,facing=south,powered=false": {
@@ -34,6 +39,7 @@
     "face=ceiling,facing=west,powered=false": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/0",
       "x": 180,
+      "y": 90,
       "uvlock": true
     },
     "face=wall,facing=east,powered=false": {
@@ -65,24 +71,29 @@
     },
     "face=floor,facing=east,powered=true": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/1",
+      "y": 90,
       "uvlock": true
     },
     "face=floor,facing=south,powered=true": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/1",
+      "y": 180,
       "uvlock": true
     },
     "face=floor,facing=west,powered=true": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/1",
+      "y": 270,
       "uvlock": true
     },
     "face=ceiling,facing=north,powered=true": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/1",
       "x": 180,
+      "y": 180,
       "uvlock": true
     },
     "face=ceiling,facing=east,powered=true": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/1",
       "x": 180,
+      "y": 270,
       "uvlock": true
     },
     "face=ceiling,facing=south,powered=true": {
@@ -93,6 +104,7 @@
     "face=ceiling,facing=west,powered=true": {
       "model": "thebetweenlands:block/converted_blockstates/weedwood_plank_button/1",
       "x": 180,
+      "y": 90,
       "uvlock": true
     },
     "face=wall,facing=east,powered=true": {

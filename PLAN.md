@@ -2,8 +2,8 @@
 
 ## Current Handoff
 
-- **Done** — Fixed the render layer for all 29 registered doors, trapdoors, and ladders. Forge and NeoForge use the cutout model render type. Fabric uses the cutout block render layer.
-- **Verified** — The JDK 21 build passed on all three loaders. All 169 affected models are packaged with the cutout setting, and the change preserves their geometry and original texture references. Fabric, Forge, and NeoForge client checks confirmed the cutout layer for all 1,800 affected blockstates.
+- **Done** — Fixed floor and ceiling model rotations for Betweenstone and Weedwood Plank Buttons in both power states.
+- **Verified** — The JDK 21 build passed on Fabric, Forge, and NeoForge. The packaged variants use the Minecraft 1.21.1 button rotations and retain the legacy texture references. Each loader's client check confirmed model and hitbox alignment for all 48 states.
 - **Open** — [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks 45 remaining Trees and plants IDs and the registered families that still need parity work.
 - **Next** — Port legacy `common/block/terrain/BlockHanger.java` and its seeded item variant, then use Hanger in `common/world/gen/feature/tree/WorldGenHearthgroveTree.java`.
 
