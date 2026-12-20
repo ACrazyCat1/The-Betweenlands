@@ -62,5 +62,5 @@ Terrain generation may adapt to modern worldgen while retaining the original atm
 
 1. Read the current handoff and relevant milestone in `PLAN.md`. Follow the user's requested scope. Use `rg` to trace only the relevant legacy registrations, implementations, callers, and resources.
 2. Keep changes focused and readable. Mirror familiar package names where practical, isolate client code, and follow local formatting. Use descriptive Java names and lowercase snake case for resource paths. Avoid unrelated refactors.
-3. Verify the feature against the original. Run the modern build and focused checks, including dedicated-server checks for shared logic. Report any unverified behavior.
+3. Verify the feature against the original. Start with source and diff review. Run tests, builds, or game launches only when the user asks or when they answer a specific correctness question that review cannot resolve. Choose the smallest check that answers it, and rerun it only after a relevant change or an inconclusive result. Report any unverified behavior.
 4. Replace the handoff with the result, evidence, gaps, and next small task. Update milestone status as appropriate. Keep durable decisions and verified commands in this guide. Keep logs, source dumps, and session history out of both files.
