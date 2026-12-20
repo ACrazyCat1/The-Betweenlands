@@ -2,9 +2,9 @@
 
 ## Current Handoff
 
-- **Done** — Registered 56 of 101 Trees and plants IDs, including plants, moss, vines, fallen leaves, log variants, and the Sap, Rubber, Weedwood, and Nibbletwig Tree saplings and generators. The modern registry covers 321 of 581 legacy IDs.
-- **Verified** — The three-loader JDK 21 build passed. Seven Fabric dedicated-server checks covered plant placement and harvesting, log state round trips, moss support, leaf piles, thorn damage, Sap Tree obstruction retry, and the four tree generators. The Fabric client baked models for 366 blockstates and their block items.
-- **Open** — [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) lists 45 remaining Trees and plants IDs and the open parity work for registered blocks. Seasonal models, particles, farming, and tool integration remain open.
+- **Done** — Fixed the render layer for all 29 registered doors, trapdoors, and ladders. Forge and NeoForge use the cutout model render type. Fabric uses the cutout block render layer.
+- **Verified** — The JDK 21 build passed on all three loaders. All 169 affected models are packaged with the cutout setting, and the change preserves their geometry and original texture references. Fabric, Forge, and NeoForge client checks confirmed the cutout layer for all 1,800 affected blockstates.
+- **Open** — [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks 45 remaining Trees and plants IDs and the registered families that still need parity work.
 - **Next** — Port legacy `common/block/terrain/BlockHanger.java` and its seeded item variant, then use Hanger in `common/world/gen/feature/tree/WorldGenHearthgroveTree.java`.
 
 ## Milestones

@@ -5,6 +5,9 @@ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import thebetweenlands.common.block.plant.BetweenlandsDoublePlantBlock;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
 import thebetweenlands.common.block.plant.FallenLeavesBlock;
@@ -19,13 +22,18 @@ public final class BetweenlandsFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         for (Block block : BuiltInRegistries.BLOCK) {
-            if (BuiltInRegistries.BLOCK.getKey(block).equals(BlockRegistry.id("pale_grass"))) {
+            var id = BuiltInRegistries.BLOCK.getKey(block);
+            if (!BlockRegistry.MOD_ID.equals(id.getNamespace())) {
+                continue;
+            }
+            if (id.equals(BlockRegistry.id("pale_grass"))) {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.translucent());
             } else if (block instanceof SurfaceMossBlock || block instanceof BetweenlandsLeavesBlock) {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
             } else if (block instanceof BetweenlandsPlantBlock || block instanceof BetweenlandsDoublePlantBlock
                     || block instanceof FallenLeavesBlock || block instanceof HollowLogBlock
-                    || block instanceof HangingPlantBlock || block instanceof HazardousVineBlock) {
+                    || block instanceof HangingPlantBlock || block instanceof HazardousVineBlock
+                    || block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof LadderBlock) {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
             }
         }
