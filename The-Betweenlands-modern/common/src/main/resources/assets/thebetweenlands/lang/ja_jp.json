@@ -2190,5 +2190,11 @@
   "item.thebetweenlands.sap_ball": "樹液ボール",
   "block.thebetweenlands.log_rubber": "ゴムの木の原木",
   "block.thebetweenlands.leaves_rubber_tree": "ゴムの木の葉",
-  "block.thebetweenlands.sapling_rubber": "ゴムの木の苗木"
+  "block.thebetweenlands.sapling_rubber": "ゴムの木の苗木",
+  "block.thebetweenlands.thorns": "いばら",
+  "block.thebetweenlands.poison_ivy": "ツタウルシ",
+  "block.thebetweenlands.leaves_weedwood_tree": "雑草樹の葉",
+  "block.thebetweenlands.sapling_weedwood": "雑草樹の苗木",
+  "block.thebetweenlands.leaves_nibbletwig_tree": "カジルコエダの葉",
+  "block.thebetweenlands.sapling_nibbletwig": "カジルコエダの苗木"
 }

@@ -34,6 +34,7 @@
     "thebetweenlands:log_hearthgrove",
     "thebetweenlands:log_nibbletwig",
     "thebetweenlands:log_portal",
+    "thebetweenlands:log_rubber",
     "thebetweenlands:log_sap",
     "thebetweenlands:log_spirit_tree",
     "thebetweenlands:log_weedwood",
@@ -99,7 +100,6 @@
     "thebetweenlands:weedwood_planks",
     "thebetweenlands:weedwood_planks_treated",
     "thebetweenlands:weedwood_trapdoor",
-    "thebetweenlands:weedwood_trapdoor_treated",
-    "thebetweenlands:log_rubber"
+    "thebetweenlands:weedwood_trapdoor_treated"
   ]
 }

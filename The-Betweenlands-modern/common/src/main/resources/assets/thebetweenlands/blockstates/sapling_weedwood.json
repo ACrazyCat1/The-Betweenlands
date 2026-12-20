@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "thebetweenlands:block/sapling_weedwood"
+    },
+    "stage=1": {
+      "model": "thebetweenlands:block/sapling_weedwood"
+    }
+  }
+}

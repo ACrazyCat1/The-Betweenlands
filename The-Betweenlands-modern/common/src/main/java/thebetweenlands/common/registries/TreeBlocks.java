@@ -11,8 +11,10 @@ import thebetweenlands.common.block.terrain.BetweenlandsLeavesBlock;
 import thebetweenlands.common.block.terrain.BetweenlandsLogBlock;
 import thebetweenlands.common.block.terrain.RubberLogBlock;
 import thebetweenlands.common.block.terrain.SapLogBlock;
+import thebetweenlands.common.world.gen.feature.tree.NibbletwigTree;
 import thebetweenlands.common.world.gen.feature.tree.RubberTree;
 import thebetweenlands.common.world.gen.feature.tree.SapTree;
+import thebetweenlands.common.world.gen.feature.tree.WeedwoodTree;
 import thebetweenlands.common.registries.BlockRegistry.Material;
 import thebetweenlands.common.registries.BlockRegistry.Registrar;
 
@@ -27,8 +29,12 @@ final class TreeBlocks {
                 .noOcclusion().ignitedByLava()), "log_rubber");
         registrar.register("sapling_sap", () -> new BetweenlandsSaplingBlock(saplingProperties(), SapTree::grow), "sapling_sap");
         registrar.register("sapling_rubber", () -> new BetweenlandsSaplingBlock(saplingProperties(), RubberTree::grow), "sapling_rubber");
+        registrar.register("sapling_nibbletwig",
+                () -> new BetweenlandsSaplingBlock(saplingProperties(), NibbletwigTree::grow), "sapling_nibbletwig");
+        registrar.register("sapling_weedwood",
+                () -> new BetweenlandsSaplingBlock(saplingProperties(), WeedwoodTree::grow), "sapling_weedwood");
         BlockRegistry.register(registrar, BetweenlandsLeavesBlock::new, TreeBlocks::leafProperties,
-                "leaves_sap_tree", "leaves_rubber_tree");
+                "leaves_sap_tree", "leaves_rubber_tree", "leaves_nibbletwig_tree", "leaves_weedwood_tree");
 
         BlockRegistry.register(registrar, BetweenlandsLogBlock::new,
                 () -> Material.WOOD.properties(2.0F, 2.0F).ignitedByLava(),

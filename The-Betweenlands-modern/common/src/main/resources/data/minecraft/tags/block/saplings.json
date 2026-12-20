@@ -1,6 +1,8 @@
 {
   "values": [
     "thebetweenlands:sapling_sap",
-    "thebetweenlands:sapling_rubber"
+    "thebetweenlands:sapling_rubber",
+    "thebetweenlands:sapling_weedwood",
+    "thebetweenlands:sapling_nibbletwig"
   ]
 }

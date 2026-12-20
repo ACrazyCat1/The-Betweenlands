@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import thebetweenlands.common.block.plant.BetweenlandsDoublePlantBlock;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
+import thebetweenlands.common.block.plant.HazardousVineBlock;
 import thebetweenlands.common.block.plant.SurfaceMossBlock;
 import thebetweenlands.common.block.terrain.BetweenlandsLeavesBlock;
 
@@ -24,7 +25,8 @@ abstract class BlockColorsMixin {
             if (block instanceof BetweenlandsPlantBlock) {
                 colors.register((state, level, pos, index) ->
                         level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : -1, block);
-            } else if (block instanceof BetweenlandsLeavesBlock || (block instanceof SurfaceMossBlock moss && moss.isTinted())) {
+            } else if (block instanceof BetweenlandsLeavesBlock || block instanceof SurfaceMossBlock moss && moss.isTinted()
+                    || block instanceof HazardousVineBlock vine && vine.isPoisonous()) {
                 colors.register((state, level, pos, index) -> level != null && pos != null
                         ? BiomeColors.getAverageFoliageColor(level, pos) : FoliageColor.getDefaultColor(), block);
             } else if (block instanceof BetweenlandsDoublePlantBlock) {

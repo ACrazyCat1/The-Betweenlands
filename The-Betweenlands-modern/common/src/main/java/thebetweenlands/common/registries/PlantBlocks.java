@@ -10,6 +10,7 @@ import thebetweenlands.common.block.plant.BetweenlandsDoublePlantBlock;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
 import thebetweenlands.common.block.plant.FallenLeavesBlock;
 import thebetweenlands.common.block.plant.HangingPlantBlock;
+import thebetweenlands.common.block.plant.HazardousVineBlock;
 import thebetweenlands.common.block.plant.NettleBlock;
 import thebetweenlands.common.block.plant.ShelfFungusBlock;
 import thebetweenlands.common.block.plant.SurfaceMossBlock;
@@ -23,6 +24,10 @@ final class PlantBlocks {
     static void register(Registrar registrar) {
         registerGroundPlants(registrar);
         registerMosses(registrar);
+        BlockRegistry.register(registrar, properties -> new HazardousVineBlock(properties, true),
+                () -> plantProperties(OffsetType.NONE).strength(0.2F).randomTicks().replaceable(), "poison_ivy");
+        BlockRegistry.register(registrar, properties -> new HazardousVineBlock(properties, false),
+                () -> plantProperties(OffsetType.NONE).strength(0.2F).randomTicks().replaceable(), "thorns");
     }
 
     private static void registerGroundPlants(Registrar registrar) {

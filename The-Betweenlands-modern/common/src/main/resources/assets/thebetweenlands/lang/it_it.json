@@ -2588,5 +2588,11 @@
   "item.thebetweenlands.sap_ball": "Palla di linfa",
   "block.thebetweenlands.log_rubber": "Tronco di albero della gomma",
   "block.thebetweenlands.leaves_rubber_tree": "Foglie di albero della gomma",
-  "block.thebetweenlands.sapling_rubber": "Arboscello di albero della gomma"
+  "block.thebetweenlands.sapling_rubber": "Arboscello di albero della gomma",
+  "block.thebetweenlands.thorns": "Spine",
+  "block.thebetweenlands.poison_ivy": "Edera velenosa",
+  "block.thebetweenlands.leaves_weedwood_tree": "Foglie di gramigna",
+  "block.thebetweenlands.sapling_weedwood": "Arboscello di gramigna",
+  "block.thebetweenlands.leaves_nibbletwig_tree": "Foglie di mordicchio",
+  "block.thebetweenlands.sapling_nibbletwig": "Arboscello di mordicchio"
 }

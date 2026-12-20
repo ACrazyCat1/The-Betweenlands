@@ -1,6 +1,8 @@
 {
   "values": [
     "thebetweenlands:leaves_sap_tree",
-    "thebetweenlands:leaves_rubber_tree"
+    "thebetweenlands:leaves_rubber_tree",
+    "thebetweenlands:leaves_weedwood_tree",
+    "thebetweenlands:leaves_nibbletwig_tree"
   ]
 }

@@ -2061,5 +2061,11 @@
   "item.thebetweenlands.sap_ball": "Bola de Savia",
   "block.thebetweenlands.log_rubber": "Tronco del Árbol de Caucho",
   "block.thebetweenlands.leaves_rubber_tree": "Hojas del Árbol de Caucho",
-  "block.thebetweenlands.sapling_rubber": "Brote de Árbol de Caucho"
+  "block.thebetweenlands.sapling_rubber": "Brote de Árbol de Caucho",
+  "block.thebetweenlands.thorns": "Espinas",
+  "block.thebetweenlands.poison_ivy": "Hiedra Venenosa",
+  "block.thebetweenlands.leaves_weedwood_tree": "Hojas del Árbol Vivo",
+  "block.thebetweenlands.sapling_weedwood": "Brote del Árbol Vivo",
+  "block.thebetweenlands.leaves_nibbletwig_tree": "Hojas del Árbol delicioso",
+  "block.thebetweenlands.sapling_nibbletwig": "Brote del Árbol delicioso"
 }

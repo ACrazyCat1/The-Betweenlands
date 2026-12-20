@@ -3003,5 +3003,11 @@
   "item.thebetweenlands.sap_ball": "Boule de Sève",
   "block.thebetweenlands.log_rubber": "Bûche d’Hévéa",
   "block.thebetweenlands.leaves_rubber_tree": "Feuilles d’Hévéa",
-  "block.thebetweenlands.sapling_rubber": "Pousse d’Hévéa"
+  "block.thebetweenlands.sapling_rubber": "Pousse d’Hévéa",
+  "block.thebetweenlands.thorns": "Ronces",
+  "block.thebetweenlands.poison_ivy": "Sumac Grimpant",
+  "block.thebetweenlands.leaves_weedwood_tree": "Feuilles d’Harbres",
+  "block.thebetweenlands.sapling_weedwood": "Pousse d’Harbre",
+  "block.thebetweenlands.leaves_nibbletwig_tree": "Feuilles de Saulegrigne",
+  "block.thebetweenlands.sapling_nibbletwig": "Pousse de Saulegrigne"
 }

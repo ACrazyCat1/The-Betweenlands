@@ -3010,5 +3010,11 @@
   "item.thebetweenlands.sap_ball": "Ball of Sap",
   "block.thebetweenlands.log_rubber": "Rubber Tree Log",
   "block.thebetweenlands.leaves_rubber_tree": "Rubber Tree Leaves",
-  "block.thebetweenlands.sapling_rubber": "Rubber Tree Sapling"
+  "block.thebetweenlands.sapling_rubber": "Rubber Tree Sapling",
+  "block.thebetweenlands.thorns": "Thorns",
+  "block.thebetweenlands.poison_ivy": "Poison Ivy",
+  "block.thebetweenlands.leaves_weedwood_tree": "Weedwood Leaves",
+  "block.thebetweenlands.sapling_weedwood": "Weedwood Sapling",
+  "block.thebetweenlands.leaves_nibbletwig_tree": "Nibbletwig Leaves",
+  "block.thebetweenlands.sapling_nibbletwig": "Nibbletwig Sapling"
 }

@@ -2538,5 +2538,11 @@
   "item.thebetweenlands.sap_ball": "Шарик живицы",
   "block.thebetweenlands.log_rubber": "Бревно каучукового дерева",
   "block.thebetweenlands.leaves_rubber_tree": "Листва каучукового дерева",
-  "block.thebetweenlands.sapling_rubber": "Саженец каучукового дерева"
+  "block.thebetweenlands.sapling_rubber": "Саженец каучукового дерева",
+  "block.thebetweenlands.thorns": "Колючки",
+  "block.thebetweenlands.poison_ivy": "Ядовитый плющ",
+  "block.thebetweenlands.leaves_weedwood_tree": "Листва сорного дерева",
+  "block.thebetweenlands.sapling_weedwood": "Саженец сорного дерева",
+  "block.thebetweenlands.leaves_nibbletwig_tree": "Листва облезлого дерева",
+  "block.thebetweenlands.sapling_nibbletwig": "Саженец облезлого дерева"
 }

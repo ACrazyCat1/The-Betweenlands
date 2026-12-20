@@ -2347,5 +2347,11 @@
   "item.thebetweenlands.sap_ball": "凝胶球",
   "block.thebetweenlands.log_rubber": "橡胶树原木",
   "block.thebetweenlands.leaves_rubber_tree": "橡胶树树叶",
-  "block.thebetweenlands.sapling_rubber": "橡胶树树苗"
+  "block.thebetweenlands.sapling_rubber": "橡胶树树苗",
+  "block.thebetweenlands.thorns": "荆棘",
+  "block.thebetweenlands.poison_ivy": "剧毒藤蔓",
+  "block.thebetweenlands.leaves_weedwood_tree": "杂草树树叶",
+  "block.thebetweenlands.sapling_weedwood": "杂草树树苗",
+  "block.thebetweenlands.leaves_nibbletwig_tree": "奇趣枝树叶",
+  "block.thebetweenlands.sapling_nibbletwig": "奇趣枝树苗"
 }

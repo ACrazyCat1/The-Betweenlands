@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Ported 50 of the 101 blocks in Trees and plants, including soil and support checks, single- and double-height harvesting, moss and lichen, fallen-leaf piles, log variants, and the Sap and Rubber Tree saplings and generators. Legacy block coverage is 315 of 581 IDs.
-- **Verified** — The JDK 21 build passed on all three loaders. Five Fabric dedicated-server checks covered placement, tool drops, log item round trips, moss support, leaf piles, Sap Tree obstruction retry, and Rubber Tree growth and connections. The Fabric client baked models for 290 blockstates and their block items.
-- **Open** — [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining IDs and parity gaps. Seasonal models, client visuals, farming and fog sources, tool integration, still need verification or implementation.
-- **Next** — Port Poison Ivy and Thorns from legacy `common/block/plant/BlockVineBL.java`, then wire Poison Ivy into the Nibbletwig and Weedwood Tree generators.
+- **Done** — Registered 56 of 101 Trees and plants IDs, including plants, moss, vines, fallen leaves, log variants, and the Sap, Rubber, Weedwood, and Nibbletwig Tree saplings and generators. The modern registry covers 321 of 581 legacy IDs.
+- **Verified** — The three-loader JDK 21 build passed. Seven Fabric dedicated-server checks covered plant placement and harvesting, log state round trips, moss support, leaf piles, thorn damage, Sap Tree obstruction retry, and the four tree generators. The Fabric client baked models for 366 blockstates and their block items.
+- **Open** — [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) lists 45 remaining Trees and plants IDs and the open parity work for registered blocks. Seasonal models, particles, farming, and tool integration remain open.
+- **Next** — Port legacy `common/block/terrain/BlockHanger.java` and its seeded item variant, then use Hanger in `common/world/gen/feature/tree/WorldGenHearthgroveTree.java`.
 
 ## Milestones
 

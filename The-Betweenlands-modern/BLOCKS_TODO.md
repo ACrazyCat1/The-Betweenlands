@@ -1,6 +1,6 @@
 # Betweenlands Block Registry TODO
 
-The legacy registry contains 581 block IDs. The modern registry contains 315 of those IDs. The 266 IDs below are still unregistered. Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation.
+The legacy registry contains 581 block IDs. The modern registry contains 321 of those IDs. The 260 IDs below are still unregistered. Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation.
 
 ## Registered blocks with parity work remaining
 
@@ -9,7 +9,7 @@ The legacy registry contains 581 block IDs. The modern registry contains 315 of 
 - **Ores and bedrock.** Octine Ore still needs its ambient flame particle. Check mining tiers and break statistics, including the disabled legacy break statistics for Betweenlands Bedrock.
 - **Drops and creative inventory.** Verify explosion drops across causes and gamerules. Port the legacy creative tabs, including the Swamp Grass icon.
 - **Client visuals.** Verify converted models in-game, including connected walls and fences, mirage blocks, and inventory models.
-- **Trees and plants.** Check seasonal and ambient-particle models, creative inventory variants, compost and fogged-soil farming, legacy plant support and log fire behavior, and nettle immunity once the corresponding entity and elixir systems are in place. Verify the sickle’s corrosion, the claw’s entity shearing, and Sap Balls’ decay healing with those systems. Cave Moss uses the legacy underground substrate set. Cryptweed and String Roots await the active dungeon fog source.
+- **Trees and plants.** Check seasonal and ambient-particle models, creative inventory variants, compost and fogged-soil farming, legacy plant support and log fire behavior, and nettle, Poison Ivy, and Thorns immunity once the corresponding entity and elixir systems are in place. Verify vine spread timing and support checks against 1.12.2. Verify the sickle’s corrosion, the claw’s entity shearing, and Sap Balls’ decay healing with those systems. Cave Moss uses the legacy underground substrate set. Cryptweed and String Roots await the active dungeon fog source.
 
 ## Unregistered block IDs
 
@@ -91,16 +91,14 @@ Port growth, substrate checks, state variants, color providers, and sickle and s
 - **BlockMiddleFruitBush** — `middle_fruit_bush`
 - **BlockNesting** — `nesting_block_sticks`, `nesting_block_bones`
 - **BlockPlant** — `swamp_plant`
-- **BlockPoisonIvy** — `poison_ivy`
 - **BlockRoot** — `root`
 - **BlockRottenLog** — `log_rotten_bark`
-- **BlockSaplingBetweenlands** — `sapling_weedwood`, `sapling_hearthgrove`, `sapling_nibbletwig`, `root_pod`
+- **BlockSaplingBetweenlands** — `sapling_hearthgrove`, `root_pod`
 - **BlockSaplingSpiritTree** — `sapling_spirit_tree`
 - **BlockSpreadingRottenLog** — `log_spreading_rotten_bark`
 - **BlockSundew** — `sundew`
 - **BlockSwampReed** — `swamp_reed`
-- **BlockThorns** — `thorns`
-- **BlockTintedLeaves** — `leaves_weedwood_tree`, `leaves_hearthgrove_tree`, `leaves_nibbletwig_tree`
+- **BlockTintedLeaves** — `leaves_hearthgrove_tree`
 - **BlockVenusFlyTrap** — `venus_fly_trap`
 - **BlockWeedwoodBush** — `weedwood_bush`
 - **BlockWeedwoodBushInfested** — `weedwood_bush_infested_0`, `weedwood_bush_infested_1`, `weedwood_bush_infested_2`, `weedwood_bush_infested_3`, `weedwood_bush_infested_4`
