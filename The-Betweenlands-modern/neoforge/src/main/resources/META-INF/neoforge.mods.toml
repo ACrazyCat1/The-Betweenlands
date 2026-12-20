@@ -7,6 +7,9 @@ modId = "thebetweenlands"
 version = "${mod_version}"
 displayName = "The Betweenlands"
 
+[[mixins]]
+config = "thebetweenlands.mixins.json"
+
 [[dependencies.thebetweenlands]]
 modId = "neoforge"
 type = "required"

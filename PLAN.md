@@ -2,9 +2,9 @@
 
 ## Current Handoff
 
-- **Done** — Registered `thebetweenlands:betweenstone` and its block item on Forge, NeoForge, and Fabric. Integrated the converted blockstate, original texture, localized names, pickaxe tag, and self-drop loot table.
-- **Verified** — Dedicated GameTests passed on all three loaders for placement, stone hardness and blast resistance, no hand drop, and one drop with a wooden pickaxe. The Fabric client baked both models with the original texture and resolved the English name. The JDK 21 three-loader build passed.
-- **Open** — Betweenstone's creative tab depends on the legacy Swamp Grass icon. Explosion loot follows modern gamerules and still needs a parity decision. Save/reload and in-world visuals remain unverified. The converter in commit `6f62f27` has 395 more preview blockstates, 224 manual ports, and 78 inventory variants to review.
+- **Done** — Added `thebetweenlands:debug` on Forge, NeoForge, and Fabric. The spectator preset lays out every currently registered Betweenlands blockstate at Y=70 in registry ID order above a barrier floor at Y=60.
+- **Verified** — The JDK 21 clean build passed. Server-side GameTest smoke checks on all three loaders found Betweenstone at (1, 70, 1), air around the display, and barriers across chunk boundaries. They also confirmed that the grid rejects block edits. The Fabric client listed and created the preset and read the grid in spectator mode.
+- **Open** — Verify reopening a debug world and inspect blocks with multiple states as they land. Betweenstone's creative tab still needs the Swamp Grass icon, and its explosion loot still needs a parity decision. The converter in commit `6f62f27` has 395 more preview blockstates, 224 manual ports, and 78 inventory variants to review.
 - **Next** — Port the seven referenced PNGs and their metadata from legacy `assets/thebetweenlands/textures/fluids/` and `textures/tiles/`, add them to the blocks atlas, and verify block texture resolution.
 
 ## Milestones

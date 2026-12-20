@@ -2688,5 +2688,6 @@
   "blsubtitles.misc.mist_staff_cast": "A magical staff is used",
   "blsubtitles.misc.mist_staff_vanish": "Something disappears",
   "blsubtitles.entity.grub_hub_mist": "Mist sprays",
-  "blsubtitles.entity.grub_hub_suck": "Sucking"
+  "blsubtitles.entity.grub_hub_suck": "Sucking",
+  "generator.thebetweenlands.debug": "Betweenlands Debug"
 }

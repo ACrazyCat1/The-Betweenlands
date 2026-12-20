@@ -24,6 +24,8 @@ Use JDK 21 and run these commands from `The-Betweenlands-modern/`.
 
 See the current handoff in [PLAN.md](PLAN.md) for build and launch verification status.
 
+To inspect the registered Betweenlands blockstates, hold Alt while cycling **World Type** on the **World** tab of **Create New World** and select **Betweenlands Debug**. On a dedicated server, set `level-type=thebetweenlands:debug` in `server.properties` before creating the world.
+
 ## Shared Sources
 
 Put shared Java code in `The-Betweenlands-modern/common/src/main/java/` and shared assets and data in `The-Betweenlands-modern/common/src/main/resources/`. Each loader compiles and packages these directories with its own sources. Keep loader entry points and metadata under the corresponding `forge/`, `neoforge/`, or `fabric/` module.

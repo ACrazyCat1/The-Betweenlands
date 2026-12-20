@@ -11,6 +11,7 @@ minecraft {
     runs {
         configureEach {
             workingDirectory project.file('run')
+            args '--mixin.config=thebetweenlands.mixins.json'
             mods {
                 thebetweenlands {
                     source sourceSets.main
@@ -22,6 +23,10 @@ minecraft {
             args '--nogui'
         }
     }
+}
+
+jar {
+    manifest.attributes('MixinConfigs': 'thebetweenlands.mixins.json')
 }
 
 dependencies {

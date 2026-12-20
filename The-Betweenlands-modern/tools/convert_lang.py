@@ -47,6 +47,8 @@ def main() -> None:
     for source in sources:
         translations = read_translations(source)
         destination = args.destination / f"{source.stem.lower()}.json"
+        if destination.name == "en_us.json":
+            translations["generator.thebetweenlands.debug"] = "Betweenlands Debug"
         destination.write_text(
             json.dumps(translations, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
