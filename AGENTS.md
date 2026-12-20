@@ -26,6 +26,12 @@ See the current handoff in [PLAN.md](PLAN.md) for build and launch verification 
 
 Put shared Java code in `The-Betweenlands-modern/common/src/main/java/` and shared assets and data in `The-Betweenlands-modern/common/src/main/resources/`. Each loader compiles and packages these directories with its own sources. Keep loader entry points and metadata under the corresponding `forge/`, `neoforge/`, or `fabric/` module.
 
+Regenerate the shared language JSON from `The-Betweenlands-modern/` with:
+
+```sh
+python3 tools/convert_lang.py ../The-Betweenlands/src/main/resources/assets/thebetweenlands/lang common/src/main/resources/assets/thebetweenlands/lang
+```
+
 ## Parity Rules
 
 Port the original behavior 1:1. Preserve IDs, values, timing, randomness, progression, and interactions. Translate APIs while retaining mob and boss logic, including AI priorities, targeting, phase transitions, and attacks. Preserve structure placement rules and layouts. Reuse the supplied assets exactly. Adapt resource formats and paths only as required by 1.21.1.
