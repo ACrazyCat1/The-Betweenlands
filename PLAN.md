@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Fixed floor and ceiling model rotations for Betweenstone and Weedwood Plank Buttons in both power states.
-- **Verified** — The JDK 21 build passed on Fabric, Forge, and NeoForge. The packaged variants use the Minecraft 1.21.1 button rotations and retain the legacy texture references. Each loader's client check confirmed model and hitbox alignment for all 48 states.
-- **Open** — [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks 45 remaining Trees and plants IDs and the registered families that still need parity work.
-- **Next** — Port legacy `common/block/terrain/BlockHanger.java` and its seeded item variant, then use Hanger in `common/world/gen/feature/tree/WorldGenHearthgroveTree.java`.
+- **Done** — Registered the shared `thebetweenlands:betweenlands` dimension and dimension type as Minecraft 1.21.1 data. The dimension uses an empty vanilla generator with no layers, lakes, features, or structures until the terrain port.
+- **Verified** — Compared the JSON against the 1.21.1 dimension and flat generator codecs and checked the fixed time against the legacy celestial angle. In-game loading is unverified.
+- **Open** — The void is suitable for creative flight or spectator inspection. Vanilla Overworld effects are temporary. Custom sky, fog, lighting, weather, travel, and respawn routing remain pending. Void chunks saved during inspection persist when terrain generation is added.
+- **Next** — Trace legacy `common/world/teleporter/TeleporterBetweenlands.java` and its callers for portal travel and return routing. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining block work.
 
 ## Milestones
 
