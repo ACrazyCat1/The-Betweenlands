@@ -2,9 +2,9 @@
 
 ## Current Handoff
 
-- **Done** — Commit `de9a6b8` added `The-Betweenlands-modern/tools/convert_models.py`. Run the preview command in `AGENTS.md` to regenerate the converted models. The existing item model, texture, and sound imports are staged separately.
-- **Verified** — The Minecraft 1.21.1 model parser accepted 2,119 preview models. All 623 block outputs match the existing modern models. Vanilla references resolve, and geometry, display transforms, and override predicates match the legacy input. The dry run, repeat conversion, and JDK 21 build passed with `./gradlew build --offline -Dorg.gradle.jvmargs=-Xmx3g`.
-- **Open** — The converter skips 50 JSON files using the legacy custom loader, 17 supporting `.mlmeta` files, and `item/item_frame_wood.json` because its bare `item_frame` texture is ambiguous. Another 35 converted models use `builtin/entity` and need item renderers. Item rendering also needs the missing `block/carved_cragrock` and `block/edge_moss` parents, textures, generated corrosion sprites, and predicate registration. In-game rendering, Forge and NeoForge client launches, and dedicated server launches are unverified.
+- **Done** — Added `The-Betweenlands-modern/tools/convert_blockstates.py` and documented its preview command in `AGENTS.md`.
+- **Verified** — The Minecraft 1.21.1 parsers accepted 396 blockstates and 660 generated texture-override models. All model references resolve. The repeat dry run and JDK 21 three-loader build passed.
+- **Open** — The tool reports 224 blockstates that require manual work. Another 78 converted files contain legacy inventory variants. Preview assets still need integration with block registrations and in-game rendering checks. The model and texture gaps from the previous handoff are recorded in commit `727ba67`.
 - **Next** — Port the seven referenced PNGs and their metadata from legacy `assets/thebetweenlands/textures/fluids/` and `textures/tiles/`, add them to the blocks atlas, and verify block texture resolution.
 
 ## Milestones

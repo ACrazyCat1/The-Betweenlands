@@ -40,6 +40,14 @@ python3 tools/convert_models.py ../The-Betweenlands/src/main/resources/assets/th
 
 The converter reports legacy loader assets that need a manual port and item models that require a registered renderer. For in-place block model path updates, use `python3 tools/convert_block_models.py common/src/main/resources/assets/thebetweenlands/models`.
 
+Preview legacy blockstate conversions from `The-Betweenlands-modern/` with:
+
+```sh
+python3 tools/convert_blockstates.py ../The-Betweenlands/src/main/resources/assets/thebetweenlands/blockstates build/converted-blockstates
+```
+
+The destination is the namespace root for both `blockstates/` and generated `models/`. Append `--check` to report pending writes. Review manual-port messages and inventory variants separately when integrating the preview.
+
 ## Parity Rules
 
 Port the original behavior 1:1. Preserve IDs, values, timing, randomness, progression, and interactions. Translate APIs while retaining mob and boss logic, including AI priorities, targeting, phase transitions, and attacks. Preserve structure placement rules and layouts. Reuse the supplied assets exactly. Adapt resource formats and paths only as required by 1.21.1.
