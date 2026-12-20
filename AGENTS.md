@@ -24,7 +24,7 @@ Use JDK 21 and run these commands from `The-Betweenlands-modern/`.
 
 See the current handoff in [PLAN.md](PLAN.md) for build and launch verification status.
 
-To inspect the registered Betweenlands blockstates, hold Alt while cycling **World Type** on the **World** tab of **Create New World** and select **Betweenlands Debug**. On a dedicated server, set `level-type=thebetweenlands:debug` in `server.properties` before creating the world.
+To inspect the registered Betweenlands blockstates, cycle **World Type** on the **World** tab of **Create New World** and select **Betweenlands Debug**. The display starts at (1, 70, 1). On a dedicated server, set `level-type=thebetweenlands:debug` in `server.properties` before creating the world.
 
 ## Shared Sources
 

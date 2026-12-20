@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
@@ -46,6 +47,10 @@ public final class BetweenlandsDebugLevelSource extends DebugLevelSource {
     @Override
     protected MapCodec<? extends ChunkGenerator> codec() {
         return CODEC;
+    }
+
+    public static boolean usesVanillaDebugGrid(Level level) {
+        return level.isDebug() && !level.dimensionTypeRegistration().is(DIMENSION_TYPE);
     }
 
     @Override
