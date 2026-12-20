@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thebetweenlands:block/swamp_dirt",
+    "up": "thebetweenlands:block/swamp_grass_top_frosty",
+    "down": "thebetweenlands:block/swamp_dirt",
+    "north": "thebetweenlands:block/swamp_grass_side_frosty",
+    "east": "thebetweenlands:block/swamp_grass_side_frosty",
+    "south": "thebetweenlands:block/swamp_grass_side_frosty",
+    "west": "thebetweenlands:block/swamp_grass_side_frosty"
+  }
+}

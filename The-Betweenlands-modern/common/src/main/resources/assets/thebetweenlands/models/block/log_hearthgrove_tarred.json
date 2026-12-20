@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "thebetweenlands:block/log_hearthgrove_tarred",
+    "end": "thebetweenlands:block/log_hearthgrove_top"
+  }
+}

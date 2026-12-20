@@ -1,0 +1,12 @@
+{ 
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "up": "thebetweenlands:block/pitstone_bricks",
+    "down": "thebetweenlands:block/pitstone_bricks",
+    "north": "thebetweenlands:block/scabyst_pitstone_horizontal",
+    "south": "thebetweenlands:block/scabyst_pitstone_horizontal",
+    "east": "thebetweenlands:block/scabyst_pitstone_horizontal",
+    "west": "thebetweenlands:block/scabyst_pitstone_horizontal",
+    "particle": "thebetweenlands:block/scabyst_pitstone_horizontal"
+  } 
+}

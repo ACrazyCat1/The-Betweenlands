@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "thebetweenlands:block/shelf_fungus_side",
+    "end": "thebetweenlands:block/shelf_fungus_top"
+  }
+}

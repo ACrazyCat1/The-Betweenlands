@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "particle": "thebetweenlands:block/chain_particles",
+    "all": "thebetweenlands:block/compacted_mud"
+  }
+}

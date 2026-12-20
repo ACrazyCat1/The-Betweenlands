@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/cave_moss",
+  "textures": {
+    "moss": "thebetweenlands:block/cave_moss_bottom"
+  }
+}

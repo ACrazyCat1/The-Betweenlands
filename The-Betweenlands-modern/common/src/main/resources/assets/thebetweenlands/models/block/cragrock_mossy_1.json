@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thebetweenlands:block/mossy_cragrock_side_1",
+    "up": "thebetweenlands:block/mossy_cragrock_top",
+    "down": "thebetweenlands:block/mossy_cragrock_side_2",
+    "north": "thebetweenlands:block/mossy_cragrock_side_1",
+    "east": "thebetweenlands:block/mossy_cragrock_side_1",
+    "south": "thebetweenlands:block/mossy_cragrock_side_1",
+    "west": "thebetweenlands:block/mossy_cragrock_side_1"
+  }
+}

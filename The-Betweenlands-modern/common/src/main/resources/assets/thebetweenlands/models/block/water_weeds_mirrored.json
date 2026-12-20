@@ -1,0 +1,6 @@
+{
+    "parent": "thebetweenlands:block/cross_mirrored",
+    "textures": {
+        "cross": "thebetweenlands:block/water_weeds_alt"
+    }
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "thebetweenlands:block/tall_cattail_top_spook"
+	}
+}

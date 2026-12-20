@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thebetweenlands:block/weedwood_workbench",
+    "down": "thebetweenlands:block/log_weedwood_top",
+    "up": "thebetweenlands:block/weedwood_workbench_top",
+    "north": "thebetweenlands:block/weedwood_workbench_front",
+    "east": "thebetweenlands:block/weedwood_workbench",
+    "south": "thebetweenlands:block/weedwood_workbench",
+    "west": "thebetweenlands:block/weedwood_workbench"
+  }
+}

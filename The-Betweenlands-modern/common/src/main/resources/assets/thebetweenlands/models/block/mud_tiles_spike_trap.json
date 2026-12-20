@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thebetweenlands:block/mud_tiles",
+    "down": "thebetweenlands:block/mud_tiles",
+    "up": "thebetweenlands:block/mud_tiles_spike_block_inactive_top",
+    "north": "thebetweenlands:block/mud_tiles",
+    "east": "thebetweenlands:block/mud_tiles",
+    "south": "thebetweenlands:block/mud_tiles",
+    "west": "thebetweenlands:block/mud_tiles"
+  }
+}

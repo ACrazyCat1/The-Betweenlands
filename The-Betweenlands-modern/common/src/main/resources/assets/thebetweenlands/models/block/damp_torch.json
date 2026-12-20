@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_torch",
+  "textures": {
+      "torch": "thebetweenlands:block/damp_torch"
+  }
+}

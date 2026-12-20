@@ -1,0 +1,7 @@
+{ 
+  "parent": "thebetweenlands:block/chip_path",
+  "textures": {
+    "all": "thebetweenlands:block/wood_chip_path",
+    "particle": "thebetweenlands:block/wood_chip_path"
+  } 
+}

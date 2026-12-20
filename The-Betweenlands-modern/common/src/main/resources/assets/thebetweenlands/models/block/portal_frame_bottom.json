@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thebetweenlands:block/log_portal",
+    "up": "thebetweenlands:block/log_portal",
+    "down": "thebetweenlands:block/log_portal",
+    "north": "thebetweenlands:block/portal_bottom",
+    "east": "thebetweenlands:block/log_portal",
+    "south": "thebetweenlands:block/portal_bottom",
+    "west": "thebetweenlands:block/log_portal"
+  }
+}

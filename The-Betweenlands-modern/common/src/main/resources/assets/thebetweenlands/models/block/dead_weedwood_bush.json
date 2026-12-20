@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "thebetweenlands:block/dead_weedwood_bush"
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/leaves",
+	"textures": {
+		"all": "thebetweenlands:block/leaves_rubber_tree"
+	}
+}

@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — The empty Minecraft 1.21.1 mod (`thebetweenlands`, Java 21) has Forge, NeoForge, and Fabric modules, shared Java and resources under `The-Betweenlands-modern/common/src/main/`, and IntelliJ client run configurations under `The-Betweenlands-modern/.run/`. Porting has yet to begin. Work from the local `main` branch. The read-only legacy checkout is at `eafac1c217cdf304d477b025708e0dadf82b6953`.
-- **Verified** — Gradle 8.14.3 starts in version mode, and all three entry points compiled against their loader APIs. A local Fabric client run before the shared-source change discovered `thebetweenlands 0.1.0`, initialized rendering, and shut down.
-- **Open** — The full build with shared sources, Forge and NeoForge clients, and all three dedicated server launches still need verification. The agent sandbox blocked Gradle's startup socket. A separate local Gradle invocation reached the daemon and ran out of Java heap.
-- **Next** — From `The-Betweenlands-modern/`, run the wrapper build with JDK 21 in an environment where Gradle can start. Investigate the daemon heap if the local failure recurs, then verify the three loader JARs and the outstanding client and server launches using [AGENTS.md](AGENTS.md).
+- **Done** — Ported eight language files and converted block model resource locations for Minecraft 1.21.1. Both converters are in `The-Betweenlands-modern/tools/`. The legacy checkout is at `eafac1c217cdf304d477b025708e0dadf82b6953`.
+- **Verified** — The JDK 21 build passed with `./gradlew build -Dorg.gradle.jvmargs=-Xmx3g`. Forge, NeoForge, and Fabric each package all 623 block models and eight locales. All 17,356 language entries match the legacy loader's key and value handling. Every direct model parent and vanilla texture reference resolves.
+- **Open** — Seven block model texture dependencies are absent from the modern tree under `textures/fluids/` and `textures/tiles/`. In-game model rendering, the Forge and NeoForge clients, and all three dedicated server launches still need verification. The Fabric client launched during bootstrap.
+- **Next** — Port the seven referenced PNGs and their companion metadata from the legacy `assets/thebetweenlands/textures/fluids/` and `textures/tiles/`, then verify that the block model texture references resolve.
 
 ## Milestones
 

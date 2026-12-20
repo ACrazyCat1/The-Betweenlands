@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thebetweenlands:block/mossy_cragrock_side_1_spook",
+    "up": "thebetweenlands:block/mossy_cragrock_top_spook",
+    "down": "thebetweenlands:block/mossy_cragrock_side_2_spook",
+    "north": "thebetweenlands:block/mossy_cragrock_side_1_spook",
+    "east": "thebetweenlands:block/mossy_cragrock_side_1_spook",
+    "south": "thebetweenlands:block/mossy_cragrock_side_1_spook",
+    "west": "thebetweenlands:block/mossy_cragrock_side_1_spook"
+  }
+}

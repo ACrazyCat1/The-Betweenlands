@@ -32,6 +32,12 @@ Regenerate the shared language JSON from `The-Betweenlands-modern/` with:
 python3 tools/convert_lang.py ../The-Betweenlands/src/main/resources/assets/thebetweenlands/lang common/src/main/resources/assets/thebetweenlands/lang
 ```
 
+Update block model resource locations from `The-Betweenlands-modern/` with the model converter. Append `--check` to detect pending conversions without writing files.
+
+```sh
+python3 tools/convert_block_models.py common/src/main/resources/assets/thebetweenlands/models
+```
+
 ## Parity Rules
 
 Port the original behavior 1:1. Preserve IDs, values, timing, randomness, progression, and interactions. Translate APIs while retaining mob and boss logic, including AI priorities, targeting, phase transitions, and attacks. Preserve structure placement rules and layouts. Reuse the supplied assets exactly. Adapt resource formats and paths only as required by 1.21.1.

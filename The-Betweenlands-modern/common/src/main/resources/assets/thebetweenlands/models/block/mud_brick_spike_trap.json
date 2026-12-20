@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thebetweenlands:block/mud_bricks",
+    "down": "thebetweenlands:block/mud_bricks_carved",
+    "up": "thebetweenlands:block/mud_brick_spike_block_inactive_top",
+    "north": "thebetweenlands:block/mud_bricks_carved",
+    "east": "thebetweenlands:block/mud_bricks_carved",
+    "south": "thebetweenlands:block/mud_bricks_carved",
+    "west": "thebetweenlands:block/mud_bricks_carved"
+  }
+}

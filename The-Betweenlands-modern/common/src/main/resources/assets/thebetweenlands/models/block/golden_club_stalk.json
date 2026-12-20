@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "thebetweenlands:block/golden_club_stalk"
+	}
+}

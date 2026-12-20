@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/cube",
+    "textures": {
+        "particle": "thebetweenlands:block/mud_bricks",
+        "down": "thebetweenlands:block/mud_bricks",
+        "up": "thebetweenlands:block/mud_bricks",
+        "north": "thebetweenlands:block/mud_bricks",
+        "east": "thebetweenlands:block/mud_bricks",
+        "south": "thebetweenlands:block/dungeon_door_combination_front",
+        "west": "thebetweenlands:block/mud_bricks"
+    }
+}

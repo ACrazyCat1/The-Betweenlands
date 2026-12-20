@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thebetweenlands:block/weedwood_jukebox_side",
+    "down": "thebetweenlands:block/weedwood_jukebox_side",
+    "up": "thebetweenlands:block/weedwood_jukebox_top",
+    "north": "thebetweenlands:block/weedwood_jukebox_side",
+    "east": "thebetweenlands:block/weedwood_jukebox_side",
+    "south": "thebetweenlands:block/weedwood_jukebox_side",
+    "west": "thebetweenlands:block/weedwood_jukebox_side"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thebetweenlands:block/druid_stone_3_active",
+    "up": "minecraft:block/stone",
+    "down": "minecraft:block/stone",
+    "north": "thebetweenlands:block/druid_stone_3_active",
+    "east": "minecraft:block/stone",
+    "south": "minecraft:block/stone",
+    "west": "minecraft:block/stone"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "thebetweenlands:block/dug_grass_base",
+  "textures": {
+    "bottom": "thebetweenlands:block/swamp_dirt",
+    "side": "thebetweenlands:block/swamp_grass_side",
+    "side_overlay": "thebetweenlands:block/swamp_grass_side_overlay",
+    "particle": "thebetweenlands:block/swamp_dirt"
+  }
+}

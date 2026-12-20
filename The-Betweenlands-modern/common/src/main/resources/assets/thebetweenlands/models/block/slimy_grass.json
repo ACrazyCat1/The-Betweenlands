@@ -1,0 +1,10 @@
+{
+    "parent": "minecraft:block/grass_block",
+    "textures": {
+        "particle": "thebetweenlands:block/slimy_dirt",
+        "bottom": "thebetweenlands:block/slimy_dirt",
+        "top": "thebetweenlands:block/slimy_grass_top",
+        "side": "thebetweenlands:block/slimy_grass_side",
+        "overlay": "thebetweenlands:block/slimy_grass_side"
+    }
+}

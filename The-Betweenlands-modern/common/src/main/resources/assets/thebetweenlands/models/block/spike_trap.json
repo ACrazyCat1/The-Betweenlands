@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thebetweenlands:block/polished_limestone",
+    "down": "thebetweenlands:block/polished_limestone",
+    "up": "thebetweenlands:block/spike_block_inactive_top",
+    "north": "thebetweenlands:block/polished_limestone",
+    "east": "thebetweenlands:block/polished_limestone",
+    "south": "thebetweenlands:block/polished_limestone",
+    "west": "thebetweenlands:block/polished_limestone"
+  }
+}

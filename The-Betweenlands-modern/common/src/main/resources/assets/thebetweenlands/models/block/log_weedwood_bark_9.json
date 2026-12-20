@@ -1,0 +1,11 @@
+{
+    "parent": "thebetweenlands:block/cube_individual_faces",
+    "textures": {
+        "up": "thebetweenlands:block/log_weedwood",
+        "down": "thebetweenlands:block/log_weedwood",
+        "north": "thebetweenlands:block/log_weedwood",
+        "south": "thebetweenlands:block/log_weedwood_7",
+        "east": "thebetweenlands:block/log_weedwood",
+        "west": "thebetweenlands:block/log_weedwood"
+    }
+}
