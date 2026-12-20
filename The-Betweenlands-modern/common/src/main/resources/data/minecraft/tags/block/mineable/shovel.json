@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thebetweenlands:coarse_swamp_dirt",
+    "thebetweenlands:purified_swamp_dirt",
+    "thebetweenlands:slimy_dirt",
+    "thebetweenlands:swamp_dirt"
+  ]
+}

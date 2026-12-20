@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "thebetweenlands:giant_root_plank_trapdoor",
+    "thebetweenlands:giant_root_plank_trapdoor_treated",
+    "thebetweenlands:hearthgrove_plank_trapdoor",
+    "thebetweenlands:hearthgrove_plank_trapdoor_treated",
+    "thebetweenlands:nibbletwig_plank_trapdoor",
+    "thebetweenlands:nibbletwig_plank_trapdoor_treated",
+    "thebetweenlands:rotten_plank_trapdoor",
+    "thebetweenlands:rotten_plank_trapdoor_treated",
+    "thebetweenlands:rubber_tree_plank_trapdoor",
+    "thebetweenlands:rubber_tree_plank_trapdoor_treated",
+    "thebetweenlands:weedwood_trapdoor",
+    "thebetweenlands:weedwood_trapdoor_treated"
+  ]
+}

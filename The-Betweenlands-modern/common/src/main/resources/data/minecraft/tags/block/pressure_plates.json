@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "thebetweenlands:betweenstone_pressure_plate",
+    "thebetweenlands:syrmorite_pressure_plate",
+    "thebetweenlands:weedwood_plank_pressure_plate"
+  ]
+}

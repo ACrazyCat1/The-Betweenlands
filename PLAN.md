@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Added `thebetweenlands:debug` on Forge, NeoForge, and Fabric. Select **Betweenlands Debug** from the regular World Type list. The spectator preset lays out every currently registered Betweenlands blockstate at Y=70 in registry ID order above a barrier floor at Y=60.
-- **Verified** — The JDK 21 three-loader build passed. Server-side smoke checks on all three loaders confirmed the block grid, barrier floor, and protection against edits. Fabric's regular World Type button reaches the preset without Alt. Fabric and NeoForge reopened pre-fix saves and rendered only Betweenstone, using the stored chunk states.
-- **Open** — Inspect blocks with multiple states as they land. Betweenstone's creative tab still needs the Swamp Grass icon, and its explosion loot still needs a parity decision. The converter in commit `6f62f27` has 395 more preview blockstates, 224 manual ports, and 78 inventory variants to review.
-- **Next** — Port the seven referenced PNGs and their metadata from legacy `assets/thebetweenlands/textures/fluids/` and `textures/tiles/`, add them to the blocks atlas, and verify block texture resolution.
+- **Done** — 264 of 581 legacy block IDs are registered across Forge, NeoForge, and Fabric. Added shared block properties, matching block items, loot, tags, and converted blockstate assets. Legacy door items retain their separate IDs.
+- **Verified** — The JDK 21 build passed on all three loaders. Dedicated-server checks verified all 264 block registrations and their block items and loot tables, sampled hardness, light, and explosion resistance, and checked the expanded debug grid. All three reported the same 13,356 states, and the model selectors cover those states.
+- **Open** — [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) lists all 317 unregistered IDs and the outstanding behavior and visual checks for registered families.
+- **Next** — Port the variants and subtype items in legacy `common/block/terrain/BlockGenericStone.java` and verify their placement, drops, and debug-grid models.
 
 ## Milestones
 

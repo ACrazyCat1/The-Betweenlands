@@ -12,10 +12,12 @@ import thebetweenlands.common.world.gen.BetweenlandsDebugLevelSource;
 public final class BetweenlandsFabric implements ModInitializer {
     @Override
     public void onInitialize() {
-        Block betweenstone = Registry.register(BuiltInRegistries.BLOCK, BlockRegistry.BETWEENSTONE,
-                BlockRegistry.createBetweenstone());
-        Registry.register(BuiltInRegistries.ITEM, BlockRegistry.BETWEENSTONE,
-                new BlockItem(betweenstone, new Item.Properties()));
+        BlockRegistry.register((name, factory, itemName) -> {
+            Block block = Registry.register(BuiltInRegistries.BLOCK, BlockRegistry.id(name), factory.get());
+            Registry.register(BuiltInRegistries.ITEM, BlockRegistry.id(itemName),
+                    new BlockItem(block, new Item.Properties()));
+            return () -> block;
+        });
         Registry.register(BuiltInRegistries.CHUNK_GENERATOR, BetweenlandsDebugLevelSource.ID,
                 BetweenlandsDebugLevelSource.CODEC);
     }

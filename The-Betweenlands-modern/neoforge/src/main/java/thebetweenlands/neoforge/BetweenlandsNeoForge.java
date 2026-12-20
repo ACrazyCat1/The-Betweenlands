@@ -20,11 +20,12 @@ public final class BetweenlandsNeoForge {
     private static final DeferredRegister<MapCodec<? extends ChunkGenerator>> CHUNK_GENERATORS =
             DeferredRegister.create(Registries.CHUNK_GENERATOR, BlockRegistry.MOD_ID);
 
-    private static final DeferredHolder<Block, Block> BETWEENSTONE = BLOCKS.register(BlockRegistry.BETWEENSTONE.getPath(),
-            BlockRegistry::createBetweenstone);
-
     static {
-        ITEMS.register(BlockRegistry.BETWEENSTONE.getPath(), () -> new BlockItem(BETWEENSTONE.get(), new Item.Properties()));
+        BlockRegistry.register((name, factory, itemName) -> {
+            DeferredHolder<Block, Block> block = BLOCKS.register(name, factory);
+            ITEMS.register(itemName, () -> new BlockItem(block.get(), new Item.Properties()));
+            return block;
+        });
         CHUNK_GENERATORS.register(BetweenlandsDebugLevelSource.ID.getPath(), () -> BetweenlandsDebugLevelSource.CODEC);
     }
 
