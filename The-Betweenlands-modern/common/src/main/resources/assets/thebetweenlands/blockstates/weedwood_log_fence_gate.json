@@ -1,0 +1,80 @@
+{
+  "variants": {
+    "facing=south,in_wall=false,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/0",
+      "uvlock": true
+    },
+    "facing=west,in_wall=false,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/0",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,in_wall=false,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/0",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=east,in_wall=false,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/0",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=south,in_wall=false,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/1",
+      "uvlock": true
+    },
+    "facing=west,in_wall=false,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/1",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,in_wall=false,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/1",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=east,in_wall=false,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/1",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=south,in_wall=true,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/2",
+      "uvlock": true
+    },
+    "facing=west,in_wall=true,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/2",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,in_wall=true,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/2",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=east,in_wall=true,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/2",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=south,in_wall=true,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/3",
+      "uvlock": true
+    },
+    "facing=west,in_wall=true,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/3",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,in_wall=true,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/3",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=east,in_wall=true,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_log_fence_gate/3",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

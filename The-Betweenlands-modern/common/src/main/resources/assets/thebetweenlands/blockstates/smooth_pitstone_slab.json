@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=top": {
+      "model": "thebetweenlands:block/converted_blockstates/smooth_pitstone_slab/0"
+    },
+    "type=bottom": {
+      "model": "thebetweenlands:block/converted_blockstates/smooth_pitstone_slab/1"
+    },
+    "type=double": {
+      "model": "thebetweenlands:block/converted_blockstates/smooth_pitstone_slab/2"
+    }
+  }
+}

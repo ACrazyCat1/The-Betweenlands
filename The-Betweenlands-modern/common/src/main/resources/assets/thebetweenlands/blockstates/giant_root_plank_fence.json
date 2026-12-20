@@ -1,0 +1,588 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 90,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 180,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/1",
+        "y": 270,
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/giant_root_plank_fence/0"
+      }
+    }
+  ]
+}

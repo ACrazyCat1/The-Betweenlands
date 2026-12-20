@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/base_slab",
+  "textures": {
+    "all": "thebetweenlands:block/giant_root_planks_treated"
+  }
+}

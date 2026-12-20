@@ -1,0 +1,7 @@
+{
+  "parent": "thebetweenlands:block/trapdoor_top",
+  "textures": {
+    "top": "thebetweenlands:block/syrmorite_trapdoor",
+    "side": "thebetweenlands:block/syrmorite_trapdoor_side"
+  }
+}

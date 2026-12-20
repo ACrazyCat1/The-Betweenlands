@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/base_outer_stairs",
+  "textures": {
+    "all": "thebetweenlands:block/mossy_smooth_betweenstone"
+  }
+}

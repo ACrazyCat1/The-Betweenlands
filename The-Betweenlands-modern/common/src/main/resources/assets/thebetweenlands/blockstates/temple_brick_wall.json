@@ -1,0 +1,90 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/temple_brick_wall/post"
+      }
+    },
+    {
+      "when": {
+        "north": "low"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/temple_brick_wall/side",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "north": "tall"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/temple_brick_wall/side_tall",
+        "uvlock": true
+      }
+    },
+    {
+      "when": {
+        "east": "low"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/temple_brick_wall/side",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "tall"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/temple_brick_wall/side_tall",
+        "uvlock": true,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "low"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/temple_brick_wall/side",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "tall"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/temple_brick_wall/side_tall",
+        "uvlock": true,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "low"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/temple_brick_wall/side",
+        "uvlock": true,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "tall"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/temple_brick_wall/side_tall",
+        "uvlock": true,
+        "y": 270
+      }
+    }
+  ]
+}

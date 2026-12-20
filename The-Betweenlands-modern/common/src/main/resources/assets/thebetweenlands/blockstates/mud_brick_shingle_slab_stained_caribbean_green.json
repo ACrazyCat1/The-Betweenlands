@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=top": {
+      "model": "thebetweenlands:block/converted_blockstates/mud_brick_shingle_slab_stained_caribbean_green/0"
+    },
+    "type=bottom": {
+      "model": "thebetweenlands:block/converted_blockstates/mud_brick_shingle_slab_stained_caribbean_green/1"
+    },
+    "type=double": {
+      "model": "thebetweenlands:block/converted_blockstates/mud_brick_shingle_slab_stained_caribbean_green/2"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=top": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_slab/0"
+    },
+    "type=bottom": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_slab/1"
+    },
+    "type=double": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_slab/2"
+    }
+  }
+}

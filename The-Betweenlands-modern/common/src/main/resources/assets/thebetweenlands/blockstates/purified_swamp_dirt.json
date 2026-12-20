@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thebetweenlands:block/purified_swamp_dirt"
+      },
+      {
+        "model": "thebetweenlands:block/purified_swamp_dirt",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/purified_swamp_dirt",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/purified_swamp_dirt",
+        "y": 270
+      }
+    ]
+  }
+}

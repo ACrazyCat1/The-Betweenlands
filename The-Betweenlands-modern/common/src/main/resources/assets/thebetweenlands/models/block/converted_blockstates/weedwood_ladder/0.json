@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/ladder",
+  "textures": {
+    "texture": "thebetweenlands:block/weedwood_ladder",
+    "particle": "thebetweenlands:block/weedwood_ladder"
+  }
+}

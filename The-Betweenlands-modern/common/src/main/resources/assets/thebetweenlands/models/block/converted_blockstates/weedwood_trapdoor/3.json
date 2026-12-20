@@ -1,0 +1,7 @@
+{
+  "parent": "thebetweenlands:block/trapdoor_open_top",
+  "textures": {
+    "top": "thebetweenlands:block/weedwood_trapdoor",
+    "side": "thebetweenlands:block/weedwood_trapdoor_side"
+  }
+}

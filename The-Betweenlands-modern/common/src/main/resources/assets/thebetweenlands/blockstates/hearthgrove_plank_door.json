@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=east,half=lower,hinge=left,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/0"
+    },
+    "facing=south,half=lower,hinge=left,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/0",
+      "y": 90
+    },
+    "facing=west,half=lower,hinge=left,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/0",
+      "y": 180
+    },
+    "facing=north,half=lower,hinge=left,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/0",
+      "y": 270
+    },
+    "facing=east,half=lower,hinge=right,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/1"
+    },
+    "facing=south,half=lower,hinge=right,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/1",
+      "y": 90
+    },
+    "facing=west,half=lower,hinge=right,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/1",
+      "y": 180
+    },
+    "facing=north,half=lower,hinge=right,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/1",
+      "y": 270
+    },
+    "facing=east,half=lower,hinge=left,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/2",
+      "y": 90
+    },
+    "facing=south,half=lower,hinge=left,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/2",
+      "y": 180
+    },
+    "facing=west,half=lower,hinge=left,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/2",
+      "y": 270
+    },
+    "facing=north,half=lower,hinge=left,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/2"
+    },
+    "facing=east,half=lower,hinge=right,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/3",
+      "y": 270
+    },
+    "facing=south,half=lower,hinge=right,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/3"
+    },
+    "facing=west,half=lower,hinge=right,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/3",
+      "y": 90
+    },
+    "facing=north,half=lower,hinge=right,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/3",
+      "y": 180
+    },
+    "facing=east,half=upper,hinge=left,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/4"
+    },
+    "facing=south,half=upper,hinge=left,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/4",
+      "y": 90
+    },
+    "facing=west,half=upper,hinge=left,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/4",
+      "y": 180
+    },
+    "facing=north,half=upper,hinge=left,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/4",
+      "y": 270
+    },
+    "facing=east,half=upper,hinge=right,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/5"
+    },
+    "facing=south,half=upper,hinge=right,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/5",
+      "y": 90
+    },
+    "facing=west,half=upper,hinge=right,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/5",
+      "y": 180
+    },
+    "facing=north,half=upper,hinge=right,open=false": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/5",
+      "y": 270
+    },
+    "facing=east,half=upper,hinge=left,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/6",
+      "y": 90
+    },
+    "facing=south,half=upper,hinge=left,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/6",
+      "y": 180
+    },
+    "facing=west,half=upper,hinge=left,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/6",
+      "y": 270
+    },
+    "facing=north,half=upper,hinge=left,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/6"
+    },
+    "facing=east,half=upper,hinge=right,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/7",
+      "y": 270
+    },
+    "facing=south,half=upper,hinge=right,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/7"
+    },
+    "facing=west,half=upper,hinge=right,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/7",
+      "y": 90
+    },
+    "facing=north,half=upper,hinge=right,open=true": {
+      "model": "thebetweenlands:block/converted_blockstates/hearthgrove_plank_door/7",
+      "y": 180
+    }
+  }
+}

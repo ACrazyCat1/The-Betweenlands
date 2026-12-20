@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "textures": {
+    "top": "thebetweenlands:block/rotten_plank_door_treated_top",
+    "bottom": "thebetweenlands:block/rotten_plank_door_treated_bottom",
+    "particle": "thebetweenlands:block/rotten_plank_door_treated_top"
+  }
+}

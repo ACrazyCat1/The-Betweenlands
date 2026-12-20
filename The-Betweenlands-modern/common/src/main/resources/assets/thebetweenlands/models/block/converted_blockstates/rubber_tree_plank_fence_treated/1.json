@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/base_fence_side",
+  "textures": {
+    "texture": "thebetweenlands:block/rubber_tree_planks_treated"
+  }
+}

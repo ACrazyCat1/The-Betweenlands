@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/base_slab",
+  "textures": {
+    "all": "thebetweenlands:block/rubber_tree_planks"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "thebetweenlands:block/trapdoor_bottom",
+  "textures": {
+    "top": "thebetweenlands:block/hearthgrove_plank_trapdoor_treated",
+    "side": "thebetweenlands:block/hearthgrove_planks_treated"
+  }
+}

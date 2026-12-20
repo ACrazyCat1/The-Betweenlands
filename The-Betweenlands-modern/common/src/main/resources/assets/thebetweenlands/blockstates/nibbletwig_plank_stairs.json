@@ -1,0 +1,209 @@
+{
+  "variants": {
+    "facing=east,half=bottom,shape=straight": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/0"
+    },
+    "facing=west,half=bottom,shape=straight": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/0",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=bottom,shape=straight": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/0",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,half=bottom,shape=straight": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/0",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,half=bottom,shape=outer_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1"
+    },
+    "facing=west,half=bottom,shape=outer_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=bottom,shape=outer_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,half=bottom,shape=outer_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,half=bottom,shape=outer_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,half=bottom,shape=outer_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=bottom,shape=outer_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1"
+    },
+    "facing=north,half=bottom,shape=outer_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=east,half=bottom,shape=inner_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2"
+    },
+    "facing=west,half=bottom,shape=inner_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=bottom,shape=inner_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,half=bottom,shape=inner_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,half=bottom,shape=inner_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=west,half=bottom,shape=inner_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south,half=bottom,shape=inner_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2"
+    },
+    "facing=north,half=bottom,shape=inner_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=east,half=top,shape=straight": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/0",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=west,half=top,shape=straight": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/0",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=top,shape=straight": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/0",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,half=top,shape=straight": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/0",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,half=top,shape=outer_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,half=top,shape=outer_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=south,half=top,shape=outer_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,half=top,shape=outer_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=east,half=top,shape=outer_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=west,half=top,shape=outer_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=top,shape=outer_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,half=top,shape=outer_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/1",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,half=top,shape=inner_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,half=top,shape=inner_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=south,half=top,shape=inner_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,half=top,shape=inner_right": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=east,half=top,shape=inner_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "x": 180,
+      "uvlock": true
+    },
+    "facing=west,half=top,shape=inner_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "x": 180,
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=south,half=top,shape=inner_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "x": 180,
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,half=top,shape=inner_left": {
+      "model": "thebetweenlands:block/converted_blockstates/nibbletwig_plank_stairs/2",
+      "x": 180,
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

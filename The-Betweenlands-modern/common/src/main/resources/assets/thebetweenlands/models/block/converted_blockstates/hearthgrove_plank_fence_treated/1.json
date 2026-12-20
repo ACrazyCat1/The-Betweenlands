@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/base_fence_side",
+  "textures": {
+    "texture": "thebetweenlands:block/hearthgrove_planks_treated"
+  }
+}

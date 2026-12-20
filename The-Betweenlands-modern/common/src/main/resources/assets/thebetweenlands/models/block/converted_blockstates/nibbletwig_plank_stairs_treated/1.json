@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/base_outer_stairs",
+  "textures": {
+    "all": "thebetweenlands:block/nibbletwig_planks_treated"
+  }
+}

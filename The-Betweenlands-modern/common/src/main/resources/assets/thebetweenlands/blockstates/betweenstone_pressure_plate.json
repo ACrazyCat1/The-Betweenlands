@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "thebetweenlands:block/converted_blockstates/betweenstone_pressure_plate/0"
+    },
+    "powered=true": {
+      "model": "thebetweenlands:block/converted_blockstates/betweenstone_pressure_plate/1"
+    }
+  }
+}

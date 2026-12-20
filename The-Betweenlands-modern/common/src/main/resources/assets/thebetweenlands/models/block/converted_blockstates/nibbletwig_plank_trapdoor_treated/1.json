@@ -1,0 +1,7 @@
+{
+  "parent": "thebetweenlands:block/trapdoor_top",
+  "textures": {
+    "top": "thebetweenlands:block/nibbletwig_plank_trapdoor_treated",
+    "side": "thebetweenlands:block/nibbletwig_planks_treated"
+  }
+}

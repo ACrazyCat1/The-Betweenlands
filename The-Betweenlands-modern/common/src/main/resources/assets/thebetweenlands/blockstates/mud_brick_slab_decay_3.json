@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=top": {
+      "model": "thebetweenlands:block/converted_blockstates/mud_brick_slab_decay_3/0"
+    },
+    "type=bottom": {
+      "model": "thebetweenlands:block/converted_blockstates/mud_brick_slab_decay_3/1"
+    },
+    "type=double": {
+      "model": "thebetweenlands:block/converted_blockstates/mud_brick_slab_decay_3/2"
+    }
+  }
+}

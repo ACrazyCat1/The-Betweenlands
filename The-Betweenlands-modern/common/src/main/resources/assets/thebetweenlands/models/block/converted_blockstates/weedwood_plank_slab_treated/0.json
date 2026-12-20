@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/base_slab_upper",
+  "textures": {
+    "all": "thebetweenlands:block/weedwood_planks_treated"
+  }
+}

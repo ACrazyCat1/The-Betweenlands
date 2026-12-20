@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=top": {
+      "model": "thebetweenlands:block/converted_blockstates/mud_brick_shingle_slab_stained_raisin_black/0"
+    },
+    "type=bottom": {
+      "model": "thebetweenlands:block/converted_blockstates/mud_brick_shingle_slab_stained_raisin_black/1"
+    },
+    "type=double": {
+      "model": "thebetweenlands:block/converted_blockstates/mud_brick_shingle_slab_stained_raisin_black/2"
+    }
+  }
+}

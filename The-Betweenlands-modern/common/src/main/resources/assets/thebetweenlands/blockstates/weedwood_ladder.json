@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_ladder/0"
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_ladder/0",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_ladder/0",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/converted_blockstates/weedwood_ladder/0",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "thebetweenlands:block/trapdoor_top",
+  "textures": {
+    "top": "thebetweenlands:block/rubber_tree_plank_trapdoor",
+    "side": "thebetweenlands:block/rubber_tree_plank_trapdoor_side"
+  }
+}

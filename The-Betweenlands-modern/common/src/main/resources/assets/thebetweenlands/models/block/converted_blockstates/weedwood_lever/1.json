@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/lever",
+  "textures": {
+    "base": "thebetweenlands:block/log_weedwood",
+    "lever": "thebetweenlands:block/weedwood_lever",
+    "particle": "thebetweenlands:block/log_weedwood"
+  }
+}

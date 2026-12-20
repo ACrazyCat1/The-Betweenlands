@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/base_slab_upper",
+  "textures": {
+    "all": "thebetweenlands:block/thatch"
+  }
+}
