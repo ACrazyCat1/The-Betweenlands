@@ -1,0 +1,22 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "Unspecified"
+
+[[mods]]
+modId = "thebetweenlands"
+version = "${mod_version}"
+displayName = "The Betweenlands"
+
+[[dependencies.thebetweenlands]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.thebetweenlands]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"

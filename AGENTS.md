@@ -1,0 +1,40 @@
+# Repository Guidelines
+
+## Workspace Boundaries
+
+- Treat `./The-Betweenlands/` (Minecraft 1.12.2 Forge) as read-only. Inspect it with targeted searches and file reads. Keep builds, generated files, formatting, and Git changes out of this tree.
+- Put all Minecraft 1.21.1 code, resources, tools, tests, and build output in `./The-Betweenlands-modern/`. Run project commands there using its own wrapper. Keep this guide and [PLAN.md](PLAN.md) at the workspace root.
+
+## Local Git Workflow
+
+Make small, focused local commits often. Commit each coherent change after its relevant checks and use a descriptive message. Keep the port's repository and history local. Do not add a remote, push to GitHub or another host, or publish the repository.
+
+## Modern Build
+
+Open `The-Betweenlands-modern/` as a Gradle project in IntelliJ IDEA. Select **Play Betweenlands (Forge)**, **Play Betweenlands (NeoForge)**, or **Play Betweenlands (Fabric)** in the Run dropdown and press ▶.
+
+Use JDK 21 and run these commands from `The-Betweenlands-modern/`.
+
+- `./gradlew --version` checks the wrapper and JVM.
+- `./gradlew build` builds all three loader JARs. Each module writes its JAR to `build/libs/`.
+- `./gradlew :forge:runClient`, `./gradlew :neoforge:runClient`, and `./gradlew :fabric:runClient` launch the development clients.
+- `./gradlew :forge:runServer`, `./gradlew :neoforge:runServer`, and `./gradlew :fabric:runServer` launch the development dedicated servers.
+
+The build and game launch commands are pending verification. See the current handoff in [PLAN.md](PLAN.md).
+
+## Shared Sources
+
+Put shared Java code in `The-Betweenlands-modern/common/src/main/java/` and shared assets and data in `The-Betweenlands-modern/common/src/main/resources/`. Each loader compiles and packages these directories with its own sources. Keep loader entry points and metadata under the corresponding `forge/`, `neoforge/`, or `fabric/` module.
+
+## Parity Rules
+
+Port the original behavior 1:1. Preserve IDs, values, timing, randomness, progression, and interactions. Translate APIs while retaining mob and boss logic, including AI priorities, targeting, phase transitions, and attacks. Preserve structure placement rules and layouts. Reuse the supplied assets exactly. Adapt resource formats and paths only as required by 1.21.1.
+
+Terrain generation may adapt to modern worldgen while retaining the original atmosphere, scale, biome character, and cave profiles. This exception excludes structure placement. Record unresolved discrepancies in the plan and seek direction before accepting any other deviation.
+
+## One Feature per Session
+
+1. Read the current handoff and relevant milestone in `PLAN.md`. Follow the user's requested scope. Use `rg` to trace only the relevant legacy registrations, implementations, callers, and resources.
+2. Keep changes focused and readable. Mirror familiar package names where practical, isolate client code, and follow local formatting. Use descriptive Java names and lowercase snake case for resource paths. Avoid unrelated refactors.
+3. Verify the feature against the original. Run the modern build and focused checks, including dedicated-server checks for shared logic. Report any unverified behavior.
+4. Replace the handoff with the result, evidence, gaps, and next small task. Update milestone status as appropriate. Keep durable decisions and verified commands in this guide. Keep logs, source dumps, and session history out of both files.

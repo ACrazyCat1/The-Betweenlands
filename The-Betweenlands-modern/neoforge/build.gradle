@@ -1,0 +1,24 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+neoForge {
+    enable {
+        version = neoforge_version
+        disableRecompilation = true
+    }
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        thebetweenlands {
+            sourceSet sourceSets.main
+        }
+    }
+}
