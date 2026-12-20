@@ -19,12 +19,12 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import thebetweenlands.common.registries.BlockRegistry;
 
-public final class HangingPlantBlock extends Block {
-    private static final TagKey<Block> CAVE_MOSS_SUPPORT = TagKey.create(Registries.BLOCK, BlockRegistry.id("cave_moss_support"));
+public class HangingPlantBlock extends Block {
+    public static final TagKey<Block> CAVE_MOSS_SUPPORT = TagKey.create(Registries.BLOCK, BlockRegistry.id("cave_moss_support"));
     private static final TagKey<Block> DUNGEON_FOG = TagKey.create(Registries.BLOCK, BlockRegistry.id("dungeon_fog"));
-    private static final BooleanProperty CAN_GROW = BooleanProperty.create("can_grow");
-    private static final BooleanProperty TOP = BooleanProperty.create("is_top");
-    private static final BooleanProperty BOTTOM = BooleanProperty.create("is_bottom");
+    public static final BooleanProperty CAN_GROW = BooleanProperty.create("can_grow");
+    public static final BooleanProperty TOP = BooleanProperty.create("is_top");
+    public static final BooleanProperty BOTTOM = BooleanProperty.create("is_bottom");
     private static final VoxelShape SHAPE = box(4, 0, 4, 12, 16, 12);
     private final boolean caveMoss;
 

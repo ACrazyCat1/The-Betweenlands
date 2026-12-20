@@ -1,0 +1,11 @@
+{
+  "parent": "thebetweenlands:block/log_rotten_bark_carved",
+  "textures": {
+    "up": "thebetweenlands:block/rotten_bark_rotated",
+    "down": "thebetweenlands:block/rotten_bark_rotated",
+    "north": "thebetweenlands:block/rotten_bark_carved_11",
+    "east": "thebetweenlands:block/rotten_bark_carved_11",
+    "south": "thebetweenlands:block/rotten_bark_carved_11",
+    "west": "thebetweenlands:block/rotten_bark_carved_11"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "parent": "thebetweenlands:block/internal/pitcher_plant",
+  "textures": {},
+  "render_type": "minecraft:cutout"
+}

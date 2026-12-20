@@ -1,0 +1,52 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.8,
+  "downfall": 0.9,
+  "effects": {
+    "sky_color": 3753804,
+    "fog_color": 663062,
+    "water_color": 1784132,
+    "water_fog_color": 1584939,
+    "foliage_color": 11053056
+  },
+  "spawners": {},
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "thebetweenlands:caves",
+      "thebetweenlands:ravines"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [
+      "thebetweenlands:decorate_ores",
+      "thebetweenlands:decorate_underground",
+      "thebetweenlands:underground_ruins",
+      "thebetweenlands:cave_spawner",
+      "thebetweenlands:tar_pool_dungeon"
+    ],
+    [
+      "thebetweenlands:spirit_tree_clearing",
+      "thebetweenlands:sludge_worm_light_tower",
+      "thebetweenlands:wight_fortress",
+      "thebetweenlands:cragrock_tower",
+      "thebetweenlands:small_dungeon",
+      "thebetweenlands:small_ruins",
+      "thebetweenlands:abandoned_shack",
+      "thebetweenlands:sunken_idol_head",
+      "thebetweenlands:underwater_ruins",
+      "thebetweenlands:chiromaw_nest",
+      "thebetweenlands:waystone"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "thebetweenlands:decorate_surface"
+    ]
+  ]
+}

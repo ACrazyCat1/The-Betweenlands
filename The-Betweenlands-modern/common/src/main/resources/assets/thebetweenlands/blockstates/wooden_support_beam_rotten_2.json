@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "facing=east,top=false": {
+      "model": "thebetweenlands:block/ported/wooden_support_beam_rotten_2",
+      "x": 180,
+      "y": 270
+    },
+    "facing=east,top=true": {
+      "model": "thebetweenlands:block/ported/wooden_support_beam_rotten_2",
+      "y": 90
+    },
+    "facing=west,top=false": {
+      "model": "thebetweenlands:block/ported/wooden_support_beam_rotten_2",
+      "x": 180,
+      "y": 90
+    },
+    "facing=west,top=true": {
+      "model": "thebetweenlands:block/ported/wooden_support_beam_rotten_2",
+      "y": 270
+    },
+    "facing=south,top=false": {
+      "model": "thebetweenlands:block/ported/wooden_support_beam_rotten_2",
+      "x": 180
+    },
+    "facing=south,top=true": {
+      "model": "thebetweenlands:block/ported/wooden_support_beam_rotten_2",
+      "y": 180
+    },
+    "facing=north,top=false": {
+      "model": "thebetweenlands:block/ported/wooden_support_beam_rotten_2",
+      "x": 180,
+      "y": 180
+    },
+    "facing=north,top=true": {
+      "model": "thebetweenlands:block/ported/wooden_support_beam_rotten_2"
+    }
+  }
+}

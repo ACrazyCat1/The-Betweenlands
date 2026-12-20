@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "thebetweenlands:block/diagonal_energy_barrier_ct_0"
+  },
+  "render_type": "minecraft:cutout"
+}

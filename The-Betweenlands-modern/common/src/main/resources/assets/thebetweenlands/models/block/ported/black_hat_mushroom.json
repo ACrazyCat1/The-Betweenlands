@@ -1,0 +1,5 @@
+{
+  "parent": "thebetweenlands:block/internal/black_hat_mushroom_1",
+  "textures": {},
+  "render_type": "minecraft:cutout"
+}

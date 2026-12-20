@@ -1,0 +1,17 @@
+{
+  "parent": "thebetweenlands:block/structure/loot_urn_1",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "thebetweenlands:block/structure/loot_urn_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "thebetweenlands:block/structure/loot_urn_3"
+    }
+  ]
+}

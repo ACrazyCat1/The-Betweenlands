@@ -1,0 +1,5 @@
+{
+  "parent": "thebetweenlands:block/internal/flat_head_mushroom_1",
+  "textures": {},
+  "render_type": "minecraft:cutout"
+}

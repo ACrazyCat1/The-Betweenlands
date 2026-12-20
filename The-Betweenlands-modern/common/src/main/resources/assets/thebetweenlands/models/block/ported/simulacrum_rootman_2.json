@@ -1,0 +1,1256 @@
+{
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "thebetweenlands:block/simulacrum_rootman_2"
+  },
+  "children": {
+    "body_base": {
+      "loader": "neoforge:composite",
+      "textures": {
+        "particle": "thebetweenlands:block/simulacrum_rootman_2"
+      },
+      "children": {
+        "box": {
+          "textures": {
+            "surface": "thebetweenlands:block/simulacrum_rootman_2",
+            "particle": "thebetweenlands:block/simulacrum_rootman_2"
+          },
+          "render_type": "minecraft:cutout",
+          "elements": [
+            {
+              "from": [
+                5.5,
+                0.0,
+                7.0
+              ],
+              "to": [
+                10.5,
+                4.0,
+                11.0
+              ],
+              "faces": {
+                "up": {
+                  "texture": "#surface",
+                  "uv": [
+                    1.0,
+                    0.0,
+                    2.25,
+                    1.0
+                  ]
+                },
+                "down": {
+                  "texture": "#surface",
+                  "uv": [
+                    2.25,
+                    0.0,
+                    3.5,
+                    1.0
+                  ]
+                },
+                "west": {
+                  "texture": "#surface",
+                  "uv": [
+                    0.0,
+                    1.0,
+                    1.0,
+                    2.0
+                  ]
+                },
+                "north": {
+                  "texture": "#surface",
+                  "uv": [
+                    1.0,
+                    1.0,
+                    2.25,
+                    2.0
+                  ]
+                },
+                "east": {
+                  "texture": "#surface",
+                  "uv": [
+                    2.25,
+                    1.0,
+                    3.25,
+                    2.0
+                  ]
+                },
+                "south": {
+                  "texture": "#surface",
+                  "uv": [
+                    3.25,
+                    1.0,
+                    4.5,
+                    2.0
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "body_mid": {
+          "loader": "neoforge:composite",
+          "textures": {
+            "particle": "thebetweenlands:block/simulacrum_rootman_2"
+          },
+          "children": {
+            "box": {
+              "textures": {
+                "surface": "thebetweenlands:block/simulacrum_rootman_2",
+                "particle": "thebetweenlands:block/simulacrum_rootman_2"
+              },
+              "render_type": "minecraft:cutout",
+              "elements": [
+                {
+                  "from": [
+                    5.5,
+                    4.0,
+                    7.0
+                  ],
+                  "to": [
+                    10.5,
+                    8.0,
+                    11.0
+                  ],
+                  "faces": {
+                    "up": {
+                      "texture": "#surface",
+                      "uv": [
+                        1.0,
+                        2.25,
+                        2.25,
+                        3.25
+                      ]
+                    },
+                    "down": {
+                      "texture": "#surface",
+                      "uv": [
+                        2.25,
+                        2.25,
+                        3.5,
+                        3.25
+                      ]
+                    },
+                    "west": {
+                      "texture": "#surface",
+                      "uv": [
+                        0.0,
+                        3.25,
+                        1.0,
+                        4.25
+                      ]
+                    },
+                    "north": {
+                      "texture": "#surface",
+                      "uv": [
+                        1.0,
+                        3.25,
+                        2.25,
+                        4.25
+                      ]
+                    },
+                    "east": {
+                      "texture": "#surface",
+                      "uv": [
+                        2.25,
+                        3.25,
+                        3.25,
+                        4.25
+                      ]
+                    },
+                    "south": {
+                      "texture": "#surface",
+                      "uv": [
+                        3.25,
+                        3.25,
+                        4.5,
+                        4.25
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "head": {
+              "loader": "neoforge:composite",
+              "textures": {
+                "particle": "thebetweenlands:block/simulacrum_rootman_2"
+              },
+              "children": {
+                "box": {
+                  "textures": {
+                    "surface": "thebetweenlands:block/simulacrum_rootman_2",
+                    "particle": "thebetweenlands:block/simulacrum_rootman_2"
+                  },
+                  "render_type": "minecraft:cutout",
+                  "elements": [
+                    {
+                      "from": [
+                        6.0,
+                        8.0,
+                        7.0
+                      ],
+                      "to": [
+                        10.0,
+                        12.0,
+                        11.0
+                      ],
+                      "faces": {
+                        "up": {
+                          "texture": "#surface",
+                          "uv": [
+                            1.0,
+                            4.5,
+                            2.0,
+                            5.5
+                          ]
+                        },
+                        "down": {
+                          "texture": "#surface",
+                          "uv": [
+                            2.0,
+                            4.5,
+                            3.0,
+                            5.5
+                          ]
+                        },
+                        "west": {
+                          "texture": "#surface",
+                          "uv": [
+                            0.0,
+                            5.5,
+                            1.0,
+                            6.5
+                          ]
+                        },
+                        "north": {
+                          "texture": "#surface",
+                          "uv": [
+                            1.0,
+                            5.5,
+                            2.0,
+                            6.5
+                          ]
+                        },
+                        "east": {
+                          "texture": "#surface",
+                          "uv": [
+                            2.0,
+                            5.5,
+                            3.0,
+                            6.5
+                          ]
+                        },
+                        "south": {
+                          "texture": "#surface",
+                          "uv": [
+                            3.0,
+                            5.5,
+                            4.0,
+                            6.5
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "face_mask_main": {
+                  "loader": "neoforge:composite",
+                  "textures": {
+                    "particle": "thebetweenlands:block/simulacrum_rootman_2"
+                  },
+                  "children": {
+                    "box": {
+                      "textures": {
+                        "surface": "thebetweenlands:block/simulacrum_rootman_2",
+                        "particle": "thebetweenlands:block/simulacrum_rootman_2"
+                      },
+                      "render_type": "minecraft:cutout",
+                      "elements": [
+                        {
+                          "from": [
+                            6.0,
+                            6.0,
+                            6.0
+                          ],
+                          "to": [
+                            10.0,
+                            14.0,
+                            8.0
+                          ],
+                          "faces": {
+                            "up": {
+                              "texture": "#surface",
+                              "uv": [
+                                5.25,
+                                0.0,
+                                6.25,
+                                0.5
+                              ]
+                            },
+                            "down": {
+                              "texture": "#surface",
+                              "uv": [
+                                6.25,
+                                0.0,
+                                7.25,
+                                0.5
+                              ]
+                            },
+                            "west": {
+                              "texture": "#surface",
+                              "uv": [
+                                4.75,
+                                0.5,
+                                5.25,
+                                2.5
+                              ]
+                            },
+                            "north": {
+                              "texture": "#surface",
+                              "uv": [
+                                5.25,
+                                0.5,
+                                6.25,
+                                2.5
+                              ]
+                            },
+                            "east": {
+                              "texture": "#surface",
+                              "uv": [
+                                6.25,
+                                0.5,
+                                6.75,
+                                2.5
+                              ]
+                            },
+                            "south": {
+                              "texture": "#surface",
+                              "uv": [
+                                6.75,
+                                0.5,
+                                7.75,
+                                2.5
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "face_mask_left2": {
+                      "textures": {
+                        "surface": "thebetweenlands:block/simulacrum_rootman_2",
+                        "particle": "thebetweenlands:block/simulacrum_rootman_2"
+                      },
+                      "render_type": "minecraft:cutout",
+                      "elements": [
+                        {
+                          "from": [
+                            10.0,
+                            6.0,
+                            6.01
+                          ],
+                          "to": [
+                            12.0,
+                            8.0,
+                            8.01
+                          ],
+                          "faces": {
+                            "up": {
+                              "texture": "#surface",
+                              "uv": [
+                                5.25,
+                                5.0,
+                                5.75,
+                                5.5
+                              ]
+                            },
+                            "down": {
+                              "texture": "#surface",
+                              "uv": [
+                                5.75,
+                                5.0,
+                                6.25,
+                                5.5
+                              ]
+                            },
+                            "west": {
+                              "texture": "#surface",
+                              "uv": [
+                                4.75,
+                                5.5,
+                                5.25,
+                                6.0
+                              ]
+                            },
+                            "north": {
+                              "texture": "#surface",
+                              "uv": [
+                                5.25,
+                                5.5,
+                                5.75,
+                                6.0
+                              ]
+                            },
+                            "east": {
+                              "texture": "#surface",
+                              "uv": [
+                                5.75,
+                                5.5,
+                                6.25,
+                                6.0
+                              ]
+                            },
+                            "south": {
+                              "texture": "#surface",
+                              "uv": [
+                                6.25,
+                                5.5,
+                                6.75,
+                                6.0
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "origin": [
+                          0.625,
+                          0.5,
+                          0.5
+                        ],
+                        "rotation": [
+                          {
+                            "x": -0.0
+                          },
+                          {
+                            "y": 0.0
+                          },
+                          {
+                            "z": -13.04
+                          }
+                        ]
+                      }
+                    },
+                    "face_mask_left": {
+                      "textures": {
+                        "surface": "thebetweenlands:block/simulacrum_rootman_2",
+                        "particle": "thebetweenlands:block/simulacrum_rootman_2"
+                      },
+                      "render_type": "minecraft:cutout",
+                      "elements": [
+                        {
+                          "from": [
+                            10.0,
+                            8.0,
+                            6.0
+                          ],
+                          "to": [
+                            12.0,
+                            13.0,
+                            8.0
+                          ],
+                          "faces": {
+                            "up": {
+                              "texture": "#surface",
+                              "uv": [
+                                5.25,
+                                3.0,
+                                5.75,
+                                3.5
+                              ]
+                            },
+                            "down": {
+                              "texture": "#surface",
+                              "uv": [
+                                5.75,
+                                3.0,
+                                6.25,
+                                3.5
+                              ]
+                            },
+                            "west": {
+                              "texture": "#surface",
+                              "uv": [
+                                4.75,
+                                3.5,
+                                5.25,
+                                4.75
+                              ]
+                            },
+                            "north": {
+                              "texture": "#surface",
+                              "uv": [
+                                5.25,
+                                3.5,
+                                5.75,
+                                4.75
+                              ]
+                            },
+                            "east": {
+                              "texture": "#surface",
+                              "uv": [
+                                5.75,
+                                3.5,
+                                6.25,
+                                4.75
+                              ]
+                            },
+                            "south": {
+                              "texture": "#surface",
+                              "uv": [
+                                6.25,
+                                3.5,
+                                6.75,
+                                4.75
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "origin": [
+                          0.625,
+                          0.6875,
+                          0.375
+                        ],
+                        "rotation": [
+                          {
+                            "x": -0.0
+                          },
+                          {
+                            "y": -13.04
+                          },
+                          {
+                            "z": -0.0
+                          }
+                        ]
+                      }
+                    },
+                    "face_mask_right2a": {
+                      "textures": {
+                        "surface": "thebetweenlands:block/simulacrum_rootman_2",
+                        "particle": "thebetweenlands:block/simulacrum_rootman_2"
+                      },
+                      "render_type": "minecraft:cutout",
+                      "elements": [
+                        {
+                          "from": [
+                            4.0,
+                            6.0,
+                            6.01
+                          ],
+                          "to": [
+                            6.0,
+                            8.0,
+                            8.01
+                          ],
+                          "faces": {
+                            "up": {
+                              "texture": "#surface",
+                              "uv": [
+                                7.5,
+                                5.0,
+                                8.0,
+                                5.5
+                              ]
+                            },
+                            "down": {
+                              "texture": "#surface",
+                              "uv": [
+                                8.0,
+                                5.0,
+                                8.5,
+                                5.5
+                              ]
+                            },
+                            "west": {
+                              "texture": "#surface",
+                              "uv": [
+                                7.0,
+                                5.5,
+                                7.5,
+                                6.0
+                              ]
+                            },
+                            "north": {
+                              "texture": "#surface",
+                              "uv": [
+                                7.5,
+                                5.5,
+                                8.0,
+                                6.0
+                              ]
+                            },
+                            "east": {
+                              "texture": "#surface",
+                              "uv": [
+                                8.0,
+                                5.5,
+                                8.5,
+                                6.0
+                              ]
+                            },
+                            "south": {
+                              "texture": "#surface",
+                              "uv": [
+                                8.5,
+                                5.5,
+                                9.0,
+                                6.0
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "origin": [
+                          0.375,
+                          0.5,
+                          0.5
+                        ],
+                        "rotation": [
+                          {
+                            "x": -0.0
+                          },
+                          {
+                            "y": 0.0
+                          },
+                          {
+                            "z": 13.04
+                          }
+                        ]
+                      }
+                    },
+                    "face_mask_right": {
+                      "textures": {
+                        "surface": "thebetweenlands:block/simulacrum_rootman_2",
+                        "particle": "thebetweenlands:block/simulacrum_rootman_2"
+                      },
+                      "render_type": "minecraft:cutout",
+                      "elements": [
+                        {
+                          "from": [
+                            4.0,
+                            8.0,
+                            6.0
+                          ],
+                          "to": [
+                            6.0,
+                            13.0,
+                            8.0
+                          ],
+                          "faces": {
+                            "up": {
+                              "texture": "#surface",
+                              "uv": [
+                                7.5,
+                                3.0,
+                                8.0,
+                                3.5
+                              ]
+                            },
+                            "down": {
+                              "texture": "#surface",
+                              "uv": [
+                                8.0,
+                                3.0,
+                                8.5,
+                                3.5
+                              ]
+                            },
+                            "west": {
+                              "texture": "#surface",
+                              "uv": [
+                                7.0,
+                                3.5,
+                                7.5,
+                                4.75
+                              ]
+                            },
+                            "north": {
+                              "texture": "#surface",
+                              "uv": [
+                                7.5,
+                                3.5,
+                                8.0,
+                                4.75
+                              ]
+                            },
+                            "east": {
+                              "texture": "#surface",
+                              "uv": [
+                                8.0,
+                                3.5,
+                                8.5,
+                                4.75
+                              ]
+                            },
+                            "south": {
+                              "texture": "#surface",
+                              "uv": [
+                                8.5,
+                                3.5,
+                                9.0,
+                                4.75
+                              ]
+                            }
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "origin": [
+                          0.375,
+                          0.6875,
+                          0.375
+                        ],
+                        "rotation": [
+                          {
+                            "x": -0.0
+                          },
+                          {
+                            "y": 13.04
+                          },
+                          {
+                            "z": -0.0
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "arms_main": {
+              "loader": "neoforge:composite",
+              "textures": {
+                "particle": "thebetweenlands:block/simulacrum_rootman_2"
+              },
+              "children": {
+                "box": {
+                  "textures": {
+                    "surface": "thebetweenlands:block/simulacrum_rootman_2",
+                    "particle": "thebetweenlands:block/simulacrum_rootman_2"
+                  },
+                  "render_type": "minecraft:cutout",
+                  "elements": [
+                    {
+                      "from": [
+                        4.5,
+                        4.0,
+                        8.5
+                      ],
+                      "to": [
+                        11.5,
+                        7.0,
+                        10.5
+                      ],
+                      "faces": {
+                        "up": {
+                          "texture": "#surface",
+                          "uv": [
+                            8.5,
+                            0.0,
+                            10.25,
+                            0.5
+                          ]
+                        },
+                        "down": {
+                          "texture": "#surface",
+                          "uv": [
+                            10.25,
+                            0.0,
+                            12.0,
+                            0.5
+                          ]
+                        },
+                        "west": {
+                          "texture": "#surface",
+                          "uv": [
+                            8.0,
+                            0.5,
+                            8.5,
+                            1.25
+                          ]
+                        },
+                        "north": {
+                          "texture": "#surface",
+                          "uv": [
+                            8.5,
+                            0.5,
+                            10.25,
+                            1.25
+                          ]
+                        },
+                        "east": {
+                          "texture": "#surface",
+                          "uv": [
+                            10.25,
+                            0.5,
+                            10.75,
+                            1.25
+                          ]
+                        },
+                        "south": {
+                          "texture": "#surface",
+                          "uv": [
+                            10.75,
+                            0.5,
+                            12.5,
+                            1.25
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                "arms_front": {
+                  "textures": {
+                    "surface": "thebetweenlands:block/simulacrum_rootman_2",
+                    "particle": "thebetweenlands:block/simulacrum_rootman_2"
+                  },
+                  "render_type": "minecraft:cutout",
+                  "elements": [
+                    {
+                      "from": [
+                        4.51,
+                        1.0,
+                        8.5
+                      ],
+                      "to": [
+                        11.51,
+                        4.0,
+                        10.5
+                      ],
+                      "faces": {
+                        "up": {
+                          "texture": "#surface",
+                          "uv": [
+                            8.5,
+                            1.5,
+                            10.25,
+                            2.0
+                          ]
+                        },
+                        "down": {
+                          "texture": "#surface",
+                          "uv": [
+                            10.25,
+                            1.5,
+                            12.0,
+                            2.0
+                          ]
+                        },
+                        "west": {
+                          "texture": "#surface",
+                          "uv": [
+                            8.0,
+                            2.0,
+                            8.5,
+                            2.75
+                          ]
+                        },
+                        "north": {
+                          "texture": "#surface",
+                          "uv": [
+                            8.5,
+                            2.0,
+                            10.25,
+                            2.75
+                          ]
+                        },
+                        "east": {
+                          "texture": "#surface",
+                          "uv": [
+                            10.25,
+                            2.0,
+                            10.75,
+                            2.75
+                          ]
+                        },
+                        "south": {
+                          "texture": "#surface",
+                          "uv": [
+                            10.75,
+                            2.0,
+                            12.5,
+                            2.75
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "origin": [
+                      0.500625,
+                      0.25,
+                      0.65625
+                    ],
+                    "rotation": [
+                      {
+                        "x": 36.519999999999996
+                      },
+                      {
+                        "y": 0.0
+                      },
+                      {
+                        "z": -0.0
+                      }
+                    ]
+                  }
+                }
+              },
+              "transform": {
+                "origin": [
+                  0.5,
+                  0.4375,
+                  0.59375
+                ],
+                "rotation": [
+                  {
+                    "x": 23.48
+                  },
+                  {
+                    "y": 0.0
+                  },
+                  {
+                    "z": -0.0
+                  }
+                ]
+              }
+            }
+          },
+          "transform": {
+            "origin": [
+              0.5,
+              0.25,
+              0.6875
+            ],
+            "rotation": [
+              {
+                "x": -5.22
+              },
+              {
+                "y": 0.0
+              },
+              {
+                "z": -0.0
+              }
+            ]
+          }
+        },
+        "leg_right": {
+          "textures": {
+            "surface": "thebetweenlands:block/simulacrum_rootman_2",
+            "particle": "thebetweenlands:block/simulacrum_rootman_2"
+          },
+          "render_type": "minecraft:cutout",
+          "elements": [
+            {
+              "from": [
+                4.0,
+                0.0,
+                5.5
+              ],
+              "to": [
+                8.0,
+                2.0,
+                10.5
+              ],
+              "faces": {
+                "up": {
+                  "texture": "#surface",
+                  "uv": [
+                    10.5,
+                    5.0,
+                    11.5,
+                    6.25
+                  ]
+                },
+                "down": {
+                  "texture": "#surface",
+                  "uv": [
+                    11.5,
+                    5.0,
+                    12.5,
+                    6.25
+                  ]
+                },
+                "west": {
+                  "texture": "#surface",
+                  "uv": [
+                    9.25,
+                    6.25,
+                    10.5,
+                    6.75
+                  ]
+                },
+                "north": {
+                  "texture": "#surface",
+                  "uv": [
+                    10.5,
+                    6.25,
+                    11.5,
+                    6.75
+                  ]
+                },
+                "east": {
+                  "texture": "#surface",
+                  "uv": [
+                    11.5,
+                    6.25,
+                    12.75,
+                    6.75
+                  ]
+                },
+                "south": {
+                  "texture": "#surface",
+                  "uv": [
+                    12.75,
+                    6.25,
+                    13.75,
+                    6.75
+                  ]
+                }
+              }
+            }
+          ],
+          "transform": {
+            "origin": [
+              0.5,
+              0.0,
+              0.4375
+            ],
+            "rotation": [
+              {
+                "x": -5.22
+              },
+              {
+                "y": 0.0
+              },
+              {
+                "z": 7.829999999999999
+              }
+            ]
+          }
+        },
+        "leg_left": {
+          "textures": {
+            "surface": "thebetweenlands:block/simulacrum_rootman_2",
+            "particle": "thebetweenlands:block/simulacrum_rootman_2"
+          },
+          "render_type": "minecraft:cutout",
+          "elements": [
+            {
+              "from": [
+                8.0,
+                0.0,
+                5.5
+              ],
+              "to": [
+                12.0,
+                2.0,
+                10.5
+              ],
+              "faces": {
+                "up": {
+                  "texture": "#surface",
+                  "uv": [
+                    10.5,
+                    3.0,
+                    11.5,
+                    4.25
+                  ]
+                },
+                "down": {
+                  "texture": "#surface",
+                  "uv": [
+                    11.5,
+                    3.0,
+                    12.5,
+                    4.25
+                  ]
+                },
+                "west": {
+                  "texture": "#surface",
+                  "uv": [
+                    9.25,
+                    4.25,
+                    10.5,
+                    4.75
+                  ]
+                },
+                "north": {
+                  "texture": "#surface",
+                  "uv": [
+                    10.5,
+                    4.25,
+                    11.5,
+                    4.75
+                  ]
+                },
+                "east": {
+                  "texture": "#surface",
+                  "uv": [
+                    11.5,
+                    4.25,
+                    12.75,
+                    4.75
+                  ]
+                },
+                "south": {
+                  "texture": "#surface",
+                  "uv": [
+                    12.75,
+                    4.25,
+                    13.75,
+                    4.75
+                  ]
+                }
+              }
+            }
+          ],
+          "transform": {
+            "origin": [
+              0.5,
+              0.0,
+              0.4375
+            ],
+            "rotation": [
+              {
+                "x": -5.22
+              },
+              {
+                "y": 0.0
+              },
+              {
+                "z": -7.829999999999999
+              }
+            ]
+          }
+        }
+      },
+      "transform": {
+        "origin": [
+          0.5,
+          0.0,
+          0.4375
+        ],
+        "rotation": [
+          {
+            "x": 5.22
+          },
+          {
+            "y": 0.0
+          },
+          {
+            "z": -0.0
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

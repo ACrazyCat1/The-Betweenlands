@@ -1,0 +1,5 @@
+{
+  "parent": "thebetweenlands:block/internal/sundew",
+  "textures": {},
+  "render_type": "minecraft:cutout"
+}

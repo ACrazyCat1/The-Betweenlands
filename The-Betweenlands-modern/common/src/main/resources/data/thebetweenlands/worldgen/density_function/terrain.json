@@ -1,0 +1,5 @@
+{
+  "type": "thebetweenlands:terrain",
+  "seed_noise": "thebetweenlands:terrain_seed",
+  "biomes": false
+}

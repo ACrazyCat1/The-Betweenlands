@@ -1,0 +1,5 @@
+{
+  "parent": "thebetweenlands:block/leaves_hearthgrove_tree",
+  "textures": {},
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,5 @@
+{
+  "parent": "thebetweenlands:block/internal/bulb_capped_mushroom",
+  "textures": {},
+  "render_type": "minecraft:cutout"
+}

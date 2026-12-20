@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dirt",
+    "thebetweenlands:swamp_dirt",
+    "thebetweenlands:purified_swamp_dirt",
+    "thebetweenlands:dug_swamp_dirt",
+    "thebetweenlands:mud",
+    "thebetweenlands:compacted_mud",
+    "thebetweenlands:sludgy_dirt",
+    "thebetweenlands:peat",
+    "thebetweenlands:coarse_swamp_dirt",
+    "thebetweenlands:spreading_sludgy_dirt"
+  ]
+}

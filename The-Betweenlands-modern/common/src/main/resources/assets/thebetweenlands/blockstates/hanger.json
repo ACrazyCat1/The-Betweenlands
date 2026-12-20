@@ -1,0 +1,28 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "seeded": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/hanger"
+      }
+    },
+    {
+      "when": {
+        "seeded": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/hanger_seeded_tinted"
+      }
+    },
+    {
+      "when": {
+        "seeded": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/hanger_seeded_untinted"
+      }
+    }
+  ]
+}

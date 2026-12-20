@@ -3,6 +3,12 @@ package thebetweenlands.fabric;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.minecraft.client.renderer.RenderType;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
+import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.material.FluidState;
+import thebetweenlands.client.SwampWaterColors;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
@@ -21,6 +27,16 @@ import thebetweenlands.common.registries.BlockRegistry;
 public final class BetweenlandsFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        var still = BuiltInRegistries.FLUID.get(BlockRegistry.id("swamp_water"));
+        var flowing = BuiltInRegistries.FLUID.get(BlockRegistry.id("flowing_swamp_water"));
+        FluidRenderHandlerRegistry.INSTANCE.register(still, flowing,
+                new SimpleFluidRenderHandler(SwampWaterColors.STILL, SwampWaterColors.FLOW) {
+                    @Override
+                    public int getFluidColor(BlockAndTintGetter world, BlockPos pos, FluidState state) {
+                        return SwampWaterColors.tint(world, pos);
+                    }
+                });
+        BlockRenderLayerMap.INSTANCE.putFluids(RenderType.translucent(), still, flowing);
         for (Block block : BuiltInRegistries.BLOCK) {
             var id = BuiltInRegistries.BLOCK.getKey(block);
             if (!BlockRegistry.MOD_ID.equals(id.getNamespace())) {

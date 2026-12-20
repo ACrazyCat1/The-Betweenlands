@@ -1,0 +1,17 @@
+{
+  "parent": "thebetweenlands:item/simulacrum_deepman_1",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "thebetweenlands:item/simulacrum_deepman_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "thebetweenlands:item/simulacrum_deepman_3"
+    }
+  ]
+}

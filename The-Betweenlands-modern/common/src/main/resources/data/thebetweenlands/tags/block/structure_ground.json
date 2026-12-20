@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:grass_block",
+    "minecraft:mycelium",
+    "minecraft:sand",
+    "thebetweenlands:swamp_grass",
+    "thebetweenlands:dug_purified_swamp_grass",
+    "thebetweenlands:dead_grass",
+    "thebetweenlands:silt",
+    "thebetweenlands:cragrock",
+    "#thebetweenlands:structure_dirt"
+  ]
+}

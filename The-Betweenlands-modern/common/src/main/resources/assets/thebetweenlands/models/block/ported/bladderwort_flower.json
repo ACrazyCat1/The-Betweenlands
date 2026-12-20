@@ -1,0 +1,5 @@
+{
+  "parent": "thebetweenlands:block/bladderwort_flower",
+  "textures": {},
+  "render_type": "minecraft:cutout"
+}

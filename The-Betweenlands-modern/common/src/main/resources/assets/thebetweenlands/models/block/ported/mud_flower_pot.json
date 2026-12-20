@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "thebetweenlands:block/mud_flower_pot"
+  },
+  "render_type": "minecraft:cutout"
+}

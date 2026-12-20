@@ -1,0 +1,87 @@
+{
+  "loader": "neoforge:composite",
+  "children": {
+    "case": {
+      "parent": "thebetweenlands:block/lens_case_model"
+    },
+    "lens": {
+      "parent": "thebetweenlands:block/lens_crystal_centre",
+      "render_type": "minecraft:translucent"
+    },
+    "down_side": {
+      "parent": "thebetweenlands:block/lens_crystal_subpart",
+      "render_type": "minecraft:translucent",
+      "transform": {
+        "origin": "center",
+        "rotation": [
+          270,
+          0,
+          0
+        ]
+      }
+    },
+    "up_side": {
+      "parent": "thebetweenlands:block/lens_crystal_subpart",
+      "render_type": "minecraft:translucent",
+      "transform": {
+        "origin": "center",
+        "rotation": [
+          90,
+          0,
+          0
+        ]
+      }
+    },
+    "north_side": {
+      "parent": "thebetweenlands:block/lens_crystal_subpart",
+      "render_type": "minecraft:translucent",
+      "transform": {
+        "origin": "center",
+        "rotation": [
+          0,
+          180,
+          0
+        ]
+      }
+    },
+    "south_side": {
+      "parent": "thebetweenlands:block/lens_crystal_subpart",
+      "render_type": "minecraft:translucent",
+      "transform": {
+        "origin": "center",
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "west_side": {
+      "parent": "thebetweenlands:block/lens_crystal_subpart",
+      "render_type": "minecraft:translucent",
+      "transform": {
+        "origin": "center",
+        "rotation": [
+          0,
+          90,
+          0
+        ]
+      }
+    },
+    "east_side": {
+      "parent": "thebetweenlands:block/lens_crystal_subpart",
+      "render_type": "minecraft:translucent",
+      "transform": {
+        "origin": "center",
+        "rotation": [
+          0,
+          270,
+          0
+        ]
+      }
+    }
+  },
+  "textures": {
+    "particle": "thebetweenlands:block/mud_bricks"
+  }
+}

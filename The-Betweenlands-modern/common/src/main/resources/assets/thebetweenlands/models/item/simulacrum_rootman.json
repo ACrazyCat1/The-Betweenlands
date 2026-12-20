@@ -1,0 +1,17 @@
+{
+  "parent": "thebetweenlands:item/simulacrum_rootman_1",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "thebetweenlands:item/simulacrum_rootman_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "thebetweenlands:item/simulacrum_rootman_3"
+    }
+  ]
+}

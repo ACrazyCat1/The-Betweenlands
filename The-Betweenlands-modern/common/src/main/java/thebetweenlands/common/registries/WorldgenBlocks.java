@@ -1,0 +1,153 @@
+package thebetweenlands.common.registries;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import java.util.Set;
+import com.google.gson.Gson;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import thebetweenlands.common.block.container.BlockLootVessel;
+import thebetweenlands.common.block.plant.BetweenlandsDoublePlantBlock;
+import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
+import thebetweenlands.common.block.terrain.BlockHanger;
+import thebetweenlands.common.block.container.BlockBarrel;
+import thebetweenlands.common.block.container.BlockWeedwoodChest;
+import thebetweenlands.common.block.misc.BlockRope;
+import thebetweenlands.common.block.misc.BlockWithBounds;
+import thebetweenlands.common.block.structure.BlockBeamLensSupport;
+import thebetweenlands.common.block.structure.BlockBeamRelay;
+import thebetweenlands.common.block.structure.BlockBeamTube;
+import thebetweenlands.common.block.plant.BlockUnderwaterDecoration;
+import thebetweenlands.common.block.structure.BlockDruidStone;
+import thebetweenlands.common.block.structure.BlockWaystone;
+import thebetweenlands.common.block.structure.BlockSimulacrum;
+import thebetweenlands.common.block.structure.BlockOfferingTable;
+import thebetweenlands.common.block.structure.BlockRottenBarkCarved;
+import thebetweenlands.common.block.structure.BlockWoodenSupportBeam;
+import thebetweenlands.common.block.terrain.BlockCragrock;
+import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
+
+final class WorldgenBlocks {
+    private enum Shape {
+        BLOCK, PILLAR, ROPE, BOUNDED, CARVED_BARK, SUPPORT, BEAM, BAKED
+    }
+
+    private enum Material {
+        STONE(MapColor.STONE, SoundType.STONE),
+        WOOD(MapColor.WOOD, SoundType.WOOD),
+        PLANT(MapColor.PLANT, SoundType.GRASS),
+        DIRT(MapColor.DIRT, SoundType.GRAVEL),
+        SAND(MapColor.SAND, SoundType.SAND),
+        METAL(MapColor.METAL, SoundType.METAL),
+        GLASS(MapColor.NONE, SoundType.GLASS),
+        WATER(MapColor.WATER, SoundType.EMPTY),
+        CLOTH(MapColor.WOOL, SoundType.WOOL),
+        ICE(MapColor.ICE, SoundType.GLASS),
+        CLAY(MapColor.CLAY, SoundType.GRAVEL),
+        SNOW(MapColor.SNOW, SoundType.SNOW),
+        AIR(MapColor.NONE, SoundType.EMPTY);
+
+        final MapColor color;
+        final SoundType sound;
+
+        Material(MapColor color, SoundType sound) {
+            this.color = color;
+            this.sound = sound;
+        }
+    }
+
+    private record Definition(String id, Material material, Shape shape, float hardness, float resistance,
+            int light, String sound, boolean nonSolid, boolean transparent, boolean replaceable,
+            boolean correctTool, String base, double[] outline, double[] collision) {}
+
+    private static final Map<String, SoundType> SOUNDS = Map.ofEntries(
+            Map.entry("STONE", SoundType.STONE), Map.entry("WOOD", SoundType.WOOD),
+            Map.entry("PLANT", SoundType.GRASS), Map.entry("GROUND", SoundType.GRAVEL),
+            Map.entry("METAL", SoundType.METAL), Map.entry("GLASS", SoundType.GLASS),
+            Map.entry("SAND", SoundType.SAND), Map.entry("SNOW", SoundType.SNOW),
+            Map.entry("CLOTH", SoundType.WOOL), Map.entry("SLIME", SoundType.SLIME_BLOCK),
+            Map.entry("LADDER", SoundType.LADDER), Map.entry("ANVIL", SoundType.ANVIL));
+
+    private static final Set<String> DOUBLE_PLANTS = Set.of(
+            "phragmites", "sundew", "weeping_blue", "broomsedge", "pitcher_plant", "volarpad",
+            "tall_cattail", "swamp_double_tallgrass", "cardinal_flower");
+    private static final Set<String> UNDERWATER_DECORATIONS = Set.of(
+            "mire_coral", "deep_water_coral", "water_weeds", "swamp_reed_underwater", "root_underwater",
+            "swamp_kelp", "bladderwort_stalk", "marsh_marigold_stalk", "bog_bean_stalk", "golden_club_stalk",
+            "barnacle_1_2", "betweenstone_pebble_pile_water");
+
+    private WorldgenBlocks() {}
+
+    static void register(BlockRegistry.Registrar registrar) {
+        for (var definition : readCatalog()) {
+            registrar.register(definition.id(), () -> create(definition), definition.id());
+        }
+        registrar.register("hanger", () -> new BlockHanger(BlockBehaviour.Properties.of()
+                .noCollission().noOcclusion().instabreak().sound(SoundType.GRASS)), "hanger");
+    }
+
+    private static Block create(Definition definition) {
+        var properties = BlockBehaviour.Properties.of()
+                .mapColor(definition.material().color)
+                .sound(definition.sound() == null ? definition.material().sound : SOUNDS.get(definition.sound()))
+                .strength(definition.hardness(), definition.resistance())
+                .lightLevel(state -> definition.light());
+        if (definition.nonSolid()) properties.noCollission();
+        if (definition.transparent() || definition.shape() != Shape.BLOCK && definition.shape() != Shape.PILLAR) {
+            properties.noOcclusion();
+        }
+        if (definition.replaceable()) properties.replaceable();
+        if (definition.correctTool()) properties.requiresCorrectToolForDrops();
+        if (definition.id().equals("loot_pot") || definition.id().equals("loot_urn") || definition.id().equals("mud_loot_pot")
+                || definition.id().equals("tar_loot_pot")) {
+            return new BlockLootVessel(properties);
+        }
+        if (definition.id().matches("druid_stone_[1-6]")) return new BlockDruidStone(properties);
+        if (definition.id().equals("weedwood_chest")) return new BlockWeedwoodChest(properties.mapColor(MapColor.WOOD));
+        if (definition.id().startsWith("leaves_")) return new LeavesBlock(properties);
+        if (definition.id().startsWith("simulacrum_")) return new BlockSimulacrum(properties);
+        if (definition.id().equals("offering_table")) return new BlockOfferingTable(properties);
+        if (definition.id().equals("waystone")) return new BlockWaystone(properties);
+        if (DOUBLE_PLANTS.contains(definition.id())) {
+            return new BetweenlandsDoublePlantBlock(properties.noCollission());
+        }
+        if (UNDERWATER_DECORATIONS.contains(definition.id())) return new BlockUnderwaterDecoration(properties);
+        if (definition.id().equals("life_crystal_stalactite")) return new BlockLifeCrystalStalactite(properties);
+        if (definition.id().equals("cragrock")) return new BlockCragrock(properties);
+        if (definition.id().equals("betweenstone_pillar")) return new RotatedPillarBlock(properties);
+        var shape = definition.shape();
+        return switch (shape) {
+            case BLOCK -> definition.material() == Material.PLANT && definition.nonSolid()
+                    ? new BetweenlandsPlantBlock(properties, BetweenlandsPlantBlock.PLANT_SOIL) : new Block(properties);
+            case PILLAR -> new RotatedPillarBlock(properties);
+            case ROPE -> new BlockRope(properties);
+            case BOUNDED -> new BlockWithBounds(properties, definition.outline(), definition.collision(), definition.nonSolid());
+            case CARVED_BARK -> new BlockRottenBarkCarved(properties);
+            case SUPPORT -> new BlockWoodenSupportBeam(properties);
+            case BEAM -> switch (definition.id()) {
+                case "mud_tower_beam_relay" -> new BlockBeamRelay(properties);
+                case "mud_tower_beam_lens_supports" -> new BlockBeamLensSupport(properties);
+                default -> new BlockBeamTube(properties);
+            };
+            case BAKED -> definition.id().endsWith("_barrel") ? new BlockBarrel(properties)
+                    : new BlockWithBounds(properties, definition.outline(), definition.collision(), definition.nonSolid());
+        };
+    }
+
+    private static Definition[] readCatalog() {
+        var name = "/data/thebetweenlands/legacy/worldgen_blocks.json";
+        try (var stream = BlockRegistry.class.getResourceAsStream(name)) {
+            if (stream == null) throw new IllegalStateException("Missing block catalog " + name);
+            try (var reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+                return new Gson().fromJson(reader, Definition[].class);
+            }
+        } catch (IOException exception) {
+            throw new IllegalStateException("Could not read " + name, exception);
+        }
+    }
+}

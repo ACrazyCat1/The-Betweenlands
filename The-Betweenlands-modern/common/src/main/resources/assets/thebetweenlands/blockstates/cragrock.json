@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=0": {
+      "model": "thebetweenlands:block/cragrock_default"
+    },
+    "variant=1": {
+      "model": "thebetweenlands:block/cragrock_mossy_1"
+    },
+    "variant=2": {
+      "model": "thebetweenlands:block/cragrock_mossy_2_top"
+    }
+  }
+}

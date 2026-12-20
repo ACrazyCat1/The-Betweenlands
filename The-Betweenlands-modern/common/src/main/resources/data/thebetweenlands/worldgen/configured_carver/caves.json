@@ -1,0 +1,20 @@
+{
+  "type": "thebetweenlands:caves",
+  "config": {
+    "probability": 1.0,
+    "y": { "absolute": 0 },
+    "yScale": 1.0,
+    "lava_level": { "absolute": -1 },
+    "replaceable": [
+      "thebetweenlands:pitstone",
+      "thebetweenlands:betweenstone",
+      "thebetweenlands:swamp_water",
+      "thebetweenlands:mud",
+      "thebetweenlands:compacted_mud",
+      "thebetweenlands:swamp_dirt",
+      "thebetweenlands:coarse_swamp_dirt",
+      "thebetweenlands:swamp_grass",
+      "thebetweenlands:dead_grass"
+    ]
+  }
+}

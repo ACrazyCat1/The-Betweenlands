@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/ported/offering_table"
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/ported/offering_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/ported/offering_table",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/ported/offering_table",
+      "y": 90
+    }
+  }
+}

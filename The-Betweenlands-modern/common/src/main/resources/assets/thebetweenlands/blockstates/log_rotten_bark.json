@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "thebetweenlands:block/log_rotten_bark"
+    },
+    "axis=x": {
+      "model": "thebetweenlands:block/log_rotten_bark",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "thebetweenlands:block/log_rotten_bark",
+      "x": 90,
+      "y": 0
+    }
+  }
+}

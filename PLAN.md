@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Registered the shared `thebetweenlands:betweenlands` dimension and dimension type as Minecraft 1.21.1 data. The dimension uses an empty vanilla generator with no layers, lakes, features, or structures until the terrain port.
-- **Verified** — Compared the JSON against the 1.21.1 dimension and flat generator codecs and checked the fixed time against the legacy celestial angle. In-game loading is unverified.
-- **Open** — The void is suitable for creative flight or spectator inspection. Vanilla Overworld effects are temporary. Custom sky, fog, lighting, weather, travel, and respawn routing remain pending. Void chunks saved during inspection persist when terrain generation is added.
-- **Next** — Trace legacy `common/world/teleporter/TeleporterBetweenlands.java` and its callers for portal travel and return routing. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining block work.
+- **Done** — Integrated the previous 1.21.1 terrain, biome layers, carvers, decorators, and structure generators behind the imported worldgen JSON. Registered their codec types, terrain blocks, and Swamp Water on Fabric, Forge, and NeoForge. Reused this port's log, leaf, and plant states where the generators place existing blocks.
+- **Verified** — Packaged all three loader JARs with the JDK 21 wrapper. Fresh dedicated servers generated and saved Betweenlands chunks on Fabric, Forge, and NeoForge. The Fabric test at seed `721118` covered 121 forced chunks and located a giant tree. Saved chunk palettes contained both terrain stones, Swamp Water, underground air, and Weedwood leaves.
+- **Open** — Client visuals, structure-by-structure placement and layout parity, structure loot, mob spawning, and ambience playback remain unverified or pending. The import uses vanilla Overworld dimension effects. Use a fresh world to inspect terrain because chunks saved with the earlier void generator persist.
+- **Next** — Compare the imported structure generators with legacy placement and layout rules, starting with `common/world/gen/feature/tree/WorldGenGiantTree.java`. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining block work.
 
 ## Milestones
 

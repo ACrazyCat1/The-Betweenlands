@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "thebetweenlands:fluids/stagnant_water_still"
+  },
+  "render_type": "minecraft:cutout"
+}

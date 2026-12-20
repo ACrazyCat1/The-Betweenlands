@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/druid_stone_2"
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/druid_stone_2",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/druid_stone_2",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/druid_stone_2",
+      "y": 270
+    }
+  }
+}

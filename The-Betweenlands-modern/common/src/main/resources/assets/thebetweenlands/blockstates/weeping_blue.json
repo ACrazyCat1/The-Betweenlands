@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "thebetweenlands:block/ported/weeping_blue"
+    },
+    "half=upper": {
+      "model": "thebetweenlands:block/ported/weeping_blue"
+    }
+  }
+}

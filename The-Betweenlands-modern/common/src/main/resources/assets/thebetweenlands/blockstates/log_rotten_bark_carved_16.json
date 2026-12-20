@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/ported/log_rotten_bark_carved_16",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/ported/log_rotten_bark_carved_16"
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/ported/log_rotten_bark_carved_16",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/ported/log_rotten_bark_carved_16",
+      "y": 270
+    }
+  }
+}

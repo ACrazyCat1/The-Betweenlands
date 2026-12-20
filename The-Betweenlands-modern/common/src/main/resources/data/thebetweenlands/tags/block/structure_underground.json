@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "thebetweenlands:betweenstone",
+    "thebetweenlands:pitstone",
+    "thebetweenlands:limestone",
+    "thebetweenlands:octine_ore",
+    "thebetweenlands:scabyst_ore",
+    "thebetweenlands:slimy_bone_ore",
+    "thebetweenlands:sulfur_ore",
+    "thebetweenlands:syrmorite_ore",
+    "thebetweenlands:valonite_ore"
+  ]
+}

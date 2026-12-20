@@ -1,0 +1,5 @@
+{
+  "parent": "thebetweenlands:block/energy_barrier",
+  "textures": {},
+  "render_type": "minecraft:cutout"
+}

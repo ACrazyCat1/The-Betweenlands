@@ -30,6 +30,7 @@ public final class BlockRegistry {
         BetweenlandsBlocks.register(registrar);
         PlantBlocks.register(registrar);
         TreeBlocks.register(registrar);
+        WorldgenBlocks.register(registrar);
     }
 
     @FunctionalInterface

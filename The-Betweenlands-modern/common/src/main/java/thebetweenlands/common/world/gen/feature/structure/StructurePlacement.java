@@ -1,0 +1,103 @@
+package thebetweenlands.common.world.gen.feature.structure;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.storage.loot.LootTable;
+import thebetweenlands.common.world.storage.location.AmbienceLocations;
+
+public final class StructurePlacement {
+    private record Placement(BlockState state, ResourceKey<LootTable> loot, long seed) {}
+
+    private final WorldGenLevel level;
+    private final Map<BlockPos, Placement> placements = new LinkedHashMap<>();
+
+    public StructurePlacement(WorldGenLevel level) {
+        this.level = level;
+    }
+
+    public boolean isBlockLoaded(BlockPos pos) {
+        if (level.isOutsideBuildHeight(pos)) return false;
+        if (level instanceof WorldGenRegion region) {
+            var chunk = new ChunkPos(pos);
+            var center = region.getCenter();
+            return Math.abs(chunk.x - center.x) <= 1 && Math.abs(chunk.z - center.z) <= 1;
+        }
+        return level.hasChunkAt(pos);
+    }
+
+    public boolean isAreaLoaded(BlockPos a, BlockPos b) {
+        return isBlockLoaded(a) && isBlockLoaded(b);
+    }
+
+    public BlockState getBlockState(BlockPos pos) {
+        var entry = placements.get(pos);
+        if (entry != null) return entry.state();
+        return isBlockLoaded(pos) ? level.getBlockState(pos) : Blocks.BEDROCK.defaultBlockState();
+    }
+
+    int surfaceHeight(int x, int z) {
+        return level.getHeight(level instanceof WorldGenRegion ? Heightmap.Types.OCEAN_FLOOR_WG : Heightmap.Types.OCEAN_FLOOR, x, z);
+    }
+
+    public boolean isFullBlock(BlockPos pos) {
+        return isBlockLoaded(pos) && getBlockState(pos).isCollisionShapeFullBlock(level, pos);
+    }
+
+    public boolean isAirBlock(BlockPos pos) {
+        return getBlockState(pos).isAir();
+    }
+
+    public void setBlock(BlockPos pos, BlockState state) {
+        placements.put(pos.immutable(), new Placement(state, null, 0));
+    }
+
+    void setLoot(BlockPos pos, BlockState state, ResourceKey<LootTable> table, long seed) {
+        placements.put(pos.immutable(), new Placement(state, table, seed));
+    }
+
+    void addAmbienceLocation(AmbienceLocations.Kind kind, BlockPos origin) {
+        AmbienceLocations.add(level, kind, origin);
+    }
+
+    public boolean commit() {
+        if (placements.isEmpty()) return false;
+        for (var pos : placements.keySet()) {
+            if (!isBlockLoaded(pos) || !level.ensureCanWrite(pos)) return false;
+        }
+        for (var entry : placements.entrySet()) {
+            var pos = entry.getKey();
+            var placement = entry.getValue();
+            level.setBlock(pos, placement.state(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            if (placement.loot() != null && level.getBlockEntity(pos) instanceof RandomizableContainer container) {
+                container.setLootTable(placement.loot(), placement.seed());
+                container.setChanged();
+            }
+        }
+        for (var entry : placements.entrySet()) {
+            var block = entry.getValue().state().getBlock();
+            if (block instanceof WallBlock || block instanceof FenceBlock || block instanceof StairBlock) {
+                var pos = entry.getKey();
+                if (level instanceof WorldGenRegion region) {
+                    region.getChunk(pos).markPosForPostprocessing(pos);
+                } else {
+                    var state = level.getBlockState(pos);
+                    var connected = Block.updateFromNeighbourShapes(state, level, pos);
+                    if (connected != state) level.setBlock(pos, connected, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                }
+            }
+        }
+        return true;
+    }
+}

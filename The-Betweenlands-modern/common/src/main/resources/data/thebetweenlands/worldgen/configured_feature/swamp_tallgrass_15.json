@@ -1,0 +1,11 @@
+{
+  "type": "thebetweenlands:plant_cluster",
+  "config": {
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "thebetweenlands:swamp_tallgrass"
+      }
+    }
+  }
+}

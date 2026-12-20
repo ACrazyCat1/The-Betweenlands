@@ -1,0 +1,832 @@
+{
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "thebetweenlands:block/simulacrum_deepman_3"
+  },
+  "children": {
+    "body_base": {
+      "loader": "neoforge:composite",
+      "textures": {
+        "particle": "thebetweenlands:block/simulacrum_deepman_3"
+      },
+      "children": {
+        "box": {
+          "textures": {
+            "surface": "thebetweenlands:block/simulacrum_deepman_3",
+            "particle": "thebetweenlands:block/simulacrum_deepman_3"
+          },
+          "render_type": "minecraft:cutout",
+          "elements": [
+            {
+              "from": [
+                3.5,
+                0.0,
+                5.0
+              ],
+              "to": [
+                9.5,
+                10.0,
+                11.0
+              ],
+              "faces": {
+                "up": {
+                  "texture": "#surface",
+                  "uv": [
+                    1.5,
+                    0.0,
+                    3.0,
+                    1.5
+                  ]
+                },
+                "down": {
+                  "texture": "#surface",
+                  "uv": [
+                    3.0,
+                    0.0,
+                    4.5,
+                    1.5
+                  ]
+                },
+                "west": {
+                  "texture": "#surface",
+                  "uv": [
+                    0.0,
+                    1.5,
+                    1.5,
+                    4.0
+                  ]
+                },
+                "north": {
+                  "texture": "#surface",
+                  "uv": [
+                    1.5,
+                    1.5,
+                    3.0,
+                    4.0
+                  ]
+                },
+                "east": {
+                  "texture": "#surface",
+                  "uv": [
+                    3.0,
+                    1.5,
+                    4.5,
+                    4.0
+                  ]
+                },
+                "south": {
+                  "texture": "#surface",
+                  "uv": [
+                    4.5,
+                    1.5,
+                    6.0,
+                    4.0
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "arm1a": {
+          "loader": "neoforge:composite",
+          "textures": {
+            "particle": "thebetweenlands:block/simulacrum_deepman_3"
+          },
+          "children": {
+            "box": {
+              "textures": {
+                "surface": "thebetweenlands:block/simulacrum_deepman_3",
+                "particle": "thebetweenlands:block/simulacrum_deepman_3"
+              },
+              "render_type": "minecraft:cutout",
+              "elements": [
+                {
+                  "from": [
+                    3.0,
+                    3.6999999999999993,
+                    8.0
+                  ],
+                  "to": [
+                    10.0,
+                    6.699999999999999,
+                    11.0
+                  ],
+                  "faces": {
+                    "up": {
+                      "texture": "#surface",
+                      "uv": [
+                        0.75,
+                        4.25,
+                        2.5,
+                        5.0
+                      ]
+                    },
+                    "down": {
+                      "texture": "#surface",
+                      "uv": [
+                        2.5,
+                        4.25,
+                        4.25,
+                        5.0
+                      ]
+                    },
+                    "west": {
+                      "texture": "#surface",
+                      "uv": [
+                        0.0,
+                        5.0,
+                        0.75,
+                        5.75
+                      ]
+                    },
+                    "north": {
+                      "texture": "#surface",
+                      "uv": [
+                        0.75,
+                        5.0,
+                        2.5,
+                        5.75
+                      ]
+                    },
+                    "east": {
+                      "texture": "#surface",
+                      "uv": [
+                        2.5,
+                        5.0,
+                        3.25,
+                        5.75
+                      ]
+                    },
+                    "south": {
+                      "texture": "#surface",
+                      "uv": [
+                        3.25,
+                        5.0,
+                        5.0,
+                        5.75
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "arm1c": {
+              "textures": {
+                "surface": "thebetweenlands:block/simulacrum_deepman_3",
+                "particle": "thebetweenlands:block/simulacrum_deepman_3"
+              },
+              "render_type": "minecraft:cutout",
+              "elements": [
+                {
+                  "from": [
+                    7.01,
+                    0.6999999999999993,
+                    8.0
+                  ],
+                  "to": [
+                    10.01,
+                    3.6999999999999993,
+                    11.0
+                  ],
+                  "faces": {
+                    "up": {
+                      "texture": "#surface",
+                      "uv": [
+                        4.0,
+                        6.0,
+                        4.75,
+                        6.75
+                      ]
+                    },
+                    "down": {
+                      "texture": "#surface",
+                      "uv": [
+                        4.75,
+                        6.0,
+                        5.5,
+                        6.75
+                      ]
+                    },
+                    "west": {
+                      "texture": "#surface",
+                      "uv": [
+                        3.25,
+                        6.75,
+                        4.0,
+                        7.5
+                      ]
+                    },
+                    "north": {
+                      "texture": "#surface",
+                      "uv": [
+                        4.0,
+                        6.75,
+                        4.75,
+                        7.5
+                      ]
+                    },
+                    "east": {
+                      "texture": "#surface",
+                      "uv": [
+                        4.75,
+                        6.75,
+                        5.5,
+                        7.5
+                      ]
+                    },
+                    "south": {
+                      "texture": "#surface",
+                      "uv": [
+                        5.5,
+                        6.75,
+                        6.25,
+                        7.5
+                      ]
+                    }
+                  }
+                }
+              ],
+              "transform": {
+                "origin": [
+                  0.625,
+                  0.23124999999999996,
+                  0.6875
+                ],
+                "rotation": [
+                  {
+                    "x": 28.700000000000003
+                  },
+                  {
+                    "y": 0.0
+                  },
+                  {
+                    "z": -0.0
+                  }
+                ]
+              }
+            },
+            "arm1b": {
+              "textures": {
+                "surface": "thebetweenlands:block/simulacrum_deepman_3",
+                "particle": "thebetweenlands:block/simulacrum_deepman_3"
+              },
+              "render_type": "minecraft:cutout",
+              "elements": [
+                {
+                  "from": [
+                    2.99,
+                    0.6999999999999993,
+                    8.0
+                  ],
+                  "to": [
+                    5.99,
+                    3.6999999999999993,
+                    11.0
+                  ],
+                  "faces": {
+                    "up": {
+                      "texture": "#surface",
+                      "uv": [
+                        0.75,
+                        6.0,
+                        1.5,
+                        6.75
+                      ]
+                    },
+                    "down": {
+                      "texture": "#surface",
+                      "uv": [
+                        1.5,
+                        6.0,
+                        2.25,
+                        6.75
+                      ]
+                    },
+                    "west": {
+                      "texture": "#surface",
+                      "uv": [
+                        0.0,
+                        6.75,
+                        0.75,
+                        7.5
+                      ]
+                    },
+                    "north": {
+                      "texture": "#surface",
+                      "uv": [
+                        0.75,
+                        6.75,
+                        1.5,
+                        7.5
+                      ]
+                    },
+                    "east": {
+                      "texture": "#surface",
+                      "uv": [
+                        1.5,
+                        6.75,
+                        2.25,
+                        7.5
+                      ]
+                    },
+                    "south": {
+                      "texture": "#surface",
+                      "uv": [
+                        2.25,
+                        6.75,
+                        3.0,
+                        7.5
+                      ]
+                    }
+                  }
+                }
+              ],
+              "transform": {
+                "origin": [
+                  0.375,
+                  0.23124999999999996,
+                  0.6875
+                ],
+                "rotation": [
+                  {
+                    "x": 15.65
+                  },
+                  {
+                    "y": 0.0
+                  },
+                  {
+                    "z": -0.0
+                  }
+                ]
+              }
+            }
+          },
+          "transform": {
+            "origin": [
+              0.40625,
+              0.41874999999999996,
+              0.5
+            ],
+            "rotation": [
+              {
+                "x": 49.57
+              },
+              {
+                "y": 0.0
+              },
+              {
+                "z": -0.0
+              }
+            ]
+          }
+        }
+      },
+      "transform": {
+        "origin": [
+          0.21875,
+          0.0,
+          0.3125
+        ],
+        "rotation": [
+          {
+            "x": 2.61
+          },
+          {
+            "y": -2.61
+          },
+          {
+            "z": -2.61
+          }
+        ]
+      }
+    },
+    "scroll": {
+      "loader": "neoforge:composite",
+      "textures": {
+        "particle": "thebetweenlands:block/simulacrum_deepman_3"
+      },
+      "children": {
+        "box": {
+          "textures": {
+            "surface": "thebetweenlands:block/simulacrum_deepman_3",
+            "particle": "thebetweenlands:block/simulacrum_deepman_3"
+          },
+          "render_type": "minecraft:cutout",
+          "elements": [
+            {
+              "from": [
+                10.5,
+                0.0,
+                4.6
+              ],
+              "to": [
+                12.5,
+                2.0,
+                11.6
+              ],
+              "faces": {
+                "up": {
+                  "texture": "#surface",
+                  "uv": [
+                    1.75,
+                    8.0,
+                    2.25,
+                    9.75
+                  ]
+                },
+                "down": {
+                  "texture": "#surface",
+                  "uv": [
+                    2.25,
+                    8.0,
+                    2.75,
+                    9.75
+                  ]
+                },
+                "west": {
+                  "texture": "#surface",
+                  "uv": [
+                    0.0,
+                    9.75,
+                    1.75,
+                    10.25
+                  ]
+                },
+                "north": {
+                  "texture": "#surface",
+                  "uv": [
+                    1.75,
+                    9.75,
+                    2.25,
+                    10.25
+                  ]
+                },
+                "east": {
+                  "texture": "#surface",
+                  "uv": [
+                    2.25,
+                    9.75,
+                    4.0,
+                    10.25
+                  ]
+                },
+                "south": {
+                  "texture": "#surface",
+                  "uv": [
+                    4.0,
+                    9.75,
+                    4.5,
+                    10.25
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "scrollstick": {
+          "textures": {
+            "surface": "thebetweenlands:block/simulacrum_deepman_3",
+            "particle": "thebetweenlands:block/simulacrum_deepman_3"
+          },
+          "render_type": "minecraft:cutout",
+          "elements": [
+            {
+              "from": [
+                11.0,
+                0.5,
+                4.0
+              ],
+              "to": [
+                12.0,
+                1.5,
+                12.0
+              ],
+              "faces": {
+                "up": {
+                  "texture": "#surface",
+                  "uv": [
+                    2.0,
+                    10.5,
+                    2.25,
+                    12.5
+                  ]
+                },
+                "down": {
+                  "texture": "#surface",
+                  "uv": [
+                    2.25,
+                    10.5,
+                    2.5,
+                    12.5
+                  ]
+                },
+                "west": {
+                  "texture": "#surface",
+                  "uv": [
+                    0.0,
+                    12.5,
+                    2.0,
+                    12.75
+                  ]
+                },
+                "north": {
+                  "texture": "#surface",
+                  "uv": [
+                    2.0,
+                    12.5,
+                    2.25,
+                    12.75
+                  ]
+                },
+                "east": {
+                  "texture": "#surface",
+                  "uv": [
+                    2.25,
+                    12.5,
+                    4.25,
+                    12.75
+                  ]
+                },
+                "south": {
+                  "texture": "#surface",
+                  "uv": [
+                    4.25,
+                    12.5,
+                    4.5,
+                    12.75
+                  ]
+                }
+              }
+            }
+          ],
+          "transform": {
+            "origin": [
+              0.71875,
+              0.0625,
+              0.5
+            ],
+            "rotation": [
+              {
+                "x": -0.0
+              },
+              {
+                "y": 0.0
+              },
+              {
+                "z": -20.87
+              }
+            ]
+          }
+        },
+        "paperpiece1a": {
+          "loader": "neoforge:composite",
+          "textures": {
+            "particle": "thebetweenlands:block/simulacrum_deepman_3"
+          },
+          "children": {
+            "box": {
+              "textures": {
+                "surface": "thebetweenlands:block/simulacrum_deepman_3",
+                "particle": "thebetweenlands:block/simulacrum_deepman_3"
+              },
+              "render_type": "minecraft:cutout",
+              "elements": [
+                {
+                  "from": [
+                    12.5,
+                    0.0,
+                    4.5
+                  ],
+                  "to": [
+                    13.5,
+                    0.0,
+                    11.5
+                  ],
+                  "faces": {
+                    "up": {
+                      "texture": "#surface",
+                      "uv": [
+                        1.75,
+                        13.0,
+                        2.0,
+                        14.75
+                      ]
+                    },
+                    "down": {
+                      "texture": "#surface",
+                      "uv": [
+                        2.0,
+                        13.0,
+                        2.25,
+                        14.75
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "paperpiece1b": {
+              "textures": {
+                "surface": "thebetweenlands:block/simulacrum_deepman_3",
+                "particle": "thebetweenlands:block/simulacrum_deepman_3"
+              },
+              "render_type": "minecraft:cutout",
+              "elements": [
+                {
+                  "from": [
+                    13.5,
+                    0.0,
+                    4.5
+                  ],
+                  "to": [
+                    15.5,
+                    0.0,
+                    11.5
+                  ],
+                  "faces": {
+                    "up": {
+                      "texture": "#surface",
+                      "uv": [
+                        0.5,
+                        13.0,
+                        1.0,
+                        14.75
+                      ]
+                    },
+                    "down": {
+                      "texture": "#surface",
+                      "uv": [
+                        1.0,
+                        13.0,
+                        1.5,
+                        14.75
+                      ]
+                    }
+                  }
+                }
+              ],
+              "transform": {
+                "origin": [
+                  0.84375,
+                  0.0,
+                  0.5
+                ],
+                "rotation": [
+                  {
+                    "x": -0.0
+                  },
+                  {
+                    "y": 0.0
+                  },
+                  {
+                    "z": -31.3
+                  }
+                ]
+              }
+            }
+          },
+          "transform": {
+            "origin": [
+              0.78125,
+              0.0,
+              0.5
+            ],
+            "rotation": [
+              {
+                "x": -0.0
+              },
+              {
+                "y": 0.0
+              },
+              {
+                "z": 13.04
+              }
+            ]
+          }
+        }
+      },
+      "transform": {
+        "origin": [
+          0.71875,
+          0.0,
+          0.5
+        ],
+        "rotation": [
+          {
+            "x": -0.0
+          },
+          {
+            "y": -10.43
+          },
+          {
+            "z": 7.829999999999999
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

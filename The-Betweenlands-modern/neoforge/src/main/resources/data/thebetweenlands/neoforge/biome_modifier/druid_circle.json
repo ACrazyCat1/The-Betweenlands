@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#thebetweenlands:has_druid_circle",
+  "features": "thebetweenlands:druid_circle",
+  "step": "surface_structures"
+}

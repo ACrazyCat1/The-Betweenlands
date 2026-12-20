@@ -1,13 +1,132 @@
 {
   "type": "thebetweenlands:betweenlands",
   "generator": {
-    "type": "minecraft:flat",
-    "settings": {
-      "biome": "minecraft:the_void",
-      "features": false,
-      "lakes": false,
-      "layers": [],
-      "structure_overrides": []
+    "type": "minecraft:noise",
+    "settings": "thebetweenlands:betweenlands",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "thebetweenlands:patchy_islands",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "thebetweenlands:swamplands",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.1,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "thebetweenlands:deep_waters",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.2,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "thebetweenlands:coarse_islands",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.3,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "thebetweenlands:raised_isles",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.4,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "thebetweenlands:sludge_plains",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.5,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "thebetweenlands:marsh_0",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.6,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "thebetweenlands:marsh_1",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.7,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "thebetweenlands:swamplands_clearing",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.8,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "thebetweenlands:sludge_plains_clearing",
+          "parameters": {
+            "temperature": 0,
+            "humidity": 0,
+            "continentalness": 0.9,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        }
+      ]
     }
   }
 }

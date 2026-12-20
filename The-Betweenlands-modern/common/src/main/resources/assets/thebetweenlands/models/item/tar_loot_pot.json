@@ -1,0 +1,17 @@
+{
+  "parent": "thebetweenlands:block/structure/tar_loot_pot_1",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "thebetweenlands:block/structure/tar_loot_pot_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "thebetweenlands:block/structure/tar_loot_pot_3"
+    }
+  ]
+}

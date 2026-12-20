@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "thebetweenlands:block/ported/sundew"
+    },
+    "half=upper": {
+      "model": "thebetweenlands:block/ported/sundew"
+    }
+  }
+}
