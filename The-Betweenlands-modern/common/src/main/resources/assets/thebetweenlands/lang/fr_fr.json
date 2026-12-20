@@ -2945,5 +2945,6 @@
   "block.thebetweenlands.giant_root_plank_stairs_treated": "Escalier en Bois de Racine Géante Huilé",
   "block.thebetweenlands.hearthgrove_plank_stairs_treated": "Escalier en Bois de Foyebrûche Huilé",
   "block.thebetweenlands.nibbletwig_plank_stairs_treated": "Escalier en Bois de Saulegrigne Huilé",
-  "block.thebetweenlands.rotten_plank_stairs_treated": "Escalier en Bois Pourri Huilé"
+  "block.thebetweenlands.rotten_plank_stairs_treated": "Escalier en Bois Pourri Huilé",
+  "block.thebetweenlands.generic_stone": "Pierre Corrompue des Betweenlands"
 }

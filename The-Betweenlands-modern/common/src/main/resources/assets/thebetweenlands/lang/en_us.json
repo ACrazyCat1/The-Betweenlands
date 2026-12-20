@@ -2952,5 +2952,6 @@
   "block.thebetweenlands.giant_root_plank_stairs_treated": "Treated Giant Root Plank Stairs",
   "block.thebetweenlands.hearthgrove_plank_stairs_treated": "Treated Hearthgrove Plank Stairs",
   "block.thebetweenlands.nibbletwig_plank_stairs_treated": "Treated Nibbletwig Plank Stairs",
-  "block.thebetweenlands.rotten_plank_stairs_treated": "Treated Rotten Plank Stairs"
+  "block.thebetweenlands.rotten_plank_stairs_treated": "Treated Rotten Plank Stairs",
+  "block.thebetweenlands.generic_stone": "Corrupt Betweenstone"
 }

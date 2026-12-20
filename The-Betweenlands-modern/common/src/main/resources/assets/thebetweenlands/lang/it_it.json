@@ -2530,5 +2530,6 @@
   "block.thebetweenlands.hearthgrove_plank_stairs": "Scalini di assi di boschetto del cuore",
   "block.thebetweenlands.nibbletwig_plank_stairs": "Scalini di assi di mordicchio",
   "block.thebetweenlands.mud_brick_shingle_stairs": "Scalini di tegole di mattoni di fango",
-  "block.thebetweenlands.rotten_plank_stairs": "Scalini di assi marce"
+  "block.thebetweenlands.rotten_plank_stairs": "Scalini di assi marce",
+  "block.thebetweenlands.generic_stone": "Pietra intermedia corrotta"
 }

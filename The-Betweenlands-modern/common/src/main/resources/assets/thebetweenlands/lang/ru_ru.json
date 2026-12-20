@@ -2480,5 +2480,6 @@
   "block.thebetweenlands.giant_root_plank_stairs_treated": "Ступеньки из обработанных досок гигантского корня",
   "block.thebetweenlands.hearthgrove_plank_stairs_treated": "Ступеньки из обработанных досок огненного дерева",
   "block.thebetweenlands.nibbletwig_plank_stairs_treated": "Ступеньки из обработанных досок",
-  "block.thebetweenlands.rotten_plank_stairs_treated": "Ступеньки"
+  "block.thebetweenlands.rotten_plank_stairs_treated": "Ступеньки",
+  "block.thebetweenlands.generic_stone": "Разлагающийся камень междуземья"
 }

@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — 264 of 581 legacy block IDs are registered across Forge, NeoForge, and Fabric. Added shared block properties, matching block items, loot, tags, and converted blockstate assets. Legacy door items retain their separate IDs.
-- **Verified** — The JDK 21 build passed on all three loaders. Dedicated-server checks verified all 264 block registrations and their block items and loot tables, sampled hardness, light, and explosion resistance, and checked the expanded debug grid. All three reported the same 13,356 states, and the model selectors cover those states.
-- **Open** — [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) lists all 317 unregistered IDs and the outstanding behavior and visual checks for registered families.
-- **Next** — Port the variants and subtype items in legacy `common/block/terrain/BlockGenericStone.java` and verify their placement, drops, and debug-grid models.
+- **Done** — Ported `generic_stone` as Corrupt Betweenstone, the sole legacy variant. Minecraft 1.21.1 requires multiple values for a blockstate property, so this block uses its default state directly. The modern registry now covers 265 of 581 legacy IDs.
+- **Verified** — The JDK 21 three-loader build passed. A Fabric dedicated-server check confirmed block item placement, pick-block, hardness, blast resistance, and the wooden-pickaxe drop. Breaking by hand yielded no item.
+- **Open** — In-game rendering remains unverified. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) lists the 316 unregistered IDs and the outstanding parity checks for registered families.
+- **Next** — Port the variants and subtype items in legacy `common/block/structure/BlockCarvedMudBrick.java`.
 
 ## Milestones
 

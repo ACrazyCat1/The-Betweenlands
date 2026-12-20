@@ -1,6 +1,6 @@
 # Betweenlands Block Registry TODO
 
-The legacy registry contains 581 block IDs. The modern registry contains 264 of those IDs. The 317 IDs below are still unregistered. Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation.
+The legacy registry contains 581 block IDs. The modern registry contains 265 of those IDs. The 316 IDs below are still unregistered. Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation.
 
 ## Registered blocks with parity work remaining
 
@@ -48,7 +48,6 @@ Port state variants, tick and collision behavior, tool and equipment checks, and
 - **BlockDugDirt** — `dug_swamp_dirt`, `dug_purified_swamp_dirt`
 - **BlockDugGrass** — `dug_swamp_grass`, `dug_purified_swamp_grass`
 - **BlockGenericOre** — `valonite_ore`, `sulfur_ore`, `slimy_bone_ore`, `scabyst_ore`
-- **BlockGenericStone** — `generic_stone`
 - **BlockLyestone** — `lyestone`
 - **BlockMistBridge** — `mist_bridge`
 - **BlockMud** — `mud`

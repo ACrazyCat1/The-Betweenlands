@@ -204,6 +204,8 @@ final class BetweenlandsBlocks {
 
         BlockRegistry.register(registrar, Block::new,
                 () -> Material.ROCK.properties(1.5F, 6.0F),
+                // Corrupt Betweenstone is the sole legacy Generic Stone variant.
+                "generic_stone",
                 "syrmorite_ore",
                 "betweenstone_tiles",
                 "betweenstone_chiseled",

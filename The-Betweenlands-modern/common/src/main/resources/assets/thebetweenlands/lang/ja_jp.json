@@ -2132,5 +2132,6 @@
   "block.thebetweenlands.hearthgrove_plank_stairs": "囲炉裏の木の木材の階段",
   "block.thebetweenlands.nibbletwig_plank_stairs": "カジルコエダの木材の階段",
   "block.thebetweenlands.mud_brick_shingle_stairs": "泥レンガのシングルの階段",
-  "block.thebetweenlands.rotten_plank_stairs": "腐った木材の階段"
+  "block.thebetweenlands.rotten_plank_stairs": "腐った木材の階段",
+  "block.thebetweenlands.generic_stone": "破損したハザマ石"
 }
