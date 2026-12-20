@@ -4,3 +4,4 @@ run/
 runs/
 .idea/
 *.hprof
+__pycache__/

@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Ported eight language files and converted block model resource locations for Minecraft 1.21.1. Both converters are in `The-Betweenlands-modern/tools/`. The legacy checkout is at `eafac1c217cdf304d477b025708e0dadf82b6953`.
-- **Verified** — The JDK 21 build passed with `./gradlew build -Dorg.gradle.jvmargs=-Xmx3g`. Forge, NeoForge, and Fabric each package all 623 block models and eight locales. All 17,356 language entries match the legacy loader's key and value handling. Every direct model parent and vanilla texture reference resolves.
-- **Open** — Seven block model texture dependencies are absent from the modern tree under `textures/fluids/` and `textures/tiles/`. In-game model rendering, the Forge and NeoForge clients, and all three dedicated server launches still need verification. The Fabric client launched during bootstrap.
-- **Next** — Port the seven referenced PNGs and their companion metadata from the legacy `assets/thebetweenlands/textures/fluids/` and `textures/tiles/`, then verify that the block model texture references resolve.
+- **Done** — Added `The-Betweenlands-modern/tools/convert_models.py` for Minecraft 1.12.2 block and item JSON models. Converted the legacy tree into a preview directory. The tool also reports files requiring manual work.
+- **Verified** — The Minecraft 1.21.1 model parser accepted 2,119 preview models. All 623 block outputs match the existing modern models. Vanilla references resolve, and geometry, display transforms, and override predicates match the legacy input. The dry run, repeat conversion, and JDK 21 build passed.
+- **Open** — 68 files need manual work, including custom loader definitions and metadata plus the ambiguous texture in `item/item_frame_wood.json`. 35 converted models need item renderers. Two item models reference absent block parents, and item rendering still needs textures, corrosion sprites, and predicate registration. In-game rendering, Forge and NeoForge client launches, and dedicated server launches are unverified.
+- **Next** — Port the seven referenced PNGs and their metadata from legacy `assets/thebetweenlands/textures/fluids/` and `textures/tiles/`, add them to the blocks atlas, and verify block texture resolution.
 
 ## Milestones
 

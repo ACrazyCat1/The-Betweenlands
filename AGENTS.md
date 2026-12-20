@@ -32,11 +32,13 @@ Regenerate the shared language JSON from `The-Betweenlands-modern/` with:
 python3 tools/convert_lang.py ../The-Betweenlands/src/main/resources/assets/thebetweenlands/lang common/src/main/resources/assets/thebetweenlands/lang
 ```
 
-Update block model resource locations from `The-Betweenlands-modern/` with the model converter. Append `--check` to detect pending conversions without writing files.
+Convert legacy block and item model JSON from `The-Betweenlands-modern/`. The command below writes to a preview directory. Use the shared resource models directory as the destination to apply the conversions. Append `--check` to report pending changes without writing files.
 
 ```sh
-python3 tools/convert_block_models.py common/src/main/resources/assets/thebetweenlands/models
+python3 tools/convert_models.py ../The-Betweenlands/src/main/resources/assets/thebetweenlands/models build/converted-models
 ```
+
+The converter reports legacy loader assets that need a manual port and item models that require a registered renderer. For in-place block model path updates, use `python3 tools/convert_block_models.py common/src/main/resources/assets/thebetweenlands/models`.
 
 ## Parity Rules
 
