@@ -20,7 +20,7 @@ Use JDK 21 and run these commands from `The-Betweenlands-modern/`.
 - `./gradlew :forge:runClient`, `./gradlew :neoforge:runClient`, and `./gradlew :fabric:runClient` launch the development clients.
 - `./gradlew :forge:runServer`, `./gradlew :neoforge:runServer`, and `./gradlew :fabric:runServer` launch the development dedicated servers.
 
-The build and game launch commands are pending verification. See the current handoff in [PLAN.md](PLAN.md).
+See the current handoff in [PLAN.md](PLAN.md) for build and launch verification status.
 
 ## Shared Sources
 

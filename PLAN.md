@@ -2,11 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Bootstrapped an empty Minecraft 1.21.1 mod with Java 21 and the `thebetweenlands` ID. Forge, NeoForge, and Fabric each have a Gradle module, loader metadata, and an empty entry point under `The-Betweenlands-modern/`.
-- **Shared sources** — Added `The-Betweenlands-modern/common/src/main/` for Java and resources. All three loader modules include both directories in their main source sets.
-- **Play** — Added IntelliJ IDEA client run configurations for each loader in `The-Betweenlands-modern/.run/`.
-- **Verified** — The Gradle 8.14.3 wrapper starts in version mode. Java 21 compiled each entry point against its loader API. The three bootstrap JARs passed metadata and entry point checks.
-- **Next** — Run the Gradle build and verify loading on a client and dedicated server for each loader using the commands in [AGENTS.md](AGENTS.md). The current sandbox blocks the socket Gradle needs to start a build.
+- **Done** — The empty Minecraft 1.21.1 mod (`thebetweenlands`, Java 21) has Forge, NeoForge, and Fabric modules, shared Java and resources under `The-Betweenlands-modern/common/src/main/`, and IntelliJ client run configurations under `The-Betweenlands-modern/.run/`. Porting has yet to begin. Work from the local `main` branch. The read-only legacy checkout is at `eafac1c217cdf304d477b025708e0dadf82b6953`.
+- **Verified** — Gradle 8.14.3 starts in version mode, and all three entry points compiled against their loader APIs. A local Fabric client run before the shared-source change discovered `thebetweenlands 0.1.0`, initialized rendering, and shut down.
+- **Open** — The full build with shared sources, Forge and NeoForge clients, and all three dedicated server launches still need verification. The agent sandbox blocked Gradle's startup socket. A separate local Gradle invocation reached the daemon and ran out of Java heap.
+- **Next** — From `The-Betweenlands-modern/`, run the wrapper build with JDK 21 in an environment where Gradle can start. Investigate the daemon heap if the local failure recurs, then verify the three loader JARs and the outstanding client and server launches using [AGENTS.md](AGENTS.md).
 
 ## Milestones
 
