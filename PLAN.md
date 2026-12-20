@@ -2,9 +2,9 @@
 
 ## Current Handoff
 
-- **Done** — Added `The-Betweenlands-modern/tools/convert_models.py` for Minecraft 1.12.2 block and item JSON models. Converted the legacy tree into a preview directory. The tool also reports files requiring manual work.
-- **Verified** — The Minecraft 1.21.1 model parser accepted 2,119 preview models. All 623 block outputs match the existing modern models. Vanilla references resolve, and geometry, display transforms, and override predicates match the legacy input. The dry run, repeat conversion, and JDK 21 build passed.
-- **Open** — 68 files need manual work, including custom loader definitions and metadata plus the ambiguous texture in `item/item_frame_wood.json`. 35 converted models need item renderers. Two item models reference absent block parents, and item rendering still needs textures, corrosion sprites, and predicate registration. In-game rendering, Forge and NeoForge client launches, and dedicated server launches are unverified.
+- **Done** — Commit `de9a6b8` added `The-Betweenlands-modern/tools/convert_models.py`. Run the preview command in `AGENTS.md` to regenerate the converted models. The existing item model, texture, and sound imports are staged separately.
+- **Verified** — The Minecraft 1.21.1 model parser accepted 2,119 preview models. All 623 block outputs match the existing modern models. Vanilla references resolve, and geometry, display transforms, and override predicates match the legacy input. The dry run, repeat conversion, and JDK 21 build passed with `./gradlew build --offline -Dorg.gradle.jvmargs=-Xmx3g`.
+- **Open** — The converter skips 50 JSON files using the legacy custom loader, 17 supporting `.mlmeta` files, and `item/item_frame_wood.json` because its bare `item_frame` texture is ambiguous. Another 35 converted models use `builtin/entity` and need item renderers. Item rendering also needs the missing `block/carved_cragrock` and `block/edge_moss` parents, textures, generated corrosion sprites, and predicate registration. In-game rendering, Forge and NeoForge client launches, and dedicated server launches are unverified.
 - **Next** — Port the seven referenced PNGs and their metadata from legacy `assets/thebetweenlands/textures/fluids/` and `textures/tiles/`, add them to the blocks atlas, and verify block texture resolution.
 
 ## Milestones
