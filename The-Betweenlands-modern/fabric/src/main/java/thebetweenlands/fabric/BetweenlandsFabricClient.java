@@ -22,21 +22,22 @@ import thebetweenlands.common.block.plant.HazardousVineBlock;
 import thebetweenlands.common.block.plant.HollowLogBlock;
 import thebetweenlands.common.block.plant.SurfaceMossBlock;
 import thebetweenlands.common.block.terrain.BetweenlandsLeavesBlock;
+import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.registries.BlockRegistry;
 
 public final class BetweenlandsFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        var still = BuiltInRegistries.FLUID.get(BlockRegistry.id("swamp_water"));
-        var flowing = BuiltInRegistries.FLUID.get(BlockRegistry.id("flowing_swamp_water"));
-        FluidRenderHandlerRegistry.INSTANCE.register(still, flowing,
-                new SimpleFluidRenderHandler(SwampWaterColors.STILL, SwampWaterColors.FLOW) {
-                    @Override
-                    public int getFluidColor(BlockAndTintGetter world, BlockPos pos, FluidState state) {
-                        return SwampWaterColors.tint(world, pos);
-                    }
-                });
-        BlockRenderLayerMap.INSTANCE.putFluids(RenderType.translucent(), still, flowing);
+        for (var liquid : BetweenlandsLiquid.values()) {
+            var handler = new SimpleFluidRenderHandler(liquid.stillTexture(), liquid.flowingTexture()) {
+                @Override
+                public int getFluidColor(BlockAndTintGetter world, BlockPos pos, FluidState state) {
+                    return liquid == BetweenlandsLiquid.SWAMP_WATER ? SwampWaterColors.tint(world, pos) : 0xFFFFFF;
+                }
+            };
+            FluidRenderHandlerRegistry.INSTANCE.register(liquid.source(), liquid.flowing(), handler);
+            BlockRenderLayerMap.INSTANCE.putFluids(RenderType.translucent(), liquid.source(), liquid.flowing());
+        }
         for (Block block : BuiltInRegistries.BLOCK) {
             var id = BuiltInRegistries.BLOCK.getKey(block);
             if (!BlockRegistry.MOD_ID.equals(id.getNamespace())) {

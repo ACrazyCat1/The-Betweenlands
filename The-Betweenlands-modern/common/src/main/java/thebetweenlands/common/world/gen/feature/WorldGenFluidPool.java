@@ -3,17 +3,18 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import thebetweenlands.common.block.plant.HangingPlantBlock;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
+import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.world.gen.biome.decorator.DecoratorPositionProvider;
 import static thebetweenlands.common.world.gen.biome.decorator.BiomeDecoratorBetweenlands.state;
 
 public final class WorldGenFluidPool {
     private WorldGenFluidPool() {}
 
-    public static boolean generate(DecoratorPositionProvider decorator, BlockPos position, BlockState liquid, int minY) {
+    public static boolean generate(DecoratorPositionProvider decorator, BlockPos position, BetweenlandsLiquid poolLiquid, int minY) {
         var world = decorator.world();
+        var liquid = poolLiquid.sourceBlock();
         var rand = decorator.random();
         var blacklisted = Set.of(state("betweenstone_tiles").getBlock(), state("betweenstone_brick_stairs").getBlock(),
                 state("betweenstone_bricks").getBlock(), state("betweenstone_brick_slab").getBlock());
@@ -80,11 +81,18 @@ public final class WorldGenFluidPool {
                 }
             }
 
+            var source = poolLiquid.source();
+            int tickDelay = source.getTickDelay(world);
             for (int ox = 0; ox < 16; ++ox) {
                 for (int oz = 0; oz < 16; ++oz) {
                     for (int oy = 0; oy < 8; ++oy) {
                         if (isInPool[(ox * 16 + oz) * 8 + oy]) {
-                            decorator.setBlock(position.offset(ox, oy, oz), oy >= 4 ? Blocks.AIR.defaultBlockState() : liquid);
+                            var pos = position.offset(ox, oy, oz);
+                            if (oy >= 4) {
+                                decorator.setBlock(pos, Blocks.AIR.defaultBlockState());
+                            } else if (decorator.setBlock(pos, liquid)) {
+                                world.scheduleTick(pos, source, tickDelay);
+                            }
                         }
                     }
                 }

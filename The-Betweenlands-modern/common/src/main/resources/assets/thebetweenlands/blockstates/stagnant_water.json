@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thebetweenlands:block/ported/stagnant_water"
+      "model": "thebetweenlands:block/stagnant_water"
     }
   }
 }

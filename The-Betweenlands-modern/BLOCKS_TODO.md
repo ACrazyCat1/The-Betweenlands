@@ -1,6 +1,6 @@
 # Betweenlands Block Registry TODO
 
-The legacy registry contains 581 block IDs. The modern registry contains 321 of those IDs. The 260 IDs below are still unregistered. Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation.
+Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation.
 
 ## Registered blocks with parity work remaining
 
@@ -9,6 +9,7 @@ The legacy registry contains 581 block IDs. The modern registry contains 321 of 
 - **Ores and bedrock.** Octine Ore still needs its ambient flame particle. Check mining tiers and break statistics, including the disabled legacy break statistics for Betweenlands Bedrock.
 - **Drops and creative inventory.** Verify explosion drops across causes and gamerules. Port the legacy creative tabs, including the Swamp Grass icon.
 - **Client visuals.** Verify converted models in-game, including connected walls and fences, mirage blocks, and inventory models.
+- **Fluids.** Swamp Water, Stagnant Water, Tar, and Rubber have liquid blocks. Stagnant Water still needs decay and rot smell. Tar Beast immunity, Marsh Runner Boots, rubber taps, and Betweenlands bucket variants depend on their corresponding systems.
 - **Trees and plants.** Check seasonal and ambient-particle models, creative inventory variants, compost and fogged-soil farming, legacy plant support and log fire behavior, and nettle, Poison Ivy, and Thorns immunity once the corresponding entity and elixir systems are in place. Verify vine spread timing and support checks against 1.12.2. Verify the sickle’s corrosion, the claw’s entity shearing, and Sap Balls’ decay healing with those systems. Cave Moss uses the legacy underground substrate set. Cryptweed and String Roots await the active dungeon fog source.
 
 ## Unregistered block IDs
@@ -27,13 +28,9 @@ Port fluid levels and flow, underwater placement, and fluid-sensitive interactio
 - **BlockPlantUnderwater** — `mire_coral`, `deep_water_coral`
 - **BlockPuddle** — `puddle`
 - **BlockRootUnderwater** — `root_underwater`
-- **BlockRubber** — `rubber`
 - **BlockSludge** — `sludge`
-- **BlockStagnantWater** — `stagnant_water`
 - **BlockSwampKelp** — `swamp_kelp`
 - **BlockSwampReedUnderwater** — `swamp_reed_underwater`
-- **BlockSwampWater** — `swamp_water`
-- **BlockTar** — `tar`
 - **BlockWaterWeeds** — `water_weeds`
 
 ### Terrain, ores, and natural hazards

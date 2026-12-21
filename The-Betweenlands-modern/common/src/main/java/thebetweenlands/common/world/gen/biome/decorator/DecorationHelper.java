@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
 import thebetweenlands.common.block.terrain.BlockCragrock;
+import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.world.gen.feature.WorldGenFluidPool;
 import thebetweenlands.common.world.gen.feature.WorldGenPlantCluster;
 import static thebetweenlands.common.world.gen.biome.decorator.BiomeDecoratorBetweenlands.state;
@@ -44,14 +45,14 @@ final class DecorationHelper {
     static boolean generateStagnantWaterPool(DecoratorPositionProvider decorator) {
         var pos = decorator.randomPos(8, 6, 6 + CAVE_START / 2);
         return UNDERGROUND.matches(decorator.world().getBlockState(pos))
-                && WorldGenFluidPool.generate(decorator, pos, state("stagnant_water"), 0);
+                && WorldGenFluidPool.generate(decorator, pos, BetweenlandsLiquid.STAGNANT_WATER, 0);
     }
 
     static boolean generateTarPoolSurface(DecoratorPositionProvider decorator) {
         var pos = decorator.randomPos(8, 6, 6 + LAYER_HEIGHT + 20);
         var substrate = decorator.world().getBlockState(pos);
         return (UNDERGROUND.matches(substrate) || MIXED_GROUND.matches(substrate))
-                && WorldGenFluidPool.generate(decorator, pos, state("tar"), CAVE_START + 5);
+                && WorldGenFluidPool.generate(decorator, pos, BetweenlandsLiquid.TAR, CAVE_START + 5);
     }
 
     static boolean isWater(BlockState state) {

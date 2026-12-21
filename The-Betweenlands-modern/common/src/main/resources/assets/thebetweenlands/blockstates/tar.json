@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thebetweenlands:block/ported/tar"
+      "model": "thebetweenlands:block/tar"
     }
   }
 }

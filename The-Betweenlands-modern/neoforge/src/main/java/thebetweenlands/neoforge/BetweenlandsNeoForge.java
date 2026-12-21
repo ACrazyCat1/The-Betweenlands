@@ -10,9 +10,6 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.sounds.SoundEvents;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -24,6 +21,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
+import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.PlantItems;
 import thebetweenlands.common.registries.WorldgenRegistry;
@@ -38,25 +37,26 @@ public final class BetweenlandsNeoForge {
 
     private static final DeferredRegister<FluidType> FLUID_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, BlockRegistry.MOD_ID);
-    private static final DeferredHolder<FluidType, FluidType> SWAMP_WATER_TYPE = FLUID_TYPES.register("swamp_water",
-            () -> new SwampWaterType(FluidType.Properties.create().descriptionId("block.thebetweenlands.swamp_water")
-                    .density(1000).viscosity(1000).fallDistanceModifier(0).canExtinguish(true)
-                    .canHydrate(true).supportsBoating(true).canConvertToSource(true)
-                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
-                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
     private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, BlockRegistry.MOD_ID);
-    private static final DeferredHolder<Fluid, SwampWaterType.Source> SWAMP_WATER =
-            FLUIDS.register("swamp_water", SwampWaterType.Source::new);
-
-    static FluidType swampWaterType() {
-        return SWAMP_WATER_TYPE.get();
-    }
 
     static {
-        FLUIDS.register("flowing_swamp_water", SwampWaterType.Flowing::new);
-        BLOCKS.register("swamp_water", () -> new LiquidBlock(SWAMP_WATER.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
-        ITEMS.register("swamp_water_bucket",
-                () -> new BucketItem(SWAMP_WATER.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+        for (var liquid : BetweenlandsLiquid.values()) {
+            var type = FLUID_TYPES.register(liquid.path(),
+                    () -> new BetweenlandsFluidType(liquid, FluidType.Properties.create()
+                            .descriptionId("block.thebetweenlands." + liquid.path())
+                            .density(liquid.density()).viscosity(liquid.viscosity()).temperature(liquid.temperature())
+                            .canPushEntity(liquid.isWater()).canSwim(liquid.isWater()).canDrown(liquid.isWater())
+                            .fallDistanceModifier(liquid.isWater() ? 0 : 1).canExtinguish(liquid.isWater())
+                            .canHydrate(liquid.isWater()).supportsBoating(liquid.isWater())
+                            .canConvertToSource(liquid == BetweenlandsLiquid.SWAMP_WATER)
+                            .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                            .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+            var source = FLUIDS.register(liquid.path(), () -> new BetweenlandsFluidType.Source(liquid, type));
+            FLUIDS.register(liquid.flowingPath(), () -> new BetweenlandsFluidType.Flowing(liquid, type));
+            BLOCKS.register(liquid.path(), () -> new BetweenlandsLiquidBlock(liquid, source));
+            ITEMS.register(liquid.bucketPath(),
+                    () -> new BucketItem(source.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+        }
         PlantItems.register(ITEMS::register);
         BlockRegistry.register((name, factory, itemName) -> {
             DeferredHolder<Block, Block> block = BLOCKS.register(name, factory);

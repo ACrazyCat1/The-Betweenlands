@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Half;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
+import thebetweenlands.common.fluid.BetweenlandsLiquid;
 
 final class WorldGenWightFortress extends WorldGenHelper {
     private int length;
@@ -40,7 +41,7 @@ final class WorldGenWightFortress extends WorldGenHelper {
     private final BlockState betweenstoneStairsSmooth = state("smooth_betweenstone_stairs");
     private final BlockState betweenstoneStairsSmoothMossy = state("mossy_smooth_betweenstone_stairs");
     private final BlockState betweenstoneTilesFortress = state("glowing_betweenstone_tile");
-    private final BlockState stagnantWater = state("stagnant_water");
+    private final BlockState stagnantWater = BetweenlandsLiquid.STAGNANT_WATER.sourceBlock();
     private final BlockState spikeTrap = state("spike_trap");
     private final BlockState swordStone = state("item_cage");
     private final BlockState root = state("root");

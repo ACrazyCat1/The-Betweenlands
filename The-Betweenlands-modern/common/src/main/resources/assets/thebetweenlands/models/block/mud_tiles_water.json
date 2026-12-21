@@ -2,7 +2,7 @@
    "parent": "minecraft:block/cube_all",
     "textures": {
         "0": "thebetweenlands:block/mud_tiles",
-        "1": "thebetweenlands:fluids/stagnant_water_still",
+        "1": "thebetweenlands:block/stagnant_water_still",
         "particle": "thebetweenlands:block/mud_tiles"
     },
     "elements": [

@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Integrated the previous 1.21.1 terrain, biome layers, carvers, decorators, and structure generators behind the imported worldgen JSON. Registered their codec types, terrain blocks, and Swamp Water on Fabric, Forge, and NeoForge. Reused this port's log, leaf, and plant states where the generators place existing blocks.
-- **Verified** — Packaged all three loader JARs with the JDK 21 wrapper. Fresh dedicated servers generated and saved Betweenlands chunks on Fabric, Forge, and NeoForge. The Fabric test at seed `721118` covered 121 forced chunks and located a giant tree. Saved chunk palettes contained both terrain stones, Swamp Water, underground air, and Weedwood leaves.
-- **Open** — Client visuals, structure-by-structure placement and layout parity, structure loot, mob spawning, and ambience playback remain unverified or pending. The import uses vanilla Overworld dimension effects. Use a fresh world to inspect terrain because chunks saved with the earlier void generator persist.
-- **Next** — Compare the imported structure generators with legacy placement and layout rules, starting with `common/world/gen/feature/tree/WorldGenGiantTree.java`. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining block work.
+- **Done** — Registered source and flowing Swamp Water, Stagnant Water, Tar, and Rubber on Fabric, Forge, and NeoForge. Tar and Stagnant Water now fill their existing pools and structure placements under the legacy block IDs. Rubber has no natural placement in the legacy generators. Reused the original still, flowing, and bucket sprites.
+- **Verified** — Compiled all three loaders with JDK 21. On each loader, fresh Betweenlands chunks at seed `721118` saved level-zero Swamp Water, Stagnant Water, and Tar. Server checks confirmed Rubber falls and water contact creates Solid Tar.
+- **Open** — Client visuals, bucket interactions, exact 1.12.2 flow and movement parity, and individual structure placements still need in-game verification. Stagnant Water's decay and rot smell, Tar Beast immunity, Marsh Runner Boots, rubber taps, and the legacy bucket and container-only fluids depend on their corresponding systems.
+- **Next** — Compare giant tree placement and layout against legacy `common/world/gen/feature/tree/WorldGenGiantTree.java`. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining block work.
 
 ## Milestones
 

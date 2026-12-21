@@ -1,14 +1,10 @@
 package thebetweenlands.client;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.BlockAndTintGetter;
-import thebetweenlands.common.registries.BlockRegistry;
 
 public final class SwampWaterColors {
-    public static final ResourceLocation STILL = BlockRegistry.id("block/swamp_water_still");
-    public static final ResourceLocation FLOW = BlockRegistry.id("block/swamp_water_flowing");
     public static final int DEFAULT = 0x184220;
 
     private SwampWaterColors() {

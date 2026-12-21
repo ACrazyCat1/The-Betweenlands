@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootTable;
+import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
 import thebetweenlands.common.world.storage.location.AmbienceLocations;
 
 public final class StructurePlacement {
@@ -86,13 +87,16 @@ public final class StructurePlacement {
             }
         }
         for (var entry : placements.entrySet()) {
-            var block = entry.getValue().state().getBlock();
-            if (block instanceof WallBlock || block instanceof FenceBlock || block instanceof StairBlock) {
-                var pos = entry.getKey();
+            var pos = entry.getKey();
+            var state = level.getBlockState(pos);
+            var block = state.getBlock();
+            if (block instanceof BetweenlandsLiquidBlock) {
+                var fluid = state.getFluidState().getType();
+                level.scheduleTick(pos, fluid, fluid.getTickDelay(level));
+            } else if (block instanceof WallBlock || block instanceof FenceBlock || block instanceof StairBlock) {
                 if (level instanceof WorldGenRegion region) {
                     region.getChunk(pos).markPosForPostprocessing(pos);
                 } else {
-                    var state = level.getBlockState(pos);
                     var connected = Block.updateFromNeighbourShapes(state, level, pos);
                     if (connected != state) level.setBlock(pos, connected, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
                 }

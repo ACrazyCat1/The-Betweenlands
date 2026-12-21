@@ -3,6 +3,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
+import thebetweenlands.common.fluid.BetweenlandsLiquid;
 
 final class WorldGenTarPoolDungeon extends WorldGenHelper {
     @Override
@@ -48,7 +49,7 @@ final class WorldGenTarPoolDungeon extends WorldGenHelper {
                     if (Math.round(Math.sqrt(dSq)) <= halfSize && Math.round(Math.sqrt(dSq)) >= halfSize -1 && yy <= y + 2)
                         world.setBlock(new BlockPos(x + xx, yy, z + zz), state("betweenstone"));
                     if (Math.round(Math.sqrt(dSq)) < halfSize - 2 && yy >= y + 1)
-                        world.setBlock(new BlockPos(x + xx, yy, z + zz), state("tar"));
+                        world.setBlock(new BlockPos(x + xx, yy, z + zz), BetweenlandsLiquid.TAR.sourceBlock());
                     if (Math.round(Math.sqrt(dSq)) < halfSize - 2 && yy == y) {
                         if (rand.nextBoolean() && rand.nextBoolean())
                             world.setBlock(new BlockPos(x + xx, yy, z + zz), state("tar_solid"));

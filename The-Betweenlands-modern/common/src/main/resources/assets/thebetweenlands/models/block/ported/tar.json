@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "thebetweenlands:fluids/tar_still"
-  },
-  "render_type": "minecraft:cutout"
-}
