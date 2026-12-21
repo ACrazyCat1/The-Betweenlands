@@ -5,6 +5,7 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -44,6 +45,7 @@ public final class Registries {
     }
 
     public void init(WorldgenRegistry.RegistryRegistrar registrar) {
+        registrar.register(BuiltInRegistries.SOUND_EVENT, SoundRegistry::registerSounds);
         WorldgenRegistry.init(registrar);
     }
 }
