@@ -1,0 +1,4 @@
+{
+  "parent": "thebetweenlands:block/water_weeds_mirrored",
+  "render_type": "minecraft:cutout"
+}

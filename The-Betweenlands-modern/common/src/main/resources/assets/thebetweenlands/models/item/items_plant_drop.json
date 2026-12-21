@@ -21,6 +21,18 @@
     },
     {
       "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "thebetweenlands:item/mire_coral_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "thebetweenlands:item/deep_water_coral_item"
+    },
+    {
+      "predicate": {
         "custom_model_data": 8
       },
       "model": "thebetweenlands:item/boneset_flowers"
@@ -144,6 +156,12 @@
         "custom_model_data": 31
       },
       "model": "thebetweenlands:item/milkweed_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 34
+      },
+      "model": "thebetweenlands:item/water_weeds_item"
     },
     {
       "predicate": {

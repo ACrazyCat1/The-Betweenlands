@@ -1,7 +1,4 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "thebetweenlands:block/swamp_kelp"
-  },
+  "parent": "thebetweenlands:block/swamp_kelp",
   "render_type": "minecraft:cutout"
 }

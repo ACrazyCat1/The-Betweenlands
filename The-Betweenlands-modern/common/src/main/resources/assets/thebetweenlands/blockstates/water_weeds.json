@@ -1,7 +1,12 @@
 {
   "variants": {
-    "": {
-      "model": "thebetweenlands:block/ported/water_weeds"
-    }
+    "": [
+      {
+        "model": "thebetweenlands:block/ported/water_weeds"
+      },
+      {
+        "model": "thebetweenlands:block/ported/water_weeds_mirrored"
+      }
+    ]
   }
 }

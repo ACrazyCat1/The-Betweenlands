@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "is_top=false": {
       "model": "thebetweenlands:block/ported/swamp_kelp"
+    },
+    "is_top=true": {
+      "model": "thebetweenlands:block/ported/swamp_kelp_top"
     }
   }
 }

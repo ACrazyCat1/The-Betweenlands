@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "thebetweenlands:block/betweenstone_pebble_pile_water"
-  },
-  "render_type": "minecraft:cutout"
-}

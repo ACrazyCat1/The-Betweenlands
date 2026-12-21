@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import thebetweenlands.common.block.WaterloggableBlock;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
 import thebetweenlands.common.world.gen.biome.decorator.BiomeDecoratorBetweenlands;
 
@@ -57,7 +58,7 @@ public final class WorldGenPlantCluster extends Feature<SimpleBlockConfiguration
                     ? plant.canSurvive(world, candidate)
                     : below.isFaceSturdy(world, candidate.below(), net.minecraft.core.Direction.UP));
             if (valid) {
-                generated |= world.setBlock(candidate, plant, 2);
+                generated |= world.setBlock(candidate, WaterloggableBlock.withWater(plant, previous.getFluidState()), 2);
             }
         }
         return generated;

@@ -10,9 +10,13 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
+import thebetweenlands.common.block.WaterloggableAttachmentBlock;
 import thebetweenlands.common.block.container.BlockLootVessel;
 import thebetweenlands.common.block.plant.BetweenlandsDoublePlantBlock;
+import thebetweenlands.common.block.plant.FloatingFlowerBlock;
+import thebetweenlands.common.block.plant.StackableAquaticPlantBlock;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
 import thebetweenlands.common.block.terrain.BlockHanger;
 import thebetweenlands.common.block.container.BlockBarrel;
@@ -29,7 +33,10 @@ import thebetweenlands.common.block.structure.BlockSimulacrum;
 import thebetweenlands.common.block.structure.BlockOfferingTable;
 import thebetweenlands.common.block.structure.BlockRottenBarkCarved;
 import thebetweenlands.common.block.structure.BlockWoodenSupportBeam;
+import thebetweenlands.common.block.terrain.BarnacleBlock;
+import thebetweenlands.common.block.terrain.BetweenstonePebblePileBlock;
 import thebetweenlands.common.block.terrain.BlockCragrock;
+import thebetweenlands.common.block.terrain.RootBlock;
 import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
 
 final class WorldgenBlocks {
@@ -76,17 +83,24 @@ final class WorldgenBlocks {
     private static final Set<String> DOUBLE_PLANTS = Set.of(
             "phragmites", "sundew", "weeping_blue", "broomsedge", "pitcher_plant", "volarpad",
             "tall_cattail", "swamp_double_tallgrass", "cardinal_flower");
-    private static final Set<String> UNDERWATER_DECORATIONS = Set.of(
-            "mire_coral", "deep_water_coral", "water_weeds", "root_underwater",
-            "swamp_kelp", "bladderwort_stalk", "marsh_marigold_stalk", "bog_bean_stalk", "golden_club_stalk",
-            "barnacle_1_2", "betweenstone_pebble_pile_water");
+    private static final Set<String> UNDERWATER_PLANTS = Set.of(
+            "mire_coral", "deep_water_coral", "water_weeds",
+            "marsh_marigold_stalk", "bog_bean_stalk", "golden_club_stalk");
+
+    private static final Map<String, String> FLOATING_FLOWERS = Map.of(
+            "bladderwort_flower", "bladderwort_stalk", "marsh_marigold_flower", "marsh_marigold_stalk",
+            "bog_bean_flower", "bog_bean_stalk", "golden_club_flower", "golden_club_stalk");
 
     private WorldgenBlocks() {}
 
     static void register(BlockRegistry.Registrar registrar) {
         for (var definition : readCatalog()) {
-            registrar.register(definition.id(), () -> create(definition), definition.id());
+            var item = definition.id().equals("swamp_kelp") ? "swamp_kelp_item" : definition.id();
+            registrar.register(definition.id(), () -> create(definition), item);
         }
+        registrar.register("glowing_goop", () -> new WaterloggableAttachmentBlock(BlockBehaviour.Properties.of()
+                .strength(0, 0.4F).sound(SoundType.SLIME_BLOCK)
+                .lightLevel(state -> state.getValue(BlockStateProperties.WATERLOGGED) ? 15 : 12), false), "glowing_goop");
         registrar.register("hanger", () -> new BlockHanger(BlockBehaviour.Properties.of()
                 .noCollission().noOcclusion().instabreak().sound(SoundType.GRASS)), "hanger");
     }
@@ -116,7 +130,22 @@ final class WorldgenBlocks {
         if (DOUBLE_PLANTS.contains(definition.id())) {
             return new BetweenlandsDoublePlantBlock(properties.noCollission());
         }
-        if (UNDERWATER_DECORATIONS.contains(definition.id())) return new BlockUnderwaterDecoration(properties);
+        if (FLOATING_FLOWERS.containsKey(definition.id())) {
+            return new FloatingFlowerBlock(properties, FLOATING_FLOWERS.get(definition.id()));
+        }
+        if (UNDERWATER_PLANTS.contains(definition.id())) {
+            return new BlockUnderwaterDecoration(definition.id().equals("water_weeds") ? properties.replaceable() : properties);
+        }
+        if (definition.id().equals("bladderwort_stalk")) return new StackableAquaticPlantBlock(properties, "bladderwort_flower");
+        if (definition.id().equals("swamp_kelp")) return new StackableAquaticPlantBlock(properties, null);
+        if (definition.id().equals("root") || definition.id().equals("root_underwater")) {
+            return new RootBlock(properties, definition.id().endsWith("_underwater"));
+        }
+        if (definition.id().equals("betweenstone_pebble_pile") || definition.id().equals("betweenstone_pebble_pile_water")) {
+            return new BetweenstonePebblePileBlock(properties, definition.id().endsWith("_water"));
+        }
+        if (definition.id().equals("barnacle_1_2")) return new BarnacleBlock(properties, 1);
+        if (definition.id().equals("barnacle_3_4")) return new BarnacleBlock(properties, 3);
         if (definition.id().equals("life_crystal_stalactite")) return new BlockLifeCrystalStalactite(properties);
         if (definition.id().equals("cragrock")) return new BlockCragrock(properties);
         if (definition.id().equals("betweenstone_pillar")) return new RotatedPillarBlock(properties);

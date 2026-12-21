@@ -1,7 +1,276 @@
 {
   "variants": {
-    "": {
-      "model": "thebetweenlands:block/ported/betweenstone_pebble_pile"
-    }
+    "pile_type=one,waterlogged=false": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one",
+        "y": 270
+      }
+    ],
+    "pile_type=one,waterlogged=true": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_wet"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_wet",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_wet",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_wet",
+        "y": 270
+      }
+    ],
+    "pile_type=two,waterlogged=false": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two",
+        "y": 270
+      }
+    ],
+    "pile_type=two,waterlogged=true": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_wet"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_wet",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_wet",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_wet",
+        "y": 270
+      }
+    ],
+    "pile_type=three,waterlogged=false": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three",
+        "y": 270
+      }
+    ],
+    "pile_type=three,waterlogged=true": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_wet"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_wet",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_wet",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_wet",
+        "y": 270
+      }
+    ],
+    "pile_type=four,waterlogged=false": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four",
+        "y": 270
+      }
+    ],
+    "pile_type=four,waterlogged=true": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_wet"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_wet",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_wet",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_wet",
+        "y": 270
+      }
+    ],
+    "pile_type=one_plant,waterlogged=false": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_plant"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_plant",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_plant",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_plant",
+        "y": 270
+      }
+    ],
+    "pile_type=one_plant,waterlogged=true": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_plant_wet"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_plant_wet",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_plant_wet",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_one_plant_wet",
+        "y": 270
+      }
+    ],
+    "pile_type=two_plant,waterlogged=false": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_plant"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_plant",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_plant",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_plant",
+        "y": 270
+      }
+    ],
+    "pile_type=two_plant,waterlogged=true": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_plant_wet"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_plant_wet",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_plant_wet",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_two_plant_wet",
+        "y": 270
+      }
+    ],
+    "pile_type=three_plant,waterlogged=false": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_plant"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_plant",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_plant",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_plant",
+        "y": 270
+      }
+    ],
+    "pile_type=three_plant,waterlogged=true": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_plant_wet"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_plant_wet",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_plant_wet",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_three_plant_wet",
+        "y": 270
+      }
+    ],
+    "pile_type=four_plant,waterlogged=false": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_plant"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_plant",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_plant",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_plant",
+        "y": 270
+      }
+    ],
+    "pile_type=four_plant,waterlogged=true": [
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_plant_wet"
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_plant_wet",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_plant_wet",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/ported/betweenstone_pebble_pile_four_plant_wet",
+        "y": 270
+      }
+    ]
   }
 }

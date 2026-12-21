@@ -1,0 +1,7 @@
+{
+  "parent": "thebetweenlands:block/ported/betweenstone_pebble_pile_two",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "surface": "thebetweenlands:block/betweenstone_pebble_pile_water"
+  }
+}

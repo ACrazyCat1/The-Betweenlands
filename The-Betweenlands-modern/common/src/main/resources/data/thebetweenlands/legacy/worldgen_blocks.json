@@ -1,6 +1,7 @@
 [
   {"id": "aqua_middle_gem_ore", "material": "STONE", "shape": "BLOCK", "hardness": 1.5, "resistance": 6.0, "light": 12, "sound": "STONE", "correctTool": true},
   {"id": "barnacle_1_2", "material": "WATER", "shape": "BLOCK", "hardness": 0.2, "resistance": 20.0, "nonSolid": true, "transparent": true},
+  {"id": "barnacle_3_4", "material": "WATER", "shape": "BLOCK", "hardness": 0.2, "resistance": 20.0, "nonSolid": true, "transparent": true},
   {"id": "betweenstone_pebble_pile", "material": "DIRT", "shape": "BLOCK", "hardness": 0.5, "resistance": 1.2, "sound": "STONE"},
   {"id": "betweenstone_pebble_pile_water", "material": "WATER", "shape": "BLOCK", "hardness": 0.5, "resistance": 1.2, "sound": "STONE", "nonSolid": true, "transparent": true},
   {"id": "betweenstone_pillar", "material": "STONE", "shape": "BLOCK", "hardness": 1.5, "resistance": 6.0, "sound": "STONE", "correctTool": true},

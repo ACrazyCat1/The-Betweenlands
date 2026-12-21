@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Registered the Golden Club, Bog Bean, and Marsh Marigold blocks referenced by Patchy Islands decoration. A missing Golden Club stalk registration caused a chunk generation exception in Fabric.
-- **Verified** — On Fabric, all 25 fresh Betweenlands chunks around the failing coordinates reached full status using the original seed. The saved chunks contained Golden Club and Bog Bean stalks and flowers, and the test log contained no feature placement exceptions.
-- **Open** — The three flowers use existing worldgen placeholder behavior. Marsh Marigold placement, client rendering, and Forge and NeoForge runtime checks are unverified. Swamp reed bucket interactions, growth, save migration, seasonal visuals, and the mosquito effect remain open.
-- **Next** — Verify dry and submerged swamp reeds in-game, then trace Water Weeds in legacy `common/block/plant/BlockWaterWeeds.java`.
+- **Done** — Ported waterlogging for pebble piles, kelp, corals, water weeds, roots, aquatic flower stalks, barnacles, glowing goop, and Life Crystal stalactites. New pebble and root placements use their shared IDs. Existing submerged IDs remain readable. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining behaviors.
+- **Verified** — Shared Java compiled on Fabric, Forge, and NeoForge. Fabric saved all 50 fresh chunks across Patchy Islands, Coarse Islands, and Deep Waters on seed `-1257240737286475326`. Saved aquatic palettes used waterlogged states. Unsupported pebble piles restored all three source types, and the four-pebble state dropped four pebbles.
+- **Open** — Client rendering, player bucket use, and kelp growth were unverified. Pebble and barnacle model rotations use the angles supported by block JSON. Wet root models are static. Barnacle farming, paired-flower placement, goop throwing, stalactite loot, and ambient particles still need parity work.
+- **Next** — Trace crab pot and filter waterlogging alongside their catch and bait behavior in legacy `common/block/container/BlockCrabPot.java` and `BlockCrabPotFilter.java`. Keep the maze's collapsing `mud_tiles_water` trap with maze work.
 
 ## Milestones
 

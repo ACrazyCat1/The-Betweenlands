@@ -3026,5 +3026,19 @@
   "block.thebetweenlands.leaves_weedwood_tree": "Weedwood Leaves",
   "block.thebetweenlands.sapling_weedwood": "Weedwood Sapling",
   "block.thebetweenlands.leaves_nibbletwig_tree": "Nibbletwig Leaves",
-  "block.thebetweenlands.sapling_nibbletwig": "Nibbletwig Sapling"
+  "block.thebetweenlands.sapling_nibbletwig": "Nibbletwig Sapling",
+  "block.thebetweenlands.barnacle_1_2": "Barnacle Larvae",
+  "block.thebetweenlands.barnacle_3_4": "Barnacle",
+  "block.thebetweenlands.betweenstone_pebble_pile": "Betweenstone Pebble Pile",
+  "block.thebetweenlands.betweenstone_pebble_pile_water": "Betweenstone Pebble Pile",
+  "block.thebetweenlands.swamp_kelp": "Swamp Kelp",
+  "block.thebetweenlands.root": "Root",
+  "block.thebetweenlands.root_underwater": "Root",
+  "block.thebetweenlands.water_weeds": "Water Weeds",
+  "block.thebetweenlands.mire_coral": "Mire Coral",
+  "block.thebetweenlands.deep_water_coral": "Deep Water Coral",
+  "block.thebetweenlands.glowing_goop": "Glowing Goop",
+  "item.thebetweenlands.betweenstone_pebble": "Betweenstone Pebble",
+  "item.thebetweenlands.tangled_root": "Tangled Root",
+  "item.thebetweenlands.barnacle": "Barnacle"
 }

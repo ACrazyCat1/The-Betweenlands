@@ -1,0 +1,4 @@
+{
+  "parent": "thebetweenlands:block/glowing_goop",
+  "render_type": "minecraft:cutout"
+}

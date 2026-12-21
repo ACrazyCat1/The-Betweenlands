@@ -1,7 +1,6 @@
 {
   "variants": {
-    "": {
-      "model": "thebetweenlands:block/ported/root_underwater"
-    }
+    "waterlogged=false": {"model": "thebetweenlands:block/ported/root"},
+    "waterlogged=true": {"model": "thebetweenlands:block/ported/root_wet"}
   }
 }

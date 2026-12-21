@@ -6,6 +6,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import thebetweenlands.common.block.WaterloggableBlock;
+import thebetweenlands.common.block.plant.StackableAquaticPlantBlock;
 import thebetweenlands.common.block.plant.SwampReedBlock;
 
 final class WorldGenUnderwaterRuins extends WorldGenHelper {
@@ -75,7 +77,11 @@ final class WorldGenUnderwaterRuins extends WorldGenHelper {
                                                 world.setBlock(plantPos.below(), below.setValue(SwampReedBlock.TOP, false));
                                             }
                                         } else {
-                                            world.setBlock(plantPos, plant);
+                                            world.setBlock(plantPos, WaterloggableBlock.withWater(plant, state.getFluidState()));
+                                            var below = world.getBlockState(plantPos.below());
+                                            if (below.getBlock() instanceof StackableAquaticPlantBlock) {
+                                                world.setBlock(plantPos.below(), below.setValue(StackableAquaticPlantBlock.TOP, false));
+                                            }
                                         }
                                     }
                                 }
@@ -84,7 +90,7 @@ final class WorldGenUnderwaterRuins extends WorldGenHelper {
                             //We assume that other plants do not have a stacking height
                             BlockState state = world.getBlockState(pos.above());
                             if (SurfaceType.DIRT.matches(world.getBlockState(pos)) && SurfaceType.WATER.matches(state) && isReplaceable(state)) {
-                                world.setBlock(pos.above(), plant);
+                                world.setBlock(pos.above(), WaterloggableBlock.withWater(plant, state.getFluidState()));
                             }
                         }
                     }

@@ -16,6 +16,8 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import thebetweenlands.common.block.plant.BetweenlandsDoublePlantBlock;
 import thebetweenlands.common.block.plant.BlockUnderwaterDecoration;
+import thebetweenlands.common.block.WaterloggableAttachmentBlock;
+import thebetweenlands.common.block.terrain.BetweenstonePebblePileBlock;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
 import thebetweenlands.common.block.plant.FallenLeavesBlock;
 import thebetweenlands.common.block.plant.HangingPlantBlock;
@@ -52,7 +54,8 @@ public final class BetweenlandsFabricClient implements ClientModInitializer {
             } else if (block instanceof BetweenlandsPlantBlock || block instanceof BetweenlandsDoublePlantBlock
                     || block instanceof FallenLeavesBlock || block instanceof HollowLogBlock
                     || block instanceof HangingPlantBlock || block instanceof HazardousVineBlock || block instanceof SwampReedBlock
-                    || block instanceof BlockUnderwaterDecoration && id.getPath().endsWith("_stalk")
+                    || block instanceof BlockUnderwaterDecoration || block instanceof WaterloggableAttachmentBlock
+                    || block instanceof BetweenstonePebblePileBlock
                     || block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof LadderBlock) {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
             }

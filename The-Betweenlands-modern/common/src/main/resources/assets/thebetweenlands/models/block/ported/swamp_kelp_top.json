@@ -1,0 +1,4 @@
+{
+  "parent": "thebetweenlands:block/swamp_kelp_top",
+  "render_type": "minecraft:cutout"
+}

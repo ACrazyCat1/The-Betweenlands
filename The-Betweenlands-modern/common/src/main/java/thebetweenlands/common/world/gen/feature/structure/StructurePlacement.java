@@ -15,7 +15,9 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootTable;
+import thebetweenlands.common.block.WaterloggableBlock;
 import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
+import thebetweenlands.common.block.terrain.RootBlock;
 import thebetweenlands.common.block.terrain.RubberLogBlock;
 import thebetweenlands.common.world.storage.location.AmbienceLocations;
 
@@ -62,6 +64,9 @@ public final class StructurePlacement {
     }
 
     public void setBlock(BlockPos pos, BlockState state) {
+        if (state.getBlock() instanceof RootBlock) {
+            state = WaterloggableBlock.withWater(state, getBlockState(pos).getFluidState());
+        }
         placements.put(pos.immutable(), new Placement(state, null, 0));
     }
 

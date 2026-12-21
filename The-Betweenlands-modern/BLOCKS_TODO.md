@@ -16,21 +16,17 @@ Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy im
 
 ### Fluids and aquatic blocks
 
-Port fluid levels and flow, underwater placement, and fluid-sensitive interactions.
+Port the remaining fluid-sensitive interactions and special aquatic blocks.
 
 - **BlockAlgae** — `algae`
-- **BlockBarnacle_1_2** — `barnacle_1_2`
-- **BlockBarnacle_3_4** — `barnacle_3_4`
-- **BlockBetweenstonePebblePileWater** — `betweenstone_pebble_pile_water`
-- **BlockGlowingGoopUnderwater** — `glowing_goop_underwater`
-- **BlockLifeCrystalStalactite** — `life_crystal_stalactite`
-- **BlockMudTilesWater** — `mud_tiles_water`
-- **BlockPlantUnderwater** — `mire_coral`, `deep_water_coral`
+- **Barnacles** — Verify mature drops, attachment, and growth in-game.
+- **BlockGlowingGoopUnderwater** — The placeable `glowing_goop` block waterlogs. Port the thrown projectile.
+- **BlockLifeCrystalStalactite** — Verify crystal drops, ore positioning, and Gem Singer integration.
+- **BlockMudTilesWater** — `mud_tiles_water` is a maze trap that collapses into stagnant water.
 - **BlockPuddle** — `puddle`
-- **BlockRootUnderwater** — `root_underwater`
+- **BlockRootUnderwater** — Restore procedural geometry for the shared `root`.
 - **BlockSludge** — `sludge`
-- **BlockSwampKelp** — `swamp_kelp`
-- **BlockWaterWeeds** — `water_weeds`
+- **Aquatic plants** — Verify bucket interactions, kelp growth, floating-flower placement and harvest, and ambient particles in-game.
 
 ### Terrain, ores, and natural hazards
 

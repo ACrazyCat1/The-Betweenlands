@@ -6,7 +6,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import thebetweenlands.common.block.WaterloggableBlock;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
+import thebetweenlands.common.block.plant.StackableAquaticPlantBlock;
+import thebetweenlands.common.block.terrain.BetweenstonePebblePileBlock;
 import thebetweenlands.common.block.plant.SwampReedBlock;
 import thebetweenlands.common.block.terrain.BlockCragrock;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
@@ -65,7 +68,7 @@ final class DecorationHelper {
         var world = decorator.world();
         if (!world.isEmptyBlock(pos) || !isWater(world.getBlockState(pos.below()))
                 || !DIRT.matches(world.getBlockState(pos.below(2)))) return false;
-        decorator.setBlock(pos.below(), state(name + "_stalk"));
+        decorator.setBlock(pos.below(), WaterloggableBlock.withWater(state(name + "_stalk"), world.getFluidState(pos.below())));
         return decorator.setBlock(pos, state(name + "_flower"));
     }
 
@@ -140,17 +143,19 @@ final class DecorationHelper {
             boolean wet = isWater(previous);
             if (!wet && !previous.isAir() && type != Stack.ROOTS) break;
             var placement = switch (type) {
-                case ROOTS -> state("root");
+                case ROOTS, WATER_ROOTS -> WaterloggableBlock.withWater(state("root"), previous.getFluidState());
                 case SWAMP_REED -> SwampReedBlock.placementState(previous, world.getBlockState(target.above()));
-                case WATER_ROOTS -> state(wet ? "root_underwater" : "root");
-                case BLADDERWORT -> state(wet ? "bladderwort_stalk" : "bladderwort_flower");
-                case KELP -> state("swamp_kelp");
+                case BLADDERWORT -> wet ? WaterloggableBlock.withWater(state("bladderwort_stalk"), previous.getFluidState())
+                        : state("bladderwort_flower");
+                case KELP -> WaterloggableBlock.withWater(state("swamp_kelp"), previous.getFluidState());
             };
             boolean placed = decorator.setBlock(target, placement);
-            if (placed && type == Stack.SWAMP_REED && i > 0) {
+            if (placed && i > 0 && (type == Stack.SWAMP_REED || placement.getBlock() instanceof StackableAquaticPlantBlock)) {
                 var below = world.getBlockState(target.below());
                 if (below.getBlock() instanceof SwampReedBlock) {
                     decorator.setBlock(target.below(), below.setValue(SwampReedBlock.TOP, false));
+                } else if (below.getBlock() instanceof StackableAquaticPlantBlock) {
+                    decorator.setBlock(target.below(), below.setValue(StackableAquaticPlantBlock.TOP, false));
                 }
             }
             generated |= placed;
@@ -182,8 +187,7 @@ final class DecorationHelper {
             case MOSS -> "moss";
             case LICHEN -> "lichen";
             case BARNACLE -> "barnacle_1_2";
-            case PEBBLE -> "betweenstone_pebble_pile";
-            case WATER_PEBBLE -> "betweenstone_pebble_pile_water";
+            case PEBBLE, WATER_PEBBLE -> "betweenstone_pebble_pile";
         });
         boolean generated = false;
         int vertical = radius / 2 + 1;
@@ -192,18 +196,20 @@ final class DecorationHelper {
                     random.nextInt(radius) - random.nextInt(radius));
             if (!decorator.canWrite(pos)) continue;
             boolean wet = cover == GroundCover.BARNACLE || cover == GroundCover.WATER_PEBBLE;
-            if (wet ? !isWater(world.getBlockState(pos)) : !world.isEmptyBlock(pos)) continue;
+            var previous = world.getBlockState(pos);
+            if (wet ? !isWater(previous) : !previous.isAir()) continue;
+            var placement = WaterloggableBlock.withWater(state, previous.getFluidState());
             if (cover == GroundCover.PEBBLE || cover == GroundCover.WATER_PEBBLE) {
                 var below = pos.below();
                 if (world.getBlockState(below).isFaceSturdy(world, below, Direction.UP)) {
-                    generated |= decorator.setBlock(pos, state);
+                    generated |= decorator.setBlock(pos, BetweenstonePebblePileBlock.generatedState(placement, random));
                 }
             } else {
                 var facing = Direction.from3DDataValue(random.nextInt(6));
                 var support = pos.relative(facing.getOpposite());
                 var face = facing.getAxis().isVertical() ? Direction.UP : facing;
                 if (decorator.canWrite(support) && world.getBlockState(support).isFaceSturdy(world, support, face)) {
-                    generated |= decorator.setBlock(pos, state.trySetValue(BlockStateProperties.FACING, facing));
+                    generated |= decorator.setBlock(pos, placement.trySetValue(BlockStateProperties.FACING, facing));
                 }
             }
         }
