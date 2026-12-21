@@ -8,6 +8,7 @@
     "client.RenderChunkMixin",
     "client.BlockColorsMixin",
     "client.ItemColorsMixin",
+    "client.CreativeModeTabMixin",
     "client.BlockElementDeserializerMixin",
     "client.BlockElementRotationMixin",
     "client.FaceBakeryMixin"

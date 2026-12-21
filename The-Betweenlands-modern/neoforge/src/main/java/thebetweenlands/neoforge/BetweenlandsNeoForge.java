@@ -24,6 +24,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.registries.CreativeTabRegistry;
 import thebetweenlands.common.registries.PlantItems;
 import thebetweenlands.common.registries.WorldgenRegistry;
 import thebetweenlands.common.world.gen.BetweenlandsDebugLevelSource;
@@ -72,6 +73,7 @@ public final class BetweenlandsNeoForge {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         CHUNK_GENERATORS.register(modBus);
+        register(Registries.CREATIVE_MODE_TAB, CreativeTabRegistry::register, modBus);
         register(Registries.DENSITY_FUNCTION_TYPE, WorldgenRegistry::registerDensityFunctions, modBus);
         register(Registries.CARVER, WorldgenRegistry::registerCarvers, modBus);
         register(Registries.FEATURE, WorldgenRegistry::registerFeatures, modBus);

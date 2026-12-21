@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Swamp grass and both reed blocks use biome grass tint. Swamp grass uses a cutout layer for its side overlay and the legacy fallback tint in inventory.
-- **Verified** — Compared tint indices and fallback behavior with legacy sources and validated the active model paths and render layers.
-- **Open** — Check grass sides and dry and submerged reeds in-game. The previous Fabric and Forge sound bootstrap still needs launch verification, and NeoForge still uses its own bootstrap.
-- **Next** — Check the tint and side overlay in a client. For sound work, match the legacy `SoundRegistry.java` definitions to `assets/thebetweenlands/sounds.json`.
+- **Done** — Registered all six legacy creative tabs on Fabric, Forge, and NeoForge and categorized the currently ported items. Blocks and Plants use the original Swamp Grass and Mire Coral icons.
+- **Verified** — Compared tab definitions and item assignments with legacy sources. Fabric, Forge, and NeoForge compiled with JDK 21.
+- **Open** — Verify the creative inventory in-game. Specials is visible and empty until its items are ported. Items, Gear, Specials, and Herblore use temporary icons pending the original item ports. Legacy metadata variants still need their corresponding item behavior. Grass and reed visuals and the sound bootstrap still need their previous launch checks.
+- **Next** — Open the creative inventory on each loader and check tab pagination, icons, and representative entries.
 
 ## Milestones
 
