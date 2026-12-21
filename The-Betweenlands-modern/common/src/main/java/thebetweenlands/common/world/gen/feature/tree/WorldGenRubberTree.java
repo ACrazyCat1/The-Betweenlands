@@ -1,6 +1,7 @@
 package thebetweenlands.common.world.gen.feature.tree;
 import net.minecraft.core.BlockPos;
 import thebetweenlands.common.block.terrain.BetweenlandsLeavesBlock;
+import thebetweenlands.common.block.terrain.RubberLogBlock;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
@@ -63,7 +64,7 @@ public class WorldGenRubberTree {
         int height = rand.nextInt(8) + 8;
         int maxRadius = 4;
 
-        this.log = state("log_rubber");
+        this.log = state("log_rubber").setValue(RubberLogBlock.NATURAL, true);
         this.leaves = state("leaves_rubber_tree").setValue(BetweenlandsLeavesBlock.CHECK_DECAY, false);
 
 

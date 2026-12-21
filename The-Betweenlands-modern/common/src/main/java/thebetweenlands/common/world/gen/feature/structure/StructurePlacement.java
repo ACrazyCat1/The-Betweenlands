@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootTable;
 import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
+import thebetweenlands.common.block.terrain.RubberLogBlock;
 import thebetweenlands.common.world.storage.location.AmbienceLocations;
 
 public final class StructurePlacement {
@@ -93,7 +94,8 @@ public final class StructurePlacement {
             if (block instanceof BetweenlandsLiquidBlock) {
                 var fluid = state.getFluidState().getType();
                 level.scheduleTick(pos, fluid, fluid.getTickDelay(level));
-            } else if (block instanceof WallBlock || block instanceof FenceBlock || block instanceof StairBlock) {
+            } else if (block instanceof WallBlock || block instanceof FenceBlock || block instanceof StairBlock
+                    || block instanceof RubberLogBlock) {
                 if (level instanceof WorldGenRegion region) {
                     region.getChunk(pos).markPosForPostprocessing(pos);
                 } else {

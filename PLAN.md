@@ -2,9 +2,9 @@
 
 ## Current Handoff
 
-- **Done** — Registered source and flowing Swamp Water, Stagnant Water, Tar, and Rubber on Fabric, Forge, and NeoForge. Tar and Stagnant Water now fill their existing pools and structure placements under the legacy block IDs. Rubber has no natural placement in the legacy generators. Reused the original still, flowing, and bucket sprites.
-- **Verified** — Compiled all three loaders with JDK 21. On each loader, fresh Betweenlands chunks at seed `721118` saved level-zero Swamp Water, Stagnant Water, and Tar. Server checks confirmed Rubber falls and water contact creates Solid Tar.
-- **Open** — Client visuals, bucket interactions, exact 1.12.2 flow and movement parity, and individual structure placements still need in-game verification. Stagnant Water's decay and rot smell, Tar Beast immunity, Marsh Runner Boots, rubber taps, and the legacy bucket and container-only fluids depend on their corresponding systems.
+- **Done** — Wild Rubber Trees now place natural Rubber Logs and calculate connections after the trunk, branches, and canopy are in place. The fix runs during new chunk generation.
+- **Verified** — Compared the generator with legacy Swamplands placement and log connection rules. In fresh Fabric chunks at seed `721118`, all 24 sampled logs saved as natural and connected. The 24 log and 155 leaf positions matched the previous build.
+- **Open** — Client rendering and loader-specific runtime checks for Forge and NeoForge remain unverified. Earlier generated chunks may contain cut, disconnected logs.
 - **Next** — Compare giant tree placement and layout against legacy `common/world/gen/feature/tree/WorldGenGiantTree.java`. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining block work.
 
 ## Milestones
