@@ -1,0 +1,21 @@
+// Optional init script. Compiles preview sources without adding them to a mod source set.
+gradle.projectsEvaluated {
+    def loader = rootProject.project(':fabric')
+    def directory = rootProject.providers.gradleProperty('entityRenderingPreview').orElse('entity-rendering-port')
+    def preview = rootProject.layout.buildDirectory.dir(directory.get())
+    if (preview.get().asFile.parentFile != rootProject.layout.buildDirectory.get().asFile) {
+        throw new GradleException('entityRenderingPreview must name a direct directory under build')
+    }
+    loader.tasks.register('compileRenderingAttempt', JavaCompile) {
+        def mainCompile = loader.tasks.named('compileJava', JavaCompile).get()
+        classpath = mainCompile.classpath
+        javaCompiler = mainCompile.javaCompiler
+        def sources = preview.get().dir('java').asFile
+        if (!sources.isDirectory()) {
+            throw new GradleException('Generate the rendering preview before compiling it')
+        }
+        source sources
+        destinationDirectory = preview.map { it.dir('classes') }
+        options.release = 21
+    }
+}

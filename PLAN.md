@@ -2,6 +2,20 @@
 
 ## Current Handoff
 
+- **Done** — Scanned 401 legacy renderer and model files. The isolated preview under `The-Betweenlands-modern/build/entity-rendering-final` contains 116 port candidates and 105 geometry or renderer drafts. Its `report.json` lists 178 manual ports and the two existing Gecko classes.
+- **Verified** — Independent runs generated identical outputs. The Fabric 1.21.1 classpath compiled all 221 preview sources on JDK 21 without adding them to a mod source set.
+- **Open** — Candidates need visual checks and entity bindings. Drafts retain only matched geometry or base renderer setup. Custom animation, render layers, vertex submission, and legacy baked-model APIs still require manual work.
+- **Next** — Review the animated Root Sprite pair against legacy and integrate it when its entity is available.
+
+From `The-Betweenlands-modern`, generate into a fresh preview directory and compile it with:
+
+```sh
+python3 tools/convert_entity_rendering.py ../The-Betweenlands/src/main/java/thebetweenlands/client/render build/entity-rendering-port
+./gradlew --offline -I tools/check_entity_rendering.gradle :fabric:compileRenderingAttempt
+```
+
+### Gecko renderer verification
+
 - **Done** — Ported the Gecko model and animations and registered its client renderer on Fabric, Forge, and NeoForge. The renderer uses the original texture and shadow radius.
 - **Verified** — Compiled all three loaders on JDK 21. Fabric loaded a copy of the affected save and summoned a Gecko near the player without reproducing the missing-renderer crash.
 - **Open** — Forge and NeoForge client launch checks and animation parity checks are pending. Natural spawning and Sap Spit registration remain open. Bush collision and rustle changes are in the existing untracked plant files.
