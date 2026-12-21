@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Ported the Gecko entity, its player avoidance and rain goals, hiding and bush rustle, Sap Spit interaction, and empty loot table. The shared entity registry remains available for user entries.
-- **Verified** — Compared the entity and goals against legacy sources and compiled Fabric, Forge, and NeoForge on JDK 21.
-- **Open** — Gecko registration, default attribute binding, rendering, and in-game checks are pending. Sap Spit needs its item registration. Bush collision and rustle changes are in the existing untracked plant files.
-- **Next** — Register `gecko` with dimensions 0.75 × 0.35, tracking range 4 chunks, update interval 1, and bind `EntityGecko.createAttributes()`.
+- **Done** — Registered `thebetweenlands:gecko` with its legacy dimensions, tracking settings, and default attributes on Fabric, Forge, and NeoForge. The entity port covers avoidance, rain shelter, bush hiding and rustle, Sap Spit interaction, and loot.
+- **Verified** — Compiled all three loaders on JDK 21.
+- **Open** — Gecko rendering, natural spawning, and in-game checks are pending. Sap Spit needs item registration. Bush collision and rustle changes are in the existing untracked plant files.
+- **Next** — Port the Gecko model and renderer, then verify a summoned Gecko in-game.
 
 ### Outstanding creative inventory checks
 

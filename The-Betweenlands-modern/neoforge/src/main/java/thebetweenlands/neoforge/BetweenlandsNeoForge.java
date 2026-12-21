@@ -19,9 +19,11 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
+import thebetweenlands.common.entity.mobs.EntityGecko;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.CreativeTabRegistry;
@@ -69,6 +71,8 @@ public final class BetweenlandsNeoForge {
     }
 
     public BetweenlandsNeoForge(IEventBus modBus) {
+        modBus.addListener((EntityAttributeCreationEvent event) ->
+                event.put(EntityRegistry.gecko(), EntityGecko.createAttributes().build()));
         FLUID_TYPES.register(modBus);
         FLUIDS.register(modBus);
         BLOCKS.register(modBus);

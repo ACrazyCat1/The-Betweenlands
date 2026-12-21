@@ -13,6 +13,7 @@ import net.minecraftforge.common.SoundActions;
 
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -20,7 +21,9 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
+import thebetweenlands.common.entity.mobs.EntityGecko;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.registries.EntityRegistry;
 import thebetweenlands.common.registries.FluidRegistry;
 import thebetweenlands.common.registries.Registries;
 import thebetweenlands.common.registries.WorldgenRegistry;
@@ -46,6 +49,8 @@ public final class BetweenlandsForge {
                 ITEMS::register, BucketItem::new, CHUNK_GENERATORS::register);
 
         IEventBus bus = context.getModEventBus();
+        bus.addListener((EntityAttributeCreationEvent event) ->
+                event.put(EntityRegistry.gecko(), EntityGecko.createAttributes().build()));
         FLUID_TYPES.register(bus);
         FLUIDS.register(bus);
         BLOCKS.register(bus);
