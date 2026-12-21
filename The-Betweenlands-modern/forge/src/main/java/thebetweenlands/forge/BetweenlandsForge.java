@@ -3,9 +3,7 @@ package thebetweenlands.forge;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
 import net.minecraft.core.Registry;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
@@ -21,10 +19,9 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
-import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.registries.FluidRegistry;
 import thebetweenlands.common.registries.Registries;
 import thebetweenlands.common.registries.WorldgenRegistry;
 
@@ -41,11 +38,12 @@ public final class BetweenlandsForge {
 
     public BetweenlandsForge(FMLJavaModLoadingContext context) {
         Registries.Side side = FMLEnvironment.dist == Dist.CLIENT ? Registries.Side.CLIENT : Registries.Side.SERVER;
-        Registries.INSTANCE.preInit(side, BetweenlandsForge::registerLiquid, (name, factory, itemName) -> {
-            RegistryObject<Block> block = BLOCKS.register(name, factory);
-            ITEMS.register(itemName, () -> new BlockItem(block.get(), new Item.Properties()));
-            return block;
-        }, ITEMS::register, CHUNK_GENERATORS::register);
+        var liquidFactories = FluidRegistry.<FluidType>withFluidTypes(FLUID_TYPES::register,
+                BetweenlandsForge::createFluidType, (liquid, type) -> new FluidRegistry.Factories(
+                        () -> new BetweenlandsFluidType.Source(liquid, type),
+                        () -> new BetweenlandsFluidType.Flowing(liquid, type)));
+        Registries.INSTANCE.preInit(side, liquidFactories, FLUIDS::register, BLOCKS::register,
+                ITEMS::register, BucketItem::new, CHUNK_GENERATORS::register);
 
         IEventBus bus = context.getModEventBus();
         FLUID_TYPES.register(bus);
@@ -63,21 +61,15 @@ public final class BetweenlandsForge {
         });
     }
 
-    private static void registerLiquid(BetweenlandsLiquid liquid) {
-        var type = FLUID_TYPES.register(liquid.path(),
-                () -> new BetweenlandsFluidType(liquid, FluidType.Properties.create()
-                        .descriptionId("block.thebetweenlands." + liquid.path())
-                        .density(liquid.density()).viscosity(liquid.viscosity()).temperature(liquid.temperature())
-                        .canPushEntity(liquid.isWater()).canSwim(liquid.isWater()).canDrown(liquid.isWater())
-                        .fallDistanceModifier(liquid.isWater() ? 0 : 1).canExtinguish(liquid.isWater())
-                        .canHydrate(liquid.isWater()).supportsBoating(liquid.isWater())
-                        .canConvertToSource(liquid == BetweenlandsLiquid.SWAMP_WATER)
-                        .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
-                        .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
-        var source = FLUIDS.register(liquid.path(), () -> new BetweenlandsFluidType.Source(liquid, type));
-        FLUIDS.register(liquid.flowingPath(), () -> new BetweenlandsFluidType.Flowing(liquid, type));
-        BLOCKS.register(liquid.path(), () -> new BetweenlandsLiquidBlock(liquid, source));
-        ITEMS.register(liquid.bucketPath(),
-                () -> new BucketItem(source, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    private static FluidType createFluidType(BetweenlandsLiquid liquid) {
+        return new BetweenlandsFluidType(liquid, FluidType.Properties.create()
+                .descriptionId("block.thebetweenlands." + liquid.path())
+                .density(liquid.density()).viscosity(liquid.viscosity()).temperature(liquid.temperature())
+                .canPushEntity(liquid.isWater()).canSwim(liquid.isWater()).canDrown(liquid.isWater())
+                .fallDistanceModifier(liquid.isWater() ? 0 : 1).canExtinguish(liquid.isWater())
+                .canHydrate(liquid.isWater()).supportsBoating(liquid.isWater())
+                .canConvertToSource(liquid == BetweenlandsLiquid.SWAMP_WATER)
+                .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY));
     }
 }

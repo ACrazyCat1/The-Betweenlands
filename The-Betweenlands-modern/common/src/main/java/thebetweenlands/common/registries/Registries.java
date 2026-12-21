@@ -2,10 +2,15 @@ package thebetweenlands.common.registries;
 
 import com.mojang.serialization.MapCodec;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.function.Supplier;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.material.FlowingFluid;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 
 public final class Registries {
@@ -19,11 +24,17 @@ public final class Registries {
     private Registries() {
     }
 
-    public void preInit(Side side, Consumer<BetweenlandsLiquid> liquids,
-                        BlockRegistry.Registrar blocks, BiConsumer<String, Supplier<Item>> items,
+    public void preInit(Side side, Function<BetweenlandsLiquid, FluidRegistry.Factories> liquidFactories,
+                        FluidRegistry.FluidRegistrar fluids, FluidRegistry.Registrar<Block> blocks,
+                        BiConsumer<String, Supplier<Item>> items,
+                        BiFunction<Supplier<FlowingFluid>, Item.Properties, BucketItem> buckets,
                         WorldgenRegistry.Registrar<MapCodec<? extends ChunkGenerator>> chunkGenerators) {
-        FluidRegistry.preInit(liquids);
-        BlockRegistry.preInit(blocks);
+        FluidRegistry.preInit(liquidFactories, fluids, blocks, items, buckets);
+        BlockRegistry.preInit((name, factory, itemName) -> {
+            Supplier<Block> block = blocks.register(name, factory);
+            items.accept(itemName, () -> new BlockItem(block.get(), new Item.Properties()));
+            return block;
+        });
         ItemRegistry.preInit(items);
         WorldgenRegistry.preInit(chunkGenerators);
 
