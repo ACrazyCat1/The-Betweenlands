@@ -14,9 +14,11 @@ import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.common.SoundActions;
 
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -37,12 +39,28 @@ public final class BetweenlandsForge {
             DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, BlockRegistry.MOD_ID);
     private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(net.minecraft.core.registries.Registries.FLUID, BlockRegistry.MOD_ID);
 
-    static {
-        Registries.registerContent(BetweenlandsForge::registerLiquid, (name, factory, itemName) -> {
+    public BetweenlandsForge(FMLJavaModLoadingContext context) {
+        Registries.Side side = FMLEnvironment.dist == Dist.CLIENT ? Registries.Side.CLIENT : Registries.Side.SERVER;
+        Registries.INSTANCE.preInit(side, BetweenlandsForge::registerLiquid, (name, factory, itemName) -> {
             RegistryObject<Block> block = BLOCKS.register(name, factory);
             ITEMS.register(itemName, () -> new BlockItem(block.get(), new Item.Properties()));
             return block;
         }, ITEMS::register, CHUNK_GENERATORS::register);
+
+        IEventBus bus = context.getModEventBus();
+        FLUID_TYPES.register(bus);
+        FLUIDS.register(bus);
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+        CHUNK_GENERATORS.register(bus);
+        Registries.INSTANCE.init(new WorldgenRegistry.RegistryRegistrar() {
+            @Override
+            public <T> void register(Registry<T> registry, Consumer<WorldgenRegistry.Registrar<T>> entries) {
+                DeferredRegister<T> register = DeferredRegister.create(registry.key(), BlockRegistry.MOD_ID);
+                entries.accept((name, factory) -> register.register(name, factory));
+                register.register(bus);
+            }
+        });
     }
 
     private static void registerLiquid(BetweenlandsLiquid liquid) {
@@ -61,22 +79,5 @@ public final class BetweenlandsForge {
         BLOCKS.register(liquid.path(), () -> new BetweenlandsLiquidBlock(liquid, source));
         ITEMS.register(liquid.bucketPath(),
                 () -> new BucketItem(source, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
-    }
-
-    public BetweenlandsForge(FMLJavaModLoadingContext context) {
-        FLUID_TYPES.register(context.getModEventBus());
-        FLUIDS.register(context.getModEventBus());
-        BLOCKS.register(context.getModEventBus());
-        ITEMS.register(context.getModEventBus());
-        CHUNK_GENERATORS.register(context.getModEventBus());
-        IEventBus bus = context.getModEventBus();
-        Registries.registerWorldgen(new Registries.RegistryRegistrar() {
-            @Override
-            public <T> void register(Registry<T> registry, Consumer<WorldgenRegistry.Registrar<T>> entries) {
-                DeferredRegister<T> register = DeferredRegister.create(registry.key(), BlockRegistry.MOD_ID);
-                entries.accept((name, factory) -> register.register(name, factory));
-                register.register(bus);
-            }
-        });
     }
 }

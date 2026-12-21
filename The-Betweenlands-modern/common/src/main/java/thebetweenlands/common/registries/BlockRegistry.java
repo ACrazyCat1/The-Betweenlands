@@ -27,6 +27,10 @@ public final class BlockRegistry {
     }
 
     public static void register(Registrar registrar) {
+        preInit(registrar);
+    }
+
+    static void preInit(Registrar registrar) {
         BetweenlandsBlocks.register(registrar);
         PlantBlocks.register(registrar);
         TreeBlocks.register(registrar);

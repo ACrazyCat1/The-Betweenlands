@@ -1,9 +1,12 @@
 package thebetweenlands.common.registries;
 import com.mojang.serialization.MapCodec;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -14,6 +17,7 @@ import thebetweenlands.common.block.terrain.BlockHanger;
 import thebetweenlands.common.tile.TileEntityLootVessel;
 import thebetweenlands.common.tile.TileEntityOfferingTable;
 import thebetweenlands.common.tile.TileEntityWeedwoodChest;
+import thebetweenlands.common.world.gen.BetweenlandsDebugLevelSource;
 import thebetweenlands.common.world.gen.biome.decorator.BiomeDecoratorBetweenlands;
 import thebetweenlands.common.world.gen.feature.MapGenRavineBetweenlands;
 import thebetweenlands.common.world.gen.feature.WorldGenCaveGrass;
@@ -32,6 +36,23 @@ public final class WorldgenRegistry {
     @FunctionalInterface
     public interface Registrar<T> {
         void register(String name, Supplier<? extends T> factory);
+    }
+
+    public interface RegistryRegistrar {
+        <T> void register(Registry<T> registry, Consumer<Registrar<T>> entries);
+    }
+
+    static void preInit(Registrar<MapCodec<? extends ChunkGenerator>> chunkGenerators) {
+        chunkGenerators.register(BetweenlandsDebugLevelSource.ID.getPath(), () -> BetweenlandsDebugLevelSource.CODEC);
+    }
+
+    static void init(RegistryRegistrar registrar) {
+        registrar.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, WorldgenRegistry::registerDensityFunctions);
+        registrar.register(BuiltInRegistries.CARVER, WorldgenRegistry::registerCarvers);
+        registrar.register(BuiltInRegistries.FEATURE, WorldgenRegistry::registerFeatures);
+        registrar.register(BuiltInRegistries.STRUCTURE_TYPE, WorldgenRegistry::registerStructures);
+        registrar.register(BuiltInRegistries.STRUCTURE_PIECE, WorldgenRegistry::registerStructurePieces);
+        registrar.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, WorldgenRegistry::registerBlockEntities);
     }
 
     public static Block block(String name) {

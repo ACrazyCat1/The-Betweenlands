@@ -1,6 +1,8 @@
 package thebetweenlands.fabric;
 
+import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.resources.ResourceKey;
@@ -24,14 +26,16 @@ import thebetweenlands.common.registries.WorldgenRegistry;
 public final class BetweenlandsFabric implements ModInitializer {
     @Override
     public void onInitialize() {
-        Registries.registerContent(BetweenlandsFabric::registerLiquid, (name, factory, itemName) -> {
+        Registries.Side side = FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT
+                ? Registries.Side.CLIENT : Registries.Side.SERVER;
+        Registries.INSTANCE.preInit(side, BetweenlandsFabric::registerLiquid, (name, factory, itemName) -> {
             Block block = Registry.register(BuiltInRegistries.BLOCK, BlockRegistry.id(name), factory.get());
             Registry.register(BuiltInRegistries.ITEM, BlockRegistry.id(itemName),
                     new BlockItem(block, new Item.Properties()));
             return () -> block;
         }, (name, factory) -> Registry.register(BuiltInRegistries.ITEM, BlockRegistry.id(name), factory.get()),
                 (name, factory) -> Registry.register(BuiltInRegistries.CHUNK_GENERATOR, BlockRegistry.id(name), factory.get()));
-        Registries.registerWorldgen(BetweenlandsFabric::register);
+        Registries.INSTANCE.init(BetweenlandsFabric::register);
         BiomeModifications.addFeature(BiomeSelectors.tag(TagKey.create(net.minecraft.core.registries.Registries.BIOME,
                 BlockRegistry.id("has_druid_circle"))), GenerationStep.Decoration.SURFACE_STRUCTURES,
                 ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, BlockRegistry.id("druid_circle")));
