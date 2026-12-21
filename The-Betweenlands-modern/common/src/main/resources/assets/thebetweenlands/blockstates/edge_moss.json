@@ -1,7 +1,150 @@
 {
-  "variants": {
-    "": {
-      "model": "thebetweenlands:block/ported/edge_moss"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_moss_1",
+          "y": 180
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_2",
+          "y": 180
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_3",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_1",
+          "y": 180
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_2",
+          "y": 180
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_3",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_moss_1"
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_2"
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_3"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_1"
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_2"
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_3"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_moss_1",
+          "y": 90
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_2",
+          "y": 90
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_3",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_1",
+          "y": 90
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_2",
+          "y": 90
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_3",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_moss_1",
+          "y": 270
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_2",
+          "y": 270
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_3",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_1",
+          "y": 270
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_2",
+          "y": 270
+        },
+        {
+          "model": "thebetweenlands:block/edge_moss_wall_part_3",
+          "y": 270
+        }
+      ]
     }
-  }
+  ]
 }

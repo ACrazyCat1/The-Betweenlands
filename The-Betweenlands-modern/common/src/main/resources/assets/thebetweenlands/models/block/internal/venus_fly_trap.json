@@ -1,6 +1,1249 @@
 {
-  "parent": "minecraft:item/generated",
+  "render_type": "minecraft:cutout",
   "textures": {
-    "layer0": "thebetweenlands:block/venus_fly_trap"
-  }
+    "plant": "thebetweenlands:block/venus_fly_trap",
+    "particle": "thebetweenlands:particle/block/venus_fly_trap_particle"
+  },
+  "elements": [
+    {
+      "name": "head1b",
+      "from": [-0.5, -1.0, -1.5],
+      "to": [0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [12.80549, 1.981172, 1.432819],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-11.370147, -35.11013, 39.918166],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [6.5, 3.0, 5.75, 3.5], "texture": "#plant"},
+        "west": {"uv": [5.5, 3.0, 4.75, 3.5], "texture": "#plant"},
+        "up": {"uv": [5.5, 3.0, 5.75, 2.25], "texture": "#plant"},
+        "down": {"uv": [5.75, 2.25, 6.0, 3.0], "texture": "#plant"},
+        "north": {"uv": [5.75, 3.0, 5.5, 3.5], "texture": "#plant"},
+        "south": {"uv": [6.75, 3.0, 6.5, 3.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head1b_back",
+      "from": [0.5, -1.0, -1.5],
+      "to": [-0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [12.80549, 1.981172, 1.432819],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-11.370147, -35.11013, 39.918166],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [4.75, 3.0, 5.5, 3.5], "texture": "#plant"},
+        "west": {"uv": [5.75, 3.0, 6.5, 3.5], "texture": "#plant"},
+        "up": {"uv": [5.75, 3.0, 5.5, 2.25], "texture": "#plant"},
+        "down": {"uv": [6.0, 2.25, 5.75, 3.0], "texture": "#plant"},
+        "north": {"uv": [5.5, 3.0, 5.75, 3.5], "texture": "#plant"},
+        "south": {"uv": [6.5, 3.0, 6.75, 3.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head7a",
+      "from": [-0.5, -1.0, -1.0],
+      "to": [0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [5.016911, 0.173404, 7.000291],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-49.495522, 50.260667, -48.088047],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [8.75, 5.75, 8.25, 6.25], "texture": "#plant"},
+        "west": {"uv": [8.0, 5.75, 7.5, 6.25], "texture": "#plant"},
+        "up": {"uv": [8.0, 5.75, 8.25, 5.25], "texture": "#plant"},
+        "down": {"uv": [8.25, 5.25, 8.5, 5.75], "texture": "#plant"},
+        "north": {"uv": [8.25, 5.75, 8.0, 6.25], "texture": "#plant"},
+        "south": {"uv": [9.0, 5.75, 8.75, 6.25], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head7a_back",
+      "from": [0.5, -1.0, -1.0],
+      "to": [-0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [5.016911, 0.173404, 7.000291],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-49.495522, 50.260667, -48.088047],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [7.5, 5.75, 8.0, 6.25], "texture": "#plant"},
+        "west": {"uv": [8.25, 5.75, 8.75, 6.25], "texture": "#plant"},
+        "up": {"uv": [8.25, 5.75, 8.0, 5.25], "texture": "#plant"},
+        "down": {"uv": [8.5, 5.25, 8.25, 5.75], "texture": "#plant"},
+        "north": {"uv": [8.0, 5.75, 8.25, 6.25], "texture": "#plant"},
+        "south": {"uv": [8.75, 5.75, 9.0, 6.25], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head5b",
+      "from": [-0.5, -1.0, -1.0],
+      "to": [0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [12.165855, 1.856296, 10.568389],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-140.247281, -49.431666, 132.404474],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [10.5, 3.0, 10.0, 3.5], "texture": "#plant"},
+        "west": {"uv": [9.75, 3.0, 9.25, 3.5], "texture": "#plant"},
+        "up": {"uv": [9.75, 3.0, 10.0, 2.5], "texture": "#plant"},
+        "down": {"uv": [10.0, 2.5, 10.25, 3.0], "texture": "#plant"},
+        "north": {"uv": [10.0, 3.0, 9.75, 3.5], "texture": "#plant"},
+        "south": {"uv": [10.75, 3.0, 10.5, 3.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head5b_back",
+      "from": [0.5, -1.0, -1.0],
+      "to": [-0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [12.165855, 1.856296, 10.568389],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-140.247281, -49.431666, 132.404474],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [9.25, 3.0, 9.75, 3.5], "texture": "#plant"},
+        "west": {"uv": [10.0, 3.0, 10.5, 3.5], "texture": "#plant"},
+        "up": {"uv": [10.0, 3.0, 9.75, 2.5], "texture": "#plant"},
+        "down": {"uv": [10.25, 2.5, 10.0, 3.0], "texture": "#plant"},
+        "north": {"uv": [9.75, 3.0, 10.0, 3.5], "texture": "#plant"},
+        "south": {"uv": [10.5, 3.0, 10.75, 3.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "flower1",
+      "from": [-1.0, -2.0, -1.0],
+      "to": [1.0, 2.0, 1.0],
+      "rotation": {
+        "origin": [7.188726, 4.407291, 7.590589],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-5.220006, 5e-06, 10.429994],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [11.5, 0.5, 11.0, 1.5], "texture": "#plant"},
+        "west": {"uv": [10.5, 0.5, 10.0, 1.5], "texture": "#plant"},
+        "up": {"uv": [10.5, 0.5, 11.0, 0.0], "texture": "#plant"},
+        "down": {"uv": [11.0, 0.0, 11.5, 0.5], "texture": "#plant"},
+        "north": {"uv": [11.0, 0.5, 10.5, 1.5], "texture": "#plant"},
+        "south": {"uv": [12.0, 0.5, 11.5, 1.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "flower1_back",
+      "from": [1.0, -2.0, -1.0],
+      "to": [-1.0, 2.0, 1.0],
+      "rotation": {
+        "origin": [7.188726, 4.407291, 7.590589],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-5.220006, 5e-06, 10.429994],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [10.0, 0.5, 10.5, 1.5], "texture": "#plant"},
+        "west": {"uv": [11.0, 0.5, 11.5, 1.5], "texture": "#plant"},
+        "up": {"uv": [11.0, 0.5, 10.5, 0.0], "texture": "#plant"},
+        "down": {"uv": [11.5, 0.0, 11.0, 0.5], "texture": "#plant"},
+        "north": {"uv": [10.5, 0.5, 11.0, 1.5], "texture": "#plant"},
+        "south": {"uv": [11.5, 0.5, 12.0, 1.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "flower2",
+      "from": [-1.0, -2.0, -1.0],
+      "to": [1.0, 2.0, 1.0],
+      "rotation": {
+        "origin": [8.0, 2.335978, 9.890622],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [20.869994, 7e-06, -3e-06],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [13.75, 0.5, 13.25, 1.5], "texture": "#plant"},
+        "west": {"uv": [12.75, 0.5, 12.25, 1.5], "texture": "#plant"},
+        "up": {"uv": [12.75, 0.5, 13.25, 0.0], "texture": "#plant"},
+        "down": {"uv": [13.25, 0.0, 13.75, 0.5], "texture": "#plant"},
+        "north": {"uv": [13.25, 0.5, 12.75, 1.5], "texture": "#plant"},
+        "south": {"uv": [14.25, 0.5, 13.75, 1.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "flower2_back",
+      "from": [1.0, -2.0, -1.0],
+      "to": [-1.0, 2.0, 1.0],
+      "rotation": {
+        "origin": [8.0, 2.335978, 9.890622],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [20.869994, 7e-06, -3e-06],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [12.25, 0.5, 12.75, 1.5], "texture": "#plant"},
+        "west": {"uv": [13.25, 0.5, 13.75, 1.5], "texture": "#plant"},
+        "up": {"uv": [13.25, 0.5, 12.75, 0.0], "texture": "#plant"},
+        "down": {"uv": [13.75, 0.0, 13.25, 0.5], "texture": "#plant"},
+        "north": {"uv": [12.75, 0.5, 13.25, 1.5], "texture": "#plant"},
+        "south": {"uv": [13.75, 0.5, 14.25, 1.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head8",
+      "from": [-0.5, -0.5, -0.5],
+      "to": [0.5, 0.5, 0.5],
+      "rotation": {
+        "origin": [6.957307, -0.996741, 9.462247],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [174.78, 33.91, 172.17],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [5.75, 0.25, 5.5, 0.5], "texture": "#plant"},
+        "west": {"uv": [5.25, 0.25, 5.0, 0.5], "texture": "#plant"},
+        "up": {"uv": [5.25, 0.25, 5.5, 0.0], "texture": "#plant"},
+        "down": {"uv": [5.5, 0.0, 5.75, 0.25], "texture": "#plant"},
+        "north": {"uv": [5.5, 0.25, 5.25, 0.5], "texture": "#plant"},
+        "south": {"uv": [6.0, 0.25, 5.75, 0.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head8_back",
+      "from": [0.5, -0.5, -0.5],
+      "to": [-0.5, 0.5, 0.5],
+      "rotation": {
+        "origin": [6.957307, -0.996741, 9.462247],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [174.78, 33.91, 172.17],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [5.0, 0.25, 5.25, 0.5], "texture": "#plant"},
+        "west": {"uv": [5.5, 0.25, 5.75, 0.5], "texture": "#plant"},
+        "up": {"uv": [5.5, 0.25, 5.25, 0.0], "texture": "#plant"},
+        "down": {"uv": [5.75, 0.0, 5.5, 0.25], "texture": "#plant"},
+        "north": {"uv": [5.25, 0.25, 5.5, 0.5], "texture": "#plant"},
+        "south": {"uv": [5.75, 0.25, 6.0, 0.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf5b",
+      "from": [-1.5, 0.0, -1.0],
+      "to": [1.5, 0.0, 1.0],
+      "rotation": {
+        "origin": [10.845992, 1.039038, 9.854459],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [180.0, -60.0, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [3.0, 1.25, 3.75, 0.75], "texture": "#plant"},
+        "down": {"uv": [3.75, 0.75, 4.5, 1.25], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf5b_back",
+      "from": [1.5, 0.0, -1.0],
+      "to": [-1.5, 0.0, 1.0],
+      "rotation": {
+        "origin": [10.845992, 1.039038, 9.854459],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [180.0, -60.0, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [3.75, 1.25, 3.0, 0.75], "texture": "#plant"},
+        "down": {"uv": [4.5, 0.75, 3.75, 1.25], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head8a",
+      "from": [-0.5, -1.0, -1.5],
+      "to": [0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [5.899338, 0.26546, 10.578817],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-156.683613, 25.845778, -133.85657],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [9.25, 7.25, 8.5, 7.75], "texture": "#plant"},
+        "west": {"uv": [8.25, 7.25, 7.5, 7.75], "texture": "#plant"},
+        "up": {"uv": [8.25, 7.25, 8.5, 6.5], "texture": "#plant"},
+        "down": {"uv": [8.5, 6.5, 8.75, 7.25], "texture": "#plant"},
+        "north": {"uv": [8.5, 7.25, 8.25, 7.75], "texture": "#plant"},
+        "south": {"uv": [9.5, 7.25, 9.25, 7.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head8a_back",
+      "from": [0.5, -1.0, -1.5],
+      "to": [-0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [5.899338, 0.26546, 10.578817],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-156.683613, 25.845778, -133.85657],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [7.5, 7.25, 8.25, 7.75], "texture": "#plant"},
+        "west": {"uv": [8.5, 7.25, 9.25, 7.75], "texture": "#plant"},
+        "up": {"uv": [8.5, 7.25, 8.25, 6.5], "texture": "#plant"},
+        "down": {"uv": [8.75, 6.5, 8.5, 7.25], "texture": "#plant"},
+        "north": {"uv": [8.25, 7.25, 8.5, 7.75], "texture": "#plant"},
+        "south": {"uv": [9.25, 7.25, 9.5, 7.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf1",
+      "from": [-1.5, 0.0, -1.5],
+      "to": [1.5, 0.0, 1.5],
+      "rotation": {
+        "origin": [9.318742, 0.597643, 6.39434],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [23.48, -36.52, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [0.75, 0.75, 1.5, 0.0], "texture": "#plant"},
+        "down": {"uv": [1.5, 0.0, 2.25, 0.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf1_back",
+      "from": [1.5, 0.0, -1.5],
+      "to": [-1.5, 0.0, 1.5],
+      "rotation": {
+        "origin": [9.318742, 0.597643, 6.39434],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [23.48, -36.52, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [1.5, 0.75, 0.75, 0.0], "texture": "#plant"},
+        "down": {"uv": [2.25, 0.0, 1.5, 0.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf4b",
+      "from": [-1.5, 0.0, -1.5],
+      "to": [1.5, 0.0, 1.5],
+      "rotation": {
+        "origin": [8.917414, 1.487579, 13.483899],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [169.57, -10.43, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [0.75, 8.0, 1.5, 7.25], "texture": "#plant"},
+        "down": {"uv": [1.5, 7.25, 2.25, 8.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf4b_back",
+      "from": [1.5, 0.0, -1.5],
+      "to": [-1.5, 0.0, 1.5],
+      "rotation": {
+        "origin": [8.917414, 1.487579, 13.483899],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [169.57, -10.43, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [1.5, 8.0, 0.75, 7.25], "texture": "#plant"},
+        "down": {"uv": [2.25, 7.25, 1.5, 8.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "stalk2",
+      "from": [-0.5, -2.5, -0.5],
+      "to": [0.5, 2.5, 0.5],
+      "rotation": {
+        "origin": [8.0, 1.401587, 9.534373],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [20.87, 0.0, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [9.5, 0.25, 9.25, 1.5], "texture": "#plant"},
+        "west": {"uv": [9.0, 0.25, 8.75, 1.5], "texture": "#plant"},
+        "up": {"uv": [9.0, 0.25, 9.25, 0.0], "texture": "#plant"},
+        "down": {"uv": [9.25, 0.0, 9.5, 0.25], "texture": "#plant"},
+        "north": {"uv": [9.25, 0.25, 9.0, 1.5], "texture": "#plant"},
+        "south": {"uv": [9.75, 0.25, 9.5, 1.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "stalk2_back",
+      "from": [0.5, -2.5, -0.5],
+      "to": [-0.5, 2.5, 0.5],
+      "rotation": {
+        "origin": [8.0, 1.401587, 9.534373],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [20.87, 0.0, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [8.75, 0.25, 9.0, 1.5], "texture": "#plant"},
+        "west": {"uv": [9.25, 0.25, 9.5, 1.5], "texture": "#plant"},
+        "up": {"uv": [9.25, 0.25, 9.0, 0.0], "texture": "#plant"},
+        "down": {"uv": [9.5, 0.0, 9.25, 0.25], "texture": "#plant"},
+        "north": {"uv": [9.0, 0.25, 9.25, 1.5], "texture": "#plant"},
+        "south": {"uv": [9.5, 0.25, 9.75, 1.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf4",
+      "from": [-1.5, 0.0, -2.0],
+      "to": [1.5, 0.0, 2.0],
+      "rotation": {
+        "origin": [8.325175, 0.879565, 10.26653],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-153.91, -10.43, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [0.75, 7.0, 1.5, 6.0], "texture": "#plant"},
+        "down": {"uv": [1.5, 6.0, 2.25, 7.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf4_back",
+      "from": [1.5, 0.0, -2.0],
+      "to": [-1.5, 0.0, 2.0],
+      "rotation": {
+        "origin": [8.325175, 0.879565, 10.26653],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-153.91, -10.43, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [1.5, 7.0, 0.75, 6.0], "texture": "#plant"},
+        "down": {"uv": [2.25, 6.0, 1.5, 7.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head4b",
+      "from": [-0.5, -1.0, -1.5],
+      "to": [0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [9.759848, 2.322951, 15.549026],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-163.731226, 0.953397, 132.17551],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [6.5, 7.25, 5.75, 7.75], "texture": "#plant"},
+        "west": {"uv": [5.5, 7.25, 4.75, 7.75], "texture": "#plant"},
+        "up": {"uv": [5.5, 7.25, 5.75, 6.5], "texture": "#plant"},
+        "down": {"uv": [5.75, 6.5, 6.0, 7.25], "texture": "#plant"},
+        "north": {"uv": [5.75, 7.25, 5.5, 7.75], "texture": "#plant"},
+        "south": {"uv": [6.75, 7.25, 6.5, 7.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head4b_back",
+      "from": [0.5, -1.0, -1.5],
+      "to": [-0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [9.759848, 2.322951, 15.549026],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-163.731226, 0.953397, 132.17551],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [4.75, 7.25, 5.5, 7.75], "texture": "#plant"},
+        "west": {"uv": [5.75, 7.25, 6.5, 7.75], "texture": "#plant"},
+        "up": {"uv": [5.75, 7.25, 5.5, 6.5], "texture": "#plant"},
+        "down": {"uv": [6.0, 6.5, 5.75, 7.25], "texture": "#plant"},
+        "north": {"uv": [5.5, 7.25, 5.75, 7.75], "texture": "#plant"},
+        "south": {"uv": [6.5, 7.25, 6.75, 7.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf2",
+      "from": [-1.5, 0.0, -1.5],
+      "to": [1.5, 0.0, 1.5],
+      "rotation": {
+        "origin": [7.060841, 0.534373, 6.668991],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [20.87, 18.26, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [0.75, 3.0, 1.5, 2.25], "texture": "#plant"},
+        "down": {"uv": [1.5, 2.25, 2.25, 3.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf2_back",
+      "from": [1.5, 0.0, -1.5],
+      "to": [-1.5, 0.0, 1.5],
+      "rotation": {
+        "origin": [7.060841, 0.534373, 6.668991],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [20.87, 18.26, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [1.5, 3.0, 0.75, 2.25], "texture": "#plant"},
+        "down": {"uv": [2.25, 2.25, 1.5, 3.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf3",
+      "from": [-1.5, 0.0, -1.0],
+      "to": [1.5, 0.0, 1.0],
+      "rotation": {
+        "origin": [6.68887, 0.26976, 8.518939],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-164.35, 57.39, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [0.75, 4.75, 1.5, 4.25], "texture": "#plant"},
+        "down": {"uv": [1.5, 4.25, 2.25, 4.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf3_back",
+      "from": [1.5, 0.0, -1.0],
+      "to": [-1.5, 0.0, 1.0],
+      "rotation": {
+        "origin": [6.68887, 0.26976, 8.518939],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-164.35, 57.39, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [1.5, 4.75, 0.75, 4.25], "texture": "#plant"},
+        "down": {"uv": [2.25, 4.25, 1.5, 4.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head2a",
+      "from": [-0.5, -1.0, -1.5],
+      "to": [0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [5.533462, 2.284229, 1.751104],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [0.027819, 22.042803, -33.581012],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [4.25, 4.5, 3.5, 5.0], "texture": "#plant"},
+        "west": {"uv": [3.25, 4.5, 2.5, 5.0], "texture": "#plant"},
+        "up": {"uv": [3.25, 4.5, 3.5, 3.75], "texture": "#plant"},
+        "down": {"uv": [3.5, 3.75, 3.75, 4.5], "texture": "#plant"},
+        "north": {"uv": [3.5, 4.5, 3.25, 5.0], "texture": "#plant"},
+        "south": {"uv": [4.5, 4.5, 4.25, 5.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head2a_back",
+      "from": [0.5, -1.0, -1.5],
+      "to": [-0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [5.533462, 2.284229, 1.751104],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [0.027819, 22.042803, -33.581012],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [2.5, 4.5, 3.25, 5.0], "texture": "#plant"},
+        "west": {"uv": [3.5, 4.5, 4.25, 5.0], "texture": "#plant"},
+        "up": {"uv": [3.5, 4.5, 3.25, 3.75], "texture": "#plant"},
+        "down": {"uv": [3.75, 3.75, 3.5, 4.5], "texture": "#plant"},
+        "north": {"uv": [3.25, 4.5, 3.5, 5.0], "texture": "#plant"},
+        "south": {"uv": [4.25, 4.5, 4.5, 5.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head6",
+      "from": [-0.5, -0.5, -0.5],
+      "to": [0.5, 0.5, 0.5],
+      "rotation": {
+        "origin": [9.0, -1.0, 8.0],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [0.0, -75.65, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [5.75, 0.25, 5.5, 0.5], "texture": "#plant"},
+        "west": {"uv": [5.25, 0.25, 5.0, 0.5], "texture": "#plant"},
+        "up": {"uv": [5.25, 0.25, 5.5, 0.0], "texture": "#plant"},
+        "down": {"uv": [5.5, 0.0, 5.75, 0.25], "texture": "#plant"},
+        "north": {"uv": [5.5, 0.25, 5.25, 0.5], "texture": "#plant"},
+        "south": {"uv": [6.0, 0.25, 5.75, 0.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head6_back",
+      "from": [0.5, -0.5, -0.5],
+      "to": [-0.5, 0.5, 0.5],
+      "rotation": {
+        "origin": [9.0, -1.0, 8.0],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [0.0, -75.65, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [5.0, 0.25, 5.25, 0.5], "texture": "#plant"},
+        "west": {"uv": [5.5, 0.25, 5.75, 0.5], "texture": "#plant"},
+        "up": {"uv": [5.5, 0.25, 5.25, 0.0], "texture": "#plant"},
+        "down": {"uv": [5.75, 0.0, 5.5, 0.25], "texture": "#plant"},
+        "north": {"uv": [5.25, 0.25, 5.5, 0.5], "texture": "#plant"},
+        "south": {"uv": [5.75, 0.25, 6.0, 0.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf3b",
+      "from": [-1.5, 0.0, -1.5],
+      "to": [1.5, 0.0, 1.5],
+      "rotation": {
+        "origin": [4.615513, 0.471214, 9.845416],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [177.39, 57.39, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [0.75, 5.75, 1.5, 5.0], "texture": "#plant"},
+        "down": {"uv": [1.5, 5.0, 2.25, 5.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf3b_back",
+      "from": [1.5, 0.0, -1.5],
+      "to": [-1.5, 0.0, 1.5],
+      "rotation": {
+        "origin": [4.615513, 0.471214, 9.845416],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [177.39, 57.39, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [1.5, 5.75, 0.75, 5.0], "texture": "#plant"},
+        "down": {"uv": [2.25, 5.0, 1.5, 5.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head6a",
+      "from": [-0.5, -1.0, -1.5],
+      "to": [0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [10.40436, 0.433888, 7.927248],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [70.473577, -47.6844, -69.462773],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [9.25, 4.5, 8.5, 5.0], "texture": "#plant"},
+        "west": {"uv": [8.25, 4.5, 7.5, 5.0], "texture": "#plant"},
+        "up": {"uv": [8.25, 4.5, 8.5, 3.75], "texture": "#plant"},
+        "down": {"uv": [8.5, 3.75, 8.75, 4.5], "texture": "#plant"},
+        "north": {"uv": [8.5, 4.5, 8.25, 5.0], "texture": "#plant"},
+        "south": {"uv": [9.5, 4.5, 9.25, 5.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head6a_back",
+      "from": [0.5, -1.0, -1.5],
+      "to": [-0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [10.40436, 0.433888, 7.927248],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [70.473577, -47.6844, -69.462773],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [7.5, 4.5, 8.25, 5.0], "texture": "#plant"},
+        "west": {"uv": [8.5, 4.5, 9.25, 5.0], "texture": "#plant"},
+        "up": {"uv": [8.5, 4.5, 8.25, 3.75], "texture": "#plant"},
+        "down": {"uv": [8.75, 3.75, 8.5, 4.5], "texture": "#plant"},
+        "north": {"uv": [8.25, 4.5, 8.5, 5.0], "texture": "#plant"},
+        "south": {"uv": [9.25, 4.5, 9.5, 5.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head1a",
+      "from": [-0.5, -1.0, -1.5],
+      "to": [0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [13.047383, 1.981172, 1.611941],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [31.52769, -25.616856, -35.602513],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [4.25, 3.0, 3.5, 3.5], "texture": "#plant"},
+        "west": {"uv": [3.25, 3.0, 2.5, 3.5], "texture": "#plant"},
+        "up": {"uv": [3.25, 3.0, 3.5, 2.25], "texture": "#plant"},
+        "down": {"uv": [3.5, 2.25, 3.75, 3.0], "texture": "#plant"},
+        "north": {"uv": [3.5, 3.0, 3.25, 3.5], "texture": "#plant"},
+        "south": {"uv": [4.5, 3.0, 4.25, 3.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head1a_back",
+      "from": [0.5, -1.0, -1.5],
+      "to": [-0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [13.047383, 1.981172, 1.611941],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [31.52769, -25.616856, -35.602513],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [2.5, 3.0, 3.25, 3.5], "texture": "#plant"},
+        "west": {"uv": [3.5, 3.0, 4.25, 3.5], "texture": "#plant"},
+        "up": {"uv": [3.5, 3.0, 3.25, 2.25], "texture": "#plant"},
+        "down": {"uv": [3.75, 2.25, 3.5, 3.0], "texture": "#plant"},
+        "north": {"uv": [3.25, 3.0, 3.5, 3.5], "texture": "#plant"},
+        "south": {"uv": [4.25, 3.0, 4.5, 3.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head2b",
+      "from": [-0.5, -1.0, -1.5],
+      "to": [0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [5.361668, 2.284229, 1.807787],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [19.499718, 9.087032, 31.278672],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [6.5, 4.5, 5.75, 5.0], "texture": "#plant"},
+        "west": {"uv": [5.5, 4.5, 4.75, 5.0], "texture": "#plant"},
+        "up": {"uv": [5.5, 4.5, 5.75, 3.75], "texture": "#plant"},
+        "down": {"uv": [5.75, 3.75, 6.0, 4.5], "texture": "#plant"},
+        "north": {"uv": [5.75, 4.5, 5.5, 5.0], "texture": "#plant"},
+        "south": {"uv": [6.75, 4.5, 6.5, 5.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head2b_back",
+      "from": [0.5, -1.0, -1.5],
+      "to": [-0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [5.361668, 2.284229, 1.807787],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [19.499718, 9.087032, 31.278672],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [4.75, 4.5, 5.5, 5.0], "texture": "#plant"},
+        "west": {"uv": [5.75, 4.5, 6.5, 5.0], "texture": "#plant"},
+        "up": {"uv": [5.75, 4.5, 5.5, 3.75], "texture": "#plant"},
+        "down": {"uv": [6.0, 3.75, 5.75, 4.5], "texture": "#plant"},
+        "north": {"uv": [5.5, 4.5, 5.75, 5.0], "texture": "#plant"},
+        "south": {"uv": [6.5, 4.5, 6.75, 5.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head7b",
+      "from": [-0.5, -1.0, -1.0],
+      "to": [0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [4.981997, 0.173404, 7.075922],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [42.905009, 55.467317, 57.060134],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [10.5, 5.75, 10.0, 6.25], "texture": "#plant"},
+        "west": {"uv": [9.75, 5.75, 9.25, 6.25], "texture": "#plant"},
+        "up": {"uv": [9.75, 5.75, 10.0, 5.25], "texture": "#plant"},
+        "down": {"uv": [10.0, 5.25, 10.25, 5.75], "texture": "#plant"},
+        "north": {"uv": [10.0, 5.75, 9.75, 6.25], "texture": "#plant"},
+        "south": {"uv": [10.75, 5.75, 10.5, 6.25], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head7b_back",
+      "from": [0.5, -1.0, -1.0],
+      "to": [-0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [4.981997, 0.173404, 7.075922],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [42.905009, 55.467317, 57.060134],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [9.25, 5.75, 9.75, 6.25], "texture": "#plant"},
+        "west": {"uv": [10.0, 5.75, 10.5, 6.25], "texture": "#plant"},
+        "up": {"uv": [10.0, 5.75, 9.75, 5.25], "texture": "#plant"},
+        "down": {"uv": [10.25, 5.25, 10.0, 5.75], "texture": "#plant"},
+        "north": {"uv": [9.75, 5.75, 10.0, 6.25], "texture": "#plant"},
+        "south": {"uv": [10.5, 5.75, 10.75, 6.25], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf1b",
+      "from": [-1.5, 0.0, -2.0],
+      "to": [1.5, 0.0, 2.0],
+      "rotation": {
+        "origin": [11.322756, 1.013326, 3.688048],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-5.22, -36.52, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [0.75, 2.0, 1.5, 1.0], "texture": "#plant"},
+        "down": {"uv": [1.5, 1.0, 2.25, 2.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf1b_back",
+      "from": [1.5, 0.0, -2.0],
+      "to": [-1.5, 0.0, 2.0],
+      "rotation": {
+        "origin": [11.322756, 1.013326, 3.688048],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-5.22, -36.52, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [1.5, 2.0, 0.75, 1.0], "texture": "#plant"},
+        "down": {"uv": [2.25, 1.0, 1.5, 2.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf5",
+      "from": [-1.5, 0.0, -1.0],
+      "to": [1.5, 0.0, 1.0],
+      "rotation": {
+        "origin": [9.239983, 0.519519, 8.927229],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-148.7, -60.0, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [3.0, 0.5, 3.75, 0.0], "texture": "#plant"},
+        "down": {"uv": [3.75, 0.0, 4.5, 0.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf5_back",
+      "from": [1.5, 0.0, -1.0],
+      "to": [-1.5, 0.0, 1.0],
+      "rotation": {
+        "origin": [9.239983, 0.519519, 8.927229],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-148.7, -60.0, 180.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [3.75, 0.5, 3.0, 0.0], "texture": "#plant"},
+        "down": {"uv": [4.5, 0.0, 3.75, 0.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "stalk1",
+      "from": [-0.5, -3.5, -0.5],
+      "to": [0.5, 3.5, 0.5],
+      "rotation": {
+        "origin": [7.549292, 2.448495, 7.772549],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-5.22, 0.0, 10.43],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [8.25, 0.25, 8.0, 2.0], "texture": "#plant"},
+        "west": {"uv": [7.75, 0.25, 7.5, 2.0], "texture": "#plant"},
+        "up": {"uv": [7.75, 0.25, 8.0, 0.0], "texture": "#plant"},
+        "down": {"uv": [8.0, 0.0, 8.25, 0.25], "texture": "#plant"},
+        "north": {"uv": [8.0, 0.25, 7.75, 2.0], "texture": "#plant"},
+        "south": {"uv": [8.5, 0.25, 8.25, 2.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "stalk1_back",
+      "from": [0.5, -3.5, -0.5],
+      "to": [-0.5, 3.5, 0.5],
+      "rotation": {
+        "origin": [7.549292, 2.448495, 7.772549],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-5.22, 0.0, 10.43],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [7.5, 0.25, 7.75, 2.0], "texture": "#plant"},
+        "west": {"uv": [8.0, 0.25, 8.25, 2.0], "texture": "#plant"},
+        "up": {"uv": [8.0, 0.25, 7.75, 0.0], "texture": "#plant"},
+        "down": {"uv": [8.25, 0.0, 8.0, 0.25], "texture": "#plant"},
+        "north": {"uv": [7.75, 0.25, 8.0, 2.0], "texture": "#plant"},
+        "south": {"uv": [8.25, 0.25, 8.5, 2.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head5a",
+      "from": [-0.5, -1.0, -1.0],
+      "to": [0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [12.124204, 1.856296, 10.640529],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [140.247281, -49.431666, -132.404474],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [8.75, 3.0, 8.25, 3.5], "texture": "#plant"},
+        "west": {"uv": [8.0, 3.0, 7.5, 3.5], "texture": "#plant"},
+        "up": {"uv": [8.0, 3.0, 8.25, 2.5], "texture": "#plant"},
+        "down": {"uv": [8.25, 2.5, 8.5, 3.0], "texture": "#plant"},
+        "north": {"uv": [8.25, 3.0, 8.0, 3.5], "texture": "#plant"},
+        "south": {"uv": [9.0, 3.0, 8.75, 3.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head5a_back",
+      "from": [0.5, -1.0, -1.0],
+      "to": [-0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [12.124204, 1.856296, 10.640529],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [140.247281, -49.431666, -132.404474],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [7.5, 3.0, 8.0, 3.5], "texture": "#plant"},
+        "west": {"uv": [8.25, 3.0, 8.75, 3.5], "texture": "#plant"},
+        "up": {"uv": [8.25, 3.0, 8.0, 2.5], "texture": "#plant"},
+        "down": {"uv": [8.5, 2.5, 8.25, 3.0], "texture": "#plant"},
+        "north": {"uv": [8.0, 3.0, 8.25, 3.5], "texture": "#plant"},
+        "south": {"uv": [8.75, 3.0, 9.0, 3.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head3b",
+      "from": [-0.5, -1.0, -1.0],
+      "to": [0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [3.087254, 1.143949, 11.228561],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [131.598943, 35.817196, 120.551543],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [5.5, 5.75, 5.0, 6.25], "texture": "#plant"},
+        "west": {"uv": [4.75, 5.75, 4.25, 6.25], "texture": "#plant"},
+        "up": {"uv": [4.75, 5.75, 5.0, 5.25], "texture": "#plant"},
+        "down": {"uv": [5.0, 5.25, 5.25, 5.75], "texture": "#plant"},
+        "north": {"uv": [5.0, 5.75, 4.75, 6.25], "texture": "#plant"},
+        "south": {"uv": [5.75, 5.75, 5.5, 6.25], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head3b_back",
+      "from": [0.5, -1.0, -1.0],
+      "to": [-0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [3.087254, 1.143949, 11.228561],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [131.598943, 35.817196, 120.551543],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [4.25, 5.75, 4.75, 6.25], "texture": "#plant"},
+        "west": {"uv": [5.0, 5.75, 5.5, 6.25], "texture": "#plant"},
+        "up": {"uv": [5.0, 5.75, 4.75, 5.25], "texture": "#plant"},
+        "down": {"uv": [5.25, 5.25, 5.0, 5.75], "texture": "#plant"},
+        "north": {"uv": [4.75, 5.75, 5.0, 6.25], "texture": "#plant"},
+        "south": {"uv": [5.5, 5.75, 5.75, 6.25], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head8b",
+      "from": [-0.5, -1.0, -1.5],
+      "to": [0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [6.540017, 0.177356, 11.013551],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [150.938463, 19.000675, 121.835113],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [11.5, 7.25, 10.75, 7.75], "texture": "#plant"},
+        "west": {"uv": [10.5, 7.25, 9.75, 7.75], "texture": "#plant"},
+        "up": {"uv": [10.5, 7.25, 10.75, 6.5], "texture": "#plant"},
+        "down": {"uv": [10.75, 6.5, 11.0, 7.25], "texture": "#plant"},
+        "north": {"uv": [10.75, 7.25, 10.5, 7.75], "texture": "#plant"},
+        "south": {"uv": [11.75, 7.25, 11.5, 7.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head8b_back",
+      "from": [0.5, -1.0, -1.5],
+      "to": [-0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [6.540017, 0.177356, 11.013551],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [150.938463, 19.000675, 121.835113],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [9.75, 7.25, 10.5, 7.75], "texture": "#plant"},
+        "west": {"uv": [10.75, 7.25, 11.5, 7.75], "texture": "#plant"},
+        "up": {"uv": [10.75, 7.25, 10.5, 6.5], "texture": "#plant"},
+        "down": {"uv": [11.0, 6.5, 10.75, 7.25], "texture": "#plant"},
+        "north": {"uv": [10.5, 7.25, 10.75, 7.75], "texture": "#plant"},
+        "south": {"uv": [11.5, 7.25, 11.75, 7.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head6b",
+      "from": [-0.5, -1.0, -1.5],
+      "to": [0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [10.266766, 0.433888, 7.389408],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-65.541878, -49.642618, 76.793489],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [11.5, 4.5, 10.75, 5.0], "texture": "#plant"},
+        "west": {"uv": [10.5, 4.5, 9.75, 5.0], "texture": "#plant"},
+        "up": {"uv": [10.5, 4.5, 10.75, 3.75], "texture": "#plant"},
+        "down": {"uv": [10.75, 3.75, 11.0, 4.5], "texture": "#plant"},
+        "north": {"uv": [10.75, 4.5, 10.5, 5.0], "texture": "#plant"},
+        "south": {"uv": [11.75, 4.5, 11.5, 5.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head6b_back",
+      "from": [0.5, -1.0, -1.5],
+      "to": [-0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [10.266766, 0.433888, 7.389408],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-65.541878, -49.642618, 76.793489],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [9.75, 4.5, 10.5, 5.0], "texture": "#plant"},
+        "west": {"uv": [10.75, 4.5, 11.5, 5.0], "texture": "#plant"},
+        "up": {"uv": [10.75, 4.5, 10.5, 3.75], "texture": "#plant"},
+        "down": {"uv": [11.0, 3.75, 10.75, 4.5], "texture": "#plant"},
+        "north": {"uv": [10.5, 4.5, 10.75, 5.0], "texture": "#plant"},
+        "south": {"uv": [11.5, 4.5, 11.75, 5.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head4a",
+      "from": [-0.5, -1.0, -1.5],
+      "to": [0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [8.865562, 2.322951, 15.713643],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-179.567188, -14.749454, -129.982758],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [4.25, 7.25, 3.5, 7.75], "texture": "#plant"},
+        "west": {"uv": [3.25, 7.25, 2.5, 7.75], "texture": "#plant"},
+        "up": {"uv": [3.25, 7.25, 3.5, 6.5], "texture": "#plant"},
+        "down": {"uv": [3.5, 6.5, 3.75, 7.25], "texture": "#plant"},
+        "north": {"uv": [3.5, 7.25, 3.25, 7.75], "texture": "#plant"},
+        "south": {"uv": [4.5, 7.25, 4.25, 7.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head4a_back",
+      "from": [0.5, -1.0, -1.5],
+      "to": [-0.5, 1.0, 1.5],
+      "rotation": {
+        "origin": [8.865562, 2.322951, 15.713643],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-179.567188, -14.749454, -129.982758],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [2.5, 7.25, 3.25, 7.75], "texture": "#plant"},
+        "west": {"uv": [3.5, 7.25, 4.25, 7.75], "texture": "#plant"},
+        "up": {"uv": [3.5, 7.25, 3.25, 6.5], "texture": "#plant"},
+        "down": {"uv": [3.75, 6.5, 3.5, 7.25], "texture": "#plant"},
+        "north": {"uv": [3.25, 7.25, 3.5, 7.75], "texture": "#plant"},
+        "south": {"uv": [4.25, 7.25, 4.5, 7.75], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head7",
+      "from": [-0.5, -0.5, -0.5],
+      "to": [0.5, 0.5, 0.5],
+      "rotation": {
+        "origin": [5.971899, -1.008962, 7.487028],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-7.83, 65.22, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [5.75, 0.25, 5.5, 0.5], "texture": "#plant"},
+        "west": {"uv": [5.25, 0.25, 5.0, 0.5], "texture": "#plant"},
+        "up": {"uv": [5.25, 0.25, 5.5, 0.0], "texture": "#plant"},
+        "down": {"uv": [5.5, 0.0, 5.75, 0.25], "texture": "#plant"},
+        "north": {"uv": [5.5, 0.25, 5.25, 0.5], "texture": "#plant"},
+        "south": {"uv": [6.0, 0.25, 5.75, 0.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head7_back",
+      "from": [0.5, -0.5, -0.5],
+      "to": [-0.5, 0.5, 0.5],
+      "rotation": {
+        "origin": [5.971899, -1.008962, 7.487028],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-7.83, 65.22, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [5.0, 0.25, 5.25, 0.5], "texture": "#plant"},
+        "west": {"uv": [5.5, 0.25, 5.75, 0.5], "texture": "#plant"},
+        "up": {"uv": [5.5, 0.25, 5.25, 0.0], "texture": "#plant"},
+        "down": {"uv": [5.75, 0.0, 5.5, 0.25], "texture": "#plant"},
+        "north": {"uv": [5.25, 0.25, 5.5, 0.5], "texture": "#plant"},
+        "south": {"uv": [5.75, 0.25, 6.0, 0.5], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf2b",
+      "from": [-1.5, 0.0, -1.5],
+      "to": [1.5, 0.0, 1.5],
+      "rotation": {
+        "origin": [6.152176, 1.137052, 3.914993],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [2.61, 18.26, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [0.75, 4.0, 1.5, 3.25], "texture": "#plant"},
+        "down": {"uv": [1.5, 3.25, 2.25, 4.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "leaf2b_back",
+      "from": [1.5, 0.0, -1.5],
+      "to": [-1.5, 0.0, 1.5],
+      "rotation": {
+        "origin": [6.152176, 1.137052, 3.914993],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [2.61, 18.26, 0.0],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "up": {"uv": [1.5, 4.0, 0.75, 3.25], "texture": "#plant"},
+        "down": {"uv": [2.25, 3.25, 1.5, 4.0], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head3a",
+      "from": [-0.5, -1.0, -1.0],
+      "to": [0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [2.719175, 1.143949, 10.653234],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-133.299969, 38.280446, -117.178694],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [3.75, 5.75, 3.25, 6.25], "texture": "#plant"},
+        "west": {"uv": [3.0, 5.75, 2.5, 6.25], "texture": "#plant"},
+        "up": {"uv": [3.0, 5.75, 3.25, 5.25], "texture": "#plant"},
+        "down": {"uv": [3.25, 5.25, 3.5, 5.75], "texture": "#plant"},
+        "north": {"uv": [3.25, 5.75, 3.0, 6.25], "texture": "#plant"},
+        "south": {"uv": [4.0, 5.75, 3.75, 6.25], "texture": "#plant"}
+      }
+    },
+    {
+      "name": "head3a_back",
+      "from": [0.5, -1.0, -1.0],
+      "to": [-0.5, 1.0, 1.0],
+      "rotation": {
+        "origin": [2.719175, 1.143949, 10.653234],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-133.299969, 38.280446, -117.178694],
+        "thebetweenlands:local_coordinates": true
+      },
+      "faces": {
+        "east": {"uv": [2.5, 5.75, 3.0, 6.25], "texture": "#plant"},
+        "west": {"uv": [3.25, 5.75, 3.75, 6.25], "texture": "#plant"},
+        "up": {"uv": [3.25, 5.75, 3.0, 5.25], "texture": "#plant"},
+        "down": {"uv": [3.5, 5.25, 3.25, 5.75], "texture": "#plant"},
+        "north": {"uv": [3.0, 5.75, 3.25, 6.25], "texture": "#plant"},
+        "south": {"uv": [3.75, 5.75, 4.0, 6.25], "texture": "#plant"}
+      }
+    }
+  ]
 }

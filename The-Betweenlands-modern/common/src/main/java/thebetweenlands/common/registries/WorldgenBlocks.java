@@ -40,6 +40,15 @@ import thebetweenlands.common.block.terrain.RootBlock;
 import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
 import thebetweenlands.common.block.terrain.BlockStalactite;
 
+import thebetweenlands.common.block.plant.BetweenlandsMushroomBlock;
+import thebetweenlands.common.block.plant.ConnectedBushBlock;
+import thebetweenlands.common.block.plant.EdgePlantBlock;
+import thebetweenlands.common.block.plant.HarvestDoublePlantBlock;
+import thebetweenlands.common.block.plant.VenusFlyTrapBlock;
+import thebetweenlands.common.block.terrain.BetweenlandsLeavesBlock;
+import thebetweenlands.common.block.terrain.BetweenlandsLogBlock;
+import thebetweenlands.common.block.terrain.SpiritTreeLeavesBlock;
+
 final class WorldgenBlocks {
     private enum Shape {
         BLOCK, PILLAR, ROPE, BOUNDED, CARVED_BARK, SUPPORT, BEAM, BAKED
@@ -103,7 +112,7 @@ final class WorldgenBlocks {
                 .strength(0, 0.4F).sound(SoundType.SLIME_BLOCK)
                 .lightLevel(state -> state.getValue(BlockStateProperties.WATERLOGGED) ? 15 : 12), false), "glowing_goop");
         registrar.register("hanger", () -> new BlockHanger(BlockBehaviour.Properties.of()
-                .noCollission().noOcclusion().instabreak().sound(SoundType.GRASS)), "hanger");
+                .noCollission().noOcclusion().strength(0.1F).randomTicks().sound(SoundType.GRASS)), "hanger");
     }
 
     private static Block create(Definition definition) {
@@ -117,8 +126,8 @@ final class WorldgenBlocks {
             properties.noOcclusion();
         }
         switch (definition.id()) {
-            case "pitcher_plant", "volarpad" -> properties.offsetType(BlockBehaviour.OffsetType.XYZ);
-            case "swamp_plant" -> properties.offsetType(BlockBehaviour.OffsetType.XZ);
+            case "pitcher_plant", "volarpad", "sundew", "weeping_blue" -> properties.offsetType(BlockBehaviour.OffsetType.XYZ);
+            case "swamp_plant", "bulb_capped_mushroom", "venus_fly_trap" -> properties.offsetType(BlockBehaviour.OffsetType.XZ);
         }
         if (definition.replaceable()) properties.replaceable();
         if (definition.correctTool()) properties.requiresCorrectToolForDrops();
@@ -128,6 +137,22 @@ final class WorldgenBlocks {
         }
         if (definition.id().matches("druid_stone_[1-6]")) return new BlockDruidStone(properties);
         if (definition.id().equals("weedwood_chest")) return new BlockWeedwoodChest(properties.mapColor(MapColor.WOOD));
+        switch (definition.id()) {
+            case "bulb_capped_mushroom", "flat_head_mushroom" -> { return new BetweenlandsMushroomBlock(properties); }
+            case "edge_leaf", "edge_moss", "edge_shroom" -> { return new EdgePlantBlock(properties); }
+            case "sundew", "weeping_blue" -> { return new HarvestDoublePlantBlock(properties, definition.id().equals("weeping_blue")); }
+            case "venus_fly_trap" -> { return new VenusFlyTrapBlock(properties.randomTicks()); }
+            case "weedwood_bush" -> { return new ConnectedBushBlock(properties.dynamicShape(), false); }
+            case "nesting_block_bones", "nesting_block_sticks" -> {
+                return new ConnectedBushBlock(properties.dynamicShape(), true);
+            }
+            case "log_rotten_bark" -> { return new BetweenlandsLogBlock(properties.ignitedByLava()); }
+            case "leaves_hearthgrove_tree" -> { return new BetweenlandsLeavesBlock(properties.ignitedByLava()); }
+            case "leaves_spirit_tree_top" -> { return new SpiritTreeLeavesBlock(properties, SpiritTreeLeavesBlock.Segment.TOP); }
+            case "leaves_spirit_tree_middle" -> { return new SpiritTreeLeavesBlock(properties, SpiritTreeLeavesBlock.Segment.MIDDLE); }
+            case "leaves_spirit_tree_bottom" -> { return new SpiritTreeLeavesBlock(properties, SpiritTreeLeavesBlock.Segment.BOTTOM); }
+            default -> { }
+        }
         if (definition.id().startsWith("leaves_")) return new LeavesBlock(properties);
         if (definition.id().startsWith("simulacrum_")) return new BlockSimulacrum(properties);
         if (definition.id().equals("offering_table")) return new BlockOfferingTable(properties);

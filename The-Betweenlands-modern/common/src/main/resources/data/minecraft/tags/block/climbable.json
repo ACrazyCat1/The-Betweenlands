@@ -1,10 +1,12 @@
 {
-  "replace": false,
   "values": [
     "thebetweenlands:weedwood_ladder",
     "thebetweenlands:cave_moss",
     "thebetweenlands:cryptweed",
     "thebetweenlands:string_roots",
-    "thebetweenlands:rope"
+    "thebetweenlands:rope",
+    "thebetweenlands:leaves_spirit_tree_top",
+    "thebetweenlands:leaves_spirit_tree_middle",
+    "thebetweenlands:leaves_spirit_tree_bottom"
   ]
 }

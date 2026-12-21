@@ -15,6 +15,26 @@
     {
       "type": "minecraft:single",
       "resource": "thebetweenlands:particle/block/volarpad_particle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/block/bulb_capped_mushroom_particle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/block/flat_head_mushroom_particle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/block/sundew_particle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/block/venus_fly_trap_particle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/block/weeping_blue_particle"
     }
   ]
 }

@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import thebetweenlands.common.block.plant.FallenLeavesBlock;
 import thebetweenlands.common.registries.BlockRegistry;
 
-public final class BetweenlandsLeavesBlock extends Block {
+public class BetweenlandsLeavesBlock extends Block {
     public static final BooleanProperty CHECK_DECAY = BooleanProperty.create("check_decay");
     private static final BooleanProperty DECAYABLE = BooleanProperty.create("decayable");
     private static final int LOG_REACH = 5;

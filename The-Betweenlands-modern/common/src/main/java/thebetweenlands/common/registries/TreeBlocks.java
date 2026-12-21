@@ -15,6 +15,8 @@ import thebetweenlands.common.world.gen.feature.tree.NibbletwigTree;
 import thebetweenlands.common.world.gen.feature.tree.RubberTree;
 import thebetweenlands.common.world.gen.feature.tree.SapTree;
 import thebetweenlands.common.world.gen.feature.tree.WeedwoodTree;
+import thebetweenlands.common.world.gen.feature.tree.WorldGenHearthgroveTree;
+import thebetweenlands.common.world.gen.feature.structure.StructurePlacement;
 import thebetweenlands.common.registries.BlockRegistry.Material;
 import thebetweenlands.common.registries.BlockRegistry.Registrar;
 
@@ -33,6 +35,10 @@ final class TreeBlocks {
                 () -> new BetweenlandsSaplingBlock(saplingProperties(), NibbletwigTree::grow), "sapling_nibbletwig");
         registrar.register("sapling_weedwood",
                 () -> new BetweenlandsSaplingBlock(saplingProperties(), WeedwoodTree::grow), "sapling_weedwood");
+        registrar.register("sapling_hearthgrove", () -> new BetweenlandsSaplingBlock(saplingProperties(), (level, random, pos) -> {
+            StructurePlacement placement = new StructurePlacement(level);
+            return new WorldGenHearthgroveTree().generate(placement, random, pos) && placement.commit();
+        }), "sapling_hearthgrove");
         BlockRegistry.register(registrar, BetweenlandsLeavesBlock::new, TreeBlocks::leafProperties,
                 "leaves_sap_tree", "leaves_rubber_tree", "leaves_nibbletwig_tree", "leaves_weedwood_tree");
 

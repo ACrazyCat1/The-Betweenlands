@@ -4,7 +4,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import thebetweenlands.common.block.terrain.BetweenlandsLeavesBlock;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.block.terrain.BetweenlandsLogBlock;
 import thebetweenlands.common.block.terrain.BetweenlandsLogBlock.LogAxis;
@@ -36,7 +36,7 @@ public class WorldGenHearthgroveTree extends WorldGenHelper {
 
             BlockState log = state("log_hearthgrove").trySetValue(BetweenlandsLogBlock.AXIS, LogAxis.NONE);
             BlockState logY = state("log_hearthgrove").trySetValue(BetweenlandsLogBlock.AXIS, LogAxis.Y);
-            BlockState leaves = state("leaves_hearthgrove_tree").trySetValue(BlockStateProperties.PERSISTENT, true);
+            BlockState leaves = state("leaves_hearthgrove_tree").setValue(BetweenlandsLeavesBlock.CHECK_DECAY, false);
             BlockState hangers = state("hanger");
 
             int rootHeight = rand.nextInt(3) + 1;

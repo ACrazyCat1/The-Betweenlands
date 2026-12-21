@@ -135,6 +135,12 @@
     },
     {
       "predicate": {
+        "custom_model_data": 27
+      },
+      "model": "thebetweenlands:item/sundew_head"
+    },
+    {
+      "predicate": {
         "custom_model_data": 28
       },
       "model": "thebetweenlands:item/swamp_tall_grass_blades"
@@ -159,9 +165,21 @@
     },
     {
       "predicate": {
+        "custom_model_data": 32
+      },
+      "model": "thebetweenlands:item/hanger_item"
+    },
+    {
+      "predicate": {
         "custom_model_data": 34
       },
       "model": "thebetweenlands:item/water_weeds_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 35
+      },
+      "model": "thebetweenlands:item/venus_fly_trap_item"
     },
     {
       "predicate": {
@@ -174,6 +192,24 @@
         "custom_model_data": 38
       },
       "model": "thebetweenlands:item/poison_ivy_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 41
+      },
+      "model": "thebetweenlands:item/edge_shroom_gills"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 42
+      },
+      "model": "thebetweenlands:item/edge_moss_clump"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 43
+      },
+      "model": "thebetweenlands:item/edge_leaf_item"
     },
     {
       "predicate": {

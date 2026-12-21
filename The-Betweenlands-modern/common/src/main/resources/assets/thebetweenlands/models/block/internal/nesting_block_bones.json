@@ -1,0 +1,7 @@
+{
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "thebetweenlands:block/thorns",
+    "betweenlands_bush_twigs": "thebetweenlands:item/slimy_bone"
+  }
+}

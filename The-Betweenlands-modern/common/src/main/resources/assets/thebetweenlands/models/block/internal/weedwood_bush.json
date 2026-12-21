@@ -1,0 +1,7 @@
+{
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "thebetweenlands:block/leaves_weedwood_bush",
+    "betweenlands_bush_twigs": "thebetweenlands:item/weedwood_stick"
+  }
+}

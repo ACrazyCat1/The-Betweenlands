@@ -2,6 +2,7 @@ package thebetweenlands.common.world.gen.feature.structure;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.RandomizableContainer;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootTable;
 import thebetweenlands.common.block.WaterloggableBlock;
+import thebetweenlands.common.block.plant.ConnectedBushBlock;
 import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
 import thebetweenlands.common.block.terrain.RootBlock;
 import thebetweenlands.common.block.terrain.RubberLogBlock;
@@ -59,6 +61,10 @@ public final class StructurePlacement {
         return isBlockLoaded(pos) && getBlockState(pos).isCollisionShapeFullBlock(level, pos);
     }
 
+    public boolean isFaceSturdy(BlockPos pos, Direction face) {
+        return isBlockLoaded(pos) && getBlockState(pos).isFaceSturdy(level, pos, face);
+    }
+
     public boolean isAirBlock(BlockPos pos) {
         return getBlockState(pos).isAir();
     }
@@ -100,7 +106,7 @@ public final class StructurePlacement {
                 var fluid = state.getFluidState().getType();
                 level.scheduleTick(pos, fluid, fluid.getTickDelay(level));
             } else if (block instanceof WallBlock || block instanceof FenceBlock || block instanceof StairBlock
-                    || block instanceof RubberLogBlock) {
+                    || block instanceof RubberLogBlock || block instanceof ConnectedBushBlock) {
                 if (level instanceof WorldGenRegion region) {
                     region.getChunk(pos).markPosForPostprocessing(pos);
                 } else {

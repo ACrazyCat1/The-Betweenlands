@@ -1,0 +1,91 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:unstitch",
+      "resource": "thebetweenlands:particle/leaf",
+      "divisor_x": 1,
+      "divisor_y": 5,
+      "regions": [
+        {
+          "sprite": "thebetweenlands:plant/leaf/0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "thebetweenlands:plant/leaf/1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "thebetweenlands:plant/leaf/2",
+          "x": 0,
+          "y": 2,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "thebetweenlands:plant/leaf/3",
+          "x": 0,
+          "y": 3,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "thebetweenlands:plant/leaf/4",
+          "x": 0,
+          "y": 4,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "thebetweenlands:particle/fly",
+      "divisor_x": 1,
+      "divisor_y": 2,
+      "regions": [
+        {
+          "sprite": "thebetweenlands:plant/fly/0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "thebetweenlands:plant/fly/1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "thebetweenlands:particle/spirit_butterfly",
+      "divisor_x": 1,
+      "divisor_y": 2,
+      "regions": [
+        {
+          "sprite": "thebetweenlands:plant/spirit_butterfly/0",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        {
+          "sprite": "thebetweenlands:plant/spirit_butterfly/1",
+          "x": 0,
+          "y": 1,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ]
+}

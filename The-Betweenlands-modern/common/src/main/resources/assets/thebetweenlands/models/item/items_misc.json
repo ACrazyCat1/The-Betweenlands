@@ -9,6 +9,12 @@
     },
     {
       "predicate": {
+        "custom_model_data": 14
+      },
+      "model": "thebetweenlands:item/slimy_bone"
+    },
+    {
+      "predicate": {
         "custom_model_data": 20
       },
       "model": "thebetweenlands:item/weedwood_stick"

@@ -15,6 +15,9 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import thebetweenlands.common.block.plant.BetweenlandsDoublePlantBlock;
+import thebetweenlands.common.block.plant.ConnectedBushBlock;
+import thebetweenlands.common.block.plant.EdgePlantBlock;
+import thebetweenlands.common.block.terrain.SpiritTreeLeavesBlock;
 import thebetweenlands.common.block.plant.BlockUnderwaterDecoration;
 import thebetweenlands.common.block.WaterloggableAttachmentBlock;
 import thebetweenlands.common.block.terrain.BetweenstonePebblePileBlock;
@@ -32,6 +35,7 @@ import thebetweenlands.common.registries.BlockRegistry;
 public final class BetweenlandsFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        EdgePlantRenderLayer.register();
         for (var liquid : BetweenlandsLiquid.values()) {
             var handler = new SimpleFluidRenderHandler(liquid.stillTexture(), liquid.flowingTexture()) {
                 @Override
@@ -51,11 +55,13 @@ public final class BetweenlandsFabricClient implements ClientModInitializer {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
                 continue;
             }
-            if (id.equals(BlockRegistry.id("pale_grass"))) {
+            if (id.equals(BlockRegistry.id("pale_grass")) || id.equals(BlockRegistry.id("bulb_capped_mushroom"))) {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.translucent());
-            } else if (block instanceof SurfaceMossBlock || block instanceof BetweenlandsLeavesBlock) {
+            } else if (block instanceof SpiritTreeLeavesBlock) {
+                BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
+            } else if (block instanceof SurfaceMossBlock || block instanceof BetweenlandsLeavesBlock || block instanceof ConnectedBushBlock) {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
-            } else if (block instanceof BetweenlandsPlantBlock || block instanceof BetweenlandsDoublePlantBlock
+            } else if (!(block instanceof EdgePlantBlock) && block instanceof BetweenlandsPlantBlock || block instanceof BetweenlandsDoublePlantBlock
                     || block instanceof FallenLeavesBlock || block instanceof HollowLogBlock
                     || block instanceof HangingPlantBlock || block instanceof HazardousVineBlock || block instanceof SwampReedBlock
                     || block instanceof BlockUnderwaterDecoration || block instanceof WaterloggableAttachmentBlock

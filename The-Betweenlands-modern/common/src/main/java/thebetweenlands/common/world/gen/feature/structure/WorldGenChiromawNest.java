@@ -5,6 +5,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
+import thebetweenlands.common.block.plant.EdgePlantBlock;
 import thebetweenlands.common.block.terrain.BlockCragrock;
 
 final class WorldGenChiromawNest extends WorldGenHelper {
@@ -165,10 +166,12 @@ final class WorldGenChiromawNest extends WorldGenHelper {
     public void addEdgePlant(StructurePlacement world, BlockPos pos, RandomSource rand, int x, int y, int z) {
         for (int horizontalX = 0; horizontalX < x; horizontalX++)
             for (int horizontalZ = 0; horizontalZ < z; horizontalZ++) {
+                BlockPos ground = pos.offset(horizontalX, y, horizontalZ);
+                BlockPos plant = ground.above();
                 for (Direction facing : Direction.Plane.HORIZONTAL) {
-                    if (world.isFullBlock(pos.offset(horizontalX, y + 1, horizontalZ).relative(facing))) {
-                        if (plantingChance(rand) && isPlantableAbove(world, pos.offset(horizontalX, y, horizontalZ)))
-                            world.setBlock(pos.offset(horizontalX, y + 1, horizontalZ), getRandomEdgePlant(rand));
+                    Direction outward = facing.getOpposite();
+                    if (world.isFaceSturdy(plant.relative(facing), outward) && plantingChance(rand) && isPlantableAbove(world, ground)) {
+                        world.setBlock(plant, getRandomEdgePlant(rand).setValue(EdgePlantBlock.FACING, outward));
                     }
                 }
             }

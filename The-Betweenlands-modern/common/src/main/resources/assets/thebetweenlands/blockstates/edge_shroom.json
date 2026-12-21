@@ -1,7 +1,112 @@
 {
-  "variants": {
-    "": {
-      "model": "thebetweenlands:block/ported/edge_shroom"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_shroom",
+          "y": 180
+        },
+        {
+          "model": "thebetweenlands:block/edge_shroom_1",
+          "y": 180
+        },
+        {
+          "model": "thebetweenlands:block/edge_shroom_2",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/edge_shroom_wall_part",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_shroom"
+        },
+        {
+          "model": "thebetweenlands:block/edge_shroom_1"
+        },
+        {
+          "model": "thebetweenlands:block/edge_shroom_2"
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/edge_shroom_wall_part"
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_shroom",
+          "y": 90
+        },
+        {
+          "model": "thebetweenlands:block/edge_shroom_1",
+          "y": 90
+        },
+        {
+          "model": "thebetweenlands:block/edge_shroom_2",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/edge_shroom_wall_part",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": [
+        {
+          "model": "thebetweenlands:block/edge_shroom",
+          "y": 270
+        },
+        {
+          "model": "thebetweenlands:block/edge_shroom_1",
+          "y": 270
+        },
+        {
+          "model": "thebetweenlands:block/edge_shroom_2",
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/edge_shroom_wall_part",
+        "y": 270
+      }
     }
-  }
+  ]
 }

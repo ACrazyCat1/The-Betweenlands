@@ -3,7 +3,10 @@
   "minVersion": "0.8",
   "package": "thebetweenlands.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["LevelChunkMixin", "PointedDripstoneBlockMixin"],
+  "mixins": [
+    "LevelChunkMixin",
+    "PointedDripstoneBlockMixin"
+  ],
   "client": [
     "client.RenderChunkMixin",
     "client.BetweenlandsFogRendererMixin",
@@ -14,7 +17,12 @@
     "client.CreativeModeTabMixin",
     "client.BlockElementDeserializerMixin",
     "client.BlockElementRotationMixin",
-    "client.FaceBakeryMixin"
+    "client.FaceBakeryMixin",
+    "client.BlockModelMixin",
+    "client.SimpleBakedModelMixin",
+    "client.ParticleEngineAccess",
+    "client.ClientPlantAnimationMixin",
+    "client.ClientPlantCollisionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

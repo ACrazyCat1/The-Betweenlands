@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "thebetweenlands:block/edge_leaf"
-  },
-  "render_type": "minecraft:cutout"
-}

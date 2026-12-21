@@ -40,6 +40,15 @@
     "thebetweenlands:poison_ivy",
     "thebetweenlands:mire_coral",
     "thebetweenlands:deep_water_coral",
-    "thebetweenlands:water_weeds"
+    "thebetweenlands:water_weeds",
+    "thebetweenlands:sundew",
+    "thebetweenlands:hanger",
+    "thebetweenlands:venus_fly_trap",
+    "thebetweenlands:edge_shroom",
+    "thebetweenlands:edge_moss",
+    "thebetweenlands:edge_leaf",
+    "thebetweenlands:weedwood_bush",
+    "thebetweenlands:nesting_block_sticks",
+    "thebetweenlands:nesting_block_bones"
   ]
 }

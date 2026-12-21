@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thebetweenlands:block/ported/weedwood_bush"
+      "model": "thebetweenlands:block/internal/weedwood_bush"
     }
   }
 }
