@@ -4,10 +4,10 @@ Port the 1.12.2 sky, weather, lighting, fog and world shaders to Forge, NeoForge
 
 ## Current handoff
 
-- **Done** — Ported submerged swamp-water fog for source, flowing and waterlogged swamp water. It uses the legacy 3×3 biome water tint, depth blend and dimension color scaling. The built-in shaders apply exponential fog from view-space depth with density 0.4, or 0.1 with Water Breathing.
-- **Verified** — Isolated Fabric, Forge and NeoForge clients checked the tint and observed terrain shader densities of 0.4 submerged, 0.1 with Water Breathing and 0.0 after surfacing.
-- **Open** — Compare legacy underwater captures, including waterlogged plants and different depths. Shader replacements that omit the Betweenlands density uniform retain their own falloff. In-game Marsh and cave transitions, dry-air legacy falloff and sky fog geometry remain pending.
-- **Next** — Port the dry-air legacy linear falloff using view-space depth. Review the clear-weather terrain path in [FogHandler](The-Betweenlands/src/main/java/thebetweenlands/client/handler/FogHandler.java).
+- **Done** — Ported legacy dry-air terrain fog. The shader uses view-space depth and blends linearly between the interpolated fog start and end. Submerged swamp water uses exponential falloff.
+- **Verified** — Isolated Fabric, Forge and NeoForge clients compiled the fog shaders and checked linear mode in dry terrain, exponential densities of 0.4 and 0.1 underwater, and exclusion from the sky pass.
+- **Open** — Legacy visual comparisons and in-game Marsh and cave transitions remain pending. Shader replacements that omit the Betweenlands uniforms use their own falloff.
+- **Next** — Port the legacy sky fog geometry.
 
 ## Shared implementation
 

@@ -43,6 +43,7 @@ public abstract class BetweenlandsFogRendererMixin {
     private static void betweenlandsDistances(Camera camera, FogRenderer.FogMode mode, float renderDistance,
                                              boolean foggy, float partialTick, CallbackInfo callback) {
         SwampWaterFog.setShaderDensity(0.0F);
+        BetweenlandsFog.setLinearShaderActive(false);
         if (mode == FogRenderer.FogMode.FOG_TERRAIN) {
             if (SwampWaterFog.isSubmerged(camera, Minecraft.getInstance().level)) {
                 SwampWaterFog.setShaderDensity(SwampWaterFog.density(camera));
@@ -52,6 +53,7 @@ public abstract class BetweenlandsFogRendererMixin {
             if (fog != null) {
                 RenderSystem.setShaderFogStart(fog.start());
                 RenderSystem.setShaderFogEnd(fog.end());
+                BetweenlandsFog.setLinearShaderActive(true);
             }
         }
     }

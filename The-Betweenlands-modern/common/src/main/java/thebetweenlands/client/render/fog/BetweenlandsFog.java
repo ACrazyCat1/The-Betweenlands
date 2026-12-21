@@ -22,6 +22,7 @@ public final class BetweenlandsFog {
     private static ClientLevel level;
     private static Fog previous;
     private static Fog current;
+    private static boolean linearShaderActive;
 
     private BetweenlandsFog() {
     }
@@ -115,6 +116,14 @@ public final class BetweenlandsFog {
                 Mth.lerp(partialTick, previous.red, current.red),
                 Mth.lerp(partialTick, previous.green, current.green),
                 Mth.lerp(partialTick, previous.blue, current.blue));
+    }
+
+    public static void setLinearShaderActive(boolean active) {
+        linearShaderActive = active;
+    }
+
+    public static boolean isLinearShaderActive() {
+        return linearShaderActive;
     }
 
     private static float caveMultiplier(double y, float distance) {

@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Ported swamp-water fog color and exponential falloff, including the Water Breathing density change.
-- **Verified** — Isolated Fabric, Forge and NeoForge clients verified the tint, shader density and reset after surfacing.
-- **Open** — Underwater comparisons with legacy captures, in-game Marsh and cave transitions, dry-air shader falloff and sky fog geometry remain pending.
-- **Next** — Port the dry-air legacy linear falloff. See the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
+- **Done** — Ported legacy dry-air terrain fog. The shader uses view-space depth and blends linearly between the interpolated fog start and end. Submerged swamp water uses exponential falloff.
+- **Verified** — Isolated Fabric, Forge and NeoForge clients compiled the fog shaders and checked linear mode in dry terrain, exponential densities of 0.4 and 0.1 underwater, and exclusion from the sky pass.
+- **Open** — Legacy visual comparisons and in-game Marsh and cave transitions remain pending. Shader replacements that omit the Betweenlands uniforms use their own falloff.
+- **Next** — Port the legacy sky fog geometry.
 
 ### Stalactites
 
