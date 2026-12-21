@@ -2,9 +2,9 @@
 
 ## Current Handoff
 
-- **Done** — Ported waterlogging for pebble piles, kelp, corals, water weeds, roots, aquatic flower stalks, barnacles, glowing goop, and Life Crystal stalactites. New pebble and root placements use their shared IDs. Existing submerged IDs remain readable. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining behaviors.
-- **Verified** — Shared Java compiled on Fabric, Forge, and NeoForge. Fabric saved all 50 fresh chunks across Patchy Islands, Coarse Islands, and Deep Waters on seed `-1257240737286475326`. Saved aquatic palettes used waterlogged states. Unsupported pebble piles restored all three source types, and the four-pebble state dropped four pebbles.
-- **Open** — Client rendering, player bucket use, and kelp growth were unverified. Pebble and barnacle model rotations use the angles supported by block JSON. Wet root models are static. Barnacle farming, paired-flower placement, goop throwing, stalactite loot, and ambient particles still need parity work.
+- **Done** — Restored the crossed cutout model for the waterlogged bladderwort stalk and corrected the flower and stalk inventory texture paths.
+- **Verified** — Both block model chains resolve to crossed cutout geometry, and block and inventory textures match the original PNGs byte for byte. The preceding aquatic-block pass compiled on all three loaders and generated 50 fresh chunks on Fabric.
+- **Open** — The bladderwort model still needs a client visual check. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks the remaining aquatic behavior and geometry checks.
 - **Next** — Trace crab pot and filter waterlogging alongside their catch and bait behavior in legacy `common/block/container/BlockCrabPot.java` and `BlockCrabPotFilter.java`. Keep the maze's collapsing `mud_tiles_water` trap with maze work.
 
 ## Milestones
