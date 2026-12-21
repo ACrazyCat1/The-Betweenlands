@@ -3,7 +3,7 @@
 ## Workspace Boundaries
 
 - Treat `./The-Betweenlands/` (Minecraft 1.12.2 Forge) as read-only. Inspect it with targeted searches and file reads. Keep builds, generated files, formatting, and Git changes out of this tree.
-- Put all Minecraft 1.21.1 code, resources, tools, tests, and build output in `./The-Betweenlands-modern/`. Run project commands there using its own wrapper. Keep this guide and [PLAN.md](PLAN.md) at the workspace root.
+- Put all Minecraft 1.21.1 code, resources, tools, tests, and build output in `./The-Betweenlands-modern/`. Run project commands there using its own wrapper. Keep this guide, [PLAN.md](PLAN.md), and [BLOCKS_TODO.md](BLOCKS_TODO.md) at the workspace root.
 
 ## Local Git Workflow
 
@@ -60,7 +60,7 @@ Terrain generation may adapt to modern worldgen while retaining the original atm
 
 ## One Feature per Session
 
-1. Read the current handoff and relevant milestone in `PLAN.md`. Follow the user's requested scope. Use `rg` to trace only the relevant legacy registrations, implementations, callers, and resources.
+1. Read the current handoff and relevant milestone in `PLAN.md`. For block work, also read [BLOCKS_TODO.md](BLOCKS_TODO.md) for registration status, port progress, and remaining parity checks. Follow the user's requested scope. Use `rg` to trace only the relevant legacy registrations, implementations, callers, and resources.
 2. Keep changes focused and readable. Mirror familiar package names where practical, isolate client code, and follow local formatting. Use descriptive Java names and lowercase snake case for resource paths. Avoid unrelated refactors.
 3. Verify the feature against the original. Start with source and diff review. Run tests, builds, or game launches only when the user asks or when they answer a specific correctness question that review cannot resolve. Choose the smallest check that answers it, and rerun it only after a relevant change or an inconclusive result. Report any unverified behavior.
 4. Replace the handoff with the result, evidence, gaps, and next small task. Update milestone status as appropriate. Keep durable decisions and verified commands in this guide. Keep logs, source dumps, and session history out of both files.

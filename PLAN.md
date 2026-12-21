@@ -4,7 +4,7 @@
 
 - **Done** — Restored the Pitcher Plant, Swamp Plant, and Volarpad models, placement offsets and rotations, break particles, and inventory displays. Pitcher Plant and Volarpad render their complete geometry from the lower block and use particle-only upper models. Volarpad uses all three original textures.
 - **Verified** — Compared all 83 authored parts, the 20 placement variants, inventory transforms, and texture files with 1.12.2. Compiled on Fabric, Forge, and NeoForge. The Fabric client loaded the block atlas and entered a world without model errors for the three plants.
-- **Open** — Inspect the three plants in a world. Swamp Plant, Volarpad, and Black Hat Mushroom still need frosted appearances when the winter event is ported. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks plant behavior and other block work.
+- **Open** — Inspect the three plants in a world. Swamp Plant, Volarpad, and Black Hat Mushroom still need frosted appearances when the winter event is ported. [BLOCKS_TODO.md](BLOCKS_TODO.md) tracks plant behavior and other block work.
 - **Next** — Restore the Flat Head Mushroom geometry from legacy `client/render/model/baked/modelbase/ModelFlatHeadMushroom1.java` and `ModelFlatHeadMushroom2.java`.
 
 ## Milestones
