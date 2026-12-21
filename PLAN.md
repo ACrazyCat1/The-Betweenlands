@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Fabric and Forge call shared `Registries.preInit()` and `init()`. `FluidRegistry` owns liquid registration. The physical-client branch is ready for client registries. The shared `SoundRegistry` registers the placeholder `thebetweenlands:example`.
-- **Verified** — Fabric and Forge compiled after the liquid registration change. The sound registry change passed `git diff --check`.
-- **Open** — Compile and launch both loaders with the sound registry wired in. The example has no sound assets. NeoForge still uses its own bootstrap.
-- **Next** — Port the real sound definitions from legacy `src/main/java/thebetweenlands/common/registries/SoundRegistry.java` and match them to the entries in `src/main/resources/assets/thebetweenlands/sounds.json`.
+- **Done** — Swamp grass and both reed blocks use biome grass tint. Swamp grass uses a cutout layer for its side overlay and the legacy fallback tint in inventory.
+- **Verified** — Compared tint indices and fallback behavior with legacy sources and validated the active model paths and render layers.
+- **Open** — Check grass sides and dry and submerged reeds in-game. The previous Fabric and Forge sound bootstrap still needs launch verification, and NeoForge still uses its own bootstrap.
+- **Next** — Check the tint and side overlay in a client. For sound work, match the legacy `SoundRegistry.java` definitions to `assets/thebetweenlands/sounds.json`.
 
 ## Milestones
 

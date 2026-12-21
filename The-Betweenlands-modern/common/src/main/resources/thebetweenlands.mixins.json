@@ -7,6 +7,7 @@
   "client": [
     "client.RenderChunkMixin",
     "client.BlockColorsMixin",
+    "client.ItemColorsMixin",
     "client.BlockElementDeserializerMixin",
     "client.BlockElementRotationMixin",
     "client.FaceBakeryMixin"

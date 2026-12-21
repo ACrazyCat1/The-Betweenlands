@@ -14,14 +14,24 @@ import thebetweenlands.common.block.plant.BetweenlandsDoublePlantBlock;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
 import thebetweenlands.common.block.plant.HazardousVineBlock;
 import thebetweenlands.common.block.plant.SurfaceMossBlock;
+import thebetweenlands.common.block.plant.SwampReedBlock;
 import thebetweenlands.common.block.terrain.BetweenlandsLeavesBlock;
+import thebetweenlands.common.registries.BlockRegistry;
 
 @Mixin(BlockColors.class)
 abstract class BlockColorsMixin {
     @Inject(method = "createDefault", at = @At("RETURN"))
     private static void registerPlantColors(CallbackInfoReturnable<BlockColors> callback) {
         BlockColors colors = callback.getReturnValue();
+        Block swampGrass = BuiltInRegistries.BLOCK.get(BlockRegistry.id("swamp_grass"));
+        colors.register((state, level, pos, index) -> level != null && pos != null
+                ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.get(0.5, 1.0), swampGrass);
         for (Block block : BuiltInRegistries.BLOCK) {
+            if (block instanceof SwampReedBlock) {
+                colors.register((state, level, pos, index) -> index == 1 && level != null && pos != null
+                        ? BiomeColors.getAverageGrassColor(level, pos) : -1, block);
+                continue;
+            }
             if (block instanceof BetweenlandsPlantBlock) {
                 colors.register((state, level, pos, index) ->
                         level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : -1, block);

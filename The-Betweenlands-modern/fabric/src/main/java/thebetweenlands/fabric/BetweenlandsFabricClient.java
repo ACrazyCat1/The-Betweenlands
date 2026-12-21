@@ -47,6 +47,10 @@ public final class BetweenlandsFabricClient implements ClientModInitializer {
             if (!BlockRegistry.MOD_ID.equals(id.getNamespace())) {
                 continue;
             }
+            if (id.equals(BlockRegistry.id("swamp_grass"))) {
+                BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
+                continue;
+            }
             if (id.equals(BlockRegistry.id("pale_grass"))) {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.translucent());
             } else if (block instanceof SurfaceMossBlock || block instanceof BetweenlandsLeavesBlock) {
