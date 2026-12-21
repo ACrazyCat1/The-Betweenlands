@@ -2,7 +2,7 @@
 
 ## Current Handoff
 
-- **Done** — Ported Stalactite and Life Crystal Stalactite to pointed dripstone with their existing block IDs, legacy textures, and cave and ore placement rules.
+- **Done** — Ported Stalactite and Life Crystal Stalactite to pointed dripstone with their existing block IDs, legacy textures, and cave and ore placement rules. Restored the Stalactite inventory icon and set the Life Crystal Stalactite to use stone sounds.
 - **Verified** — Compiled Fabric, Forge, and NeoForge on JDK 21. An isolated Fabric server confirmed taper updates, falling after support removal, Life Crystal loot, and swamp-water restoration.
 - **Open** — Inspect both models in-game and verify natural generation and old columns on reload. Verify the ore variant in the Blocks tab. Gem Singer and Life Crystal recharge and durability visuals remain open.
 - **Next** — Check generated cave formations from `CaveBiomeDecorator.java` and submerged crystal columns from `OreGens.java` in a fresh Betweenlands world.
