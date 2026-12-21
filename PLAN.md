@@ -2,9 +2,9 @@
 
 ## Current Handoff
 
-- **Done** — Restored Black Hat Mushroom's three cutout models, 12 equally weighted placement variants, break-particle texture, and inventory model. Corrected the food sprite's texture path.
-- **Verified** — Checked the cuboid geometry, placement variants, inventory transforms, and original textures against 1.12.2. Compiled on Fabric, Forge, and NeoForge. Fabric completed the client resource reload without mushroom model errors.
-- **Open** — Check the mushroom and bladderwort visually in a world. The frosted mushroom appearance depends on the winter event port. Mushroom food item registration and plant behavior are still pending. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks the remaining block work.
+- **Done** — Restored the Pitcher Plant, Swamp Plant, and Volarpad models, placement offsets and rotations, break particles, and inventory displays. Pitcher Plant and Volarpad render their complete geometry from the lower block and use particle-only upper models. Volarpad uses all three original textures.
+- **Verified** — Compared all 83 authored parts, the 20 placement variants, inventory transforms, and texture files with 1.12.2. Compiled on Fabric, Forge, and NeoForge. The Fabric client loaded the block atlas and entered a world without model errors for the three plants.
+- **Open** — Inspect the three plants in a world. Swamp Plant, Volarpad, and Black Hat Mushroom still need frosted appearances when the winter event is ported. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks plant behavior and other block work.
 - **Next** — Restore the Flat Head Mushroom geometry from legacy `client/render/model/baked/modelbase/ModelFlatHeadMushroom1.java` and `ModelFlatHeadMushroom2.java`.
 
 ## Milestones

@@ -1,10 +1,13 @@
 {
   "variants": {
-    "half=lower": {
-      "model": "thebetweenlands:block/ported/pitcher_plant"
-    },
+    "half=lower": [
+      {"model": "thebetweenlands:block/internal/pitcher_plant"},
+      {"model": "thebetweenlands:block/internal/pitcher_plant", "y": 90},
+      {"model": "thebetweenlands:block/internal/pitcher_plant", "y": 180},
+      {"model": "thebetweenlands:block/internal/pitcher_plant", "y": 270}
+    ],
     "half=upper": {
-      "model": "thebetweenlands:block/ported/pitcher_plant"
+      "model": "thebetweenlands:block/internal/pitcher_plant_upper"
     }
   }
 }

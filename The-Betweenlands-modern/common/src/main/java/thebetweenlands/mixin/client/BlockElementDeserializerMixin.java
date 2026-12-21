@@ -30,8 +30,10 @@ abstract class BlockElementDeserializerMixin {
         if (json.has(key)) {
             // Preserve the compound rotations of the legacy model parts.
             Vector3f angles = getVector3f(json, key).mul((float) (Math.PI / 180));
-            ((ModelElementRotation) (Object) rotation).thebetweenlands$setRotation(
-                    new Quaternionf().rotationZYX(angles.z, angles.y, angles.x));
+            var transform = new ModelElementRotation.Transform(
+                    new Quaternionf().rotationZYX(angles.z, angles.y, angles.x),
+                    GsonHelper.getAsBoolean(json, "thebetweenlands:local_coordinates", false));
+            ((ModelElementRotation) (Object) rotation).thebetweenlands$setTransform(transform);
         }
     }
 }

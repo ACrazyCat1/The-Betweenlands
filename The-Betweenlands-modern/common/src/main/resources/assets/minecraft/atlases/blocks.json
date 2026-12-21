@@ -3,6 +3,18 @@
     {
       "type": "minecraft:single",
       "resource": "thebetweenlands:particle/block/black_hat_mushroom_particle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/block/pitcher_plant_particle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/block/swamp_plant_particle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/block/volarpad_particle"
     }
   ]
 }

@@ -115,6 +115,10 @@ final class WorldgenBlocks {
         if (definition.transparent() || definition.shape() != Shape.BLOCK && definition.shape() != Shape.PILLAR) {
             properties.noOcclusion();
         }
+        switch (definition.id()) {
+            case "pitcher_plant", "volarpad" -> properties.offsetType(BlockBehaviour.OffsetType.XYZ);
+            case "swamp_plant" -> properties.offsetType(BlockBehaviour.OffsetType.XZ);
+        }
         if (definition.replaceable()) properties.replaceable();
         if (definition.correctTool()) properties.requiresCorrectToolForDrops();
         if (definition.id().equals("loot_pot") || definition.id().equals("loot_urn") || definition.id().equals("mud_loot_pot")

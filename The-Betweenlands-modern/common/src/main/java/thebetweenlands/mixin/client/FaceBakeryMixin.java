@@ -2,7 +2,6 @@ package thebetweenlands.mixin.client;
 
 import net.minecraft.client.renderer.block.model.BlockElementRotation;
 import net.minecraft.client.renderer.block.model.FaceBakery;
-import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,10 +16,14 @@ abstract class FaceBakeryMixin {
         if (rotation == null) {
             return;
         }
-        Quaternionf customRotation = ((ModelElementRotation) (Object) rotation).thebetweenlands$getRotation();
-        if (customRotation != null) {
+        var transform = ((ModelElementRotation) (Object) rotation).thebetweenlands$getTransform();
+        if (transform != null) {
             Vector3f pivot = rotation.origin();
-            vertex.sub(pivot).rotate(customRotation).add(pivot);
+            // Local coordinates let tall models place parts beyond the element bounds of the JSON format.
+            if (!transform.localCoordinates()) {
+                vertex.sub(pivot);
+            }
+            vertex.rotate(transform.rotation()).add(pivot);
             callback.cancel();
         }
     }

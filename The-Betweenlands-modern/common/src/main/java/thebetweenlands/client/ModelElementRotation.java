@@ -3,7 +3,9 @@ package thebetweenlands.client;
 import org.joml.Quaternionf;
 
 public interface ModelElementRotation {
-    Quaternionf thebetweenlands$getRotation();
+    Transform thebetweenlands$getTransform();
 
-    void thebetweenlands$setRotation(Quaternionf rotation);
+    void thebetweenlands$setTransform(Transform transform);
+
+    record Transform(Quaternionf rotation, boolean localCoordinates) {}
 }

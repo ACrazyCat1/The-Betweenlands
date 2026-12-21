@@ -1,0 +1,7 @@
+{
+  "parent": "thebetweenlands:block/internal/volarpad_1",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "plant": "thebetweenlands:block/volarpad_2"
+  }
+}

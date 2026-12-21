@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "thebetweenlands:block/ported/swamp_plant"
-    }
+    "": [
+      {"model": "thebetweenlands:block/internal/swamp_plant"},
+      {"model": "thebetweenlands:block/internal/swamp_plant", "y": 90},
+      {"model": "thebetweenlands:block/internal/swamp_plant", "y": 180},
+      {"model": "thebetweenlands:block/internal/swamp_plant", "y": 270}
+    ]
   }
 }
