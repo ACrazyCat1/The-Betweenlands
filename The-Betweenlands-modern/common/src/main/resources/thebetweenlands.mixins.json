@@ -6,6 +6,8 @@
   "mixins": ["LevelChunkMixin", "PointedDripstoneBlockMixin"],
   "client": [
     "client.RenderChunkMixin",
+    "client.BetweenlandsFogRendererMixin",
+    "client.BetweenlandsFogTickMixin",
     "client.BlockColorsMixin",
     "client.ItemColorsMixin",
     "client.CreativeModeTabMixin",

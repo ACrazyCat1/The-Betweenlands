@@ -1,0 +1,111 @@
+package thebetweenlands.client.render.fog;
+
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.material.FogType;
+import net.minecraft.world.phys.Vec3;
+import thebetweenlands.client.render.sky.BetweenlandsSkyEffects;
+
+import static thebetweenlands.common.world.gen.biome.decorator.DecoratorPositionProvider.CAVE_START;
+import static thebetweenlands.common.world.gen.biome.decorator.DecoratorPositionProvider.PITSTONE_HEIGHT;
+
+public final class BetweenlandsFog {
+    private static final float COLOR_INCREMENT = 0.001F;
+    private static ClientLevel level;
+    private static Fog previous;
+    private static Fog current;
+
+    private BetweenlandsFog() {
+    }
+
+    public static void tick(Minecraft client) {
+        if (client.level != level) {
+            previous = current = null;
+            level = client.level;
+        }
+        if (level == null || !level.dimension().location().equals(BetweenlandsSkyEffects.ID) || client.player == null) {
+            return;
+        }
+
+        // The legacy fog state uses the player's eyes, even in third person.
+        Vec3 eyes = client.player.getEyePosition();
+        float distance = client.options.getEffectiveRenderDistance() * 16.0F;
+        var biome = level.getBiome(BlockPos.containing(eyes));
+        ResourceLocation biomeId = biome.unwrapKey().map(key -> key.location()).orElse(null);
+        boolean betweenlandsBiome = biomeId != null && biomeId.getNamespace().equals(BetweenlandsSkyEffects.ID.getNamespace());
+        boolean marsh = betweenlandsBiome && (biomeId.getPath().equals("marsh_0") || biomeId.getPath().equals("marsh_1"));
+        int rgb = biome.value().getFogColor();
+        float start = betweenlandsBiome ? distance * 0.5F : distance;
+        if (marsh) {
+            start = Math.min(10.0F, start);
+        }
+        Fog biomeFog = new Fog(start, distance,
+                betweenlandsBiome ? (rgb >> 16 & 255) / 255.0F : 0.5F,
+                betweenlandsBiome ? (rgb >> 8 & 255) / 255.0F : 0.5F,
+                betweenlandsBiome ? (rgb & 255) / 255.0F : 0.5F);
+        float multiplier = caveMultiplier(eyes.y, distance);
+        boolean cave = eyes.y < CAVE_START;
+        Fog target = cave
+                ? new Fog(Math.min(144.0F, start) * multiplier, Math.min(192.0F, distance) * multiplier,
+                        biomeFog.red * multiplier, biomeFog.green * multiplier, biomeFog.blue * multiplier)
+                : biomeFog;
+
+        if (current == null) {
+            // Legacy initialization starts at the ambient range and the unscaled biome RGB.
+            current = new Fog(target.start, target.end, biomeFog.red, biomeFog.green, biomeFog.blue);
+        }
+        previous = current;
+        float distanceRate = cave ? 2.0F : 1.0F;
+        current = new Fog(
+                approachDistance(current.start, target.start, distance, distanceRate),
+                approachDistance(current.end, target.end, distance, distanceRate),
+                Mth.approach(current.red, target.red, COLOR_INCREMENT),
+                Mth.approach(current.green, target.green, COLOR_INCREMENT),
+                Mth.approach(current.blue, target.blue, COLOR_INCREMENT));
+    }
+
+    public static Fog sample(Camera camera, float partialTick) {
+        if (current == null || level != Minecraft.getInstance().level || camera.getFluidInCamera() != FogType.NONE
+                || camera.getEntity() instanceof LivingEntity living
+                && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS))) {
+            return null;
+        }
+        return new Fog(
+                Mth.lerp(partialTick, previous.start, current.start),
+                Mth.lerp(partialTick, previous.end, current.end),
+                Mth.lerp(partialTick, previous.red, current.red),
+                Mth.lerp(partialTick, previous.green, current.green),
+                Mth.lerp(partialTick, previous.blue, current.blue));
+    }
+
+    private static float caveMultiplier(double y, float distance) {
+        if (y >= CAVE_START) {
+            return 1.0F;
+        }
+        float depth = 1.0F - (float) (CAVE_START - y) / CAVE_START;
+        depth = Math.max(depth, 0.0F);
+        float multiplier = depth;
+        multiplier *= Math.pow(depth, 8.5D);
+        multiplier = multiplier * 0.95F + 0.05F;
+        if (y <= PITSTONE_HEIGHT && multiplier < 0.3F) {
+            multiplier += Math.pow((0.3F - multiplier) / PITSTONE_HEIGHT * (PITSTONE_HEIGHT - y), 0.85D);
+        }
+        multiplier = Mth.clamp(multiplier, 0.1F, 1.0F);
+        float reduction = distance > 128.0F ? 0.0F : 1.0F - distance / 128.0F;
+        return multiplier + (1.0F - multiplier) * (float) Math.pow(reduction, 2.25D);
+    }
+
+    private static float approachDistance(float current, float target, float distance, float rate) {
+        float step = Math.abs(current - target) / distance / 2.0F * rate;
+        return Mth.approach(current, target, step);
+    }
+
+    public record Fog(float start, float end, float red, float green, float blue) {
+    }
+}

@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Ported the shader-disabled Betweenlands sky plane and textured dome for Fast and Fancy graphics.
-- **Verified** — Fabric, Forge and NeoForge client runs confirmed the custom sky, sky buffer cleanup on return to the Overworld, and the vanilla sky in the Betweenlands Debug preset. Corresponding sky captures matched to within one value per RGB channel.
-- **Open** — Legacy client comparison, Fabulous, the shader-eligible star mesh and atmospheric effects remain pending.
-- **Next** — Port clear-weather distance fog. See the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
+- **Done** — Ported baseline clear-weather terrain fog, including biome color, cave depth and interpolation.
+- **Verified** — Compiled on all three loaders. An isolated Fabric run checked rendered surface RGB, terrain fog distances, cave multiplier math and Overworld return.
+- **Open** — Marsh surface variation, swamp-water exponential fog and the legacy shader falloff remain pending.
+- **Next** — Trace the Marsh fog seed input. See the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
 
 ### Stalactites
 

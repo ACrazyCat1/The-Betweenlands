@@ -4,10 +4,10 @@ Port the 1.12.2 sky, weather, lighting, fog and world shaders to Forge, NeoForge
 
 ## Current handoff
 
-- **Done** — Registered `thebetweenlands:betweenlands` dimension effects on all three loaders. Ported the shader-disabled Fast plane and Fancy textured dome, including their UVs, tint and rain fade. The custom effects suppress vanilla celestial geometry and clouds. Terrain fog and lighting still use the existing calculations.
-- **Verified** — Isolated Fabric, Forge and NeoForge client runs captured Fast and Fancy views at pitches of −20° and −90°. The Fast captures matched across loaders in the shared frame area. Fabric and NeoForge also matched in Fancy, and Forge differed by at most one value per RGB channel. Both sky buffers were released on return to the Overworld. Vanilla clouds returned there, and the Betweenlands Debug preset displayed its block grid under the vanilla sky. Captures are under `The-Betweenlands-modern/build/sky/`.
-- **Open** — Compare against a legacy client capture and check Fabulous. The shader-eligible star mesh still needs its eligibility input and seeded generation. Sky fog geometry, rift, effects and weather are pending.
-- **Next** — Port the clear-weather distance fog calculations and tick interpolation from [FogHandler](The-Betweenlands/src/main/java/thebetweenlands/client/handler/FogHandler.java) and [FogState](The-Betweenlands/src/main/java/thebetweenlands/api/misc/FogState.java).
+- **Done** — Ported the clear-weather terrain fog ranges and RGB, including depth darkening, the pitstone color recovery, low-view-distance reduction and tick interpolation. The dry-air pass uses the biome fog color and the player's eye height. The Fast and Fancy sky geometry remains a separate pass.
+- **Verified** — Compiled on Fabric, Forge and NeoForge. An isolated Fabric client confirmed rendered surface RGB (10, 30, 22), terrain fog distances, low-view-distance cave multiplier math and reset on return to the Overworld. In-world cave transitions and Forge and NeoForge fog rendering still need checks.
+- **Open** — The modern terrain shaders still apply their own fog distance metric and smoothstep. Marsh uses the legacy static near-distance baseline pending its seeded surface variation. Swamp-water exponential fog, event inputs and sky fog geometry remain pending. The clear sky also needs legacy captures, Fabulous verification and the shader-eligible star mesh.
+- **Next** — Trace how to supply the legacy world-seeded Marsh fog inputs to the client before porting the surface variation and [FogGenerator](The-Betweenlands/src/main/java/thebetweenlands/util/FogGenerator.java).
 
 ## Shared implementation
 
