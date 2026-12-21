@@ -4,10 +4,10 @@ Port the 1.12.2 sky, weather, lighting, fog and world shaders to Forge, NeoForge
 
 ## Current handoff
 
-- **Done** — Ported the two Marsh biomes' position-dependent fog range and brightness on top of the clear-weather terrain fog. The 1.12.2 client used seed zero for the world it constructed on join and dimension change. Each Marsh variant keeps its own noise cache and updates it from the player's feet after the fog target is calculated. [Legacy client join and respawn code](https://github.com/Margele/MavenMCP-1.12.2/blob/master/src/main/java/net/minecraft/client/network/NetHandlerPlayClient.java)
-- **Verified** — Fabric, Forge and NeoForge compiled. A numerical comparison against the 1.12.2 noise classes matched 12,288 fog range samples bit for bit across three seeds, including negative coordinates and world-border-scale positions.
-- **Open** — In-game Marsh and cave transitions still need checks. The modern terrain shaders use their own distance metric and smoothstep. Swamp-water exponential fog, event inputs and sky fog geometry remain pending.
-- **Next** — Trace swamp-water fog color and exponential falloff in [FogHandler](The-Betweenlands/src/main/java/thebetweenlands/client/handler/FogHandler.java).
+- **Done** — Ported submerged swamp-water fog for source, flowing and waterlogged swamp water. It uses the legacy 3×3 biome water tint, depth blend and dimension color scaling. The built-in shaders apply exponential fog from view-space depth with density 0.4, or 0.1 with Water Breathing.
+- **Verified** — Isolated Fabric, Forge and NeoForge clients checked the tint and observed terrain shader densities of 0.4 submerged, 0.1 with Water Breathing and 0.0 after surfacing.
+- **Open** — Compare legacy underwater captures, including waterlogged plants and different depths. Shader replacements that omit the Betweenlands density uniform retain their own falloff. In-game Marsh and cave transitions, dry-air legacy falloff and sky fog geometry remain pending.
+- **Next** — Port the dry-air legacy linear falloff using view-space depth. Review the clear-weather terrain path in [FogHandler](The-Betweenlands/src/main/java/thebetweenlands/client/handler/FogHandler.java).
 
 ## Shared implementation
 

@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Ported the legacy position-dependent Marsh fog range and brightness for both variants.
-- **Verified** — All three loaders compiled. The Marsh range matched the 1.12.2 reference bit for bit in 12,288 samples.
-- **Open** — In-game Marsh and cave transitions, swamp-water exponential fog and legacy shader falloff remain pending.
-- **Next** — Trace swamp-water fog. See the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
+- **Done** — Ported swamp-water fog color and exponential falloff, including the Water Breathing density change.
+- **Verified** — Isolated Fabric, Forge and NeoForge clients verified the tint, shader density and reset after surfacing.
+- **Open** — Underwater comparisons with legacy captures, in-game Marsh and cave transitions, dry-air shader falloff and sky fog geometry remain pending.
+- **Next** — Port the dry-air legacy linear falloff. See the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
 
 ### Stalactites
 
