@@ -6,7 +6,10 @@
   "environment": "*",
   "entrypoints": {
     "main": ["thebetweenlands.fabric.BetweenlandsFabric"],
-    "client": ["thebetweenlands.fabric.BetweenlandsFabricClient"]
+    "client": [
+      "thebetweenlands.fabric.BetweenlandsFabricClient",
+      "thebetweenlands.fabric.BetweenlandsFabricEntityRenderers"
+    ]
   },
   "mixins": ["thebetweenlands.mixins.json"],
   "depends": {
