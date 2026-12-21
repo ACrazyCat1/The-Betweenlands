@@ -4,10 +4,10 @@ Port the 1.12.2 sky, weather, lighting, fog and world shaders to Forge, NeoForge
 
 ## Current handoff
 
-- **Done** — Ported the clear-weather terrain fog ranges and RGB, including depth darkening, the pitstone color recovery, low-view-distance reduction and tick interpolation. The dry-air pass uses the biome fog color and the player's eye height. The Fast and Fancy sky geometry remains a separate pass.
-- **Verified** — Compiled on Fabric, Forge and NeoForge. An isolated Fabric client confirmed rendered surface RGB (10, 30, 22), terrain fog distances, low-view-distance cave multiplier math and reset on return to the Overworld. In-world cave transitions and Forge and NeoForge fog rendering still need checks.
-- **Open** — The modern terrain shaders still apply their own fog distance metric and smoothstep. Marsh uses the legacy static near-distance baseline pending its seeded surface variation. Swamp-water exponential fog, event inputs and sky fog geometry remain pending. The clear sky also needs legacy captures, Fabulous verification and the shader-eligible star mesh.
-- **Next** — Trace how to supply the legacy world-seeded Marsh fog inputs to the client before porting the surface variation and [FogGenerator](The-Betweenlands/src/main/java/thebetweenlands/util/FogGenerator.java).
+- **Done** — Ported the two Marsh biomes' position-dependent fog range and brightness on top of the clear-weather terrain fog. The 1.12.2 client used seed zero for the world it constructed on join and dimension change. Each Marsh variant keeps its own noise cache and updates it from the player's feet after the fog target is calculated. [Legacy client join and respawn code](https://github.com/Margele/MavenMCP-1.12.2/blob/master/src/main/java/net/minecraft/client/network/NetHandlerPlayClient.java)
+- **Verified** — Fabric, Forge and NeoForge compiled. A numerical comparison against the 1.12.2 noise classes matched 12,288 fog range samples bit for bit across three seeds, including negative coordinates and world-border-scale positions.
+- **Open** — In-game Marsh and cave transitions still need checks. The modern terrain shaders use their own distance metric and smoothstep. Swamp-water exponential fog, event inputs and sky fog geometry remain pending.
+- **Next** — Trace swamp-water fog color and exponential falloff in [FogHandler](The-Betweenlands/src/main/java/thebetweenlands/client/handler/FogHandler.java).
 
 ## Shared implementation
 

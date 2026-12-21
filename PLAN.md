@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Ported baseline clear-weather terrain fog, including biome color, cave depth and interpolation.
-- **Verified** — Compiled on all three loaders. An isolated Fabric run checked rendered surface RGB, terrain fog distances, cave multiplier math and Overworld return.
-- **Open** — Marsh surface variation, swamp-water exponential fog and the legacy shader falloff remain pending.
-- **Next** — Trace the Marsh fog seed input. See the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
+- **Done** — Ported the legacy position-dependent Marsh fog range and brightness for both variants.
+- **Verified** — All three loaders compiled. The Marsh range matched the 1.12.2 reference bit for bit in 12,288 samples.
+- **Open** — In-game Marsh and cave transitions, swamp-water exponential fog and legacy shader falloff remain pending.
+- **Next** — Trace swamp-water fog. See the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
 
 ### Stalactites
 

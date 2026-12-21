@@ -17,6 +17,8 @@ import static thebetweenlands.common.world.gen.biome.decorator.DecoratorPosition
 
 public final class BetweenlandsFog {
     private static final float COLOR_INCREMENT = 0.001F;
+    private static final MarshFog MARSH_0 = new MarshFog();
+    private static final MarshFog MARSH_1 = new MarshFog();
     private static ClientLevel level;
     private static Fog previous;
     private static Fog current;
@@ -39,20 +41,30 @@ public final class BetweenlandsFog {
         var biome = level.getBiome(BlockPos.containing(eyes));
         ResourceLocation biomeId = biome.unwrapKey().map(key -> key.location()).orElse(null);
         boolean betweenlandsBiome = biomeId != null && biomeId.getNamespace().equals(BetweenlandsSkyEffects.ID.getNamespace());
-        boolean marsh = betweenlandsBiome && (biomeId.getPath().equals("marsh_0") || biomeId.getPath().equals("marsh_1"));
+        MarshFog marsh = marshFog(biomeId);
         int rgb = biome.value().getFogColor();
         float start = betweenlandsBiome ? distance * 0.5F : distance;
-        if (marsh) {
+        float end = distance;
+        if (marsh != null) {
             start = Math.min(10.0F, start);
+            if (client.getCameraEntity() != null && client.getCameraEntity().getY() > CAVE_START) {
+                float span = distance - start;
+                end = start + (span * marsh.range.end() + 16.0F);
+                start += span * marsh.range.start();
+                float brightness = Mth.clamp(110.0F - marsh.range.end() * 110.0F, 0.0F, 110.0F);
+                rgb = brighten(rgb >> 16 & 255, brightness) << 16
+                        | brighten(rgb >> 8 & 255, brightness) << 8
+                        | brighten(rgb & 255, brightness);
+            }
         }
-        Fog biomeFog = new Fog(start, distance,
+        Fog biomeFog = new Fog(start, end,
                 betweenlandsBiome ? (rgb >> 16 & 255) / 255.0F : 0.5F,
                 betweenlandsBiome ? (rgb >> 8 & 255) / 255.0F : 0.5F,
                 betweenlandsBiome ? (rgb & 255) / 255.0F : 0.5F);
-        float multiplier = caveMultiplier(eyes.y, distance);
+        float multiplier = caveMultiplier(eyes.y, end);
         boolean cave = eyes.y < CAVE_START;
         Fog target = cave
-                ? new Fog(Math.min(144.0F, start) * multiplier, Math.min(192.0F, distance) * multiplier,
+                ? new Fog(Math.min(144.0F, start) * multiplier, Math.min(192.0F, end) * multiplier,
                         biomeFog.red * multiplier, biomeFog.green * multiplier, biomeFog.blue * multiplier)
                 : biomeFog;
 
@@ -68,6 +80,27 @@ public final class BetweenlandsFog {
                 Mth.approach(current.red, target.red, COLOR_INCREMENT),
                 Mth.approach(current.green, target.green, COLOR_INCREMENT),
                 Mth.approach(current.blue, target.blue, COLOR_INCREMENT));
+        // Legacy updates the Marsh instance at the player's feet after calculating the target at eye height.
+        MarshFog feetMarsh = marshFog(level.getBiome(client.player.blockPosition())
+                .unwrapKey().map(key -> key.location()).orElse(null));
+        if (feetMarsh != null) {
+            feetMarsh.range = feetMarsh.generator.sample(client.player.getX(), client.player.getZ(), 0.0F, 1.0F);
+        }
+    }
+
+    private static MarshFog marshFog(ResourceLocation biome) {
+        if (biome == null || !biome.getNamespace().equals(BetweenlandsSkyEffects.ID.getNamespace())) {
+            return null;
+        }
+        return switch (biome.getPath()) {
+            case "marsh_0" -> MARSH_0;
+            case "marsh_1" -> MARSH_1;
+            default -> null;
+        };
+    }
+
+    private static int brighten(int channel, float brightness) {
+        return (int) (channel + (255 - channel) / 255.0D * brightness);
     }
 
     public static Fog sample(Camera camera, float partialTick) {
@@ -104,6 +137,12 @@ public final class BetweenlandsFog {
     private static float approachDistance(float current, float target, float distance, float rate) {
         float step = Math.abs(current - target) / distance / 2.0F * rate;
         return Mth.approach(current, target, step);
+    }
+
+    private static final class MarshFog {
+        // The 1.12.2 client constructs its world with seed zero on join and dimension change.
+        private final FogGenerator generator = new FogGenerator(0L);
+        private FogGenerator.Range range = new FogGenerator.Range(0.0F, 0.0F);
     }
 
     public record Fog(float start, float end, float red, float green, float blue) {
