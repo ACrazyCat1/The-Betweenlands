@@ -5,9 +5,9 @@ Port the 1.12.2 sky, weather, lighting, fog and world shaders to Forge, NeoForge
 ## Current handoff
 
 - **Done** — Registered `thebetweenlands:betweenlands` dimension effects on all three loaders. Ported the shader-disabled Fast plane and Fancy textured dome, including their UVs, tint and rain fade. The custom effects suppress vanilla celestial geometry and clouds. Terrain fog and lighting still use the existing calculations.
-- **Verified** — Compared the texture byte for byte and reviewed the meshes, transforms, tint and brightness against `BLSkyRenderer` and `WorldProviderBetweenlands`. The Fabric, Forge and NeoForge Java compilation tasks passed on JDK 21.
-- **Open** — Check horizon and zenith on each loader, then return to the Overworld and visit the debug world. Verify buffer cleanup on dimension changes. The shader-eligible star mesh, sky fog geometry, rift, effects and weather are pending. The remaining legacy sky assets are present in the working tree.
-- **Next** — Check the clear-sky fallback in-game and compare the Fast and Fancy views against [BLSkyRenderer](The-Betweenlands/src/main/java/thebetweenlands/client/render/sky/BLSkyRenderer.java).
+- **Verified** — Isolated Fabric, Forge and NeoForge client runs captured Fast and Fancy views at pitches of −20° and −90°. The Fast captures matched across loaders in the shared frame area. Fabric and NeoForge also matched in Fancy, and Forge differed by at most one value per RGB channel. Both sky buffers were released on return to the Overworld. Vanilla clouds returned there, and the Betweenlands Debug preset displayed its block grid under the vanilla sky. Captures are under `The-Betweenlands-modern/build/sky/`.
+- **Open** — Compare against a legacy client capture and check Fabulous. The shader-eligible star mesh still needs its eligibility input and seeded generation. Sky fog geometry, rift, effects and weather are pending.
+- **Next** — Port the clear-weather distance fog calculations and tick interpolation from [FogHandler](The-Betweenlands/src/main/java/thebetweenlands/client/handler/FogHandler.java) and [FogState](The-Betweenlands/src/main/java/thebetweenlands/api/misc/FogState.java).
 
 ## Shared implementation
 

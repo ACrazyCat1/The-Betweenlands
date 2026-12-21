@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Ported the shader-disabled Betweenlands sky plane and textured dome for Fast and Fancy graphics. Registered custom dimension effects for Fabric, Forge and NeoForge.
-- **Verified** — Compiled all three loaders on JDK 21 and matched the fallback texture byte for byte with legacy.
-- **Open** — In-game parity, the shader-eligible star mesh and atmospheric effects remain pending.
-- **Next** — Compare sky views and dimension transitions against the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
+- **Done** — Ported the shader-disabled Betweenlands sky plane and textured dome for Fast and Fancy graphics.
+- **Verified** — Fabric, Forge and NeoForge client runs confirmed the custom sky, sky buffer cleanup on return to the Overworld, and the vanilla sky in the Betweenlands Debug preset. Corresponding sky captures matched to within one value per RGB channel.
+- **Open** — Legacy client comparison, Fabulous, the shader-eligible star mesh and atmospheric effects remain pending.
+- **Next** — Port clear-weather distance fog. See the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
 
 ### Stalactites
 
