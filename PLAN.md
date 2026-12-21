@@ -2,9 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Added an empty shared entity-type registry and connected it to Fabric, Forge, and NeoForge startup.
-- **Verified** — Reviewed the three loader registration paths against the existing registry pattern.
-- **Next** — Add the first entity type when its implementation is ready.
+- **Done** — Ported the Gecko entity, its player avoidance and rain goals, hiding and bush rustle, Sap Spit interaction, and empty loot table. The shared entity registry remains available for user entries.
+- **Verified** — Compared the entity and goals against legacy sources and compiled Fabric, Forge, and NeoForge on JDK 21.
+- **Open** — Gecko registration, default attribute binding, rendering, and in-game checks are pending. Sap Spit needs its item registration. Bush collision and rustle changes are in the existing untracked plant files.
+- **Next** — Register `gecko` with dimensions 0.75 × 0.35, tracking range 4 chunks, update interval 1, and bind `EntityGecko.createAttributes()`.
 
 ### Outstanding creative inventory checks
 
