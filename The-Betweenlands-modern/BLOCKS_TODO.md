@@ -30,7 +30,6 @@ Port fluid levels and flow, underwater placement, and fluid-sensitive interactio
 - **BlockRootUnderwater** — `root_underwater`
 - **BlockSludge** — `sludge`
 - **BlockSwampKelp** — `swamp_kelp`
-- **BlockSwampReedUnderwater** — `swamp_reed_underwater`
 - **BlockWaterWeeds** — `water_weeds`
 
 ### Terrain, ores, and natural hazards
@@ -94,7 +93,6 @@ Port growth, substrate checks, state variants, color providers, and sickle and s
 - **BlockSaplingSpiritTree** — `sapling_spirit_tree`
 - **BlockSpreadingRottenLog** — `log_spreading_rotten_bark`
 - **BlockSundew** — `sundew`
-- **BlockSwampReed** — `swamp_reed`
 - **BlockTintedLeaves** — `leaves_hearthgrove_tree`
 - **BlockVenusFlyTrap** — `venus_fly_trap`
 - **BlockWeedwoodBush** — `weedwood_bush`

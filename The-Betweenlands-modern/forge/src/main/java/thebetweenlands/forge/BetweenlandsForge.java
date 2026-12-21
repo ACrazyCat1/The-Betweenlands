@@ -58,12 +58,12 @@ public final class BetweenlandsForge {
             ITEMS.register(liquid.bucketPath(),
                     () -> new BucketItem(source, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
         }
-        PlantItems.register(ITEMS::register);
         BlockRegistry.register((name, factory, itemName) -> {
             RegistryObject<Block> block = BLOCKS.register(name, factory);
             ITEMS.register(itemName, () -> new BlockItem(block.get(), new Item.Properties()));
             return block;
         });
+        PlantItems.register(ITEMS::register);
         CHUNK_GENERATORS.register(BetweenlandsDebugLevelSource.ID.getPath(), () -> BetweenlandsDebugLevelSource.CODEC);
     }
 

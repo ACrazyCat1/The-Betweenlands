@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "is_top=false": {
       "model": "thebetweenlands:block/ported/swamp_reed"
+    },
+    "is_top=true": {
+      "model": "thebetweenlands:block/ported/swamp_reed_top"
     }
   }
 }

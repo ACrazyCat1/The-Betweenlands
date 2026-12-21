@@ -6,6 +6,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import thebetweenlands.common.block.plant.SwampReedBlock;
 
 final class WorldGenUnderwaterRuins extends WorldGenHelper {
 
@@ -17,7 +18,7 @@ final class WorldGenUnderwaterRuins extends WorldGenHelper {
     private final BlockState cragrockTileMossy = state("cragrock_tiles_mossy");
     private final BlockState cragrockChisel = state("cragrock_chiseled");
     private final BlockState cragrockBrickStairs = state("cragrock_brick_stairs");
-    private static final List<BlockState> UNDERWATER_PLANTS = List.of(state("swamp_reed_underwater"), state("water_weeds"), state("swamp_kelp"));
+    private static final List<BlockState> UNDERWATER_PLANTS = List.of(state("swamp_reed"), state("water_weeds"), state("swamp_kelp"));
 
     public WorldGenUnderwaterRuins() {
         super();
@@ -55,7 +56,8 @@ final class WorldGenUnderwaterRuins extends WorldGenHelper {
                         BlockState plant = UNDERWATER_PLANTS.get(rand.nextInt(UNDERWATER_PLANTS.size()));
                         BlockPos pos = position.offset(x, 0, z);
 
-                        if (plant == state("swamp_reed_underwater") || plant == state("swamp_kelp")) {
+                        boolean reed = plant.getBlock() instanceof SwampReedBlock;
+                        if (reed || plant == state("swamp_kelp")) {
                             if (SurfaceType.DIRT.matches(world.getBlockState(pos))) {
                                 int height = rand.nextInt(6) + 3;
                                 for (int y = 0; y <= height; y++) {
@@ -65,7 +67,16 @@ final class WorldGenUnderwaterRuins extends WorldGenHelper {
                                         break;
                                     }
                                     if(SurfaceType.WATER.matches(state) && isReplaceable(state)) {
-                                        world.setBlock(plantPos, plant);
+                                        if (reed) {
+                                            world.setBlock(plantPos, SwampReedBlock.placementState(state,
+                                                    world.getBlockState(plantPos.above())));
+                                            var below = world.getBlockState(plantPos.below());
+                                            if (below.getBlock() instanceof SwampReedBlock) {
+                                                world.setBlock(plantPos.below(), below.setValue(SwampReedBlock.TOP, false));
+                                            }
+                                        } else {
+                                            world.setBlock(plantPos, plant);
+                                        }
                                     }
                                 }
                             }

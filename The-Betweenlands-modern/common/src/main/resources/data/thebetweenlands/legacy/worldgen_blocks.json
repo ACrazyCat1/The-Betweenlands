@@ -101,8 +101,6 @@
   {"id": "swamp_grass", "material": "DIRT", "shape": "BLOCK", "hardness": 0.5, "resistance": 0.1, "sound": "PLANT"},
   {"id": "swamp_kelp", "material": "WATER", "shape": "BLOCK", "hardness": 0.1, "resistance": 6.0, "light": 3, "sound": "PLANT", "nonSolid": true, "transparent": true},
   {"id": "swamp_plant", "material": "PLANT", "shape": "BLOCK", "hardness": 0.0, "resistance": 0, "sound": "PLANT", "nonSolid": true, "transparent": true},
-  {"id": "swamp_reed", "material": "PLANT", "shape": "BLOCK", "hardness": 0.0, "resistance": 0, "sound": "PLANT", "nonSolid": true, "transparent": true},
-  {"id": "swamp_reed_underwater", "material": "WATER", "shape": "BLOCK", "hardness": 0.1, "resistance": 6.0, "sound": "PLANT", "nonSolid": true, "transparent": true},
   {"id": "tar_beast_spawner", "material": "STONE", "shape": "BLOCK", "hardness": 5.0, "resistance": 1.0, "sound": "STONE", "correctTool": true},
   {"id": "tar_loot_pot", "material": "STONE", "shape": "BLOCK", "hardness": 1.5, "resistance": 6.0, "sound": "GLASS", "correctTool": true},
   {"id": "valonite_ore", "material": "STONE", "shape": "BLOCK", "hardness": 1.5, "resistance": 6.0, "sound": "STONE", "correctTool": true},

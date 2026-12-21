@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Wild Rubber Trees now place natural Rubber Logs and calculate connections after the trunk, branches, and canopy are in place. The fix runs during new chunk generation.
-- **Verified** — Compared the generator with legacy Swamplands placement and log connection rules. In fresh Fabric chunks at seed `721118`, all 24 sampled logs saved as natural and connected. The 24 log and 155 leaf positions matched the previous build.
-- **Open** — Client rendering and loader-specific runtime checks for Forge and NeoForge remain unverified. Earlier generated chunks may contain cut, disconnected logs.
-- **Next** — Compare giant tree placement and layout against legacy `common/world/gen/feature/tree/WorldGenGiantTree.java`. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks remaining block work.
+- **Done** — Swamp reeds use one waterloggable block for placement, growth, biome clusters, and underwater ruins. The waterlogged state retains vanilla, swamp, or stagnant water. Existing underwater reeds use their saved ID and convert when they random tick.
+- **Verified** — Compared reed support, age, height, drops, and worldgen callers with the legacy source. Shared Java compiled for Fabric, Forge, and NeoForge. Checked reed JSON references and texture parity.
+- **Open** — In-game growth, bucket interactions, rendering, and saved-state conversion are unverified. New reeds use one hardness and blast resistance for both states. Seasonal reed models and the legacy mosquito effect still need their respective systems.
+- **Next** — Verify dry and submerged reeds in-game, then trace Water Weeds in legacy `common/block/plant/BlockWaterWeeds.java` for the next conversion.
 
 ## Milestones
 

@@ -77,7 +77,7 @@ final class WorldgenBlocks {
             "phragmites", "sundew", "weeping_blue", "broomsedge", "pitcher_plant", "volarpad",
             "tall_cattail", "swamp_double_tallgrass", "cardinal_flower");
     private static final Set<String> UNDERWATER_DECORATIONS = Set.of(
-            "mire_coral", "deep_water_coral", "water_weeds", "swamp_reed_underwater", "root_underwater",
+            "mire_coral", "deep_water_coral", "water_weeds", "root_underwater",
             "swamp_kelp", "bladderwort_stalk", "marsh_marigold_stalk", "bog_bean_stalk", "golden_club_stalk",
             "barnacle_1_2", "betweenstone_pebble_pile_water");
 

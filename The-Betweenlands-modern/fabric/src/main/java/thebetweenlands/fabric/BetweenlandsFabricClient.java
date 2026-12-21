@@ -21,6 +21,7 @@ import thebetweenlands.common.block.plant.HangingPlantBlock;
 import thebetweenlands.common.block.plant.HazardousVineBlock;
 import thebetweenlands.common.block.plant.HollowLogBlock;
 import thebetweenlands.common.block.plant.SurfaceMossBlock;
+import thebetweenlands.common.block.plant.SwampReedBlock;
 import thebetweenlands.common.block.terrain.BetweenlandsLeavesBlock;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.registries.BlockRegistry;
@@ -49,7 +50,7 @@ public final class BetweenlandsFabricClient implements ClientModInitializer {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
             } else if (block instanceof BetweenlandsPlantBlock || block instanceof BetweenlandsDoublePlantBlock
                     || block instanceof FallenLeavesBlock || block instanceof HollowLogBlock
-                    || block instanceof HangingPlantBlock || block instanceof HazardousVineBlock
+                    || block instanceof HangingPlantBlock || block instanceof HazardousVineBlock || block instanceof SwampReedBlock
                     || block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof LadderBlock) {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
             }

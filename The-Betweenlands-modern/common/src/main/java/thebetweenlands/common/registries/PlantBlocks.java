@@ -14,6 +14,7 @@ import thebetweenlands.common.block.plant.HazardousVineBlock;
 import thebetweenlands.common.block.plant.NettleBlock;
 import thebetweenlands.common.block.plant.ShelfFungusBlock;
 import thebetweenlands.common.block.plant.SurfaceMossBlock;
+import thebetweenlands.common.block.plant.SwampReedBlock;
 import thebetweenlands.common.registries.BlockRegistry.Material;
 import thebetweenlands.common.registries.BlockRegistry.Registrar;
 
@@ -24,6 +25,11 @@ final class PlantBlocks {
     static void register(Registrar registrar) {
         registerGroundPlants(registrar);
         registerMosses(registrar);
+        registrar.register("swamp_reed", () -> new SwampReedBlock(plantProperties(OffsetType.NONE).randomTicks()),
+                "swamp_reed_item");
+        // Existing worlds may still contain this block ID.
+        registrar.register("swamp_reed_underwater", () -> new SwampReedBlock(
+                plantProperties(OffsetType.NONE).strength(0.1F, 6.0F).randomTicks(), true), "swamp_reed_underwater");
         BlockRegistry.register(registrar, properties -> new HazardousVineBlock(properties, true),
                 () -> plantProperties(OffsetType.NONE).strength(0.2F).randomTicks().replaceable(), "poison_ivy");
         BlockRegistry.register(registrar, properties -> new HazardousVineBlock(properties, false),

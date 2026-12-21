@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
+import thebetweenlands.common.block.plant.SwampReedBlock;
 import thebetweenlands.common.block.terrain.BlockCragrock;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.world.gen.feature.WorldGenFluidPool;
@@ -104,11 +105,8 @@ final class DecorationHelper {
         if (soil.is(state("mud").getBlock()) && isWater(world.getBlockState(above)) && world.isEmptyBlock(above.above())) {
             return true;
         }
-        if (!MIXED_GROUND.matches(soil) || !world.isEmptyBlock(above)) return false;
-        for (var facing : Direction.Plane.HORIZONTAL) {
-            if (isWater(world.getBlockState(pos.relative(facing)))) return true;
-        }
-        return false;
+        return MIXED_GROUND.matches(soil) && world.isEmptyBlock(above)
+                && state("swamp_reed").canSurvive(world, above);
     }
 
     private static boolean generateStack(DecoratorPositionProvider decorator, BlockPos pos, Stack type) {
@@ -141,14 +139,21 @@ final class DecorationHelper {
             var previous = world.getBlockState(target);
             boolean wet = isWater(previous);
             if (!wet && !previous.isAir() && type != Stack.ROOTS) break;
-            var name = switch (type) {
-                case ROOTS -> "root";
-                case SWAMP_REED -> wet ? "swamp_reed_underwater" : "swamp_reed";
-                case WATER_ROOTS -> wet ? "root_underwater" : "root";
-                case BLADDERWORT -> wet ? "bladderwort_stalk" : "bladderwort_flower";
-                case KELP -> "swamp_kelp";
+            var placement = switch (type) {
+                case ROOTS -> state("root");
+                case SWAMP_REED -> SwampReedBlock.placementState(previous, world.getBlockState(target.above()));
+                case WATER_ROOTS -> state(wet ? "root_underwater" : "root");
+                case BLADDERWORT -> state(wet ? "bladderwort_stalk" : "bladderwort_flower");
+                case KELP -> state("swamp_kelp");
             };
-            generated |= decorator.setBlock(target, state(name));
+            boolean placed = decorator.setBlock(target, placement);
+            if (placed && type == Stack.SWAMP_REED && i > 0) {
+                var below = world.getBlockState(target.below());
+                if (below.getBlock() instanceof SwampReedBlock) {
+                    decorator.setBlock(target.below(), below.setValue(SwampReedBlock.TOP, false));
+                }
+            }
+            generated |= placed;
         }
         return generated;
     }
