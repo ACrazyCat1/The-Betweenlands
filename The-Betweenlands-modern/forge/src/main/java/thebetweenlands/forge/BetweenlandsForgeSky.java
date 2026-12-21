@@ -1,0 +1,41 @@
+package thebetweenlands.forge;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.Camera;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import net.minecraftforge.event.level.LevelEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.joml.Matrix4f;
+import thebetweenlands.client.render.sky.BetweenlandsSkyEffects;
+import thebetweenlands.client.render.sky.BetweenlandsSkyRenderer;
+import thebetweenlands.common.registries.BlockRegistry;
+
+@Mod.EventBusSubscriber(modid = BlockRegistry.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class BetweenlandsForgeSky extends BetweenlandsSkyEffects {
+    @SubscribeEvent
+    public static void register(RegisterDimensionSpecialEffectsEvent event) {
+        event.register(ID, new BetweenlandsForgeSky());
+    }
+
+    @Override
+    public boolean renderSky(ClientLevel level, int ticks, float partialTick,
+                             Camera camera, Matrix4f positionMatrix, boolean foggy,
+                             Runnable setupFog) {
+        setupFog.run();
+        BetweenlandsSkyRenderer.render(level, camera, partialTick, positionMatrix, RenderSystem.getProjectionMatrix(), foggy);
+        return true;
+    }
+
+    @Mod.EventBusSubscriber(modid = BlockRegistry.MOD_ID, value = Dist.CLIENT)
+    public static final class LevelEvents {
+        @SubscribeEvent
+        public static void unload(LevelEvent.Unload event) {
+            if (event.getLevel() instanceof ClientLevel level && level.effects() instanceof BetweenlandsSkyEffects) {
+                BetweenlandsSkyRenderer.releaseBuffers();
+            }
+        }
+    }
+}

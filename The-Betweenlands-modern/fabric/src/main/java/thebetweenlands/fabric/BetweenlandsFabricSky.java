@@ -1,0 +1,26 @@
+package thebetweenlands.fabric;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientWorldEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+import thebetweenlands.client.render.sky.BetweenlandsSkyEffects;
+import thebetweenlands.client.render.sky.BetweenlandsSkyRenderer;
+
+public final class BetweenlandsFabricSky implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, BetweenlandsSkyEffects.ID);
+        DimensionRenderingRegistry.registerDimensionEffects(BetweenlandsSkyEffects.ID, new BetweenlandsSkyEffects());
+        DimensionRenderingRegistry.registerSkyRenderer(dimension, context -> BetweenlandsSkyRenderer.render(
+                context.world(), context.camera(), context.tickCounter().getGameTimeDeltaPartialTick(false),
+                context.positionMatrix(), context.projectionMatrix(),
+                Minecraft.getInstance().gui.getBossOverlay().shouldCreateWorldFog()));
+        ClientWorldEvents.AFTER_CLIENT_WORLD_CHANGE.register((client, world) -> BetweenlandsSkyRenderer.releaseBuffers());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> BetweenlandsSkyRenderer.releaseBuffers());
+    }
+}

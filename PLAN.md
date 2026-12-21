@@ -2,6 +2,13 @@
 
 ## Current Handoff
 
+- **Done** — Ported the shader-disabled Betweenlands sky plane and textured dome for Fast and Fancy graphics. Registered custom dimension effects for Fabric, Forge and NeoForge.
+- **Verified** — Compiled all three loaders on JDK 21 and matched the fallback texture byte for byte with legacy.
+- **Open** — In-game parity, the shader-eligible star mesh and atmospheric effects remain pending.
+- **Next** — Compare sky views and dimension transitions against the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
+
+### Stalactites
+
 - **Done** — Ported Stalactite and Life Crystal Stalactite to pointed dripstone with their existing block IDs, legacy textures, and cave and ore placement rules. Restored the Stalactite inventory icon and set the Life Crystal Stalactite to use stone sounds.
 - **Verified** — Compiled Fabric, Forge, and NeoForge on JDK 21. An isolated Fabric server confirmed taper updates, falling after support removal, Life Crystal loot, and swamp-water restoration.
 - **Open** — Inspect both models in-game and verify natural generation and old columns on reload. Verify the ore variant in the Blocks tab. Gem Singer and Life Crystal recharge and durability visuals remain open.

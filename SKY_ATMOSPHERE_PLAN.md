@@ -4,10 +4,10 @@ Port the 1.12.2 sky, weather, lighting, fog and world shaders to Forge, NeoForge
 
 ## Current handoff
 
-- **Verified by source review** — The [modern dimension type](The-Betweenlands-modern/common/src/main/resources/data/thebetweenlands/dimension_type/betweenlands.json) uses `minecraft:overworld` effects, fixed time 22500 and ambient light 0.08. The custom renderer and environment event registry still need ports.
-- **Assets** — All 25 files under `textures/sky/`, including rift definitions and metadata, and the rain texture match legacy byte for byte in the modern working tree. The 22 GLSL 1.20 files under `shaders/postprocessing/` and both `textures/shaders/ground_fog_height_map.png` and its `.mcmeta` are absent. Check which programs have live callers before converting them.
-- **Open** — No in-game comparisons yet. The largest uncertainty is when each loader exposes scene depth, hand depth and final world color.
-- **Next** — Implement the first checkbox using [BLSkyRenderer](The-Betweenlands/src/main/java/thebetweenlands/client/render/sky/BLSkyRenderer.java) and [WorldProviderBetweenlands](The-Betweenlands/src/main/java/thebetweenlands/common/world/WorldProviderBetweenlands.java). A clear sky with custom shaders disabled can be checked independently of event synchronization.
+- **Done** — Registered `thebetweenlands:betweenlands` dimension effects on all three loaders. Ported the shader-disabled Fast plane and Fancy textured dome, including their UVs, tint and rain fade. The custom effects suppress vanilla celestial geometry and clouds. Terrain fog and lighting still use the existing calculations.
+- **Verified** — Compared the texture byte for byte and reviewed the meshes, transforms, tint and brightness against `BLSkyRenderer` and `WorldProviderBetweenlands`. The Fabric, Forge and NeoForge Java compilation tasks passed on JDK 21.
+- **Open** — Check horizon and zenith on each loader, then return to the Overworld and visit the debug world. Verify buffer cleanup on dimension changes. The shader-eligible star mesh, sky fog geometry, rift, effects and weather are pending. The remaining legacy sky assets are present in the working tree.
+- **Next** — Check the clear-sky fallback in-game and compare the Fast and Fancy views against [BLSkyRenderer](The-Betweenlands/src/main/java/thebetweenlands/client/render/sky/BLSkyRenderer.java).
 
 ## Shared implementation
 
