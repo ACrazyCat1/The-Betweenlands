@@ -27,7 +27,6 @@ Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy im
 - **Corals and Water Weeds.** Verify in-world rendering, bucket interactions, and harvest.
 - **Barnacles.** Verify mature drops, attachment, growth, and the rotated models in-game.
 - **Glowing Goop.** The placeable `glowing_goop` block waterlogs. Port the thrown projectile.
-- **Life Crystal Stalactites.** Verify crystal drops, ore positioning, and Gem Singer integration.
 - **Roots.** The shared `root` supports waterlogging, and `root_underwater` remains registered for existing worlds. Restore procedural wet geometry.
 - **Betweenstone pebble piles.** Verify the rotated model and bucket interactions for `betweenstone_pebble_pile` and the saved `betweenstone_pebble_pile_water` variant.
 
@@ -49,7 +48,7 @@ Review state variants, tick and collision behavior, tool and equipment checks, a
 - **BlockSilt** — `silt`
 - **BlockSludgyDirt** — `sludgy_dirt`
 - **BlockSpreadingSludgyDirt** — `spreading_sludgy_dirt`
-- **BlockStalactite** — `stalactite`
+- **Stalactites.** `stalactite` and `life_crystal_stalactite` use pointed dripstone. Check client rendering, natural cave and ore positioning, old columns on reload, and the Life Crystal ore creative entry. Gem Singer integration remains open.
 - **BlockSwampGrass** — `swamp_grass`
 - **BlockWisp** — `wisp`
 

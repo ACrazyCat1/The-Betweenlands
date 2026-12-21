@@ -1,7 +1,39 @@
 {
   "variants": {
-    "": {
-      "model": "thebetweenlands:block/internal/stalactite"
+    "thickness=base,vertical_direction=up": {
+      "model": "thebetweenlands:block/stalactite/base"
+    },
+    "thickness=base,vertical_direction=down": {
+      "model": "thebetweenlands:block/stalactite/base",
+      "x": 180
+    },
+    "thickness=middle,vertical_direction=up": {
+      "model": "thebetweenlands:block/stalactite/middle"
+    },
+    "thickness=middle,vertical_direction=down": {
+      "model": "thebetweenlands:block/stalactite/middle",
+      "x": 180
+    },
+    "thickness=frustum,vertical_direction=up": {
+      "model": "thebetweenlands:block/stalactite/frustum"
+    },
+    "thickness=frustum,vertical_direction=down": {
+      "model": "thebetweenlands:block/stalactite/frustum",
+      "x": 180
+    },
+    "thickness=tip,vertical_direction=up": {
+      "model": "thebetweenlands:block/stalactite/tip"
+    },
+    "thickness=tip,vertical_direction=down": {
+      "model": "thebetweenlands:block/stalactite/tip",
+      "x": 180
+    },
+    "thickness=tip_merge,vertical_direction=up": {
+      "model": "thebetweenlands:block/stalactite/tip_merge"
+    },
+    "thickness=tip_merge,vertical_direction=down": {
+      "model": "thebetweenlands:block/stalactite/tip_merge",
+      "x": 180
     }
   }
 }

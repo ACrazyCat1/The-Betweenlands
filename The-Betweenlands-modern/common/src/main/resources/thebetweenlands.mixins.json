@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "thebetweenlands.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["LevelChunkMixin"],
+  "mixins": ["LevelChunkMixin", "PointedDripstoneBlockMixin"],
   "client": [
     "client.RenderChunkMixin",
     "client.BlockColorsMixin",

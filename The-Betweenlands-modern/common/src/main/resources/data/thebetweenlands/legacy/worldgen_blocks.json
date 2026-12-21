@@ -46,7 +46,7 @@
   {"id": "leaves_spirit_tree_bottom", "material": "PLANT", "shape": "BLOCK", "hardness": 0.2, "resistance": 0.04, "transparent": true},
   {"id": "leaves_spirit_tree_middle", "material": "PLANT", "shape": "BLOCK", "hardness": 0.2, "resistance": 0.04, "transparent": true},
   {"id": "leaves_spirit_tree_top", "material": "PLANT", "shape": "BLOCK", "hardness": 0.2, "resistance": 0.04, "transparent": true},
-  {"id": "life_crystal_stalactite", "material": "WATER", "shape": "BLOCK", "hardness": 2.5, "resistance": 6.0, "nonSolid": true, "transparent": true, "correctTool": true},
+  {"id": "life_crystal_stalactite", "material": "WATER", "shape": "BLOCK", "hardness": 2.5, "resistance": 6.0, "transparent": true, "correctTool": true},
   {"id": "log_rotten_bark", "material": "WOOD", "shape": "PILLAR", "hardness": 2, "resistance": 0.4},
   {"id": "log_rotten_bark_carved_1", "material": "WOOD", "shape": "CARVED_BARK", "hardness": 2.0, "resistance": 0.4, "sound": "WOOD", "transparent": true},
   {"id": "log_rotten_bark_carved_10", "material": "WOOD", "shape": "CARVED_BARK", "hardness": 2.0, "resistance": 0.4, "sound": "WOOD", "transparent": true},

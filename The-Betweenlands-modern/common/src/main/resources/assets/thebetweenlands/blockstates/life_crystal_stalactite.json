@@ -1,7 +1,74 @@
 {
   "variants": {
-    "": {
-      "model": "thebetweenlands:block/ported/life_crystal_stalactite"
+    "ore=false,thickness=base,vertical_direction=up": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/base"
+    },
+    "ore=false,thickness=base,vertical_direction=down": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/base",
+      "x": 180
+    },
+    "ore=false,thickness=middle,vertical_direction=up": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/middle"
+    },
+    "ore=false,thickness=middle,vertical_direction=down": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/middle",
+      "x": 180
+    },
+    "ore=false,thickness=frustum,vertical_direction=up": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/frustum"
+    },
+    "ore=false,thickness=frustum,vertical_direction=down": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/frustum",
+      "x": 180
+    },
+    "ore=false,thickness=tip,vertical_direction=up": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/tip"
+    },
+    "ore=false,thickness=tip,vertical_direction=down": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/tip",
+      "x": 180
+    },
+    "ore=false,thickness=tip_merge,vertical_direction=up": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/tip_merge"
+    },
+    "ore=false,thickness=tip_merge,vertical_direction=down": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/tip_merge",
+      "x": 180
+    },
+    "ore=true,thickness=base,vertical_direction=up": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/base_ore"
+    },
+    "ore=true,thickness=base,vertical_direction=down": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/base_ore",
+      "x": 180
+    },
+    "ore=true,thickness=middle,vertical_direction=up": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/middle_ore"
+    },
+    "ore=true,thickness=middle,vertical_direction=down": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/middle_ore",
+      "x": 180
+    },
+    "ore=true,thickness=frustum,vertical_direction=up": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/frustum_ore"
+    },
+    "ore=true,thickness=frustum,vertical_direction=down": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/frustum_ore",
+      "x": 180
+    },
+    "ore=true,thickness=tip,vertical_direction=up": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/tip_ore"
+    },
+    "ore=true,thickness=tip,vertical_direction=down": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/tip_ore",
+      "x": 180
+    },
+    "ore=true,thickness=tip_merge,vertical_direction=up": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/tip_merge_ore"
+    },
+    "ore=true,thickness=tip_merge,vertical_direction=down": {
+      "model": "thebetweenlands:block/life_crystal_stalactite/tip_merge_ore",
+      "x": 180
     }
   }
 }

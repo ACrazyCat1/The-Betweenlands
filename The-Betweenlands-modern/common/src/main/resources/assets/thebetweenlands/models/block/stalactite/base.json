@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/stalactite_shape/base",
+  "textures": {
+    "surface": "thebetweenlands:block/stalactite_top"
+  }
+}

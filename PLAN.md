@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Registered the Swamp Hag, default attributes, and Slimy Bone drop. Ported the Hag model by using the geometry matcher on all 33 parts and translating animation, scale, and eye rendering by hand. Fabric, Forge, and NeoForge use the shared client renderer list.
-- **Verified** — Compiled all three loaders on JDK 21. In an isolated Fabric world, a summoned Hag took damage from 40 to 39 health and produced Slimy Bone from its loot table. Inspected the textured model and glowing eyes after switching to an alpha-aware emissive layer.
-- **Open** — Peat Mummy, Tiny Sludge Worm, and Wight ports are needed to exercise mounted and possession behavior. Natural spawning, spawn egg, seasonal drops, combat AI playtesting, and Forge and NeoForge client checks are still pending. The model collapses the legacy duplicate attachment of the same body subtree, and the eye layer uses the modern emissive pass.
-- **Next** — Verify goal selection and door breaking with an active Swamp Hag.
+- **Done** — Ported Stalactite and Life Crystal Stalactite to pointed dripstone with their existing block IDs, legacy textures, and cave and ore placement rules.
+- **Verified** — Compiled Fabric, Forge, and NeoForge on JDK 21. An isolated Fabric server confirmed taper updates, falling after support removal, Life Crystal loot, and swamp-water restoration.
+- **Open** — Inspect both models in-game and verify natural generation and old columns on reload. Verify the ore variant in the Blocks tab. Gem Singer and Life Crystal recharge and durability visuals remain open.
+- **Next** — Check generated cave formations from `CaveBiomeDecorator.java` and submerged crystal columns from `OreGens.java` in a fresh Betweenlands world.
 
 ### Rendering conversion preview
 

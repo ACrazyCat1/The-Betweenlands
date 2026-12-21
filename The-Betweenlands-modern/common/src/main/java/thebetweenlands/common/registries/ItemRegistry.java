@@ -10,6 +10,7 @@ public final class ItemRegistry {
 
     public static void register(BiConsumer<String, Supplier<Item>> registrar) {
         PlantItems.register(registrar);
+        registrar.accept("life_crystal", () -> new Item(new Item.Properties().durability(128)));
         registrar.accept("slimy_bone", () -> new Item(new Item.Properties()));
     }
 }

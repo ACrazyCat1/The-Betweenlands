@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 import net.minecraft.world.level.storage.loot.LootTable;
+import thebetweenlands.common.block.terrain.BlockStalactite;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.block.container.BlockLootVessel;
 import thebetweenlands.common.block.plant.HangingPlantBlock;
@@ -92,10 +93,13 @@ final class CaveBiomeDecorator {
         boolean stalagmite = world.getBlockState(pos.below(height)).is(stone);
         int length = decorator.random().nextInt(height < 11 ? height / 2 : 5) + 1;
         var rock = state("stalactite");
+        int lowerLength = stalagmite ? (length == height / 2 ? length : length - 1) : 0;
+        boolean merged = length + lowerLength == height;
         for (int i = 0; i < length; i++) {
-            decorator.setBlock(pos.below(i), rock);
-            if (stalagmite && (length == height / 2 || i < length - 1)) {
-                decorator.setBlock(pos.below(height - i - 1), rock);
+            decorator.setBlock(pos.below(i), BlockStalactite.segment(rock, Direction.DOWN, i, length, merged));
+            if (i < lowerLength) {
+                decorator.setBlock(pos.below(height - i - 1),
+                        BlockStalactite.segment(rock, Direction.UP, i, lowerLength, merged));
             }
         }
         return true;

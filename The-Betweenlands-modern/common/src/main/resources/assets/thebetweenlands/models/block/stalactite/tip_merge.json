@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/stalactite_shape/tip_merge",
+  "textures": {
+    "surface": "thebetweenlands:block/stalactite_bottom"
+  }
+}

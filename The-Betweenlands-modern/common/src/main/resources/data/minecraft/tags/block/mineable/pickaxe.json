@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "thebetweenlands:life_crystal_stalactite",
+    "thebetweenlands:stalactite",
     "thebetweenlands:ancient_remnant_block",
     "thebetweenlands:angry_betweenstone",
     "thebetweenlands:aqua_middle_gem_block",

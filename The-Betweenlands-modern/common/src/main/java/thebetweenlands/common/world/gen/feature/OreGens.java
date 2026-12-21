@@ -1,8 +1,10 @@
 package thebetweenlands.common.world.gen.feature;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import thebetweenlands.common.block.WaterloggableBlock;
 import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
+import thebetweenlands.common.block.terrain.BlockStalactite;
 import thebetweenlands.common.world.gen.biome.decorator.DecoratorPositionProvider;
 import thebetweenlands.common.world.gen.feature.structure.LegacyStructureSites;
 import static thebetweenlands.common.world.gen.biome.decorator.BiomeDecoratorBetweenlands.state;
@@ -59,7 +61,8 @@ public final class OreGens {
         for (int i = 0; i <= height; i++) {
             boolean ore = hasOre && (i == oreBlock || random.nextInt(18) == 0);
             var target = pos.above(i);
-            var placement = WaterloggableBlock.withWater(stalactite, world.getFluidState(target));
+            var segment = BlockStalactite.segment(stalactite, Direction.UP, i, height + 1, false);
+            var placement = WaterloggableBlock.withWater(segment, world.getFluidState(target));
             decorator.setBlock(target, placement.setValue(BlockLifeCrystalStalactite.ORE, ore));
         }
         return true;

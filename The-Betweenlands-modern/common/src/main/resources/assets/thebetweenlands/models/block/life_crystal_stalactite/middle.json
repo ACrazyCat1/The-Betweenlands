@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/stalactite_shape/middle",
+  "textures": {
+    "surface": "thebetweenlands:block/pitstone"
+  }
+}

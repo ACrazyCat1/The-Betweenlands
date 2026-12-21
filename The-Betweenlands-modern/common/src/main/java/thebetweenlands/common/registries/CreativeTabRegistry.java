@@ -11,6 +11,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
 
 public final class CreativeTabRegistry {
     private static final Set<String> PLANTS = Set.of(
@@ -46,6 +47,9 @@ public final class CreativeTabRegistry {
                                     && item.isEnabled(parameters.enabledFeatures())
                                     && category(id.getPath(), item) == tab) {
                                 output.accept(item);
+                                if (id.getPath().equals("life_crystal_stalactite")) {
+                                    output.accept(BlockLifeCrystalStalactite.oreStack(item));
+                                }
                             }
                         }
                     })

@@ -38,6 +38,7 @@ import thebetweenlands.common.block.terrain.BetweenstonePebblePileBlock;
 import thebetweenlands.common.block.terrain.BlockCragrock;
 import thebetweenlands.common.block.terrain.RootBlock;
 import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
+import thebetweenlands.common.block.terrain.BlockStalactite;
 
 final class WorldgenBlocks {
     private enum Shape {
@@ -150,6 +151,7 @@ final class WorldgenBlocks {
         }
         if (definition.id().equals("barnacle_1_2")) return new BarnacleBlock(properties, 1);
         if (definition.id().equals("barnacle_3_4")) return new BarnacleBlock(properties, 3);
+        if (definition.id().equals("stalactite")) return new BlockStalactite(properties.noOcclusion());
         if (definition.id().equals("life_crystal_stalactite")) return new BlockLifeCrystalStalactite(properties);
         if (definition.id().equals("cragrock")) return new BlockCragrock(properties);
         if (definition.id().equals("betweenstone_pillar")) return new RotatedPillarBlock(properties);

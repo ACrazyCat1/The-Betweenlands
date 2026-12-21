@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/stalactite_shape/frustum",
+  "textures": {
+    "surface": "thebetweenlands:block/life_crystal_stalactite_ore"
+  }
+}
