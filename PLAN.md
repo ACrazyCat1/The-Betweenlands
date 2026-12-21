@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Swamp reeds use one waterloggable block for placement, growth, biome clusters, and underwater ruins. The waterlogged state retains vanilla, swamp, or stagnant water. Existing underwater reeds use their saved ID and convert when they random tick.
-- **Verified** — Compared reed support, age, height, drops, and worldgen callers with the legacy source. Shared Java compiled for Fabric, Forge, and NeoForge. Checked reed JSON references and texture parity.
-- **Open** — In-game growth, bucket interactions, rendering, and saved-state conversion are unverified. New reeds use one hardness and blast resistance for both states. Seasonal reed models and the legacy mosquito effect still need their respective systems.
-- **Next** — Verify dry and submerged reeds in-game, then trace Water Weeds in legacy `common/block/plant/BlockWaterWeeds.java` for the next conversion.
+- **Done** — Registered the Golden Club, Bog Bean, and Marsh Marigold blocks referenced by Patchy Islands decoration. A missing Golden Club stalk registration caused a chunk generation exception in Fabric.
+- **Verified** — On Fabric, all 25 fresh Betweenlands chunks around the failing coordinates reached full status using the original seed. The saved chunks contained Golden Club and Bog Bean stalks and flowers, and the test log contained no feature placement exceptions.
+- **Open** — The three flowers use existing worldgen placeholder behavior. Marsh Marigold placement, client rendering, and Forge and NeoForge runtime checks are unverified. Swamp reed bucket interactions, growth, save migration, seasonal visuals, and the mosquito effect remain open.
+- **Next** — Verify dry and submerged swamp reeds in-game, then trace Water Weeds in legacy `common/block/plant/BlockWaterWeeds.java`.
 
 ## Milestones
 
