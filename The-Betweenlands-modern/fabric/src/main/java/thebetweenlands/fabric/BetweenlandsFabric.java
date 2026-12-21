@@ -16,6 +16,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import thebetweenlands.common.entity.mobs.EntityGecko;
+import thebetweenlands.common.entity.mobs.EntitySwampHag;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.EntityRegistry;
 import thebetweenlands.common.registries.FluidRegistry;
@@ -35,6 +36,7 @@ public final class BetweenlandsFabric implements ModInitializer {
                 (name, factory) -> registerEntry(BuiltInRegistries.CHUNK_GENERATOR, name, factory));
         Registries.INSTANCE.init(BetweenlandsFabric::register);
         FabricDefaultAttributeRegistry.register(EntityRegistry.gecko(), EntityGecko.createAttributes());
+        FabricDefaultAttributeRegistry.register(EntityRegistry.swampHag(), EntitySwampHag.createAttributes());
         BiomeModifications.addFeature(BiomeSelectors.tag(TagKey.create(net.minecraft.core.registries.Registries.BIOME,
                 BlockRegistry.id("has_druid_circle"))), GenerationStep.Decoration.SURFACE_STRUCTURES,
                 ResourceKey.create(net.minecraft.core.registries.Registries.PLACED_FEATURE, BlockRegistry.id("druid_circle")));

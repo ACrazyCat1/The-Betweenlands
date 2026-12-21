@@ -2,6 +2,13 @@
 
 ## Current Handoff
 
+- **Done** — Registered the Swamp Hag, default attributes, and Slimy Bone drop. Ported the Hag model by using the geometry matcher on all 33 parts and translating animation, scale, and eye rendering by hand. Fabric, Forge, and NeoForge use the shared client renderer list.
+- **Verified** — Compiled all three loaders on JDK 21. In an isolated Fabric world, a summoned Hag took damage from 40 to 39 health and produced Slimy Bone from its loot table. Inspected the textured model and glowing eyes after switching to an alpha-aware emissive layer.
+- **Open** — Peat Mummy, Tiny Sludge Worm, and Wight ports are needed to exercise mounted and possession behavior. Natural spawning, spawn egg, seasonal drops, combat AI playtesting, and Forge and NeoForge client checks are still pending. The model collapses the legacy duplicate attachment of the same body subtree, and the eye layer uses the modern emissive pass.
+- **Next** — Verify goal selection and door breaking with an active Swamp Hag.
+
+### Rendering conversion preview
+
 - **Done** — Scanned 401 legacy renderer and model files. The isolated preview under `The-Betweenlands-modern/build/entity-rendering-final` contains 116 port candidates and 105 geometry or renderer drafts. Its `report.json` lists 178 manual ports and the two existing Gecko classes.
 - **Verified** — Independent runs generated identical outputs. The Fabric 1.21.1 classpath compiled all 221 preview sources on JDK 21 without adding them to a mod source set.
 - **Open** — Candidates need visual checks and entity bindings. Drafts retain only matched geometry or base renderer setup. Custom animation, render layers, vertex submission, and legacy baked-model APIs still require manual work.

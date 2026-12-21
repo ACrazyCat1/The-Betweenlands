@@ -1,0 +1,53 @@
+{
+  "swamp_hag_death": {
+    "sounds": [
+      "thebetweenlands:swamp_hag_death"
+    ],
+    "subtitle": "blsubtitles.entity.swamp_hag.death"
+  },
+  "swamp_hag_hurt": {
+    "sounds": [
+      "thebetweenlands:swamp_hag_hurt_1",
+      "thebetweenlands:swamp_hag_hurt_2",
+      "thebetweenlands:swamp_hag_hurt_3"
+    ],
+    "subtitle": "blsubtitles.entity.swamp_hag.hurt"
+  },
+  "swamp_hag_living_1": {
+    "sounds": [
+      "thebetweenlands:swamp_hag_living_1"
+    ],
+    "subtitle": "blsubtitles.entity.swamp_hag.living"
+  },
+  "swamp_hag_living_2": {
+    "sounds": [
+      "thebetweenlands:swamp_hag_living_2"
+    ],
+    "subtitle": "blsubtitles.entity.swamp_hag.living"
+  },
+  "swamp_hag_living_3": {
+    "sounds": [
+      "thebetweenlands:swamp_hag_living_3"
+    ],
+    "subtitle": "blsubtitles.entity.swamp_hag.living"
+  },
+  "swamp_hag_living_4": {
+    "sounds": [
+      "thebetweenlands:swamp_hag_living_4"
+    ],
+    "subtitle": "blsubtitles.entity.swamp_hag.living"
+  },
+  "slingshot_charge": {
+    "sounds": [
+      "thebetweenlands:slingshot_charge"
+    ],
+    "subtitle": "blsubtitles.misc.slingshot_charge"
+  },
+  "worm_throw": {
+    "sounds": [
+      "thebetweenlands:worm_throw_1",
+      "thebetweenlands:worm_throw_2",
+      "thebetweenlands:worm_throw_3"
+    ]
+  }
+}

@@ -24,11 +24,12 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
 import thebetweenlands.common.entity.mobs.EntityGecko;
+import thebetweenlands.common.entity.mobs.EntitySwampHag;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.CreativeTabRegistry;
 import thebetweenlands.common.registries.EntityRegistry;
-import thebetweenlands.common.registries.PlantItems;
+import thebetweenlands.common.registries.ItemRegistry;
 import thebetweenlands.common.registries.WorldgenRegistry;
 import thebetweenlands.common.world.gen.BetweenlandsDebugLevelSource;
 
@@ -66,13 +67,15 @@ public final class BetweenlandsNeoForge {
             ITEMS.register(itemName, () -> new BlockItem(block.get(), new Item.Properties()));
             return block;
         });
-        PlantItems.register(ITEMS::register);
+        ItemRegistry.register(ITEMS::register);
         CHUNK_GENERATORS.register(BetweenlandsDebugLevelSource.ID.getPath(), () -> BetweenlandsDebugLevelSource.CODEC);
     }
 
     public BetweenlandsNeoForge(IEventBus modBus) {
-        modBus.addListener((EntityAttributeCreationEvent event) ->
-                event.put(EntityRegistry.gecko(), EntityGecko.createAttributes().build()));
+        modBus.addListener((EntityAttributeCreationEvent event) -> {
+            event.put(EntityRegistry.gecko(), EntityGecko.createAttributes().build());
+            event.put(EntityRegistry.swampHag(), EntitySwampHag.createAttributes().build());
+        });
         FLUID_TYPES.register(modBus);
         FLUIDS.register(modBus);
         BLOCKS.register(modBus);

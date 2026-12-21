@@ -36,7 +36,7 @@ public final class Registries {
             items.accept(itemName, () -> new BlockItem(block.get(), new Item.Properties()));
             return block;
         });
-        ItemRegistry.preInit(items);
+        ItemRegistry.register(items);
         WorldgenRegistry.preInit(chunkGenerators);
 
         if (side == Side.CLIENT) {

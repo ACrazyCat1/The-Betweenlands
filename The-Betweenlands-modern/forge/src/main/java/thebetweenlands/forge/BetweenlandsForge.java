@@ -22,6 +22,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.entity.mobs.EntityGecko;
+import thebetweenlands.common.entity.mobs.EntitySwampHag;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.EntityRegistry;
 import thebetweenlands.common.registries.FluidRegistry;
@@ -49,8 +50,10 @@ public final class BetweenlandsForge {
                 ITEMS::register, BucketItem::new, CHUNK_GENERATORS::register);
 
         IEventBus bus = context.getModEventBus();
-        bus.addListener((EntityAttributeCreationEvent event) ->
-                event.put(EntityRegistry.gecko(), EntityGecko.createAttributes().build()));
+        bus.addListener((EntityAttributeCreationEvent event) -> {
+            event.put(EntityRegistry.gecko(), EntityGecko.createAttributes().build());
+            event.put(EntityRegistry.swampHag(), EntitySwampHag.createAttributes().build());
+        });
         FLUID_TYPES.register(bus);
         FLUIDS.register(bus);
         BLOCKS.register(bus);
