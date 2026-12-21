@@ -1,5 +1,6 @@
 package thebetweenlands.client.render.sky;
 
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -12,6 +13,7 @@ import net.minecraft.client.GraphicsStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -20,15 +22,21 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import thebetweenlands.client.render.fog.SwampWaterFog;
 
 public final class BetweenlandsSkyRenderer {
     private static final ResourceLocation SKY_TEXTURE =
             BetweenlandsSkyEffects.ID.withPath("textures/sky/sky_texture.png");
+    public static final ResourceLocation SKY_FOG_SHADER = BetweenlandsSkyEffects.ID.withPath("sky_fog");
+    private static final ResourceLocation FOG_TEXTURE =
+            BetweenlandsSkyEffects.ID.withPath("textures/sky/fog_texture.png");
     private static final float CELESTIAL_ANGLE = 0.8F;
     private static final double DOME_RADIUS = 55.0D;
 
     private static VertexBuffer flatSky;
     private static VertexBuffer skyDome;
+    private static ShaderInstance skyFogShader;
+    private static int ticks;
 
     private BetweenlandsSkyRenderer() {
     }
@@ -83,6 +91,62 @@ public final class BetweenlandsSkyRenderer {
             }
             RenderSystem.depthMask(true);
             RenderSystem.disableBlend();
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        }
+        if (fancy && skyFogShader != null) {
+            renderFog(client, level, camera, partialTick, positionMatrix, projectionMatrix);
+        }
+    }
+
+    public static void setSkyFogShader(ShaderInstance shader) {
+        skyFogShader = shader;
+    }
+
+    public static void tick() {
+        ticks++;
+    }
+
+    private static void renderFog(Minecraft client, ClientLevel level, Camera camera, float partialTick,
+                                  Matrix4f positionMatrix, Matrix4f projectionMatrix) {
+        float renderTicks = ticks + partialTick;
+        float rotation = renderTicks * 0.1F;
+        float scale = 1.0F / 50.0F * 80.0F;
+        Matrix4f domeView = new Matrix4f(positionMatrix).scale(scale)
+                .translate(0.0F, 10.0F, 0.0F).scale(1.0F, 0.8F, 1.0F);
+
+        float density = SwampWaterFog.isSubmerged(camera, level) ? SwampWaterFog.density(camera) : 0.0F;
+        skyFogShader.safeGetUniform("FogDensity").set(density);
+        AbstractTexture texture = client.getTextureManager().getTexture(FOG_TEXTURE);
+        int previousTexture = RenderSystem.getShaderTexture(0);
+        RenderSystem.setShaderTexture(0, FOG_TEXTURE);
+        RenderSystem.enableBlend();
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA,
+                GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+        RenderSystem.depthMask(false);
+        try {
+            texture.bind();
+            texture.setFilter(true, false);
+            skyDome.bind();
+
+            RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 0.25F);
+            skyDome.drawWithShader(domeView, projectionMatrix, skyFogShader);
+
+            RenderSystem.setShaderColor(0.0F, 0.0F, 0.0F, 0.15F);
+            Matrix4f upperView = new Matrix4f(domeView).rotate(Axis.YP.rotationDegrees(rotation))
+                    .translate(0.0F, (float) (Math.cos(renderTicks / 150.0F) * 6.0D + 4.0D), 0.0F);
+            skyDome.drawWithShader(upperView, projectionMatrix, skyFogShader);
+
+            Matrix4f lowerView = new Matrix4f(domeView).rotate(Axis.YP.rotationDegrees(-rotation / 1.8F))
+                    .translate(0.0F, (float) (-Math.sin(renderTicks / 170.0F) * 6.0D + 4.0D), 0.0F);
+            skyDome.drawWithShader(lowerView, projectionMatrix, skyFogShader);
+        } finally {
+            VertexBuffer.unbind();
+            texture.bind();
+            texture.setFilter(false, false);
+            RenderSystem.setShaderTexture(0, previousTexture);
+            RenderSystem.depthMask(true);
+            RenderSystem.disableBlend();
+            RenderSystem.defaultBlendFunc();
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         }
     }

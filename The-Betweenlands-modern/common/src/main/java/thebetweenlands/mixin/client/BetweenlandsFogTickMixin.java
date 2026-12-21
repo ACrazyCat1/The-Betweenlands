@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thebetweenlands.client.render.fog.BetweenlandsFog;
+import thebetweenlands.client.render.sky.BetweenlandsSkyRenderer;
 
 @Mixin(Minecraft.class)
 public abstract class BetweenlandsFogTickMixin {
@@ -13,5 +14,12 @@ public abstract class BetweenlandsFogTickMixin {
     @Inject(method = "tick", at = {@At("HEAD"), @At("RETURN")})
     private void betweenlandsFogTick(CallbackInfo callback) {
         BetweenlandsFog.tick((Minecraft) (Object) this);
+    }
+
+    @Inject(method = "tick", at = @At("RETURN"))
+    private void betweenlandsSkyTick(CallbackInfo callback) {
+        if (((Minecraft) (Object) this).level != null) {
+            BetweenlandsSkyRenderer.tick();
+        }
     }
 }

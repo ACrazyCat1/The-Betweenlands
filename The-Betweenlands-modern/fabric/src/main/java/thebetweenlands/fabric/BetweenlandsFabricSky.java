@@ -1,8 +1,10 @@
 package thebetweenlands.fabric;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientWorldEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
@@ -20,6 +22,8 @@ public final class BetweenlandsFabricSky implements ClientModInitializer {
                 context.world(), context.camera(), context.tickCounter().getGameTimeDeltaPartialTick(false),
                 context.positionMatrix(), context.projectionMatrix(),
                 Minecraft.getInstance().gui.getBossOverlay().shouldCreateWorldFog()));
+        CoreShaderRegistrationCallback.EVENT.register(context -> context.register(BetweenlandsSkyRenderer.SKY_FOG_SHADER,
+                DefaultVertexFormat.POSITION_TEX, BetweenlandsSkyRenderer::setSkyFogShader));
         ClientWorldEvents.AFTER_CLIENT_WORLD_CHANGE.register((client, world) -> BetweenlandsSkyRenderer.releaseBuffers());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> BetweenlandsSkyRenderer.releaseBuffers());
     }

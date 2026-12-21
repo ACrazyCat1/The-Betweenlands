@@ -1,10 +1,13 @@
 package thebetweenlands.forge;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -13,11 +16,19 @@ import thebetweenlands.client.render.sky.BetweenlandsSkyEffects;
 import thebetweenlands.client.render.sky.BetweenlandsSkyRenderer;
 import thebetweenlands.common.registries.BlockRegistry;
 
+import java.io.IOException;
+
 @Mod.EventBusSubscriber(modid = BlockRegistry.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class BetweenlandsForgeSky extends BetweenlandsSkyEffects {
     @SubscribeEvent
     public static void register(RegisterDimensionSpecialEffectsEvent event) {
         event.register(ID, new BetweenlandsForgeSky());
+    }
+
+    @SubscribeEvent
+    public static void registerShaders(RegisterShadersEvent event) throws IOException {
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), BetweenlandsSkyRenderer.SKY_FOG_SHADER,
+                DefaultVertexFormat.POSITION_TEX), BetweenlandsSkyRenderer::setSkyFogShader);
     }
 
     @Override
