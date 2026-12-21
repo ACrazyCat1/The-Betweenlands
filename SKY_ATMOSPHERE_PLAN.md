@@ -4,7 +4,7 @@ Port the 1.12.2 sky, weather, lighting, fog and world shaders to Forge, NeoForge
 
 ## Current handoff
 
-- **Done** — Ported legacy dry-air terrain fog. The shader uses view-space depth and blends linearly between the interpolated fog start and end. Submerged swamp water uses exponential falloff.
+- **Done** — Ported legacy dry-air terrain fog. The shader uses view-space depth and blends linearly between the interpolated fog start and end. Submerged swamp water uses exponential falloff. The dry-air fix is in commit `5ea7a82`.
 - **Verified** — Isolated Fabric, Forge and NeoForge clients compiled the fog shaders and checked linear mode in dry terrain, exponential densities of 0.4 and 0.1 underwater, and exclusion from the sky pass.
 - **Open** — Legacy visual comparisons and in-game Marsh and cave transitions remain pending. Shader replacements that omit the Betweenlands uniforms use their own falloff.
 - **Next** — Port the legacy sky fog geometry.
@@ -26,7 +26,11 @@ Treat world callbacks as candidates. Trace the corresponding 1.21.1 calls in `Le
 ### 1. Base sky and distance fog
 
 - [ ] **Clear sky.** Register `thebetweenlands:betweenlands` effects and change the dimension JSON together. Replace display lists with reusable vertex buffers and explicit transforms. Preserve the sky color (0.1, 0.8, 0.55), dome UVs, Fast flat sky, Fancy dome and star mesh eligibility, including seed 10842 and 1,500 generation attempts. Check the horizon and zenith on each loader, vanilla cloud and celestial suppression, then return to the Overworld and check the debug world.
-- [ ] **Distance fog.** Port `api/misc/Fog`, `FogState`, `util/FogGenerator` and [FogHandler](The-Betweenlands/src/main/java/thebetweenlands/client/handler/FogHandler.java). Trace biome overrides, cave depth, view distance, tick smoothing and partial-tick interpolation. Keep the sky fog geometry separate from terrain fog. Compare RGB, start, end, density and falloff across biome boundaries, cave descents and swamp-water entry with and without Water Breathing. Verify exponential modes explicitly where the modern fog API exposes only distances.
+- **Distance fog**
+  - [x] Port clear-weather terrain fog from [FogHandler](The-Betweenlands/src/main/java/thebetweenlands/client/handler/FogHandler.java), including biome overrides, seeded Marsh variation, cave depth, view distance, tick smoothing and partial-tick interpolation.
+  - [x] Apply linear falloff from view-space depth in dry terrain and exponential falloff in swamp water. Fabric, Forge and NeoForge verified the terrain shader modes, Water Breathing density and exclusion of linear fog from the sky pass.
+  - [ ] Compare RGB, start, end, density and visible falloff with 1.12.2 across biome boundaries, cave descents and swamp-water entry with and without Water Breathing.
+  - [ ] Port the separate sky fog geometry from [BLSkyRenderer](The-Betweenlands/src/main/java/thebetweenlands/client/render/sky/BLSkyRenderer.java).
 
 ### 2. Events, lighting and weather
 
