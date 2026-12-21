@@ -1,0 +1,81 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "mushroom": "thebetweenlands:block/black_hat_mushroom_3",
+    "particle": "thebetweenlands:particle/block/black_hat_mushroom_particle"
+  },
+  "elements": [
+    {
+      "name": "moss1",
+      "from": [11.958465, 5.455757, 4.869894],
+      "to": [11.958465, 12.455757, 9.869894],
+      "rotation": {
+        "origin": [11.958465, 8.955757, 7.369894],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [0.026954, 0.235909, -0.010771]
+      },
+      "faces": {
+        "east": {"uv": [6.75, 1.25, 5.5, 3.0], "texture": "#mushroom"},
+        "west": {"uv": [5.5, 1.25, 4.25, 3.0], "texture": "#mushroom"}
+      }
+    },
+    {
+      "name": "hat2",
+      "from": [7.606315, 12.677429, 5.382039],
+      "to": [11.606315, 15.677429, 9.382039],
+      "rotation": {
+        "origin": [9.606315, 14.177429, 7.382039],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [0.005379, 0.237383, -5.230815]
+      },
+      "faces": {
+        "east": {"uv": [3.0, 6.75, 2.0, 7.5], "texture": "#mushroom"},
+        "west": {"uv": [1.0, 6.75, 0.0, 7.5], "texture": "#mushroom"},
+        "up": {"uv": [1.0, 6.75, 2.0, 5.75], "texture": "#mushroom"},
+        "down": {"uv": [2.0, 5.75, 3.0, 6.75], "texture": "#mushroom"},
+        "north": {"uv": [2.0, 6.75, 1.0, 7.5], "texture": "#mushroom"},
+        "south": {"uv": [4.0, 6.75, 3.0, 7.5], "texture": "#mushroom"}
+      }
+    },
+    {
+      "name": "hat1",
+      "from": [6.696057, 6.696169, 4.881617],
+      "to": [11.696057, 12.696169, 9.881617],
+      "rotation": {
+        "origin": [9.196057, 9.696169, 7.381617],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [0.005385, 0.237377, -5.23081]
+      },
+      "faces": {
+        "east": {"uv": [3.75, 4.0, 2.5, 5.5], "texture": "#mushroom"},
+        "west": {"uv": [1.25, 4.0, 0.0, 5.5], "texture": "#mushroom"},
+        "up": {"uv": [1.25, 4.0, 2.5, 2.75], "texture": "#mushroom"},
+        "down": {"uv": [2.5, 2.75, 3.75, 4.0], "texture": "#mushroom"},
+        "north": {"uv": [2.5, 4.0, 1.25, 5.5], "texture": "#mushroom"},
+        "south": {"uv": [5.0, 4.0, 3.75, 5.5], "texture": "#mushroom"}
+      }
+    },
+    {
+      "name": "stalk1",
+      "from": [7.407008, -1.040296, 6.727059],
+      "to": [9.407008, 6.959704, 8.727059],
+      "rotation": {
+        "origin": [8.407008, 2.959704, 7.727059],
+        "axis": "x",
+        "angle": 0,
+        "thebetweenlands:euler_degrees": [-5.22, 0.0, -7.83]
+      },
+      "faces": {
+        "east": {"uv": [1.5, 0.5, 1.0, 2.5], "texture": "#mushroom"},
+        "west": {"uv": [0.5, 0.5, 0.0, 2.5], "texture": "#mushroom"},
+        "up": {"uv": [0.5, 0.5, 1.0, 0.0], "texture": "#mushroom"},
+        "down": {"uv": [1.0, 0.0, 1.5, 0.5], "texture": "#mushroom"},
+        "north": {"uv": [1.0, 0.5, 0.5, 2.5], "texture": "#mushroom"},
+        "south": {"uv": [2.0, 0.5, 1.5, 2.5], "texture": "#mushroom"}
+      }
+    }
+  ]
+}

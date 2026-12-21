@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Restored the crossed cutout model for the waterlogged bladderwort stalk and corrected the flower and stalk inventory texture paths.
-- **Verified** — Both block model chains resolve to crossed cutout geometry, and block and inventory textures match the original PNGs byte for byte. The preceding aquatic-block pass compiled on all three loaders and generated 50 fresh chunks on Fabric.
-- **Open** — The bladderwort model still needs a client visual check. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks the remaining aquatic behavior and geometry checks.
-- **Next** — Trace crab pot and filter waterlogging alongside their catch and bait behavior in legacy `common/block/container/BlockCrabPot.java` and `BlockCrabPotFilter.java`. Keep the maze's collapsing `mud_tiles_water` trap with maze work.
+- **Done** — Restored Black Hat Mushroom's three cutout models, 12 equally weighted placement variants, break-particle texture, and inventory model. Corrected the food sprite's texture path.
+- **Verified** — Checked the cuboid geometry, placement variants, inventory transforms, and original textures against 1.12.2. Compiled on Fabric, Forge, and NeoForge. Fabric completed the client resource reload without mushroom model errors.
+- **Open** — Check the mushroom and bladderwort visually in a world. The frosted mushroom appearance depends on the winter event port. Mushroom food item registration and plant behavior are still pending. [BLOCKS_TODO.md](The-Betweenlands-modern/BLOCKS_TODO.md) tracks the remaining block work.
+- **Next** — Restore the Flat Head Mushroom geometry from legacy `client/render/model/baked/modelbase/ModelFlatHeadMushroom1.java` and `ModelFlatHeadMushroom2.java`.
 
 ## Milestones
 
