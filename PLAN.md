@@ -2,6 +2,12 @@
 
 ## Current Handoff
 
+- **Done** — Added an empty shared entity-type registry and connected it to Fabric, Forge, and NeoForge startup.
+- **Verified** — Reviewed the three loader registration paths against the existing registry pattern.
+- **Next** — Add the first entity type when its implementation is ready.
+
+### Outstanding creative inventory checks
+
 - **Done** — Registered all six legacy creative tabs on Fabric, Forge, and NeoForge and categorized the currently ported items. Blocks and Plants use the original Swamp Grass and Mire Coral icons.
 - **Verified** — Compared tab definitions and item assignments with legacy sources. Fabric, Forge, and NeoForge compiled with JDK 21.
 - **Open** — Verify the creative inventory in-game. Specials is visible and empty until its items are ported. Items, Gear, Specials, and Herblore use temporary icons pending the original item ports. Legacy metadata variants still need their corresponding item behavior. Grass and reed visuals and the sound bootstrap still need their previous launch checks.

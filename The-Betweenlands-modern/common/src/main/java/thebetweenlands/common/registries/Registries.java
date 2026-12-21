@@ -47,6 +47,7 @@ public final class Registries {
     public void init(WorldgenRegistry.RegistryRegistrar registrar) {
         registrar.register(BuiltInRegistries.CREATIVE_MODE_TAB, CreativeTabRegistry::register);
         registrar.register(BuiltInRegistries.SOUND_EVENT, SoundRegistry::registerSounds);
+        registrar.register(BuiltInRegistries.ENTITY_TYPE, EntityRegistry::register);
         WorldgenRegistry.init(registrar);
     }
 }
