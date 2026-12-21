@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Restored the Pitcher Plant, Swamp Plant, and Volarpad models, placement offsets and rotations, break particles, and inventory displays. Pitcher Plant and Volarpad render their complete geometry from the lower block and use particle-only upper models. Volarpad uses all three original textures.
-- **Verified** — Compared all 83 authored parts, the 20 placement variants, inventory transforms, and texture files with 1.12.2. Compiled on Fabric, Forge, and NeoForge. The Fabric client loaded the block atlas and entered a world without model errors for the three plants.
-- **Open** — Inspect the three plants in a world. Swamp Plant, Volarpad, and Black Hat Mushroom still need frosted appearances when the winter event is ported. [BLOCKS_TODO.md](BLOCKS_TODO.md) tracks plant behavior and other block work.
-- **Next** — Restore the Flat Head Mushroom geometry from legacy `client/render/model/baked/modelbase/ModelFlatHeadMushroom1.java` and `ModelFlatHeadMushroom2.java`.
+- **Done** — Fabric and Forge call shared `Registries.preInit()` and `init()`. `FluidRegistry` owns liquid registration. The physical-client branch is ready for client registries. The shared `SoundRegistry` registers the placeholder `thebetweenlands:example`.
+- **Verified** — Fabric and Forge compiled after the liquid registration change. The sound registry change passed `git diff --check`.
+- **Open** — Compile and launch both loaders with the sound registry wired in. The example has no sound assets. NeoForge still uses its own bootstrap.
+- **Next** — Port the real sound definitions from legacy `src/main/java/thebetweenlands/common/registries/SoundRegistry.java` and match them to the entries in `src/main/resources/assets/thebetweenlands/sounds.json`.
 
 ## Milestones
 
