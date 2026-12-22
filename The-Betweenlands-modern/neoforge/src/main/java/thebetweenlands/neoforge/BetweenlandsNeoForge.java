@@ -1,5 +1,9 @@
 package thebetweenlands.neoforge;
 
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
+import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
 import net.minecraft.core.Registry;
@@ -72,6 +76,9 @@ public final class BetweenlandsNeoForge {
     }
 
     public BetweenlandsNeoForge(IEventBus modBus) {
+        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").playToClient(
+                AmbienceSnapshot.TYPE, AmbienceSnapshot.CODEC, (snapshot, context) -> AmbienceEnvironment.receive(snapshot)));
+        AmbienceSnapshot.registerSender(PacketDistributor::sendToPlayer);
         modBus.addListener((EntityAttributeCreationEvent event) -> {
             event.put(EntityRegistry.gecko(), EntityGecko.createAttributes().build());
             event.put(EntityRegistry.swampHag(), EntitySwampHag.createAttributes().build());

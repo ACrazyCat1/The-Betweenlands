@@ -1,5 +1,10 @@
 package thebetweenlands.forge;
 
+import net.minecraftforge.network.ChannelBuilder;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.PacketDistributor;
+import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
+import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
 import net.minecraft.core.Registry;
@@ -41,6 +46,14 @@ public final class BetweenlandsForge {
     private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(net.minecraft.core.registries.Registries.FLUID, BlockRegistry.MOD_ID);
 
     public BetweenlandsForge(FMLJavaModLoadingContext context) {
+        var ambienceChannel = ChannelBuilder.named(AmbienceSnapshot.TYPE.id()).networkProtocolVersion(1).simpleChannel()
+                .messageBuilder(AmbienceSnapshot.class, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(AmbienceSnapshot::write)
+                .decoder(AmbienceSnapshot::read)
+                .consumerMainThread((snapshot, payloadContext) -> AmbienceEnvironment.receive(snapshot))
+                .add()
+                .build();
+        AmbienceSnapshot.registerSender((player, snapshot) -> ambienceChannel.send(snapshot, PacketDistributor.PLAYER.with(player)));
         Registries.Side side = FMLEnvironment.dist == Dist.CLIENT ? Registries.Side.CLIENT : Registries.Side.SERVER;
         var liquidFactories = FluidRegistry.<FluidType>withFluidTypes(FLUID_TYPES::register,
                 BetweenlandsForge::createFluidType, (liquid, type) -> new FluidRegistry.Factories(

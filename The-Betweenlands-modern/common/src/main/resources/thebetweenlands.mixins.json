@@ -4,10 +4,13 @@
   "package": "thebetweenlands.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AmbienceLocationSyncMixin",
     "LevelChunkMixin",
     "PointedDripstoneBlockMixin"
   ],
   "client": [
+    "client.AmbienceTickMixin",
+    "client.AmbienceMusicMixin",
     "client.RenderChunkMixin",
     "client.BetweenlandsFogRendererMixin",
     "client.SwampWaterFogShaderMixin",

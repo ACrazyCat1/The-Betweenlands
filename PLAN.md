@@ -2,6 +2,13 @@
 
 ## Current Handoff
 
+- **Done** — Ported the legacy client ambience package and track registrations. Fabric, Forge, and NeoForge clients use the shared mixer and receive ambience locations from the server. Existing Wight Fortress and Spirit Tree saves retain their location origins.
+- **Verified** — Compiled all three loaders on JDK 21. All 16 referenced sound definitions and OGG assets match 1.12.2. An isolated Fabric client verified Deep Waters, the surface/cave mix, underwater ducking, synced fortress and boss room bounds, Spirit Tree ducking, and track cleanup after dimension exit.
+- **Open** — Dense Fog, Blood Sky, Spook, Winter, and Snowfall need synchronized environmental events. Present, mount, Floating Island, Sludge Worm Dungeon, and Pit of Decay tracks need their original block entity, entities, or location producers. Dedicated-server joins and Forge and NeoForge playback need runtime checks.
+- **Next** — Wire Dense Fog to the shared ambience event input when its server event and client synchronization are ported.
+
+### Sky fog domes
+
 - **Done** — Ported the three legacy sky fog domes with the original fog texture, motion and opacity. Fancy and Fabulous use the pass, with linear view-depth fog in dry air and exponential fog in swamp water.
 - **Verified** — Compiled Fabric, Forge and NeoForge on JDK 21. An isolated Fancy Fabric client checked the shader after real sky draws in dry air and in swamp water with and without Water Breathing.
 - **Open** — Matched legacy captures, Forge and NeoForge sky fog draws, and Fast and Fabulous checks remain pending. Ordinary water currently uses the linear sky fog path. The Marsh and cave terrain fog comparisons also remain open.

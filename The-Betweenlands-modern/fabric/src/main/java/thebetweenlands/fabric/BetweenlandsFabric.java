@@ -1,5 +1,8 @@
 package thebetweenlands.fabric;
 
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
@@ -26,6 +29,8 @@ import thebetweenlands.common.registries.WorldgenRegistry;
 public final class BetweenlandsFabric implements ModInitializer {
     @Override
     public void onInitialize() {
+        PayloadTypeRegistry.playS2C().register(AmbienceSnapshot.TYPE, AmbienceSnapshot.CODEC);
+        AmbienceSnapshot.registerSender(ServerPlayNetworking::send);
         Registries.Side side = FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT
                 ? Registries.Side.CLIENT : Registries.Side.SERVER;
         Registries.INSTANCE.preInit(side, FluidRegistry::vanillaFactories,

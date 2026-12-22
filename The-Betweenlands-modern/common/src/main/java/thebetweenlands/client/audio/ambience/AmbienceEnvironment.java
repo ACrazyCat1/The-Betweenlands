@@ -1,0 +1,63 @@
+package thebetweenlands.client.audio.ambience;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.world.storage.location.AmbienceLocations.Location;
+import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
+
+public final class AmbienceEnvironment {
+    public static final ResourceLocation DENSE_FOG = BlockRegistry.id("dense_fog");
+    public static final ResourceLocation WINTER = BlockRegistry.id("winter");
+
+    private static final Map<Level, List<Location>> LOCATIONS = new WeakHashMap<>();
+    private static final Map<Level, Weather> WEATHER = new WeakHashMap<>();
+
+    private AmbienceEnvironment() {
+    }
+
+    public static void receive(AmbienceSnapshot snapshot) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level != null && level.dimension().location().equals(snapshot.dimension())) {
+            LOCATIONS.put(level, snapshot.locations());
+        }
+    }
+
+    // Called on the client thread by the environment event sync when those events are available.
+    public static void setWeather(ClientLevel level, Set<ResourceLocation> activeEvents, float snowStrength) {
+        WEATHER.put(level, new Weather(Set.copyOf(activeEvents), snowStrength));
+    }
+
+    public static List<Location> locations(Level level) {
+        return LOCATIONS.getOrDefault(level, List.of());
+    }
+
+    public static boolean isActive(Level level, ResourceLocation event) {
+        Weather weather = WEATHER.get(level);
+        return weather != null && weather.activeEvents().contains(event);
+    }
+
+    public static float snowfall(Level level) {
+        Weather weather = WEATHER.get(level);
+        return weather == null ? 0.0F : weather.snowStrength();
+    }
+
+    public static boolean isEntity(Entity entity, String name) {
+        return entity != null && BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).equals(BlockRegistry.id(name));
+    }
+
+    public static boolean isFlyingMount(Entity entity) {
+        return isEntity(entity, "volarkite") || isEntity(entity, "draeton");
+    }
+
+    private record Weather(Set<ResourceLocation> activeEvents, float snowStrength) {
+    }
+}
