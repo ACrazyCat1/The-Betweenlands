@@ -2,6 +2,13 @@
 
 ## Current Handoff
 
+- **Done** — Ported the Betweenlands dimension soundtrack with the original 100-tick initial delay, weighted selection without immediate repeats, and 3,000–6,000-tick track spacing. Ambience can interrupt playback.
+- **Verified** — Compiled Fabric, Forge, and NeoForge. The existing dimension and menu sound definitions and all 19 OGG files match the legacy originals.
+- **Open** — In-game playback is unverified. Menu music awaits the custom Betweenlands title screen by request. Entity music awaits its corresponding entity ports.
+- **Next** — Check dimension entry, ambience interruption and resumption, and dimension exit in a development client.
+
+### Previous block handoff
+
 - **Done** — Set unseeded and seeded hanger block models to use the legacy cutout render layer on Forge and NeoForge.
 - **Verified** — Checked that every model referenced by the hanger blockstate uses cutout, including both seeded overlays. Fabric already assigns cutout to hanging plants.
 - **Open** — Hanger rendering still needs an in-game check on Forge and NeoForge. Waystone placement, generation, and saved-world rendering also remain pending.
