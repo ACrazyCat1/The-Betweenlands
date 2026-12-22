@@ -105,7 +105,7 @@ Review block entities, spawners, traps, multiblock checks, and encounter hooks f
 - **BlockSpikeTrap** — `spike_trap`
 - **BlockTarBeastSpawner** — `tar_beast_spawner`
 - **BlockTarLootPot** — `tar_loot_pot`
-- **BlockWaystone** — `waystone`
+- **BlockWaystone** — `waystone`. Player-facing placement and random worldgen facing are implemented. In-game orientation checks are pending.
 - **BlockWormDungeonPillar** — `worm_dungeon_pillar`
 
 ### Workstations, storage, and interactive blocks

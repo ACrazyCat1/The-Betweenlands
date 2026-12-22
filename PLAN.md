@@ -2,6 +2,13 @@
 
 ## Current Handoff
 
+- **Done** — Waystones face the player on placement. World generation chooses one of four horizontal facings for all three segments. Existing saved waystones retain their appearance through the north default.
+- **Verified** — Reviewed placement and generation state propagation and checked all 12 blockstate variants against their models.
+- **Open** — Placement, generation, and saved-world rendering still need an in-game check.
+- **Next** — Check all four facings in a development world using `BlockWaystone.java` and `WorldGenWaystone.java`.
+
+### Client ambience
+
 - **Done** — Ported the legacy client ambience package and track registrations. Fabric, Forge, and NeoForge clients use the shared mixer and receive ambience locations from the server. Existing Wight Fortress and Spirit Tree saves retain their location origins.
 - **Verified** — Compiled all three loaders on JDK 21. All 16 referenced sound definitions and OGG assets match 1.12.2. An isolated Fabric client verified Deep Waters, the surface/cave mix, underwater ducking, synced fortress and boss room bounds, Spirit Tree ducking, and track cleanup after dimension exit.
 - **Open** — Dense Fog, Blood Sky, Spook, Winter, and Snowfall need synchronized environmental events. Present, mount, Floating Island, Sludge Worm Dungeon, and Pit of Decay tracks need their original block entity, entities, or location producers. Dedicated-server joins and Forge and NeoForge playback need runtime checks.

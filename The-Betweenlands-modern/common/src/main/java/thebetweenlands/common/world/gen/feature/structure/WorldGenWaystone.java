@@ -1,5 +1,6 @@
 package thebetweenlands.common.world.gen.feature.structure;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -36,7 +37,8 @@ public final class WorldGenWaystone extends Feature<NoneFeatureConfiguration> {
             if (!existing.canBeReplaced() || !existing.getFluidState().isEmpty()) return false;
         }
 
-        var base = WorldGenHelper.state("waystone");
+        var base = WorldGenHelper.state("waystone")
+                .setValue(BlockWaystone.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(context.random()));
         for (int part = 0; part < 3; part++) {
             world.setBlock(pos.above(part), base.setValue(BlockWaystone.PART, part));
         }
