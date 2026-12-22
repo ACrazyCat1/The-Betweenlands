@@ -62,7 +62,7 @@ Review growth, substrate support, models, color providers, and sickle and shears
 - **BlockEdgePlant** — `edge_shroom`, `edge_moss`, `edge_leaf`
 - **BlockFlatheadMushroom** — `flat_head_mushroom`. Restore the legacy geometry and inventory model.
 - **BlockHanger** — `hanger`. Cutout is set for both states. Verify rendering in Forge and NeoForge development worlds.
-- **BlockLeavesSpiritTree** — `leaves_spirit_tree_top`, `leaves_spirit_tree_middle`, `leaves_spirit_tree_bottom`
+- **BlockLeavesSpiritTree** — `leaves_spirit_tree_top`, `leaves_spirit_tree_middle`, `leaves_spirit_tree_bottom`. Legacy placement and support checks are ported. Verify placement and strand breakage in-game.
 - **BlockNesting** — `nesting_block_sticks`, `nesting_block_bones`
 - **BlockRottenLog** — `log_rotten_bark`
 - **BlockSundew** — `sundew`

@@ -1,11 +1,10 @@
 package thebetweenlands.common.block.terrain;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,13 +27,15 @@ public final class SpiritTreeLeavesBlock extends BetweenlandsLeavesBlock {
 
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
-        return segment == Segment.TOP && super.isRandomlyTicking(state);
+        return segment != Segment.TOP || super.isRandomlyTicking(state);
     }
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (segment == Segment.TOP) {
             super.randomTick(state, level, pos, random);
+        } else {
+            dropIfUnsupported(state, level, pos);
         }
     }
 
@@ -48,16 +49,15 @@ public final class SpiritTreeLeavesBlock extends BetweenlandsLeavesBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbor, LevelAccessor level,
-                                     BlockPos pos, BlockPos neighborPos) {
-        if (direction == Direction.UP && !canSurvive(state, level, pos)) {
-            level.scheduleTick(pos, this, 1);
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor,
+                                   BlockPos neighborPos, boolean moved) {
+        super.neighborChanged(state, level, pos, neighbor, neighborPos, moved);
+        if (!level.isClientSide) {
+            dropIfUnsupported(state, level, pos);
         }
-        return state;
     }
 
-    @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    private void dropIfUnsupported(BlockState state, Level level, BlockPos pos) {
         if (!canSurvive(state, level, pos)) {
             level.destroyBlock(pos, true);
         }
