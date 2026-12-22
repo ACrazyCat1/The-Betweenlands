@@ -62,6 +62,10 @@ public class BetweenlandsLogBlock extends Block {
 
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        return stackForState(state);
+    }
+
+    public ItemStack stackForState(BlockState state) {
         ItemStack stack = new ItemStack(this);
         if (state.getValue(AXIS) == LogAxis.NONE) {
             stack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(AXIS, LogAxis.NONE));
@@ -100,7 +104,7 @@ public class BetweenlandsLogBlock extends Block {
         }
 
         @Override
-        public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        public ItemStack stackForState(BlockState state) {
             ItemStack stack = new ItemStack(this);
             boolean full = state.getValue(AXIS) == LogAxis.NONE;
             boolean tarred = state.getValue(TARRED);

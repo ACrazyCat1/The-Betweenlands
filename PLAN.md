@@ -35,11 +35,11 @@ python3 tools/convert_entity_rendering.py ../The-Betweenlands/src/main/java/theb
 - **Open** — Forge and NeoForge client launch checks and animation parity checks are pending. Natural spawning and Sap Spit registration remain open. Bush collision and rustle changes are in the existing untracked plant files.
 - **Next** — Verify a summoned Gecko in the Forge and NeoForge clients.
 
-### Outstanding creative inventory checks
+### Creative inventory
 
-- **Done** — Registered all six legacy creative tabs on Fabric, Forge, and NeoForge and categorized the currently ported items. Blocks and Plants use the original Swamp Grass and Mire Coral icons.
-- **Verified** — Compared tab definitions and item assignments with legacy sources. Fabric, Forge, and NeoForge compiled with JDK 21.
-- **Open** — Verify the creative inventory in-game. Specials is visible and empty until its items are ported. Items, Gear, Specials, and Herblore use temporary icons pending the original item ports. Legacy metadata variants still need their corresponding item behavior. Grass and reed visuals and the sound bootstrap still need their previous launch checks.
+- **Done** — Reorganized the six shared tabs into the legacy `thebetweenlands.client.tab` class layout. Moved logs to Blocks and restored the all-bark and tarred entries supported by the modern log states.
+- **Verified** — Compared the log constructors and inventory variants with 1.12.2. Fabric, Forge, and NeoForge compiled with JDK 21.
+- **Open** — Check the creative inventory in-game. Items, Gear, Specials, and Herblore use temporary icons pending the original item ports. Specials is empty until its items are ported. Grass and reed visuals and the sound bootstrap still need their previous launch checks.
 - **Next** — Open the creative inventory on each loader and check tab pagination, icons, and representative entries.
 
 ## Milestones
