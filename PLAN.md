@@ -2,10 +2,10 @@
 
 ## Current Handoff
 
-- **Done** — Waystones face the player on placement. World generation chooses one of four horizontal facings for all three segments. Existing saved waystones retain their appearance through the north default.
-- **Verified** — Reviewed placement and generation state propagation and checked all 12 blockstate variants against their models.
-- **Open** — Placement, generation, and saved-world rendering still need an in-game check.
-- **Next** — Check all four facings in a development world using `BlockWaystone.java` and `WorldGenWaystone.java`.
+- **Done** — Set unseeded and seeded hanger block models to use the legacy cutout render layer on Forge and NeoForge.
+- **Verified** — Checked that every model referenced by the hanger blockstate uses cutout, including both seeded overlays. Fabric already assigns cutout to hanging plants.
+- **Open** — Hanger rendering still needs an in-game check on Forge and NeoForge. Waystone placement, generation, and saved-world rendering also remain pending.
+- **Next** — Check both hanger states in Forge and NeoForge development worlds.
 
 ### Client ambience
 

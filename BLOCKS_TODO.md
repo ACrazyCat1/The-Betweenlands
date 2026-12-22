@@ -61,7 +61,7 @@ Review growth, substrate support, models, color providers, and sickle and shears
 - **BlockBulbCappedMushroomStalk** — `bulb_capped_mushroom_stalk`
 - **BlockEdgePlant** — `edge_shroom`, `edge_moss`, `edge_leaf`
 - **BlockFlatheadMushroom** — `flat_head_mushroom`. Restore the legacy geometry and inventory model.
-- **BlockHanger** — `hanger`
+- **BlockHanger** — `hanger`. Cutout is set for both states. Verify rendering in Forge and NeoForge development worlds.
 - **BlockLeavesSpiritTree** — `leaves_spirit_tree_top`, `leaves_spirit_tree_middle`, `leaves_spirit_tree_bottom`
 - **BlockNesting** — `nesting_block_sticks`, `nesting_block_bones`
 - **BlockRottenLog** — `log_rotten_bark`
