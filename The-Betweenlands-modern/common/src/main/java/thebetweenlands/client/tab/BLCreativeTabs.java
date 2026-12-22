@@ -2,9 +2,7 @@ package thebetweenlands.client.tab;
 
 import java.util.List;
 import java.util.Set;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import thebetweenlands.common.registries.WorldgenRegistry;
 
 public final class BLCreativeTabs {
     private static final CreativeTabBetweenlands BLOCKS = new TabBlocks();
@@ -24,10 +22,8 @@ public final class BLCreativeTabs {
     private BLCreativeTabs() {
     }
 
-    public static void register(WorldgenRegistry.Registrar<CreativeModeTab> registrar) {
-        for (CreativeTabBetweenlands tab : List.of(BLOCKS, ITEMS, GEARS, SPECIALS, PLANTS, HERBLORE)) {
-            registrar.register(tab.path(), tab::build);
-        }
+    public static List<CreativeTabBetweenlands> tabs() {
+        return List.of(BLOCKS, ITEMS, GEARS, SPECIALS, PLANTS, HERBLORE);
     }
 
     static CreativeTabBetweenlands category(String path, Item item) {

@@ -37,7 +37,7 @@ python3 tools/convert_entity_rendering.py ../The-Betweenlands/src/main/java/theb
 
 ### Creative inventory
 
-- **Done** — Reorganized the six shared tabs into the legacy `thebetweenlands.client.tab` class layout. Moved logs to Blocks and restored the all-bark and tarred entries supported by the modern log states.
+- **Done** — Reorganized the six shared tabs into the legacy `thebetweenlands.client.tab` class layout, with loader registration in `common.registries.CreativeTabRegistry`. Moved logs to Blocks and restored the all-bark and tarred entries supported by the modern log states.
 - **Verified** — Compared the log constructors and inventory variants with 1.12.2. Fabric, Forge, and NeoForge compiled with JDK 21.
 - **Open** — Check the creative inventory in-game. Items, Gear, Specials, and Herblore use temporary icons pending the original item ports. Specials is empty until its items are ported. Grass and reed visuals and the sound bootstrap still need their previous launch checks.
 - **Next** — Open the creative inventory on each loader and check tab pagination, icons, and representative entries.

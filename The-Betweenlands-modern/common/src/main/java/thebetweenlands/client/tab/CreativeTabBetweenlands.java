@@ -8,7 +8,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import thebetweenlands.common.registries.BlockRegistry;
 
-abstract class CreativeTabBetweenlands {
+public abstract class CreativeTabBetweenlands {
     private final String path;
     private final String icon;
     private final Supplier<Item> fallback;
@@ -19,11 +19,11 @@ abstract class CreativeTabBetweenlands {
         this.fallback = fallback;
     }
 
-    final String path() {
+    public final String path() {
         return path;
     }
 
-    final CreativeModeTab build() {
+    public final CreativeModeTab build() {
         return CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                 .title(Component.translatable("itemGroup.thebetweenlands." + path))
                 .icon(() -> BuiltInRegistries.ITEM.getOptional(BlockRegistry.id(icon))

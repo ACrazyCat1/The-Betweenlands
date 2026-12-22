@@ -12,7 +12,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.material.FlowingFluid;
-import thebetweenlands.client.tab.BLCreativeTabs;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 
 public final class Registries {
@@ -46,7 +45,7 @@ public final class Registries {
     }
 
     public void init(WorldgenRegistry.RegistryRegistrar registrar) {
-        registrar.register(BuiltInRegistries.CREATIVE_MODE_TAB, BLCreativeTabs::register);
+        registrar.register(BuiltInRegistries.CREATIVE_MODE_TAB, CreativeTabRegistry::register);
         registrar.register(BuiltInRegistries.SOUND_EVENT, SoundRegistry::registerSounds);
         registrar.register(BuiltInRegistries.ENTITY_TYPE, EntityRegistry::register);
         WorldgenRegistry.init(registrar);
