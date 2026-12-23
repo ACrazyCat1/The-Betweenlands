@@ -2,6 +2,10 @@
   "sources": [
     {
       "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/beam"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "thebetweenlands:particle/rain_1"
     },
     {

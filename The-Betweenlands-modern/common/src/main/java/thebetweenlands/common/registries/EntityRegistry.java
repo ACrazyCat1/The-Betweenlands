@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
+import thebetweenlands.common.entity.EntityBLLightningBolt;
 import thebetweenlands.common.entity.EntityShockwaveBlock;
 import thebetweenlands.common.entity.EntityTinyWormEggSac;
 import thebetweenlands.common.entity.EntityTriggeredFallingBlock;
@@ -116,6 +117,8 @@ public final class EntityRegistry {
             0.75F, 0.35F, 4, 1, EntityGecko::createAttributes, new Egg(0xFF8000, 0x22E0B1));
     private static final Entry<EntitySwampHag> SWAMP_HAG = living("swamp_hag", EntitySwampHag::new, MobCategory.MONSTER,
             0.6F, 1.8F, 4, 3, EntitySwampHag::createAttributes, new Egg(0x6E5B36, 0x226124));
+
+    public static final Entry<EntityBLLightningBolt> LIGHTNING;
 
     static {
         // Width, height, tracking range in chunks, update interval in ticks, then mob data.
@@ -269,7 +272,12 @@ public final class EntityRegistry {
                 MobCategory.MONSTER, 0.9F, 0.9F, 4, 3, () -> EntitySludgeMenace.createAttributes(600), new Egg(0x726459, 0x726459)));
         object("sludge_menace_multipart_dummy", 0F, 0F, 4, 20);
         object("shock", 0.5F, 0.5F, 4, 20);
-        object("lightning", 1F, 1F, 7, 20);
+        LIGHTNING = new Entry<>("lightning", Suppliers.memoize(() -> EntityType.Builder
+                .<EntityBLLightningBolt>of(EntityBLLightningBolt::new, MobCategory.MISC)
+                .sized(1, 1).clientTrackingRange(7).updateInterval(20).fireImmune().noSave()
+                .build(BlockRegistry.id("lightning").toString())));
+        TYPES.add(LIGHTNING);
+        SHARED_MODELS.add(LIGHTNING);
         object("resurrection", 0.1F, 0.1F, 4, 6);
         object("false_xp", 0.5F, 0.5F, 4, 20);
         SHARED_MODELS.add(EntityRegistry.<EntityMultipartDummy>define("multipart_dummy", EntityMultipartDummy::new,

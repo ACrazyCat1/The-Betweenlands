@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Restored perched Chiromaw double jump, the offhand recruitment ring shortcut, puppet and shield tracking, and Wight swamp smoke within 32 blocks. Use matching client and server builds.
-- **Evidence** — All three loaders passed offline classes tasks. A temporary Fabric GameTest covered jump validation, activation, guard state, cooldown, shield charging, saving, deflection and cleanup. An integrated Fabric client confirmed the second jump, dismount, two blockades and matching shield masks and rotation.
-- **Gaps** — Check visuals against 1.12.2, Wight range boundaries, remote observers and Forge/NeoForge runtime. The ring uses the existing offhand slot pending equipment support. Heavy Rain still needs runtime verification.
-- **Next** — Verify two-player recruitment, late tracking and release, then compare shield and puppet visuals from both players’ viewpoints.
+- **Result** — Thunderstorm now runs during Heavy Rain. The registered lightning entity warns, strikes, ignites blocks and converts dropped arrows and Chirobarb Erupters. Use matching client and server builds.
+- **Evidence** — All loaders compiled. A temporary Java check covered dry pauses, rain ending, timed transitions, NBT and duration ranges. Field checks covered 246 weather states and 720,000 bolt spawn combinations.
+- **Gaps** — Attraction simulacrums, the airborne strike advancement, loader strike cancellation hooks and shader illumination remain open. Rain and storm behavior still need in-game checks.
+- **Next** — Test late tracking and damage for both warning delays, then check fire rules, item conversions and storm shutdown when rain ends.
 
 ## Next steps
 

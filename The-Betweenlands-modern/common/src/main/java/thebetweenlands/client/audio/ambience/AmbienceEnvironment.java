@@ -12,7 +12,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.world.event.BLEnvironmentEventRegistry;
 import thebetweenlands.common.world.event.EventDenseFog;
+import thebetweenlands.common.world.event.EventThunderstorm;
 import thebetweenlands.common.world.event.EventHeavyRain;
 import thebetweenlands.common.world.storage.location.AmbienceLocations.Location;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
@@ -33,8 +35,16 @@ public final class AmbienceEnvironment {
             LOCATIONS.put(level, snapshot.locations());
             var active = new HashSet<ResourceLocation>();
             if ((snapshot.weather() & 1) != 0) active.add(DENSE_FOG);
-            if ((snapshot.weather() & 2) != 0) active.add(EventHeavyRain.ID);
-            setWeather(level, active, 0.0F, (snapshot.weather() >> 2) * 0.0125F);
+            int strength;
+            if (snapshot.weather() >= BLEnvironmentEventRegistry.STORM_BASE) {
+                active.add(EventHeavyRain.ID);
+                active.add(EventThunderstorm.ID);
+                strength = (snapshot.weather() - BLEnvironmentEventRegistry.STORM_BASE) >> 1;
+            } else {
+                if ((snapshot.weather() & 2) != 0) active.add(EventHeavyRain.ID);
+                strength = snapshot.weather() >> 2;
+            }
+            setWeather(level, active, 0.0F, strength * 0.0125F);
         }
     }
 

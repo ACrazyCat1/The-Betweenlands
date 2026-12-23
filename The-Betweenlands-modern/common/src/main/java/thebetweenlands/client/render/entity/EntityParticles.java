@@ -16,6 +16,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.client.render.model.animation.MotionInput;
+import thebetweenlands.common.entity.EntityBLLightningBolt;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.mixin.client.ParticleEngineAccess;
 
@@ -30,6 +31,8 @@ final class EntityParticles {
         ClientLevel level = (ClientLevel) entity.level();
         RandomSource random = level.random;
         switch (id) {
+            case "lightning" -> ParticleLightningArc.warn((EntityBLLightningBolt) entity);
+            case "lightning_strike" -> ParticleLightningArc.strike((EntityBLLightningBolt) entity);
             case "triggered_falling_block" -> {
                 var pos = entity.blockPosition();
                 if (random.nextInt(16) != 0 || !FallingBlock.isFree(level.getBlockState(pos.below()))) return;

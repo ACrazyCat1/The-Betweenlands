@@ -7,7 +7,6 @@
     "ServerMovementMixin",
     "AmbienceLocationSyncMixin",
     "EnvironmentEventMixin",
-    "HeavyRainLevelMixin",
     "LevelChunkMixin",
     "PlayerScentMixin",
     "PlayerScentRestoreMixin",
