@@ -1,87 +1,86 @@
-# The Betweenlands 1.21.1 Port Plan
+# The Betweenlands port roadmap
 
-## Current Handoff
+## Current handoff
 
-- **Done** — Ported the Betweenlands dimension soundtrack with the original 100-tick initial delay, weighted selection without immediate repeats, and 3,000–6,000-tick track spacing. Ambience can interrupt playback.
-- **Verified** — Compiled Fabric, Forge, and NeoForge. The existing dimension and menu sound definitions and all 19 OGG files match the legacy originals.
-- **Open** — In-game playback is unverified. Menu music awaits the custom Betweenlands title screen by request. Entity music awaits its corresponding entity ports.
-- **Next** — Check dimension entry, ambience interruption and resumption, and dimension exit in a development client.
+- **Baseline** — Compared Forge 1.12.2 (`eafac1c21`) with the 1.21.1 source at `f9fbc4a`. The port generates the dimension and has substantial building, plant and client work. Survival entry, natural spawning and progression remain open.
+- **Evidence** — Reconciled block IDs, loader entry points, data, sound files and texture contents. Reviewed selected generation, entity and event paths. Historical play checks are listed [below](#verification-record). This audit ran no game or Gradle build.
+- **Next feature** — Route NeoForge sound registration through the [shared registry list](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/Registries.java). [BetweenlandsNeoForge](The-Betweenlands-modern/neoforge/src/main/java/thebetweenlands/neoforge/BetweenlandsNeoForge.java) enumerates registries independently and skips `SOUND_EVENT`. Check all 355 IDs on each loader, then check playback separately.
+- **Open discrepancies** — Structure random streams, missing underwater Goop ID, vanilla bedrock floor, language collisions and incomplete loot are tracked below. Keep [reported bugs](BUGS.md) open until their symptoms are checked.
 
-### Previous block handoff
+## Next steps
 
-- **Done** — Set unseeded and seeded hanger block models to use the legacy cutout render layer on Forge and NeoForge.
-- **Verified** — Checked that every model referenced by the hanger blockstate uses cutout, including both seeded overlays. Fabric already assigns cutout to hanging plants.
-- **Open** — Hanger rendering still needs an in-game check on Forge and NeoForge. Waystone placement, generation, and saved-world rendering also remain pending.
-- **Next** — Check both hanger states in Forge and NeoForge development worlds.
+The proposed first survival milestone is a round trip from a Druid Circle into the Betweenlands, with a working return portal after reload. These steps are in suggested order. Take one feature per session and split larger steps at the listed dependencies.
 
-### Client ambience
+1. **Align loader registration.** Have NeoForge use the same `Registries.init` sequence as Fabric and Forge. Preserve NeoForge's event bus and deferred registration. Compare the resulting registry keys on dedicated servers and check a registered sound after a client joins. Then reconcile the separate fluid, item and debug generator setup in `preInit`.
+2. **Make language conversion repeatable.** Fix `tools/convert_lang.py` against the modern translation keys. Resolve variant collisions against 1.12.2, retain debug and port-specific entries, then compare two preview runs across all eight languages. Require unique keys and review every lost translation before writing shared assets.
+3. **Restore the dimension floor.** Match [BiomeGenerator](The-Betweenlands/src/main/java/thebetweenlands/common/world/gen/biome/generator/BiomeGenerator.java) in [the noise settings](The-Betweenlands-modern/common/src/main/resources/data/thebetweenlands/worldgen/noise_settings/betweenlands.json). Check fresh bottom layers for `betweenlands_bedrock`, carver protection and tree replacement. Keep existing chunks intact.
+4. **Trace structure placement.** Follow [ChunkGeneratorBetweenlands.populate](The-Betweenlands/src/main/java/thebetweenlands/common/world/gen/ChunkGeneratorBetweenlands.java) through biome decoration. Record the sequence of random draws for a giant tree in `BiomeDecoratorSwamplands`. Compare attempts, coordinates, rejected sites and orientation with [LegacyStructureSites](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/world/gen/feature/structure/LegacyStructureSites.java) and `GiantTreeStructure` under equivalent inputs. Restore the original sequence, including preceding draws. Trace `RuinFeatures` and its Overworld Druid Circle path separately before building its encounter.
+5. **Restore the Druid Circle encounter.** Compare both `WorldGenDruidCircle` implementations. Port `MobSpawnerLogicBetweenlands` and `TileEntityMobSpawnerBetweenlands`, then `ItemSwampTalisman` variants and Dark Druid AI, renderer, sounds and [fragment drops](The-Betweenlands/src/main/resources/assets/thebetweenlands/loot_tables/entities/dark_druid.json). Verify range, delays, caps and reload.
+6. **Complete the talisman ritual.** Port `TileEntityDruidAltar` inventory and synchronization, then `DruidAltarRecipe` and the four-fragment recipe in `RecipeRegistry`. Compare timing, interruption, spawner control, ingredient consumption and output with two players present.
+7. **Connect both portal ends.** Restore `LocationPortal` storage and player portal state, frame and tree portal blocks, `WorldGenWeedwoodPortalTree` and `WorldGenSmallPortal`. Follow `PlayerPortalHandler`, `TeleporterHandler` and `TeleporterBetweenlands` for allowed dimensions, linking, cooldown, destination and return. Check a blocked site, two players, reconnect and server restart.
+8. **Populate the destination.** Port `WorldMobSpawner` and the original biome spawn entries. Start with Gecko in `BiomeSwamplands` (weight 40, groups 1–3, radius 32, interval 600 ticks). Verify caps, timing and bush hiding, then add other biomes and Swamp Hag surface and cave entries. Account for missing competing entries when judging spawn rates.
+9. **Connect the first weather event.** Persist and synchronize Dense Fog following the [atmosphere plan](SKY_ATMOSPHERE_PLAN.md). Compare activation, fade, terrain fog and ambience on entry, late join and reload. Use the same event state for every client effect.
 
-- **Done** — Ported the legacy client ambience package and track registrations. Fabric, Forge, and NeoForge clients use the shared mixer and receive ambience locations from the server. Existing Wight Fortress and Spirit Tree saves retain their location origins.
-- **Verified** — Compiled all three loaders on JDK 21. All 16 referenced sound definitions and OGG assets match 1.12.2. An isolated Fabric client verified Deep Waters, the surface/cave mix, underwater ducking, synced fortress and boss room bounds, Spirit Tree ducking, and track cleanup after dimension exit.
-- **Open** — Dense Fog, Blood Sky, Spook, Winter, and Snowfall need synchronized environmental events. Present, mount, Floating Island, Sludge Worm Dungeon, and Pit of Decay tracks need their original block entity, entities, or location producers. Dedicated-server joins and Forge and NeoForge playback need runtime checks.
-- **Next** — Wire Dense Fog to the shared ambience event input when its server event and client synchronization are ported.
+## Source inventory
 
-### Sky fog domes
+Count active declarations and registration calls in the [legacy registries](The-Betweenlands/src/main/java/thebetweenlands/common/registries/) and [shared registries](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/). Exclude commented examples, build previews and generated output. A registered ID can still use a generic block or have incomplete behavior. File counts measure coverage of data only.
 
-- **Done** — Ported the three legacy sky fog domes with the original fog texture, motion and opacity. Fancy and Fabulous use the pass, with linear view-depth fog in dry air and exponential fog in swamp water.
-- **Verified** — Compiled Fabric, Forge and NeoForge on JDK 21. An isolated Fancy Fabric client checked the shader after real sky draws in dry air and in swamp water with and without Water Breathing.
-- **Open** — Matched legacy captures, Forge and NeoForge sky fog draws, and Fast and Fabulous checks remain pending. Ordinary water currently uses the linear sky fog path. The Marsh and cave terrain fog comparisons also remain open.
-- **Next** — Compare the sky fog horizon and animated layers with 1.12.2 at matched camera settings.
+| Area | 1.12.2 reference | 1.21.1 source and remaining work |
+| --- | --- | --- |
+| Blocks | 581 active IDs | 458 match by ID and have blockstates. [123 IDs are absent](BLOCKS_TODO.md#unregistered-block-ids), including `glowing_goop_underwater`. Check the 128 [catalog entries](The-Betweenlands-modern/common/src/main/resources/data/thebetweenlands/legacy/worldgen_blocks.json) in `WorldgenBlocks.create` for missing behavior. |
+| Items and tabs | 290 item fields before block items and metadata variants | 19 explicit entries in `ItemRegistry` and `PlantItems`, including two aliases. Automatic block items and buckets are separate. Preserve subtype identity, e.g. Slimy Bone came from `EnumItemMisc`. Six tabs exist with temporary icons and an empty Specials tab. |
+| Fluids | 10 named fluids | Swamp Water, Stagnant Water, Tar and Rubber have source, flowing, block and bucket registrations. Fog, Shallowbreath, Dye Fluid, Drinkable Brew, Clean Water and Fish Oil remain. Check swimming audio, effects and equipment interactions. |
+| Block entities | 66 registrations | `loot_vessel` covers four blocks. `offering_table` and `weedwood_chest` are the other two types. Verify inventory, interaction, rendering, persistence and sync separately. |
+| Recipes and advancements | 516 recipe files plus `_factories.json`, Java recipes and 121 advancement files | No recipe or advancement data yet. Include custom factories, criteria, rewards and unlock conditions. |
+| Loot | 64 entity, 31 general and 2 animator tables | 2 entity and 354 block tables. Review the 104 blocks without tables for Java drops or intentional no-drop rules. `StructurePlacement` assigns keys such as `loot/idol_heads_chest` whose tables are absent. |
+| World generation | 10 biomes, original layers, generators and decorators | All 10 biome IDs, density functions, caves, ravines, ores and surface and underground passes exist. Audit Floating Islands, giant roots and missing decoration passes. |
+| Structures | Biome and Overworld placement, layouts, location state and encounters | 15 `RuinFeatures` entries with configured and placed data, plus a separate giant tree structure. Check per-site placement and interiors. The Sludge Worm light tower covers only part of the dungeon. |
+| Entities | 128 entity registrations | Gecko and Swamp Hag have attributes, AI, renderers and loot tables. All 10 biome spawner maps are empty. No shared legacy population system yet. |
+| World and player state | World and local storage, 9 environmental events, capabilities and 48 message registrations | `AmbienceLocations` saves Spirit Tree and Wight Fortress areas. `AmbienceSnapshot` synchronizes nearby areas. General location protection, shared loot, events, player state and their packets remain. |
+| Sound and rendering | 355 sound definitions, 615 OGG files and 2,143 texture PNGs | `sounds.json` and every OGG match byte for byte. All 355 names occur in the shared sound registry. Comparing PNG contents across renamed paths found one missing original, `textures/shaders/ground_fog_height_map.png`. Check actual model bindings and playback. |
+| Languages | 8 language files | All 8 language files have duplicate keys. English has 338 repeated keys, 5 with conflicting values, including Barnacles and Underwater Root. The converter preview omits 1,403 current English keys. Use the [preview command](AGENTS.md#shared-sources). |
 
-### Stalactites
+## Milestones
 
-- **Done** — Ported Stalactite and Life Crystal Stalactite to pointed dripstone with their existing block IDs, legacy textures, and cave and ore placement rules. Restored the Stalactite inventory icon and set the Life Crystal Stalactite to use stone sounds.
-- **Verified** — Compiled Fabric, Forge, and NeoForge on JDK 21. An isolated Fabric server confirmed taper updates, falling after support removal, Life Crystal loot, and swamp-water restoration.
-- **Open** — Inspect both models in-game and verify natural generation and old columns on reload. Verify the ore variant in the Blocks tab. Gem Singer and Life Crystal recharge and durability visuals remain open.
-- **Next** — Check generated cave formations from `CaveBiomeDecorator.java` and submerged crystal columns from `OreGens.java` in a fresh Betweenlands world.
+Keep a milestone open until its behavior has been verified. Follow [block work](BLOCKS_TODO.md) and [sky and atmosphere work](SKY_ATMOSPHERE_PLAN.md) at feature level.
 
-### Rendering conversion preview
+- [ ] **Shared foundation and survival entry** — Complete steps 1–7. Verify the same journey on Fabric, Forge and NeoForge in singleplayer and with a dedicated server. Include save, reload and return travel.
+- [ ] **Living dimension** — Complete steps 8–9, then the remaining biome decorators, location producers, weather and lighting. Check terrain scale, water levels, cave profiles and sightlines. Only terrain may adapt to modern generation. The current per-feature seed salt in `LegacyStructureSites.random` differs from the original shared population stream and remains unresolved.
+- [ ] **Content and progression** — Finish block families, drops, items, fluids and block entities with the recipes that consume them. Restore tools, fuel, workstations, farming, storage, menus and container synchronization. Follow legacy crafting, smelting, animator and other custom recipe paths.
+- [ ] **Player systems** — Trace `CapabilityRegistry`, handlers, gamerules and messages for equipment, decay, rot smell, food sickness, corrosion, gems, aspects and herblore. Preserve death, respawn, dimension transfer, HUD and multiplayer behavior.
+- [ ] **Creatures and transport** — Finish Gecko's Sap Spit item and projectile. Restore Tiny Sludge Worm, Peat Mummy and Wight dependencies for Hag throwing, mounting and possession. Continue by biome and encounter, including projectiles, spawn eggs, mounts, rowboats and Draeton physics.
+- [ ] **Structures and bosses** — Compare each generator from eligibility through saved completion. Restore shared loot and guards, traps, runes, spawners and bosses for Cragrock Tower, Wight Fortress, Spirit Tree, Chiromaw Nest and the full Sludge Worm Dungeon and Pit of Decay. Check neighboring chunks, repeat visits and multiple players.
+- [ ] **Client and integration** — Finish effects, shaders, particles, models, GUI, input, missing ambience triggers, entity music with each entity and menu music with the custom title screen. Audit commands, configuration, API, data fixes, compatibility hooks and original integrations (JEI, Hwyla and TMG). Record unavailable dependencies before choosing replacements.
+- [ ] **Full parity review** — Reconcile remaining IDs, variants, assets, recipes, loot, advancements and handlers. Play the full progression on all three loaders, including dedicated joins, reconnects and saved-world upgrades. Record unresolved differences and seek direction before accepting any departure outside terrain.
 
-- **Done** — Scanned 401 legacy renderer and model files. The isolated preview under `The-Betweenlands-modern/build/entity-rendering-final` contains 116 port candidates and 105 geometry or renderer drafts. Its `report.json` lists 178 manual ports and the two existing Gecko classes.
-- **Verified** — Independent runs generated identical outputs. The Fabric 1.21.1 classpath compiled all 221 preview sources on JDK 21 without adding them to a mod source set.
-- **Open** — Candidates need visual checks and entity bindings. Drafts retain only matched geometry or base renderer setup. Custom animation, render layers, vertex submission, and legacy baked-model APIs still require manual work.
-- **Next** — Review the animated Root Sprite pair against legacy and integrate it when its entity is available.
+## Keeping the original code across loaders and versions
 
-From `The-Betweenlands-modern`, generate into a fresh preview directory and compile it with:
+1. **Start with the legacy class and its callers.** Preserve the `thebetweenlands` package tree, names, method boundaries, control flow and data where the API allows. Copy working logic first. Translate API calls narrowly. Keep tick units, random draw order, AI priorities, damage, drops, layouts, registry IDs, saved keys and original assets. Identify the source and any unavoidable mapping in the feature review.
+2. **Keep one gameplay implementation.** Put shared logic and resources in [common](The-Betweenlands-modern/common/src/main/). Keep client classes isolated from server loading. The [root build](The-Betweenlands-modern/build.gradle) compiles these sources into each loader. Limit loader code to bootstrap, registrations, lifecycle and rendering callbacks, packet transport and platform types. Share decisions such as spawn rules and event timers.
+3. **Keep version changes local.** Target 1.21.1 on JDK 21 for current work. When a second Minecraft version is selected, isolate only incompatible calls, mappings, mixin targets, codecs, rendering hooks, pack formats and metadata. Use version-specific sources or resources only where the shared implementation cannot compile or load unchanged. Keep loader and Minecraft version choices independent.
+4. **Prove the next target before expanding it.** Reuse the same feature checks on each supported version and loader. Start with registration, one block and its saved state, a synced payload, a rendered entity and dimension travel. Compare IDs, state round trips and identical gameplay inputs with the original. Document incompatible save changes and migrations before claiming compatibility.
+
+## Verification record
+
+Earlier checks apply to the features and revisions named here. Refresh them when the relevant code changes. Use [the wrapper and launch instructions](AGENTS.md#modern-build) from `The-Betweenlands-modern/` for the smallest check that resolves an open question.
+
+| Feature | Earlier evidence | Still open |
+| --- | --- | --- |
+| Build and world | All three loader JARs built and fresh dedicated servers saved dimension chunks (`ccb1ccf`). Fabric seed `721118` covered 121 forced chunks and located a giant tree. | Current package and join checks after registry changes. Compare layouts under equivalent conditions. |
+| Blocks | Fabric server checked stalactite taper, falling, Life Crystal loot and swamp-water restoration. Hanger cutout, Waystone facing and Spirit Tree support changes have source checks. | Check natural columns and old saves, Swamp Grass and reeds, both Hanger states on Forge and NeoForge, Waystone placement and reload. Verify tab icons, pagination and log variants. |
+| Entities | Fabric summoned Gecko in a copy of the affected save (`e186b70`). A summoned Hag took damage and dropped Slimy Bone with model and eyes inspected (`d714143`). | Verify animations, attack priorities, door breaking, seasonal drops, saved state and Forge and NeoForge clients. Compare the Hag's simplified duplicate attachment and emissive eyes with legacy rendering. |
+| Atmosphere | Fast and Fancy fallback sky and terrain fog checks covered all loaders. Fancy Fabric exercised sky fog domes in air and swamp water. | Matched 1.12.2 captures, ordinary water, Fabulous and remaining sky fog checks. |
+| Audio | Fabric checked Deep Waters, surface and cave mixing, underwater and Spirit Tree ducking, fortress bounds and exit cleanup. Dimension music compiled across loaders. | Verify dedicated joins and Forge and NeoForge playback. Check the 100-tick delay, weighted selection without immediate repeats, 3,000–6,000-tick spacing, ambience interruption, resumption and exit. Present, mount, Floating Island and dungeon tracks need producers. |
+
+### Rendering preview
+
+The earlier conversion of 401 files yielded 116 candidates, 105 partial drafts, 178 manual ports and two existing Gecko classes. The 221 preview sources compiled against Fabric outside the mod source sets. Check entity renderer bindings in [BetweenlandsEntityRenderers](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/entity/BetweenlandsEntityRenderers.java) before counting a port as integrated. Review Root Sprite when its entity is available. Preserve custom animation, layers and vertex work by hand.
+
+From `The-Betweenlands-modern/`, use a fresh preview directory.
 
 ```sh
 python3 tools/convert_entity_rendering.py ../The-Betweenlands/src/main/java/thebetweenlands/client/render build/entity-rendering-port
 ./gradlew --offline -I tools/check_entity_rendering.gradle :fabric:compileRenderingAttempt
 ```
 
-### Gecko renderer verification
-
-- **Done** — Ported the Gecko model and animations and registered its client renderer on Fabric, Forge, and NeoForge. The renderer uses the original texture and shadow radius.
-- **Verified** — Compiled all three loaders on JDK 21. Fabric loaded a copy of the affected save and summoned a Gecko near the player without reproducing the missing-renderer crash.
-- **Open** — Forge and NeoForge client launch checks and animation parity checks are pending. Natural spawning and Sap Spit registration remain open. Bush collision and rustle changes are in the existing untracked plant files.
-- **Next** — Verify a summoned Gecko in the Forge and NeoForge clients.
-
-### Creative inventory
-
-- **Done** — Reorganized the six shared tabs into the legacy `thebetweenlands.client.tab` class layout, with loader registration in `common.registries.CreativeTabRegistry`. Moved logs to Blocks and restored the all-bark and tarred entries supported by the modern log states.
-- **Verified** — Compared the log constructors and inventory variants with 1.12.2. Fabric, Forge, and NeoForge compiled with JDK 21.
-- **Open** — Check the creative inventory in-game. Items, Gear, Specials, and Herblore use temporary icons pending the original item ports. Specials is empty until its items are ported. Grass and reed visuals and the sound bootstrap still need their previous launch checks.
-- **Next** — Open the creative inventory on each loader and check tab pagination, icons, and representative entries.
-
-## Milestones
-
-Each checkbox covers multiple possible sessions. Pick one feature at a time and bring its assets, data, and tests along with it. Split large milestones by registry family, biome, structure, or encounter. Check a box only when its full scope is verified.
-
-- [ ] **Foundation** — Establish the build, client and server entry points, registration patterns, and a repeatable test setup.
-- [ ] **Content** — Start with one terrain block from registration through rendering, placement, drops, and reload. Expand to blocks, items, fluids, block entities, and their associated recipes and loot.
-- [ ] **Dimension** — Port portal travel, return routing, world and location storage, biomes, terrain, caves, vegetation, ores, lighting, fog, ambience, and environmental events. See the [sky and atmosphere plan](SKY_ATMOSPHERE_PLAN.md).
-- [ ] **Player systems** — Port persistent state, networking, inventories, menus, equipment, decay, food sickness, corrosion, herblore, and related progression.
-- [ ] **Entities** — Port spawning, movement, AI, combat, projectiles, mounts, and vehicles. Verify each entity's model, animation, sounds, drops, and saved state.
-- [ ] **Structures and bosses** — Trace each placement decision from biome decoration to generation and location storage. Port layouts, traps, puzzles, encounter triggers, boss phases, rewards, and completion state together across sessions.
-- [ ] **Parity audit** — Compare registries and assets, then check remaining handlers, commands, configuration, integrations, API hooks, advancements, and client effects. Play through progression in singleplayer and multiplayer.
-
-## Verification
-
-Use the legacy `src/main/java/thebetweenlands/common/registries/` and `src/main/resources/assets/thebetweenlands/` as indexes. Check behavior beyond registration.
-
-- For mobs and bosses, compare identical starting conditions, tick timings, target changes, damage, and phase boundaries. Check save/reload and synchronization.
-- For structures, compare eligibility, chance, spacing, terrain checks, orientation, and block placement under equivalent inputs. Test chunk boundaries and repeat visits.
-- For terrain, compare representative views and measurements of water levels, landforms, biome transitions, cave density, and sightlines. Record intentional terrain differences.
-- For assets, compare source files where formats match and inspect rendered or audible results after conversion.
-
-Keep the handoff short. Name the last verified feature, the check and result, any open gaps, and the next task with its source path.
+Replace only the current handoff after each feature. Update the relevant milestone, counts and verification gaps when they change.
