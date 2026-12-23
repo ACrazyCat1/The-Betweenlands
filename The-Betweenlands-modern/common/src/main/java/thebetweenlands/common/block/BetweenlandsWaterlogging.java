@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -17,6 +18,17 @@ import net.minecraft.world.level.material.Fluids;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
 
 public interface BetweenlandsWaterlogging extends SimpleWaterloggedBlock {
+    default BlockState fill(BlockState state, BlockPlaceContext context) {
+        FluidState fluid = context.getLevel().getFluidState(context.getClickedPos());
+        if (!fluid.isEmpty() && (!fluid.isSource() || !WaterloggableBlock.supportsWater(fluid))) return null;
+        return WaterloggableBlock.withWater(state, fluid);
+    }
+
+    default void scheduleWater(BlockState state, LevelAccessor level, BlockPos pos) {
+        FluidState fluid = state.getFluidState();
+        if (!fluid.isEmpty()) level.scheduleTick(pos, fluid.getType(), fluid.getType().getTickDelay(level));
+    }
+
     @Override
     default boolean canPlaceLiquid(Player player, BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
         var fluidState = fluid.defaultFluidState();

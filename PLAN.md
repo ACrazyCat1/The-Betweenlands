@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Pitstone and Cragrock pillars now share Betweenstone's axis-specific selection and collision bounds and use upright 3D items.
-- **Evidence** — Both legacy registrations use BlockTemplePillar. Checked all three model rotations, item parents and texture paths for both blocks.
-- **Gaps** — No build or client check for this change.
-- **Next** — Verify placement, collision and item rendering for all three pillars in game.
+- **Result** — Betweenstone, Pitstone and Cragrock pillars retain fresh, swamp or stagnant water. Pillars, panes and stairs share placement and water tick helpers.
+- **Evidence** — Reviewed dry defaults, axis placement and bucket handling. Each of 54 pillar state combinations matches one model variant.
+- **Gaps** — No build or in-game check for this change.
+- **Next** — Check submerged placement, bucket pickup, flow and reload on horizontal and vertical pillars.
 
 ## Next steps
 

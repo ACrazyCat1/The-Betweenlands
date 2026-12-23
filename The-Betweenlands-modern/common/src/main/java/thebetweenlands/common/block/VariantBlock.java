@@ -215,15 +215,4 @@ public final class VariantBlock {
             return super.updateShape(state, side, neighbor, level, pos, neighborPos);
         }
     }
-
-    private static BlockState fill(BlockState state, BlockPlaceContext context) {
-        FluidState fluid = context.getLevel().getFluidState(context.getClickedPos());
-        if (!fluid.isEmpty() && (!fluid.isSource() || !WaterloggableBlock.supportsWater(fluid))) return null;
-        return WaterloggableBlock.withWater(state, fluid);
-    }
-
-    private static void scheduleWater(BlockState state, LevelAccessor level, BlockPos pos) {
-        FluidState fluid = state.getFluidState();
-        if (!fluid.isEmpty()) level.scheduleTick(pos, fluid.getType(), fluid.getType().getTickDelay(level));
-    }
 }

@@ -83,7 +83,7 @@ Review variant states, subtype items, model geometry, and connections for these 
 - **BlockCarvedMudBrick** — `mud_bricks_carved`
 - **BlockMudTiles** — `mud_tiles`
 - **BlockRottenBarkCarved** — `log_rotten_bark_carved_1`, `log_rotten_bark_carved_2`, `log_rotten_bark_carved_3`, `log_rotten_bark_carved_4`, `log_rotten_bark_carved_5`, `log_rotten_bark_carved_6`, `log_rotten_bark_carved_7`, `log_rotten_bark_carved_8`, `log_rotten_bark_carved_9`, `log_rotten_bark_carved_10`, `log_rotten_bark_carved_11`, `log_rotten_bark_carved_12`, `log_rotten_bark_carved_13`, `log_rotten_bark_carved_14`, `log_rotten_bark_carved_15`, `log_rotten_bark_carved_16`
-- **BlockTemplePillar** — `betweenstone_pillar`, `pitstone_pillar`, `cragrock_pillar`. All three have axis-specific bounds and 3D items. Verify in game.
+- **BlockTemplePillar** — `betweenstone_pillar`, `pitstone_pillar`, `cragrock_pillar`. All three have axis-specific bounds, 3D items and waterlogging for fresh, swamp and stagnant water. Verify in game.
 - **BlockWoodenSupportBeam** — `wooden_support_beam_rotten_1`, `wooden_support_beam_rotten_2`, `wooden_support_beam_rotten_3`. Rebuilt all three original beam models without a loader-specific composite. Check wall alignment and top/bottom placement.
 
 ### Dungeon blocks and portals
