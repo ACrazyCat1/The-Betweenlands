@@ -200,7 +200,10 @@ public final class RuinFeatures {
             var anchor = site == Site.NEST || site == Site.UNDERWATER_RUINS && !natural ? origin.below() : origin;
             if (!generator.get().generate(world, random, anchor) || !world.commit()) return false;
             if (site == Site.SPIRIT_TREE) world.addAmbienceLocation(AmbienceLocations.Kind.SPIRIT_TREE, anchor);
-            if (site == Site.FORTRESS) world.addAmbienceLocation(AmbienceLocations.Kind.WIGHT_FORTRESS, anchor);
+            if (site == Site.FORTRESS) {
+                world.addAmbienceLocation(AmbienceLocations.Kind.WIGHT_FORTRESS, anchor);
+                world.placeFortressTeleporter(anchor);
+            }
             return true;
         }
 

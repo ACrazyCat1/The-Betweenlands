@@ -12,6 +12,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import thebetweenlands.common.entity.mobs.EntityChiromawHatchling;
 import thebetweenlands.common.entity.mobs.EntityChiromawTame;
+import thebetweenlands.common.entity.mobs.EntityAnadia;
+import thebetweenlands.common.entity.mobs.EntityTinySludgeWorm;
+import thebetweenlands.common.entity.mobs.EntityTinySludgeWormHelper;
+import thebetweenlands.common.item.misc.ItemMob;
 import thebetweenlands.common.registries.ItemRegistry;
 
 public final class ItemNet extends Item {
@@ -24,7 +28,8 @@ public final class ItemNet extends Item {
         if (!target.isAlive()) return InteractionResult.PASS;
         boolean chiromaw = target instanceof EntityChiromawTame pet && pet.isOwnedBy(player);
         boolean egg = target instanceof EntityChiromawHatchling baby && baby.variant() == 1;
-        if (!egg && !chiromaw && !ItemCritter.canCapture(target)) return InteractionResult.PASS;
+        if (!egg && !chiromaw && !(target instanceof EntityTinySludgeWorm)
+                && !(target instanceof EntityAnadia fish && fish.isNettable()) && !ItemCritter.canCapture(target)) return InteractionResult.PASS;
         var level = player.level();
         if (!level.isClientSide) {
             ItemStack captured;
@@ -38,6 +43,11 @@ public final class ItemNet extends Item {
                 var data = pet.saveWithoutId(new CompoundTag());
                 CustomData.update(DataComponents.CUSTOM_DATA, captured, tag -> tag.put("Entity", data));
                 if (pet.hasCustomName()) captured.set(DataComponents.CUSTOM_NAME, pet.getCustomName());
+            } else if (target instanceof EntityTinySludgeWorm worm) {
+                var item = worm instanceof EntityTinySludgeWormHelper ? ItemRegistry.TINY_SLUDGE_WORM_HELPER : ItemRegistry.TINY_SLUDGE_WORM;
+                captured = ((ItemMob) item.get()).capture(worm);
+            } else if (target instanceof EntityAnadia fish) {
+                captured = fish.capture();
             } else {
                 captured = ItemCritter.capture(target);
             }

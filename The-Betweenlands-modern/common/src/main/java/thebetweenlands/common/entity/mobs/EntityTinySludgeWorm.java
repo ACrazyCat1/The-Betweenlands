@@ -1,5 +1,7 @@
 package thebetweenlands.common.entity.mobs;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -14,6 +16,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import thebetweenlands.common.herblore.elixir.ElixirEffectRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
 
 public class EntityTinySludgeWorm extends EntitySludgeWorm {
@@ -49,7 +52,13 @@ public class EntityTinySludgeWorm extends EntitySludgeWorm {
             if (getBoundingBox().intersects(player.getBoundingBox())
                     || parts.stream().anyMatch(part -> part.getBoundingBox().intersects(player.getBoundingBox()))) {
                 player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 80));
+                Difficulty difficulty = level().getDifficulty();
+                if (difficulty == Difficulty.NORMAL || difficulty == Difficulty.HARD) {
+                    player.addEffect(new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.getHolderOrThrow(
+                            ElixirEffectRegistry.EFFECT_DECAY), difficulty == Difficulty.HARD ? 160 : 80, 1));
+                }
                 lootState().putBoolean("squashed", true);
+                playSound(SoundRegistry.WORM_DEATH, 1, 0.5F);
                 playSound(SoundRegistry.WORM_SPLAT, 1, 0.5F);
                 hurt(damageSources().playerAttack(player), getHealth());
                 break;

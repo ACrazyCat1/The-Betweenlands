@@ -17,6 +17,7 @@ import net.minecraft.world.item.SpawnEggItem;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.EntityBLLightningBolt;
+import thebetweenlands.common.entity.EntityShock;
 import thebetweenlands.common.entity.EntityShockwaveBlock;
 import thebetweenlands.common.entity.EntityTinyWormEggSac;
 import thebetweenlands.common.entity.EntityTriggeredFallingBlock;
@@ -271,7 +272,7 @@ public final class EntityRegistry {
         SHARED_MODELS.add(EntityRegistry.<EntitySludgeMenace>living("sludge_menace", EntitySludgeMenace::new,
                 MobCategory.MONSTER, 0.9F, 0.9F, 4, 3, () -> EntitySludgeMenace.createAttributes(600), new Egg(0x726459, 0x726459)));
         object("sludge_menace_multipart_dummy", 0F, 0F, 4, 20);
-        object("shock", 0.5F, 0.5F, 4, 20);
+        SHARED_MODELS.add(EntityRegistry.<EntityShock>define("shock", EntityShock::new, MobCategory.MISC, 0.5F, 0.5F, 4, 20));
         LIGHTNING = new Entry<>("lightning", Suppliers.memoize(() -> EntityType.Builder
                 .<EntityBLLightningBolt>of(EntityBLLightningBolt::new, MobCategory.MISC)
                 .sized(1, 1).clientTrackingRange(7).updateInterval(20).fireImmune().noSave()

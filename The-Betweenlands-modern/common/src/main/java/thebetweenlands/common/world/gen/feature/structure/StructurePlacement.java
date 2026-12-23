@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
@@ -18,6 +19,10 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import thebetweenlands.common.entity.mobs.EntityFortressBossTeleporter;
+import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.world.storage.location.LocationGuarded;
 import net.minecraft.world.level.storage.loot.LootTable;
 import thebetweenlands.common.block.WaterloggableBlock;
 import thebetweenlands.common.block.container.BlockLootVessel;
@@ -111,6 +116,21 @@ public final class StructurePlacement {
 
     void addAmbienceLocation(AmbienceLocations.Kind kind, BlockPos origin) {
         AmbienceLocations.add(level, kind, origin);
+    }
+
+    void placeFortressTeleporter(BlockPos origin) {
+        var server = level.getLevel();
+        var teleporter = (EntityFortressBossTeleporter) BuiltInRegistries.ENTITY_TYPE
+                .get(BlockRegistry.id("fortress_boss_teleporter")).create(server);
+        if (teleporter == null) return;
+        teleporter.setPos(Vec3.atLowerCornerOf(origin.offset(16, 30, 16)));
+        teleporter.setTeleportDestination(Vec3.atLowerCornerOf(origin).add(16, 36.2, 16));
+        teleporter.setBossSpawnPosition(origin.offset(16, 41, 16));
+        if (!level.addFreshEntity(teleporter)) return;
+        long[] guarded = placements.entrySet().stream().filter(e -> LocationGuarded.isProtectedBlock(e.getValue().state()))
+                .mapToLong(e -> e.getKey().asLong()).toArray();
+        BlockPos tower = origin.immutable();
+        server.getServer().execute(() -> LocationGuarded.guardTower(server, tower, guarded));
     }
 
     public boolean commit() {

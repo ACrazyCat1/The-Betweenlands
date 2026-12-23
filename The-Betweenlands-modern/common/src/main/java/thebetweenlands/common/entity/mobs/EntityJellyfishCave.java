@@ -1,6 +1,7 @@
 package thebetweenlands.common.entity.mobs;
 
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
@@ -12,6 +13,8 @@ import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import thebetweenlands.common.entity.EntityShock;
+import thebetweenlands.common.registries.BlockRegistry;
 
 public class EntityJellyfishCave extends EntityJellyfish {
     public EntityJellyfishCave(EntityType<? extends EntityJellyfishCave> type, Level level) {
@@ -43,7 +46,11 @@ public class EntityJellyfishCave extends EntityJellyfish {
             server.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY(), getZ(), 6, 0.4, 0.4, 0.4, 0);
         }
         if (distanceToSqr(target) < 9 && tickCount % 20 == 0 && target.isInWater() && hasLineOfSight(target)) {
-            target.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.75F);
+            var shock = (EntityShock) BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("shock")).create(level());
+            if (shock != null) {
+                shock.start(this, this, (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.75F, true);
+                level().addFreshEntity(shock);
+            }
         }
     }
 }

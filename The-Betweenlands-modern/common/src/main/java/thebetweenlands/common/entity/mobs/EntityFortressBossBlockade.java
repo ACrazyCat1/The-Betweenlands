@@ -68,7 +68,8 @@ public class EntityFortressBossBlockade extends EntityModelMob {
             }
             return;
         }
-        for (Player player : level().getEntitiesOfClass(Player.class, bounds)) {            Vec3 origin = new Vec3(player.getX() - getX(), 1, player.getZ() - getZ());
+        for (Player player : level().getEntitiesOfClass(Player.class, bounds)) {
+            Vec3 origin = new Vec3(player.getX() - getX(), 1, player.getZ() - getZ());
             if (!EntityFortressBoss.rayTraceTriangle(origin, new Vec3(0, -2, 0), vertices[0], vertices[1], vertices[2])) continue;
             float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
             if (player.hurt(damageSources().magic(), damage) && owner instanceof LivingEntity living

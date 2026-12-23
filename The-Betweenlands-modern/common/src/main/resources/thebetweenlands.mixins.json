@@ -8,6 +8,8 @@
     "AmbienceLocationSyncMixin",
     "EnvironmentEventMixin",
     "LevelChunkMixin",
+    "LocationGuardedMixin",
+    "PlayerDecayMixin",
     "PlayerScentMixin",
     "PlayerScentRestoreMixin",
     "JumpInvoker",

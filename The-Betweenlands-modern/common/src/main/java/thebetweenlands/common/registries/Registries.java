@@ -1,5 +1,7 @@
 package thebetweenlands.common.registries;
 
+import thebetweenlands.common.herblore.elixir.ElixirEffectRegistry;
+
 import com.mojang.serialization.MapCodec;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
@@ -48,6 +50,7 @@ public final class Registries {
         LootTableRegistry.register(registrar);
         registrar.register(BuiltInRegistries.RECIPE_SERIALIZER, RecipeRegistry::register);
         registrar.register(BuiltInRegistries.CREATIVE_MODE_TAB, CreativeTabRegistry::register);
+        registrar.register(BuiltInRegistries.MOB_EFFECT, ElixirEffectRegistry::register);
         registrar.register(BuiltInRegistries.SOUND_EVENT, SoundRegistry::registerSounds);
         registrar.register(BuiltInRegistries.ENTITY_TYPE, EntityRegistry::register);
         WorldgenRegistry.init(registrar);

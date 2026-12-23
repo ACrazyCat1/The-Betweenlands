@@ -1,6 +1,10 @@
 package thebetweenlands.common.entity.mobs;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -22,7 +26,12 @@ import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.EntityModelMob;
@@ -339,6 +348,26 @@ public class EntityAnadia extends EntityModelMob {
     public EntityDimensions getDefaultDimensions(Pose pose) {
         float size = animation().getFloat("Size");
         return size > 0 ? EntityDimensions.scalable(size, size * 0.75F) : super.getDefaultDimensions(pose);
+    }
+
+    public ItemStack capture() {
+        var stack = new ItemStack(ItemRegistry.ANADIA.get());
+        var server = (ServerLevel) level();
+        var params = new LootParams.Builder(server).withParameter(LootContextParams.THIS_ENTITY, this)
+                .withParameter(LootContextParams.ORIGIN, position()).create(LootContextParamSets.CHEST);
+        var data = lootState().copy();
+        data.putString("id", BlockRegistry.id("anadia").toString());
+        for (String part : new String[]{"head", "body", "tail"}) {
+            boolean treasure = part.equals("body") && data.getBoolean("isTreasureUnlocked");
+            if (data.contains(part + "Item") && !treasure) continue;
+            var key = ResourceKey.create(Registries.LOOT_TABLE, BlockRegistry.id("entities/anadia_" + (treasure ? "treasure" : part)));
+            var drops = server.getServer().reloadableRegistries().getLootTable(key).getRandomItems(params, random);
+            data.put(part + "Item", drops.isEmpty() ? new CompoundTag() : drops.getFirst().save(server.registryAccess()));
+        }
+        data.putLong("rottingTime", level().getGameTime() + 24000);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.put("Entity", data));
+        if (hasCustomName()) stack.set(DataComponents.CUSTOM_NAME, getCustomName());
+        return stack;
     }
 
     public boolean isNettable() {

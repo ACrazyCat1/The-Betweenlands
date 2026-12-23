@@ -296,6 +296,7 @@ public class EntityFortressBoss extends EntityModelMob {
         setAnimationValue("Shields", shields);
         if (deathTicks > 100 && deathTicks % 5 == 0) ExperienceOrb.award(server, getBoundingBox().getCenter(), 800);
         if (deathTicks > 130) {
+            if (anchor != null) thebetweenlands.common.world.storage.location.LocationGuarded.clearTower(server, anchor);
             ExperienceOrb.award(server, getBoundingBox().getCenter(), 3000);
             for (int c = 0; c < 4; c++) shootRing(6, (c - 2) / 2.0, 0.5);
             remove(RemovalReason.KILLED);

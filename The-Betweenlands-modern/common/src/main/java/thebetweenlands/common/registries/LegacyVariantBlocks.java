@@ -45,7 +45,7 @@ final class LegacyVariantBlocks {
         add(registry, () -> new Block(copy(Blocks.LILY_PAD).noCollission()), "algae");
         add(registry, () -> dry(copy(Blocks.MUD_BRICKS), HORIZONTAL_FACING), "mud_tiles_water");
         add(registry, () -> ConnectedSurfaceBlock.puddle(copy(Blocks.LILY_PAD)), "puddle");
-        add(registry, () -> new Block(copy(Blocks.MUD).noCollission()), "sludge");
+        add(registry, () -> new thebetweenlands.common.block.misc.BlockSludge(copy(Blocks.MUD)), "sludge");
         add(registry, () -> new Block(copy(Blocks.ICE).noOcclusion()), "black_ice");
         add(registry, () -> new SlimeBlock(copy(Blocks.SLIME_BLOCK)), "rubber_block");
         add(registry, () -> dry(copy(Blocks.DIRT), flag("composted"), flag("decayed"), flag("fogged")),

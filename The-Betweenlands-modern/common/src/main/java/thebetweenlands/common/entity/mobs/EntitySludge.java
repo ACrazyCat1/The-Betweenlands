@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.mobs;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.tags.BlockTags;
@@ -16,7 +17,9 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import thebetweenlands.common.block.misc.BlockSludge;
 import thebetweenlands.common.entity.EntityModelMob;
+import thebetweenlands.common.registries.BlockRegistry;
 
 public class EntitySludge extends EntityModelMob {
     private boolean groundedLastTick;
@@ -70,6 +73,11 @@ public class EntitySludge extends EntityModelMob {
             setDeltaMovement(getDeltaMovement().add(0, 0.6, 0));
         }
         if (active) {
+            if (!(this instanceof EntitySmollSludge) && level().isEmptyBlock(blockPosition())
+                    && level().getNearestPlayer(this, 16) != null && level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING)
+                    && BuiltInRegistries.BLOCK.get(BlockRegistry.id("sludge")) instanceof BlockSludge sludge) {
+                sludge.generateBlockTemporary(level(), blockPosition());
+            }
             if (getTarget() == null && onGround() && random.nextInt(350) == 0 && !isInWater() && canHide) active = false;
         } else if (isInWater() || !onGround()) {
             active = true;
@@ -78,6 +86,8 @@ public class EntitySludge extends EntityModelMob {
             setDeltaMovement(0, getDeltaMovement().y - 0.1, 0);
         }
         setAnimationFlag("Hidden", !active);
+        float emerge = animation().contains("EmergeTicks") ? animation().getFloat("EmergeTicks") : 0;
+        setAnimationValue("EmergeTicks", Mth.clamp(emerge + (active ? 1 : -1), 0, 5));
     }
 
     private boolean getIsPlayerNearby() {
