@@ -1,6 +1,9 @@
 package thebetweenlands.common.entity.mobs;
 
 import java.util.EnumSet;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import thebetweenlands.common.world.storage.location.LocationGuarded;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
@@ -155,13 +158,7 @@ public class EntityBarrishee extends EntityModelMob {
                 if (step >= (int) distanceTo(getTarget()) || step >= (slamming ? 9 : 12)) screamTimer = 50;
             } else if (level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
                 var bounds = getBoundingBox().inflate(0.0275 * screamTimer, 0, 0.0275 * screamTimer).expandTowards(0, 1, 0);
-                for (var pos : BlockPos.betweenClosed(BlockPos.containing(bounds.minX, bounds.minY, bounds.minZ),
-                        BlockPos.containing(bounds.maxX, bounds.maxY, bounds.maxZ))) {
-                    var state = level().getBlockState(pos);
-                    float strength = state.getDestroySpeed(level(), pos);
-                    if (!state.isAir() && !state.hasBlockEntity() && strength >= 0 && strength <= 2.5)
-                        level().destroyBlock(pos, true, EntityBarrishee.this);
-                }
+                breakBlocksForAOEScream(bounds);
             }
         }
 
@@ -189,6 +186,37 @@ public class EntityBarrishee extends EntityModelMob {
         @Override public void start() { super.start(); slamming = true; }
         @Override public boolean canContinueToUse() {
             return super.canContinueToUse() && isLookingAtAttackTarget(getTarget());
+        }
+    }
+
+    private void breakBlocksForAOEScream(AABB bounds) {
+        for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(bounds.minX, bounds.minY, bounds.minZ),
+                BlockPos.containing(bounds.maxX, bounds.maxY, bounds.maxZ))) {
+            var state = level().getBlockState(pos);
+            if (state.isAir()) continue;
+            var id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+            if (id.equals(BlockRegistry.id("mud_brick_alcove"))) {
+                for (var property : state.getProperties()) {
+                    if (property instanceof BooleanProperty urn && urn.getName().equals("urn") && state.getValue(urn)) {
+                        spawnAshSpriteMinion(pos.relative(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
+                        level().levelEvent(2001, pos, net.minecraft.world.level.block.Block.getId(state));
+                        level().setBlock(pos, state.setValue(urn, false), 2);
+                    }
+                }
+            }
+            if (state.getDestroySpeed(level(), pos) < 0) continue;
+            if (id.equals(BlockRegistry.id("loot_urn"))) spawnAshSpriteMinion(pos);
+            else if (LocationGuarded.isLocationGuarded(level(), pos)) continue;
+            level().destroyBlock(pos, true, this);
+        }
+    }
+
+    private void spawnAshSpriteMinion(BlockPos pos) {
+        var sprite = BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("ash_sprite")).create(level());
+        if (sprite instanceof EntityAshSprite ash) {
+            ash.setPos(Vec3.atBottomCenterOf(pos));
+            ash.setBoundOrigin(pos);
+            level().addFreshEntity(ash);
         }
     }
 }

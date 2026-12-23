@@ -1,6 +1,10 @@
 package thebetweenlands.common.entity.mobs;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -49,8 +53,8 @@ public class EntityTinySludgeWorm extends EntitySludgeWorm {
         if (!canBeSquashed()) return;
         for (Player player : level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(1.5))) {
             if (player.yo <= player.getY() || player.isSpectator()) continue;
-            if (getBoundingBox().intersects(player.getBoundingBox())
-                    || parts.stream().anyMatch(part -> part.getBoundingBox().intersects(player.getBoundingBox()))) {
+            var bounds = player.getBoundingBox().inflate(1.0E-7);
+            if (getBoundingBox().intersects(bounds) || parts.stream().anyMatch(part -> part.getBoundingBox().intersects(bounds))) {
                 player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 80));
                 Difficulty difficulty = level().getDifficulty();
                 if (difficulty == Difficulty.NORMAL || difficulty == Difficulty.HARD) {
@@ -58,11 +62,39 @@ public class EntityTinySludgeWorm extends EntitySludgeWorm {
                             ElixirEffectRegistry.EFFECT_DECAY), difficulty == Difficulty.HARD ? 160 : 80, 1));
                 }
                 lootState().putBoolean("squashed", true);
+                level().broadcastEntityEvent(this, EVENT_SQUASHED);
                 playSound(SoundRegistry.WORM_DEATH, 1, 0.5F);
                 playSound(SoundRegistry.WORM_SPLAT, 1, 0.5F);
                 hurt(damageSources().playerAttack(player), getHealth());
                 break;
             }
+        }
+    }
+
+    public static final byte EVENT_SQUASHED = 80;
+
+    public boolean isSquashed() {
+        return lootState().getBoolean("squashed");
+    }
+
+    @Override
+    protected void tickDeath() {
+        if (isSquashed()) deathTime = 19;
+        super.tickDeath();
+    }
+
+    @Override
+    public void handleEntityEvent(byte event) {
+        if (event != EVENT_SQUASHED) {
+            super.handleEntityEvent(event);
+            return;
+        }
+        var particle = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MUD.defaultBlockState());
+        for (int i = 0; i < 100; i++) {
+            Vec3 offset = new Vec3(random.nextFloat() - 0.5, random.nextFloat() - 0.5, random.nextFloat() - 0.5);
+            Vec3 velocity = offset.normalize().scale(0.4);
+            level().addParticle(particle, getX() + offset.x + 0.1, getY() + offset.y + 0.1, getZ() + offset.z + 0.1,
+                    velocity.x, velocity.y, velocity.z);
         }
     }
 

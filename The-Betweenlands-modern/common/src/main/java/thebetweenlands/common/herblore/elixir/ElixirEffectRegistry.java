@@ -12,9 +12,12 @@ public final class ElixirEffectRegistry {
     public static final ResourceKey<MobEffect> EFFECT_DECAY = ResourceKey.create(BuiltInRegistries.MOB_EFFECT.key(), BlockRegistry.id("decay"));
     public static final ResourceKey<MobEffect> EFFECT_SHOCKED = ResourceKey.create(BuiltInRegistries.MOB_EFFECT.key(), BlockRegistry.id("shocked"));
 
+    public static final ResourceKey<MobEffect> ROOT_BOUND = ResourceKey.create(BuiltInRegistries.MOB_EFFECT.key(), BlockRegistry.id("root_bound"));
+
     private ElixirEffectRegistry() {}
 
     public static void register(WorldgenRegistry.Registrar<MobEffect> entries) {
+        entries.register(ROOT_BOUND.location().getPath(), PotionRootBound::new);
         entries.register(EFFECT_DECAY.location().getPath(), ElixirDecay::new);
         entries.register(EFFECT_SHOCKED.location().getPath(), ElixirShocked::new);
     }

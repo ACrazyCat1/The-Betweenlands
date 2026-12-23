@@ -47,7 +47,7 @@ public class EntityTinySludgeWormHelper extends EntityTinySludgeWorm {
 
     @Override
     public boolean canAttack(LivingEntity target) {
-        return !(target instanceof EntityTinySludgeWormHelper) && target != getOwner() && super.canAttack(target);
+        return !(target instanceof EntityTinySludgeWormHelper) && !target.getUUID().equals(owner) && super.canAttack(target);
     }
 
     @Override
@@ -65,5 +65,13 @@ public class EntityTinySludgeWormHelper extends EntityTinySludgeWorm {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         owner = tag.hasUUID("OwnerUUID") ? tag.getUUID("OwnerUUID") : null;
+        String legacy = tag.getString("OwnerUUID");
+        if (owner == null && !legacy.isEmpty()) {
+            try {
+                owner = UUID.fromString(legacy);
+            } catch (IllegalArgumentException ignored) {
+                owner = null;
+            }
+        }
     }
 }

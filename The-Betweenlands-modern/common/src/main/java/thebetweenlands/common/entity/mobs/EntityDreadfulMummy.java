@@ -1,5 +1,8 @@
 package thebetweenlands.common.entity.mobs;
 
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -34,6 +37,8 @@ import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.projectiles.EntitySludgeBall;
 import thebetweenlands.common.network.clientbound.MobEffectPayload.Effect;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.world.storage.location.LocationGuarded;
+import net.minecraft.world.level.pathfinder.PathType;
 import thebetweenlands.common.registries.SoundRegistry;
 
 public class EntityDreadfulMummy extends EntityModelMob {
@@ -46,9 +51,19 @@ public class EntityDreadfulMummy extends EntityModelMob {
     private int outOfRangeCycleCounter;
     private int obstructedCounter;
     private int blockBreakCounter;
+    private boolean breakBlocksBelow;
+    private int stuckTicks;
     private int spewTicks;
     private boolean spew;
+    private static final EntityDataAccessor<Integer> EAT_PREY = SynchedEntityData.defineId(EntityDreadfulMummy.class, EntityDataSerializers.INT);
     private LivingEntity currentEatPrey;
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(EAT_PREY, -1);
+    }
+
     private int eatPreyTimer;
 
     public EntityDreadfulMummy(EntityType<? extends EntityDreadfulMummy> type, Level level) {
@@ -78,11 +93,26 @@ public class EntityDreadfulMummy extends EntityModelMob {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide || !isAlive()) return;
+        if (!isAlive()) return;
+        if (level().isClientSide) {
+            if (level().getEntity(entityData.get(EAT_PREY)) instanceof LivingEntity prey) positionPrey(prey);
+            return;
+        }
         bossInfo.setProgress(getHealth() / getMaxHealth());
         LivingEntity target = getTarget();
         updateRange(target);
-        if (blockBreakCounter > 0 && --blockBreakCounter == 0) breakBlocks();
+        if (target != null && (!breakBlocksBelow || blockBreakCounter == 0) && !jumping) placeBridge();
+        if (target != null && (horizontalCollision || onGround() && target.getY() < getY() - 2 && !hasLineOfSight(target))) {
+            if (++stuckTicks > 40) {
+                breakBlocksBelow = !horizontalCollision;
+                blockBreakCounter = 40;
+                stuckTicks = 0;
+            }
+        } else stuckTicks = 0;
+        if (blockBreakCounter > 0) {
+            blockBreakCounter--;
+            breakBlocks();
+        }
         if (spew) {
             spewTicks++;
             if (target != null && spewTicks > 60 && (spewTicks / 5) % 5 == 0) spewSludge(target);
@@ -138,7 +168,7 @@ public class EntityDreadfulMummy extends EntityModelMob {
     }
 
     private void updateRange(LivingEntity target) {
-        if (target != null && (distanceTo(target) > 24 || target.getY() > getBoundingBox().maxY - 0.25)) {
+        if (target != null && isTargetOutOfAttackRange(target)) {
             if (obstructedCounter > 0 && spew) {
                 if (++outOfRangeCycleCounter > 200) {
                     outOfRangeCycleCounter = 0;
@@ -151,7 +181,7 @@ public class EntityDreadfulMummy extends EntityModelMob {
             outOfRangeCounter = Math.max(0, outOfRangeCounter - (target != null && distanceTo(target) < 4 ? 2 : 1));
         }
         if (tickCount % 10 == 0) {
-            if (target != null && !hasLineOfSight(target)) obstructedCounter += 2;
+            if (target != null && isTargetObstructed(target)) obstructedCounter += 2;
             else obstructedCounter = Math.max(0, obstructedCounter - 1);
         }
         if (obstructedCounter == 0) outOfRangeCycleCounter = Math.max(0, outOfRangeCycleCounter - 1);
@@ -165,6 +195,7 @@ public class EntityDreadfulMummy extends EntityModelMob {
                     level().addFreshEntity(arm);
                 }
             }
+            breakBlocksBelow = false;
             blockBreakCounter = 40;
         }
         if (outOfRangeCounter > 300) {
@@ -176,15 +207,76 @@ public class EntityDreadfulMummy extends EntityModelMob {
         setAnimationFlag("Spew", spew);
     }
 
+    protected boolean isTargetOutOfAttackRange(LivingEntity target) {
+        if (target.getY() <= getBoundingBox().maxY - 0.25) return distanceTo(target) > 24;
+        var path = getNavigation().getPath();
+        var end = path == null ? null : path.getEndNode();
+        return end == null || level().isEmptyBlock(end.asBlockPos().below()) || end.y + getBbHeight() - 0.25 < target.getY();
+    }
+
+    protected boolean isTargetObstructed(LivingEntity target) {
+        var path = getNavigation().getPath();
+        var end = path == null ? null : path.getEndNode();
+        if (end != null && target.distanceToSqr(end.x, end.y, end.z) < 0.81
+                && (end.type == PathType.OPEN || end.type == PathType.WALKABLE)) return false;
+        BlockPos base = target.blockPosition();
+        for (var pos : BlockPos.betweenClosed(base.offset(-1, (int) target.getBbHeight(), -1), base.offset(1, 2, 1))) {
+            if (!level().getBlockState(pos).getCollisionShape(level(), pos).isEmpty()) return true;
+        }
+        return false;
+    }
+
+    @Override public int getMaxFallDistance() { return 128; }
+
+    private boolean isBridgableSpot(BlockPos pos) {
+        var state = level().getBlockState(pos);
+        return state.getFluidState().isEmpty() && !state.isSolidRender(level(), pos) && !state.hasBlockEntity()
+                && (state.canBeReplaced() || state.getDestroySpeed(level(), pos) >= 0)
+                && !LocationGuarded.isLocationGuarded(level(), pos);
+    }
+
+    protected void placeBridge() {
+        var path = getNavigation().getPath();
+        if (path == null || path.isDone() || !level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return;
+        var next = path.getNextNode();
+        if (next.y != Math.floor(getY() + 0.5)) return;
+        BlockPos pos = new BlockPos(getBlockX(), next.y - 1, getBlockZ());
+        if (distanceToSqr(Vec3.atCenterOf(pos)) > 2 || !isBridgableSpot(pos)) return;
+        int nx = 0, nz = 0;
+        if (path.getNextNodeIndex() + 1 < path.getNodeCount()) {
+            var second = path.getNode(path.getNextNodeIndex() + 1);
+            nx = Integer.signum(second.x - next.x);
+            nz = Integer.signum(second.z - next.z);
+        }
+        var peat = BuiltInRegistries.BLOCK.get(BlockRegistry.id("peat")).defaultBlockState();
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                if (x != 0 && x == nx || z != 0 && z == nz) continue;
+                var spot = pos.offset(x, 0, z);
+                if (isBridgableSpot(spot) && level().getEntitiesOfClass(LivingEntity.class, new AABB(spot), e -> e != this).isEmpty())
+                    level().setBlockAndUpdate(spot, peat);
+            }
+        }
+    }
+
     private void breakBlocks() {
         if (!level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return;
-        AABB area = getBoundingBox().expandTowards(getLookAngle().multiply(1.5, 0, 1.5));
-        for (BlockPos pos : BlockPos.betweenClosed(BlockPos.containing(area.minX, area.minY, area.minZ), BlockPos.containing(area.maxX, area.maxY, area.maxZ))) {
-            BlockState state = level().getBlockState(pos);
-            float hardness = state.getDestroySpeed(level(), pos);
-            if (!state.isAir() && !state.hasBlockEntity() && hardness >= 0 && hardness <= 2.5F) {
-                level().destroyBlock(pos, true, this);
+        Vec3 direction = breakBlocksBelow ? new Vec3(0, -1, 0) : getLookAngle();
+        boolean broken = false;
+        for (int x = -2; x <= 2; x++) {
+            for (int y = breakBlocksBelow ? -2 : 0; y <= 2; y++) {
+                for (int z = -2; z <= 2; z++) {
+                    if (random.nextInt(6) != 0 || new Vec3(x, y, z).dot(direction) <= 0.3) continue;
+                    var pos = blockPosition().offset(x, y, z);
+                    BlockState state = level().getBlockState(pos);
+                    if (!state.isAir() && state.getFluidState().isEmpty() && state.getDestroySpeed(level(), pos) >= 0
+                            && !LocationGuarded.isLocationGuarded(level(), pos)) broken |= level().destroyBlock(pos, false, this);
+                }
             }
+        }
+        if (broken) {
+            playSound(SoundRegistry.DREADFUL_PEAT_MUMMY_SWIPE, 1, 1);
+            playSound(SoundRegistry.DREADFUL_PEAT_MUMMY_BITE, 1, 1);
         }
     }
 
@@ -239,6 +331,7 @@ public class EntityDreadfulMummy extends EntityModelMob {
         if (random.nextInt(6) == 0 && target instanceof LivingEntity prey && prey != currentEatPrey
                 && !(prey instanceof Player player && player.isCreative()) && !spew) {
             currentEatPrey = prey;
+            entityData.set(EAT_PREY, prey.getId());
             eatPreyTimer = 60;
             setAnimationFlag("Eating", true);
         }
@@ -246,16 +339,21 @@ public class EntityDreadfulMummy extends EntityModelMob {
         return true;
     }
 
+    private void positionPrey(LivingEntity prey) {
+        double direction = Math.toRadians(yBodyRot);
+        prey.setPos(getX() - Math.sin(direction) * 1.7, getY() + 0.25, getZ() + Math.cos(direction) * 1.7);
+        prey.setYRot(yBodyRot + 180);
+        prey.fallDistance = 0;
+    }
+
     private void updateEatPrey() {
         if (!currentEatPrey.isAlive() || currentEatPrey.level() != level() || eatPreyTimer-- <= 0) {
             currentEatPrey = null;
+            entityData.set(EAT_PREY, -1);
             setAnimationFlag("Eating", false);
             return;
         }
-        double direction = Math.toRadians(yBodyRot);
-        currentEatPrey.teleportTo(getX() - Math.sin(direction) * 1.7, getY() + 0.25, getZ() + Math.cos(direction) * 1.7);
-        currentEatPrey.setYRot(yBodyRot + 180);
-        currentEatPrey.fallDistance = 0;
+        positionPrey(currentEatPrey);
         if (tickCount % 10 == 0) {
             currentEatPrey.hurt(damageSources().mobAttack(this), 3);
             playSound(SoundRegistry.DREADFUL_PEAT_MUMMY_BITE, 1, 1);
@@ -271,7 +369,10 @@ public class EntityDreadfulMummy extends EntityModelMob {
                 || source.is(DamageTypes.IN_FIRE) || source.is(DamageTypes.ON_FIRE)
                 || currentEatPrey != null && source.getEntity() == currentEatPrey || getSpawningProgress() < 0.95F && !spew) return false;
         if (!super.hurt(source, spew ? amount * 0.25F : amount)) return false;
-        if (source.getEntity() != null && blockBreakCounter == 0) blockBreakCounter = 20;
+        if (!level().isClientSide && source.getEntity() instanceof LivingEntity attacker) {
+            if (isTargetOutOfAttackRange(attacker)) outOfRangeCounter += 60;
+            else if (distanceTo(attacker) < 4) outOfRangeCounter = Math.max(0, outOfRangeCounter - 40);
+        }
         return true;
     }
 
@@ -307,6 +408,9 @@ public class EntityDreadfulMummy extends EntityModelMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        setAnimationFlag("Eating", false);
+        currentEatPrey = null;
+        entityData.set(EAT_PREY, -1);
         if (tag.contains("deathTicks")) deathTime = tag.getInt("deathTicks");
         if (tag.contains("spawningState")) spawningState = tag.getInt("spawningState");
         if (tag.contains("untilSpawnMummy")) untilSpawnMummy = tag.getInt("untilSpawnMummy");

@@ -2,6 +2,7 @@ package thebetweenlands.common.entity.mobs;
 
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
@@ -20,6 +21,32 @@ import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.EntityModelMob;
 
 public class EntityAshSprite extends EntityModelMob {
+    private BlockPos boundOrigin;
+
+    public BlockPos getBoundOrigin() {
+        return boundOrigin;
+    }
+
+    public void setBoundOrigin(BlockPos pos) {
+        boundOrigin = pos == null ? null : pos.immutable();
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (boundOrigin != null) {
+            tag.putInt("BoundX", boundOrigin.getX());
+            tag.putInt("BoundY", boundOrigin.getY());
+            tag.putInt("BoundZ", boundOrigin.getZ());
+        }
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        boundOrigin = tag.contains("BoundX") ? new BlockPos(tag.getInt("BoundX"), tag.getInt("BoundY"), tag.getInt("BoundZ")) : null;
+    }
+
     private int noClipTimeout;
 
     public EntityAshSprite(EntityType<? extends EntityAshSprite> type, Level level) {
@@ -119,7 +146,7 @@ public class EntityAshSprite extends EntityModelMob {
 
         @Override public void start() {
             for (int i = 0; i < 3; i++) {
-                BlockPos pos = blockPosition().offset(random.nextInt(15) - 7, random.nextInt(11) - 5, random.nextInt(15) - 7);
+                BlockPos pos = (boundOrigin == null ? blockPosition() : boundOrigin).offset(random.nextInt(15) - 7, random.nextInt(11) - 5, random.nextInt(15) - 7);
                 if (level().isEmptyBlock(pos)) {
                     moveControl.setWantedPosition(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.25);
                     break;

@@ -7,7 +7,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.LightLayer;
+import thebetweenlands.common.herblore.elixir.ElixirEffectRegistry;
+import thebetweenlands.common.registries.SoundRegistry;
+import thebetweenlands.common.world.storage.location.LocationGuarded;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -62,7 +68,7 @@ public class EntityStalker extends EntityClimberBase {
         super.tick();
         if (level().isClientSide || !isAlive()) return;
         var target = getTarget();
-        stalking = target != null && distanceToSqr(target) > 16 && getLastHurtByMob() == null && getHealth() > getMaxHealth() / 2;
+        stalking = !dropping && target != null && distanceToSqr(target) > 16 && getLastHurtByMob() == null && getHealth() > getMaxHealth() / 2;
         if (scurryingCooldown > 0) scurryingCooldown--;
         setAnimationValue("ScreechTicks", screechingTicks);
     }
@@ -74,21 +80,46 @@ public class EntityStalker extends EntityClimberBase {
         return true;
     }
 
+    public void useParalysisAttack(LivingEntity target) {
+        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 3));
+        target.addEffect(new MobEffectInstance(BuiltInRegistries.MOB_EFFECT.getHolderOrThrow(ElixirEffectRegistry.ROOT_BOUND),
+                80, 10, false, false, false));
+        playSound(SoundRegistry.STALKER_SCREAM, 0.6F, 1);
+    }
+
     private class AIDropAttack extends Goal {
-        AIDropAttack() { setFlags(EnumSet.of(Flag.MOVE)); }
+        private int dropTimer, waitingTimer;
+        private boolean attacked;
+
+        AIDropAttack() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
         @Override public boolean canUse() {
             var target = getTarget();
-            return target != null && attachedSide == Direction.UP && target.getY() < getY()
-                    && target.position().subtract(position()).horizontalDistanceSqr() < 4;
+            if (target != null && hasLineOfSight(target) && target.getY() <= getY() - 3
+                    && target.position().subtract(position()).horizontalDistanceSqr() <= 25) return dropTimer++ >= 40;
+            dropTimer = Math.max(0, dropTimer - 1);
+            return false;
         }
-        @Override public void start() {
-            setNoGravity(false);
-            setDeltaMovement(0, -0.8, 0);
-            move(MoverType.SELF, getDeltaMovement());
-        }
-        @Override public boolean canContinueToUse() { return !onGround() && getTarget() != null; }
+        @Override public boolean requiresUpdateEveryTick() { return true; }
+        @Override public boolean canContinueToUse() { return getTarget() != null && waitingTimer < 80; }
         @Override public void tick() {
-            if (getTarget() != null && getBoundingBox().inflate(0.3).intersects(getTarget().getBoundingBox())) doHurtTarget(getTarget());
+            getNavigation().stop();
+            getMoveControl().setWantedPosition(getX(), getY(), getZ(), 1);
+            dropping = true;
+            stalking = false;
+            setNoGravity(false);
+            var target = getTarget();
+            if (target != null) {
+                getLookControl().setLookAt(target, 30, 30);
+                if (waitingTimer > 30 && onGround() && !attacked) {
+                    attacked = true;
+                    useParalysisAttack(target);
+                }
+            }
+            waitingTimer++;
+        }
+        @Override public void stop() {
+            dropTimer = waitingTimer = 0;
+            dropping = attacked = false;
         }
     }
 
@@ -143,21 +174,76 @@ public class EntityStalker extends EntityClimberBase {
     private class AIBreakLightSources extends Goal {
         private BlockPos light;
         AIBreakLightSources() { setFlags(EnumSet.of(Flag.MOVE)); }
+        private int failures;
+
+        private boolean isTargetLightSource(BlockPos pos) {
+            var target = getTarget();
+            Vec3 center = Vec3.atCenterOf(pos);
+            if (target != null) {
+                Vec3 look = target.getLookAngle();
+                if (target.distanceToSqr(center) < 64 || look.dot(center.subtract(target.getEyePosition().subtract(look)).normalize()) > 0)
+                    return false;
+            }
+            var state = level().getBlockState(pos);
+            String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+            if (id.equals("octine_ore") || id.equals("life_crystal_stalactite") || id.equals("mob_spawner")) return false;
+            float hardness = state.getDestroySpeed(level(), pos);
+            return state.getLightEmission() > 0 && hardness >= 0 && hardness <= 2.5
+                    && !LocationGuarded.isLocationGuarded(level(), pos);
+        }
+
+        private BlockPos findLightSource(BlockPos pos, int limit) {
+            for (int i = 0; i < limit; i++) {
+                if (level().getBlockState(pos).getLightEmission() > 0) return pos;
+                int brightness = level().getBrightness(LightLayer.BLOCK, pos);
+                BlockPos next = pos;
+                for (Direction side : Direction.values()) {
+                    BlockPos neighbor = pos.relative(side);
+                    int value = level().getBrightness(LightLayer.BLOCK, neighbor);
+                    if (value > brightness) {
+                        next = neighbor;
+                        brightness = value;
+                    }
+                }
+                if (next.equals(pos)) break;
+                pos = next;
+            }
+            return null;
+        }
+
         @Override public boolean canUse() {
-            if (!level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) || tickCount % 20 != 0) return false;
-            for (var pos : BlockPos.withinManhattan(blockPosition(), 4, 3, 4)) {
-                var state = level().getBlockState(pos);
-                float hardness = state.getDestroySpeed(level(), pos);
-                if (state.getLightEmission() > 0 && hardness >= 0 && hardness <= 2.5 && !state.hasBlockEntity()) {
-                    light = pos.immutable();
+            if (!stalking || tickCount % 10 != 0 || !level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return false;
+            Vec3 ray = new Vec3(random.nextFloat() - 0.5, random.nextFloat() - 0.5, random.nextFloat() - 0.5).normalize();
+            for (int step = 0; step <= 64; step++) {
+                var pos = BlockPos.containing(getEyePosition().add(ray.scale(step * 0.5)));
+                if (!level().hasChunkAt(pos)) break;
+                if (level().getBrightness(LightLayer.BLOCK, pos) > 0) {
+                    var source = findLightSource(pos, 32);
+                    if (source == null || !isTargetLightSource(source) || getNavigation().createPath(source, 1) == null) return false;
+                    light = source.immutable();
                     return true;
                 }
+                if (level().getBlockState(pos).isSolidRender(level(), pos)) break;
             }
             return false;
         }
-        @Override public void start() {
-            if (distanceToSqr(Vec3.atCenterOf(light)) < 4) level().destroyBlock(light, true, EntityStalker.this);
-            else getNavigation().moveTo(light.getX(), light.getY(), light.getZ(), 1);
+        @Override public boolean canContinueToUse() {
+            return light != null && failures <= 5 && isTargetLightSource(light)
+                    && level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
+        }
+        @Override public void tick() {
+            if (distanceToSqr(Vec3.atCenterOf(light)) < 4) {
+                level().destroyBlock(light, true, EntityStalker.this);
+                light = null;
+            } else if (getNavigation().isDone()) {
+                failures++;
+                getNavigation().moveTo(light.getX() + 0.5, light.getY() + 0.5, light.getZ() + 0.5, 1);
+            }
+        }
+        @Override public void stop() {
+            failures = 0;
+            light = null;
+            getNavigation().stop();
         }
     }
 

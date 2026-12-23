@@ -11,6 +11,7 @@ import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import thebetweenlands.common.world.storage.location.LocationGuarded;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -57,7 +58,7 @@ public class EntitySludgeBall extends ThrowableProjectile {
             BlockPos pos = hit.getBlockPos();
             BlockState state = level().getBlockState(pos);
             float hardness = state.getDestroySpeed(level(), pos);
-            if (!state.hasBlockEntity() && hardness >= 0 && hardness <= 2.5 && level().destroyBlock(pos, false, getOwner())) {
+            if (!LocationGuarded.isLocationGuarded(level(), pos) && !state.hasBlockEntity() && hardness >= 0 && hardness <= 2.5 && level().destroyBlock(pos, false, getOwner())) {
                 explode();
                 return;
             }
