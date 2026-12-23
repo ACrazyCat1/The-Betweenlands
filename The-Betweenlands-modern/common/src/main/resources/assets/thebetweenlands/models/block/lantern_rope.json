@@ -1,6 +1,7 @@
 {
-	"parent": "minecraft:block/cross",
-	"textures": {
-		"cross": "thebetweenlands:block/lantern_rope"
-	}
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "thebetweenlands:block/lantern_rope"
+  },
+  "render_type": "minecraft:cutout"
 }

@@ -71,7 +71,8 @@ public final class BetweenlandsFabricClient implements ClientModInitializer {
                         "fishing_tackle_box", "infuser", "mortar", "moth_house", "purifier", "repeller", "smoking_rack",
                         "wind_chime", "weedwood_barrel", "syrmorite_barrel", "weedwood_rubber_tap", "syrmorite_rubber_tap",
                         "silt_glass_jar", "filtered_silt_glass_jar", "present", "water_filter", "steeping_pot", "moss_bed",
-                        "walkway" -> {
+                        "walkway", "wooden_support_beam_rotten_1", "wooden_support_beam_rotten_2",
+                        "wooden_support_beam_rotten_3" -> {
                     BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
                     continue;
                 }

@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "thebetweenlands:block/wooden_support_beam_rotten_2"
-  }
+  "parent": "thebetweenlands:block/ported/wooden_support_beam_rotten_2"
 }
