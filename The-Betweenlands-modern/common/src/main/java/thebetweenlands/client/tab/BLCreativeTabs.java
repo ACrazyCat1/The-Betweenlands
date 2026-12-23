@@ -3,6 +3,7 @@ package thebetweenlands.client.tab;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.world.item.Item;
+import thebetweenlands.common.registries.ItemRegistry;
 
 public final class BLCreativeTabs {
     private static final CreativeTabBetweenlands BLOCKS = new TabBlocks();
@@ -28,6 +29,18 @@ public final class BLCreativeTabs {
 
     static CreativeTabBetweenlands category(String path, Item item) {
         if (!HIDDEN.contains(path)) {
+            var tabId = ItemRegistry.tab(path);
+            if (tabId != null) {
+                return switch (tabId) {
+                    case BLOCKS -> BLOCKS;
+                    case ITEMS -> ITEMS;
+                    case GEARS -> GEARS;
+                    case SPECIALS -> SPECIALS;
+                    case PLANTS -> PLANTS;
+                    case HERBLORE -> HERBLORE;
+                    case HIDDEN -> null;
+                };
+            }
             for (CreativeTabBetweenlands tab : ASSIGNMENT_ORDER) {
                 if (tab.matches(path, item)) {
                     return tab;

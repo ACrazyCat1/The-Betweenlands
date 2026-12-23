@@ -66,8 +66,6 @@ public final class PlantItems {
                 return true;
             }
         });
-        registrar.accept("items_plant_drop", () -> new Item(new Item.Properties()));
-        registrar.accept("items_misc", () -> new Item(new Item.Properties()));
         registrar.accept("sap_ball", () -> new Item(new Item.Properties()
                 .food(new FoodProperties.Builder().alwaysEdible().build())));
         registrar.accept("sickle", () -> new SickleItem(new Item.Properties().durability(2500)));

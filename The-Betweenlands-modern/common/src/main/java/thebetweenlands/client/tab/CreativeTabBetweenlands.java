@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import thebetweenlands.common.item.LegacyItem;
 import thebetweenlands.common.registries.BlockRegistry;
 
 public abstract class CreativeTabBetweenlands {
@@ -44,6 +45,13 @@ public abstract class CreativeTabBetweenlands {
     abstract boolean matches(String path, Item item);
 
     void addEntries(String path, Item item, CreativeModeTab.Output output) {
+        if (item instanceof LegacyItem legacy && !legacy.variants().isEmpty()) {
+            for (var variant : legacy.variants()) {
+                if (path.equals("swamp_talisman") && variant.meta() == 5) continue;
+                output.accept(LegacyItem.setMetadata(item.getDefaultInstance(), variant.meta()));
+            }
+            return;
+        }
         output.accept(item);
     }
 }
