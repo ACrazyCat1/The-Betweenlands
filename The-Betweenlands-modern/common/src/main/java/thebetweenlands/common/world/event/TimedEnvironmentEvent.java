@@ -17,6 +17,12 @@ public abstract class TimedEnvironmentEvent {
         return active;
     }
 
+    protected void resetInactive(RandomSource random) {
+        active = false;
+        ticks = startTicks = getOffTime(random);
+        nextDuration = getOnTime(random);
+    }
+
     public void tick(RandomSource random) {
         if (--ticks <= 0) {
             active = !active;

@@ -2,6 +2,22 @@
   "sources": [
     {
       "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/rain_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/rain_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/rain_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:particle/rain_4"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "thebetweenlands:particle/block/black_hat_mushroom_particle"
     },
     {

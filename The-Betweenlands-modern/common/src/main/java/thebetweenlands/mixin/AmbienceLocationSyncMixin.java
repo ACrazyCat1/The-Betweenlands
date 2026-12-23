@@ -21,7 +21,7 @@ public abstract class AmbienceLocationSyncMixin {
         var last = betweenlands$lastAmbienceSnapshot;
         if (last != null && last.dimension().equals(player.level().dimension().location())
                 && player.tickCount % 10 != 0
-                && last.denseFog() == BLEnvironmentEventRegistry.isDenseFog(player.serverLevel())) {
+                && last.weather() == BLEnvironmentEventRegistry.weather(player.serverLevel())) {
             return;
         }
         var snapshot = AmbienceLocations.nearby(player);

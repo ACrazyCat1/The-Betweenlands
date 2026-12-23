@@ -1,5 +1,6 @@
 package thebetweenlands.client.audio.ambience;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -12,6 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.world.event.EventDenseFog;
+import thebetweenlands.common.world.event.EventHeavyRain;
 import thebetweenlands.common.world.storage.location.AmbienceLocations.Location;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 
@@ -29,12 +31,15 @@ public final class AmbienceEnvironment {
         ClientLevel level = Minecraft.getInstance().level;
         if (level != null && level.dimension().location().equals(snapshot.dimension())) {
             LOCATIONS.put(level, snapshot.locations());
-            setWeather(level, snapshot.denseFog() ? Set.of(DENSE_FOG) : Set.of(), 0.0F);
+            var active = new HashSet<ResourceLocation>();
+            if ((snapshot.weather() & 1) != 0) active.add(DENSE_FOG);
+            if ((snapshot.weather() & 2) != 0) active.add(EventHeavyRain.ID);
+            setWeather(level, active, 0.0F, (snapshot.weather() >> 2) * 0.0125F);
         }
     }
 
-    public static void setWeather(ClientLevel level, Set<ResourceLocation> activeEvents, float snowStrength) {
-        WEATHER.put(level, new Weather(Set.copyOf(activeEvents), snowStrength));
+    public static void setWeather(ClientLevel level, Set<ResourceLocation> activeEvents, float snowStrength, float rainStrength) {
+        WEATHER.put(level, new Weather(Set.copyOf(activeEvents), snowStrength, rainStrength));
     }
 
     public static List<Location> locations(Level level) {
@@ -44,6 +49,11 @@ public final class AmbienceEnvironment {
     public static boolean isActive(Level level, ResourceLocation event) {
         Weather weather = WEATHER.get(level);
         return weather != null && weather.activeEvents().contains(event);
+    }
+
+    public static float rain(Level level) {
+        Weather weather = WEATHER.get(level);
+        return weather == null ? 0.0F : weather.rainStrength();
     }
 
     public static float snowfall(Level level) {
@@ -59,6 +69,6 @@ public final class AmbienceEnvironment {
         return isEntity(entity, "volarkite") || isEntity(entity, "draeton");
     }
 
-    private record Weather(Set<ResourceLocation> activeEvents, float snowStrength) {
+    private record Weather(Set<ResourceLocation> activeEvents, float snowStrength, float rainStrength) {
     }
 }

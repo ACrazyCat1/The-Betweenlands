@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import thebetweenlands.common.registries.BlockRegistry;
 
-public record AmbienceSnapshot(ResourceLocation dimension, List<AmbienceLocations.Location> locations, boolean denseFog)
+public record AmbienceSnapshot(ResourceLocation dimension, List<AmbienceLocations.Location> locations, int weather)
         implements CustomPacketPayload {
     public static final Type<AmbienceSnapshot> TYPE = new Type<>(BlockRegistry.id("ambience_locations"));
     public static final StreamCodec<FriendlyByteBuf, AmbienceSnapshot> CODEC =
@@ -36,7 +36,7 @@ public record AmbienceSnapshot(ResourceLocation dimension, List<AmbienceLocation
 
     public void write(FriendlyByteBuf buf) {
         buf.writeResourceLocation(dimension);
-        buf.writeBoolean(denseFog);
+        buf.writeByte(weather);
         buf.writeVarInt(locations.size());
         for (var location : locations) {
             buf.writeNbt(location.save());
@@ -45,13 +45,13 @@ public record AmbienceSnapshot(ResourceLocation dimension, List<AmbienceLocation
 
     public static AmbienceSnapshot read(FriendlyByteBuf buf) {
         var dimension = buf.readResourceLocation();
-        boolean denseFog = buf.readBoolean();
+        int weather = buf.readUnsignedByte();
         int count = buf.readVarInt();
         var locations = new ArrayList<AmbienceLocations.Location>();
         for (int i = 0; i < count; i++) {
             locations.add(AmbienceLocations.Location.load(buf.readNbt()));
         }
-        return new AmbienceSnapshot(dimension, locations, denseFog);
+        return new AmbienceSnapshot(dimension, locations, weather);
     }
 
     @Override

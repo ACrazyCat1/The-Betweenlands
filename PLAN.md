@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Added 36 original mob files and gameplay to all 15 setup-only classes. The [class checklist](ENTITIES.md#original-mob-class-checklist) links both versions of all 85 files and identifies individual gaps. Dark Light and Puffin remain inactive as in 1.12.2.
-- **Evidence** — Matched all 76 active mob-package IDs to their original constructors. The isolated mob revision compiled on Fabric, Forge and NeoForge. A temporary Fabric GameTest checked save/load for 78 living types and 16 other entities plus selected interactions, attacks, timing and shield geometry.
-- **Gaps** — Fourteen classes have identified approximations or missing integrations. Full fights, visuals, multiplayer, natural spawning and end-to-end fishing remain unverified. Separate networking and weather changes were excluded from the isolated check.
-- **Next** — Compare the Dreadful Mummy’s bridge placement and block-breaking rules against the original with mob griefing both enabled and disabled.
+- **Result** — Heavy Rain now shares Dense Fog’s event storage and ambience snapshots. It controls local weather, rain rendering, ripples, sounds and puddles.
+- **Evidence** — Offline compilation passed for Fabric, Forge and NeoForge. Checked all 164 snapshot flag and strength combinations and the four atlas inputs.
+- **Gaps** — Runtime behavior is unverified. Use matching builds. Winter uses its default calendar pending seasonal event support. Check forced chunks and farmable plants.
+- **Next** — Verify simultaneous rain and fog, mid-ramp reload, late join and dimension changes before adding Thunderstorm.
 
 ## Next steps
 
@@ -19,7 +19,7 @@ The proposed first survival milestone is a round trip from a Druid Circle into t
 6. **Complete the talisman ritual.** Port `TileEntityDruidAltar` inventory and synchronization, then `DruidAltarRecipe` and the four-fragment recipe in `RecipeRegistry`. Compare timing, interruption, spawner control, ingredient consumption and output with two players present.
 7. **Connect both portal ends.** Restore `LocationPortal` storage and player portal state, frame and tree portal blocks, `WorldGenWeedwoodPortalTree` and `WorldGenSmallPortal`. Follow `PlayerPortalHandler`, `TeleporterHandler` and `TeleporterBetweenlands` for allowed dimensions, linking, cooldown, destination and return. Check a blocked site, two players, reconnect and server restart.
 8. **Populate the destination.** Port `WorldMobSpawner` and the original biome spawn entries. Start with Gecko in `BiomeSwamplands` (weight 40, groups 1–3, radius 32, interval 600 ticks). Verify caps, timing and bush hiding, then add other biomes and Swamp Hag surface and cave entries. Account for missing competing entries when judging spawn rates.
-9. **Connect the first weather event.** Persist and synchronize Dense Fog following the [atmosphere plan](SKY_ATMOSPHERE_PLAN.md). Compare activation, fade, terrain fog and ambience on entry, late join and reload. Use the same event state for every client effect.
+9. **Verify Dense Fog and Heavy Rain.** Both events persist and synchronize. Check simultaneous activation, fade, terrain fog, ambience, rain strength and puddles on entry, late join and reload. See the [atmosphere plan](SKY_ATMOSPHERE_PLAN.md) for remaining dependencies.
 
 ## Registry parity
 

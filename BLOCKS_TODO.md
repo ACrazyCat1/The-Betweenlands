@@ -145,7 +145,7 @@ Check whether a waterlogged state can express each underwater variant. Preserve 
 
 - **BlockAlgae** — `algae`
 - **BlockMudTilesWater** — `mud_tiles_water` is a maze trap that collapses into stagnant water.
-- **BlockPuddle** — `puddle`
+- **BlockPuddle** — `puddle` now seeds in Heavy Rain, spreads, loses support and dries on random ticks. Verify in game and restore eligible farmable plant replacement.
 - **BlockSludge** — `sludge`
 
 ### Terrain, ores, and natural hazards
