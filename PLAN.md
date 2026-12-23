@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Restored four wisp colors, distance fade, visibility in Spirit Trees and newly generated Cragrock Towers, and player drops. Gecko cages face the placer and show their occupant. Nets capture geckos, sap spit heals them, and harvesting the cage releases them.
-- **Evidence** — All loaders compiled. A Fabric GameTest checked placement, loot, capture, saved name and health, healing, release, scheduled visibility, collision and drops. Forge resolved renderers for all 12 states and textured geometry for all five items.
-- **Gaps** — The [block checklist](BLOCKS_TODO.md) tracks missing visibility triggers, Herblore, recipes and advancements. The wisp uses full-bright quads and the cage item approximates angled mesh panels. No placed visual comparison or natural generation test yet.
-- **Next** — Check the glow from 10 to 50 blocks away and compare a named gecko in all four cage orientations with 1.12.2.
+- **Result** — Ported 92 legacy model layers and a jointed player rower. The client command `/blmodels` browses 142 textured previews. [ENTITIES.md](ENTITIES.md) tracks all 129 active IDs, including the nested Sludge Menace dummy.
+- **Evidence** — Fabric, Forge and NeoForge compiled. Headless checks exercised geometry and skin bindings for 139 fixed-skin entries and wide and slim meshes for three player poses. Referenced mod textures matched the supplied originals byte for byte.
+- **Gaps** — Only Gecko and Swamp Hag have registered types. Most animations, custom passes and gameplay bindings remain open. No live preview comparison yet. Prior wisp and cage checks remain in [BLOCKS_TODO.md](BLOCKS_TODO.md).
+- **Next** — Compare Dark Druid geometry and glow in `/blmodels` with 1.12.2, then bind the layer when restoring the Druid Circle encounter.
 
 ## Next steps
 
@@ -62,7 +62,7 @@ Count active declarations and registration calls in the [legacy registries](The-
 | Loot | 64 entity, 31 general and 2 animator tables | 2 entity and 356 block tables. Review the 224 blocks without tables for Java drops or intentional no-drop rules. `StructurePlacement` assigns keys such as `loot/idol_heads_chest` whose tables are absent. |
 | World generation | 10 biomes, original layers, generators and decorators | All 10 biome IDs, density functions, caves, ravines, ores and surface and underground passes exist. Audit Floating Islands, giant roots and missing decoration passes. |
 | Structures | Biome and Overworld placement, layouts, location state and encounters | 15 `RuinFeatures` entries with configured and placed data, plus a separate giant tree structure. Check per-site placement and interiors. The Sludge Worm light tower covers only part of the dungeon. |
-| Entities | 128 entity registrations | Gecko and Swamp Hag have attributes, AI, renderers and loot tables. All 10 biome spawner maps are empty. No shared legacy population system yet. |
+| Entities | [129 entity registrations](ENTITIES.md) | Gecko and Swamp Hag have attributes, AI, renderers and loot tables. All 10 biome spawner maps are empty. No shared legacy population system yet. |
 | World and player state | World and local storage, 9 environmental events, capabilities and 48 message registrations | `AmbienceLocations` saves Spirit Tree and Wight Fortress areas. `AmbienceSnapshot` synchronizes nearby areas. General location protection, shared loot, events, player state and their packets remain. |
 | Sound and rendering | 355 sound definitions, 615 OGG files and 2,143 texture PNGs | `sounds.json` and every OGG match byte for byte. All 355 names occur in the shared sound registry. Comparing PNG contents across renamed paths found one missing original, `textures/shaders/ground_fog_height_map.png`. Check actual model bindings and playback. |
 | Languages | 8 language files | All 8 language files have duplicate keys. English has 338 repeated keys, 5 with conflicting values, including Barnacles and Underwater Root. The converter preview omits 1,403 current English keys. Use the [preview command](AGENTS.md#shared-sources). |
@@ -75,7 +75,7 @@ Keep a milestone open until its behavior has been verified. Follow [block work](
 - [ ] **Living dimension** — Complete steps 8–9, then the remaining biome decorators, location producers, weather and lighting. Check terrain scale, water levels, cave profiles and sightlines. Only terrain may adapt to modern generation. The current per-feature seed salt in `LegacyStructureSites.random` differs from the original shared population stream and remains unresolved.
 - [ ] **Content and progression** — Finish block families, drops, items, fluids and block entities with the recipes that consume them. Restore tools, fuel, workstations, farming, storage, menus and container synchronization. Follow legacy crafting, smelting, animator and other custom recipe paths.
 - [ ] **Player systems** — Trace `CapabilityRegistry`, handlers, gamerules and messages for equipment, decay, rot smell, food sickness, corrosion, gems, aspects and herblore. Preserve death, respawn, dimension transfer, HUD and multiplayer behavior.
-- [ ] **Creatures and transport** — Finish Gecko's Sap Spit item and projectile. Restore Tiny Sludge Worm, Peat Mummy and Wight dependencies for Hag throwing, mounting and possession. Continue by biome and encounter, including projectiles, spawn eggs, mounts, rowboats and Draeton physics.
+- [ ] **Creatures and transport** — Bind [textured models](ENTITIES.md) as their types land. Finish Gecko's Sap Spit item and projectile. Restore Tiny Sludge Worm, Peat Mummy and Wight dependencies for Hag throwing, mounting and possession. Continue by biome and encounter, including projectiles, spawn eggs, mounts, rowboats and Draeton physics.
 - [ ] **Structures and bosses** — Compare each generator from eligibility through saved completion. Restore shared loot and guards, traps, runes, spawners and bosses for Cragrock Tower, Wight Fortress, Spirit Tree, Chiromaw Nest and the full Sludge Worm Dungeon and Pit of Decay. Check neighboring chunks, repeat visits and multiple players.
 - [ ] **Client and integration** — Finish effects, shaders, particles, models, GUI, input, missing ambience triggers, entity music with each entity and menu music with the custom title screen. Audit commands, configuration, API, data fixes, compatibility hooks and original integrations (JEI, Hwyla and TMG). Record unavailable dependencies before choosing replacements.
 - [ ] **Full parity review** — Reconcile IDs and their modern state mappings, assets, recipes, loot, advancements and handlers. Play the full progression on all three loaders, including dedicated joins, reconnects and saved-world upgrades. Check [reported bugs](BUGS.md) and follow the [parity rules](AGENTS.md#parity-rules) for unresolved differences.
@@ -101,7 +101,7 @@ Earlier checks apply to the features and revisions named here. Refresh them when
 
 ### Rendering preview
 
-The earlier conversion of 401 files yielded 116 candidates, 105 partial drafts, 178 manual ports and two existing Gecko classes. The 221 preview sources compiled against Fabric outside the mod source sets. Check entity renderer bindings in [BetweenlandsEntityRenderers](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/entity/BetweenlandsEntityRenderers.java) before counting a port as integrated. Review Root Sprite when its entity is available. Preserve custom animation, layers and vertex work by hand.
+Use [the entity tracker](ENTITIES.md) for the shared layers and remaining render work. The older `convert_entity_rendering.py` preview is separate from the integrated models. Its renderer drafts still require review before use.
 
 From `The-Betweenlands-modern/`, use a fresh preview directory.
 
