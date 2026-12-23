@@ -19,3 +19,14 @@ gradle.projectsEvaluated {
         options.release = 21
     }
 }
+
+gradle.projectsEvaluated {
+    def loader = rootProject.project(':fabric')
+    loader.tasks.register('checkEntityMotion', JavaExec) {
+        dependsOn loader.tasks.named('classes')
+        classpath = loader.sourceSets.main.runtimeClasspath
+        mainClass.set(rootProject.file('tools/CheckEntityMotion.java').absolutePath)
+        jvmArgs '-Djava.awt.headless=true'
+        workingDir rootProject.layout.buildDirectory.get().asFile
+    }
+}
