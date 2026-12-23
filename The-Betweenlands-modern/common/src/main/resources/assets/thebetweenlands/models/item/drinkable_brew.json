@@ -1,0 +1,65 @@
+{
+  "parent": "thebetweenlands:item/nettle_soup",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thebetweenlands:item/nettle_tea"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "thebetweenlands:item/pheromone_extract"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "thebetweenlands:item/swamp_broth"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "thebetweenlands:item/sturdy_stock"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "thebetweenlands:item/pear_cordial"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "thebetweenlands:item/shamans_brew"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "thebetweenlands:item/lake_broth"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "thebetweenlands:item/shell_stock"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "thebetweenlands:item/frog_leg_extract"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "thebetweenlands:item/witch_tea"
+    }
+  ]
+}

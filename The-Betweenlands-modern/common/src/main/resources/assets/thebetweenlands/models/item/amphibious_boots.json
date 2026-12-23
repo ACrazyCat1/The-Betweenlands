@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "thebetweenlands:items/amphibious_boots"
+    "layer0": "thebetweenlands:item/amphibious_boots"
   },
   "overrides": [
         { "predicate": { "gem": 1.0 }, "model": "thebetweenlands:item/amphibious_boots_aqua_gem" },

@@ -1,0 +1,17 @@
+{
+  "parent": "thebetweenlands:item/dentrothyst_vial_green",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thebetweenlands:item/dentrothyst_vial_dirty"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "thebetweenlands:item/dentrothyst_vial_orange"
+    }
+  ]
+}

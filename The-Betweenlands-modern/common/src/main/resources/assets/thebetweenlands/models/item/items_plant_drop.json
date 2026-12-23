@@ -3,6 +3,12 @@
   "overrides": [
     {
       "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thebetweenlands:item/algae_item"
+    },
+    {
+      "predicate": {
         "custom_model_data": 2
       },
       "model": "thebetweenlands:item/arrow_arum_leaf"
@@ -30,6 +36,12 @@
         "custom_model_data": 6
       },
       "model": "thebetweenlands:item/deep_water_coral_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "thebetweenlands:item/bog_bean_flower_item"
     },
     {
       "predicate": {
@@ -81,6 +93,12 @@
     },
     {
       "predicate": {
+        "custom_model_data": 16
+      },
+      "model": "thebetweenlands:item/golden_club_flower_item"
+    },
+    {
+      "predicate": {
         "custom_model_data": 17
       },
       "model": "thebetweenlands:item/lichen_item"
@@ -96,6 +114,12 @@
         "custom_model_data": 19
       },
       "model": "thebetweenlands:item/marsh_mallow_flower"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 20
+      },
+      "model": "thebetweenlands:item/marsh_marigold_flower_item"
     },
     {
       "predicate": {
@@ -171,6 +195,12 @@
     },
     {
       "predicate": {
+        "custom_model_data": 33
+      },
+      "model": "thebetweenlands:item/pitcher_plant_trap"
+    },
+    {
+      "predicate": {
         "custom_model_data": 34
       },
       "model": "thebetweenlands:item/water_weeds_item"
@@ -183,6 +213,12 @@
     },
     {
       "predicate": {
+        "custom_model_data": 36
+      },
+      "model": "thebetweenlands:item/volarpad_item"
+    },
+    {
+      "predicate": {
         "custom_model_data": 37
       },
       "model": "thebetweenlands:item/thorns_item"
@@ -192,6 +228,18 @@
         "custom_model_data": 38
       },
       "model": "thebetweenlands:item/poison_ivy_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 39
+      },
+      "model": "thebetweenlands:item/bladderwort_stalk_item"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 40
+      },
+      "model": "thebetweenlands:item/bladderwort_flower_item"
     },
     {
       "predicate": {

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "thebetweenlands:items/barnacle_cooked"
+    "layer0": "thebetweenlands:item/barnacle_cooked"
   }
 }

@@ -1,7 +1,7 @@
 {
     "parent": "item/handheld",
     "textures": {
-        "layer0": "thebetweenlands:items/staff_of_shadow_walker"
+        "layer0": "thebetweenlands:item/staff_of_shadow_walker"
     },
     "display": {
         "thirdperson_righthand": {

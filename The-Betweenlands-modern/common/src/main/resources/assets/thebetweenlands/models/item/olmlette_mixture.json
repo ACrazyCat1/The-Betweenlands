@@ -1,6 +1,6 @@
 {
 	"parent": "item/generated",
 	"textures": {
-		"layer0": "thebetweenlands:items/olmlette_mixture"
+		"layer0": "thebetweenlands:item/olmlette_mixture"
 	}
 }

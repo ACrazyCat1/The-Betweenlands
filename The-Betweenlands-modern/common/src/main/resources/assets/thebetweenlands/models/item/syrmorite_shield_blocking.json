@@ -1,5 +1,5 @@
 {
-  "parent": "thebetweenlands:item/internal/syrmorite_shield$from_item(thebetweenlands:item/syrmorite_shield_blocking)",
+  "parent": "minecraft:item/handheld",
   "display": {
     "thirdperson_righthand": {
       "rotation": [
@@ -86,5 +86,8 @@
         0.45
       ]
     }
+  },
+  "textures": {
+    "layer0": "thebetweenlands:item/shields/syrmorite_shield"
   }
 }

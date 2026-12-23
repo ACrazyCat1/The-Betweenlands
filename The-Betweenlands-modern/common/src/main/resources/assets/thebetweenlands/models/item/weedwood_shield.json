@@ -1,5 +1,5 @@
 {
-  "parent": "thebetweenlands:item/internal/weedwood_shield$from_item(thebetweenlands:weedwood_shield)",
+  "parent": "minecraft:item/handheld",
   "overrides": [
     {
       "predicate": {
@@ -143,5 +143,8 @@
         0.25
       ]
     }
+  },
+  "textures": {
+    "layer0": "thebetweenlands:item/shields/weedwood_shield"
   }
 }

@@ -1,7 +1,7 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "thebetweenlands:items/grappling_hook"
+    "layer0": "thebetweenlands:item/grappling_hook"
   },
   "overrides": [
     {

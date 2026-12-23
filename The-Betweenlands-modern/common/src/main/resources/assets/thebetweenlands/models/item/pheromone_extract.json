@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "thebetweenlands:items/pheromone_extract"
+    "layer0": "thebetweenlands:item/pheromone_extract"
   }
 }

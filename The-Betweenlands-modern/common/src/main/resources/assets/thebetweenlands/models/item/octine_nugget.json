@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "thebetweenlands:items/octine_nugget"
+    "layer0": "thebetweenlands:item/octine_nugget"
   }
 }

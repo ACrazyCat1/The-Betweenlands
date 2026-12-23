@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "thebetweenlands:items/pearled_pear"
+    "layer0": "thebetweenlands:item/pearled_pear"
   }
 }

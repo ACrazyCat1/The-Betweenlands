@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "thebetweenlands:items/dye_caribbean_green"
+    "layer0": "thebetweenlands:item/dye_caribbean_green"
   }
 }

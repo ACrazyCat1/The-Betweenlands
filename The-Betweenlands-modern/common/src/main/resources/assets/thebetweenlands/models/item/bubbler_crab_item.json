@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": { 
-    "layer0": "thebetweenlands:items/bubbler_crab"
+    "layer0": "thebetweenlands:item/bubbler_crab"
   }
 }

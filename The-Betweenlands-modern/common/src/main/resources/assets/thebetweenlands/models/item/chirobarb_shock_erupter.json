@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "thebetweenlands:items/chirobarb_erupter"
+    "layer0": "thebetweenlands:item/chirobarb_erupter"
   }
 }

@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "thebetweenlands:items/fishing_spear"
+        "layer0": "thebetweenlands:item/fishing_spear"
     },
     "display": {
         "thirdperson_righthand": {

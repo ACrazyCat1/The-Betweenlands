@@ -1,5 +1,5 @@
 {
-  "parent": "thebetweenlands:item/internal/octine_shield$from_item(thebetweenlands:item/octine_shield_blocking)",
+  "parent": "minecraft:item/handheld",
   "display": {
     "thirdperson_righthand": {
       "rotation": [
@@ -86,5 +86,8 @@
         0.6
       ]
     }
+  },
+  "textures": {
+    "layer0": "thebetweenlands:item/shields/octine_shield"
   }
 }

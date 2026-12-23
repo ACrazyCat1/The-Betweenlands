@@ -1,0 +1,95 @@
+{
+  "parent": "thebetweenlands:item/dye_dull_lavender",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thebetweenlands:item/dye_maroon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "thebetweenlands:item/dye_shadow_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "thebetweenlands:item/dye_camelot_magenta"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "thebetweenlands:item/dye_saffron"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "thebetweenlands:item/dye_caribbean_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "thebetweenlands:item/dye_vivid_tangerine"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "thebetweenlands:item/dye_champagne"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "thebetweenlands:item/dye_raisin_black"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "thebetweenlands:item/dye_sushi_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "thebetweenlands:item/dye_elm_cyan"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 11
+      },
+      "model": "thebetweenlands:item/dye_cadmium_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "thebetweenlands:item/dye_lavender_blue"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "thebetweenlands:item/dye_brown_rust"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 14
+      },
+      "model": "thebetweenlands:item/dye_midnight_purple"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 15
+      },
+      "model": "thebetweenlands:item/dye_pewter_grey"
+    }
+  ]
+}

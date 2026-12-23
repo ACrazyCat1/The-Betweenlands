@@ -1,0 +1,11 @@
+{
+  "parent": "thebetweenlands:item/bl_bucket_plant_tonic_weedwood",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thebetweenlands:item/bl_bucket_plant_tonic_syrmorite"
+    }
+  ]
+}

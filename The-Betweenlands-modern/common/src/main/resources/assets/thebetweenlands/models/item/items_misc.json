@@ -3,6 +3,54 @@
   "overrides": [
     {
       "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thebetweenlands:item/mire_snail_shell"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "thebetweenlands:item/compost"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "thebetweenlands:item/dragonfly_wing"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "thebetweenlands:item/lurker_skin"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "thebetweenlands:item/dried_swamp_reed"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "thebetweenlands:item/swamp_reed_rope"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "thebetweenlands:item/mud_brick"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 11
+      },
+      "model": "thebetweenlands:item/syrmorite_ingot"
+    },
+    {
+      "predicate": {
         "custom_model_data": 13
       },
       "model": "thebetweenlands:item/dry_bark"
@@ -15,9 +63,285 @@
     },
     {
       "predicate": {
+        "custom_model_data": 16
+      },
+      "model": "thebetweenlands:item/snapper_root"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 17
+      },
+      "model": "thebetweenlands:item/stalker_eye"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 18
+      },
+      "model": "thebetweenlands:item/sulfur"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 19
+      },
+      "model": "thebetweenlands:item/valonite_shard"
+    },
+    {
+      "predicate": {
         "custom_model_data": 20
       },
       "model": "thebetweenlands:item/weedwood_stick"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 21
+      },
+      "model": "thebetweenlands:item/angler_tooth"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22
+      },
+      "model": "thebetweenlands:item/weedwood_bowl"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 23
+      },
+      "model": "thebetweenlands:item/rubber_ball"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 24
+      },
+      "model": "thebetweenlands:item/tar_beast_heart"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 25
+      },
+      "model": "thebetweenlands:item/tar_beast_heart_animated"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 26
+      },
+      "model": "thebetweenlands:item/tar_drip"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 27
+      },
+      "model": "thebetweenlands:item/limestone_flux"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 29
+      },
+      "model": "thebetweenlands:item/inanimate_tarminion"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 30
+      },
+      "model": "thebetweenlands:item/poison_gland"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 32
+      },
+      "model": "thebetweenlands:item/parchment"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 33
+      },
+      "model": "thebetweenlands:item/shockwave_sword_1"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 34
+      },
+      "model": "thebetweenlands:item/shockwave_sword_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 35
+      },
+      "model": "thebetweenlands:item/shockwave_sword_3"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 36
+      },
+      "model": "thebetweenlands:item/shockwave_sword_4"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 38
+      },
+      "model": "thebetweenlands:item/amulet_socket"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 39
+      },
+      "model": "thebetweenlands:item/scabyst"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 40
+      },
+      "model": "thebetweenlands:item/scroll"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 41
+      },
+      "model": "thebetweenlands:item/syrmorite_nugget"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 42
+      },
+      "model": "thebetweenlands:item/octine_nugget"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 43
+      },
+      "model": "thebetweenlands:item/valonite_splinter"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 44
+      },
+      "model": "thebetweenlands:item/cremains"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 45
+      },
+      "model": "thebetweenlands:item/undying_ember"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 46
+      },
+      "model": "thebetweenlands:item/inanimate_angry_pebble"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 47
+      },
+      "model": "thebetweenlands:item/ancient_remnant"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 48
+      },
+      "model": "thebetweenlands:item/loot_scraps"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 49
+      },
+      "model": "thebetweenlands:item/fabricated_scroll"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 50
+      },
+      "model": "thebetweenlands:item/betweenstone_pebble"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 51
+      },
+      "model": "thebetweenlands:item/anadia_swim_bladder"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 52
+      },
+      "model": "thebetweenlands:item/anadia_eye"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 53
+      },
+      "model": "thebetweenlands:item/anadia_gills"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 54
+      },
+      "model": "thebetweenlands:item/anadia_scales"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 55
+      },
+      "model": "thebetweenlands:item/anadia_bones"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 56
+      },
+      "model": "thebetweenlands:item/anadia_remains"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 57
+      },
+      "model": "thebetweenlands:item/anadia_fins"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 58
+      },
+      "model": "thebetweenlands:item/snot"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 59
+      },
+      "model": "thebetweenlands:item/urchin_spike"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 60
+      },
+      "model": "thebetweenlands:item/fishing_float"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 61
+      },
+      "model": "thebetweenlands:item/olmlette_mixture"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 62
+      },
+      "model": "thebetweenlands:item/silk_grub_cocoon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 63
+      },
+      "model": "thebetweenlands:item/silk_thread"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 64
+      },
+      "model": "thebetweenlands:item/silk_bundle_dirty"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 65
+      },
+      "model": "thebetweenlands:item/pheromone_thorax_clutch"
     }
   ]
 }

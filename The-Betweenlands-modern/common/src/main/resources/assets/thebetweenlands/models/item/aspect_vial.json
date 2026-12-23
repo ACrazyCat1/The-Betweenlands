@@ -1,0 +1,11 @@
+{
+  "parent": "thebetweenlands:item/aspect_vial_green",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thebetweenlands:item/aspect_vial_orange"
+    }
+  ]
+}

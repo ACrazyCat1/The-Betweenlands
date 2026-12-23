@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "thebetweenlands:items/valonite_greataxe_corrodible"
+        "layer0": "thebetweenlands:item/valonite_greataxe_corrodible"
     },
     "display": {
         "thirdperson_righthand": {

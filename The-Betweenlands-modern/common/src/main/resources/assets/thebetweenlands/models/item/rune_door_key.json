@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "thebetweenlands:items/rune_door_key"
+    "layer0": "thebetweenlands:item/rune_door_key"
   }
 }

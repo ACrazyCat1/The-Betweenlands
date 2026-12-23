@@ -1,0 +1,431 @@
+{
+  "parent": "thebetweenlands:item/elixir_green",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 11
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 16
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 17
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 18
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 19
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 20
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 21
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 23
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 24
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 25
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 26
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 27
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 28
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 29
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 30
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 31
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 32
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 33
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 34
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 35
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 36
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 37
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 38
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 39
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 40
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 41
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 42
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 43
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 44
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 45
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 46
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 47
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 48
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 49
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 50
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 51
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 52
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 53
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 54
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 55
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 56
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 57
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 58
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 59
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 60
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 61
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 62
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 63
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 64
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 65
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 66
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 67
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 68
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 69
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 70
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 71
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 72
+      },
+      "model": "thebetweenlands:item/elixir_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 73
+      },
+      "model": "thebetweenlands:item/elixir_orange"
+    }
+  ]
+}

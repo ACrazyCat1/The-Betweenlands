@@ -1,15 +1,17 @@
 {
-  "parent": "thebetweenlands:item/internal/valonite_shield$from_item(thebetweenlands:valonite_shield)",
+  "parent": "minecraft:item/handheld",
   "overrides": [
     {
       "predicate": {
-        "blocking": 1, "charging": 0
+        "blocking": 1,
+        "charging": 0
       },
       "model": "thebetweenlands:item/valonite_shield_blocking"
     },
     {
       "predicate": {
-        "blocking": 0, "charging": 1
+        "blocking": 0,
+        "charging": 1
       },
       "model": "thebetweenlands:item/valonite_shield_charging"
     }
@@ -134,5 +136,8 @@
         0.25
       ]
     }
+  },
+  "textures": {
+    "layer0": "thebetweenlands:item/shields/valonite_shield"
   }
 }

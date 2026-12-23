@@ -1,5 +1,5 @@
 {
-  "parent": "thebetweenlands:item/internal/dentrothyst_shield_green$from_item(thebetweenlands:dentrothyst_shield_green)",
+  "parent": "minecraft:item/handheld",
   "overrides": [
     {
       "predicate": {
@@ -128,5 +128,8 @@
         0.25
       ]
     }
+  },
+  "textures": {
+    "layer0": "thebetweenlands:item/shields/dentrothyst_shield_green"
   }
 }

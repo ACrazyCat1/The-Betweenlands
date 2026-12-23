@@ -1,5 +1,5 @@
 {
-  "parent": "thebetweenlands:item/internal/bone_shield$from_item(thebetweenlands:bone_shield)",
+  "parent": "minecraft:item/handheld",
   "overrides": [
     {
       "predicate": {
@@ -128,5 +128,8 @@
         0.25
       ]
     }
+  },
+  "textures": {
+    "layer0": "thebetweenlands:item/shields/bone_shield"
   }
 }

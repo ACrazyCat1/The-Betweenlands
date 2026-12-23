@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "thebetweenlands:items/ancient_leggings"
+    "layer0": "thebetweenlands:item/ancient_leggings"
   },
   "overrides": [
         { "predicate": { "gem": 1.0 }, "model": "thebetweenlands:item/ancient_leggings_aqua_gem" },

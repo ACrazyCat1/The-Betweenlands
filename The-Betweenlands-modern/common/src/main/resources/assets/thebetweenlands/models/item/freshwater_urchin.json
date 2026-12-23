@@ -1,3 +1,3 @@
 {
-  "parent": "thebetweenlands:item/internal/mob$from_item_advanced(mlmeta:thebetweenlands:models/item/freshwater_urchin)"
+  "parent": "thebetweenlands:item/freshwater_urchin_item"
 }

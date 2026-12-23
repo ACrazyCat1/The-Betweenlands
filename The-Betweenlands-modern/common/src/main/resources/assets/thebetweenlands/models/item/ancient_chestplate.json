@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "thebetweenlands:items/ancient_chestplate"
+    "layer0": "thebetweenlands:item/ancient_chestplate"
   },
   "overrides": [
         { "predicate": { "gem": 1.0 }, "model": "thebetweenlands:item/ancient_chestplate_aqua_gem" },

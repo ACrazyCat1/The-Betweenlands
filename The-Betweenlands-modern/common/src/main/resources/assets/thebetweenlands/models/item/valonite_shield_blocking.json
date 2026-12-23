@@ -1,5 +1,5 @@
 {
-  "parent": "thebetweenlands:item/internal/valonite_shield$from_item(thebetweenlands:item/valonite_shield_blocking)",
+  "parent": "minecraft:item/handheld",
   "display": {
     "thirdperson_righthand": {
       "rotation": [
@@ -86,5 +86,8 @@
         0.65
       ]
     }
+  },
+  "textures": {
+    "layer0": "thebetweenlands:item/shields/valonite_shield"
   }
 }

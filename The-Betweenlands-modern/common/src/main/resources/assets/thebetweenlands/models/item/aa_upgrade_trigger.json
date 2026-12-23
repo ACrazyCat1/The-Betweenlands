@@ -1,7 +1,7 @@
 {
 	"parent": "item/generated",
 	"textures": {
-		"layer0": "thebetweenlands:items/aa_upgrade_trigger"
+		"layer0": "thebetweenlands:item/aa_upgrade_trigger"
 	},
     "overrides": [
         {
