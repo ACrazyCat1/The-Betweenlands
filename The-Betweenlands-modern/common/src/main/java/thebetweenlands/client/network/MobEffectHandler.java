@@ -20,7 +20,20 @@ public final class MobEffectHandler {
         switch (payload.effect()) {
             case DRUID_TELEPORT -> teleport(level, payload.position());
             case SNAIL_HATCH -> hatch(level, payload.position());
+            case WIGHT_VOLATILE -> volatileSmoke(level, payload.position());
             case MUMMY_SUMMON -> summon(level, payload.position());
+        }
+    }
+
+    private static void volatileSmoke(ClientLevel level, Vec3 pos) {
+        var engine = Minecraft.getInstance().particleEngine;
+        for (int i = 0; i < 80; i++) {
+            Vec3 offset = new Vec3(level.random.nextFloat() * 0.7F, level.random.nextFloat() * 2.2F,
+                    level.random.nextFloat() * 0.7F);
+            Vec3 motion = offset.subtract(0.35F, 1.1F, 0.35F).normalize().scale(0.25);
+            Vec3 point = pos.add(offset);
+            var smoke = engine.createParticle(ParticleTypes.SMOKE, point.x, point.y, point.z, motion.x, motion.y, motion.z);
+            if (smoke != null) smoke.setColor(45 / 255F, 66 / 255F, 49 / 255F);
         }
     }
 

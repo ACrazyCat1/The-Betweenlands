@@ -1,6 +1,5 @@
 package thebetweenlands.common.entity.mobs;
 
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -32,12 +31,12 @@ import thebetweenlands.common.entity.ai.EntityAIWightAttack;
 import thebetweenlands.common.entity.ai.EntityAIWightBuffSwampHag;
 import thebetweenlands.common.entity.movement.FlightMoveHelper;
 import thebetweenlands.common.registries.ItemRegistry;
+import thebetweenlands.common.network.clientbound.MobEffectPayload;
 import thebetweenlands.common.registries.SoundRegistry;
 
 public class EntityWight extends EntityModelMob {
     private static final EntityDataAccessor<Boolean> VOLATILE =
             SynchedEntityData.defineId(EntityWight.class, EntityDataSerializers.BOOLEAN);
-    private static final byte VOLATILE_PARTICLES = 100;
     private boolean allowed = true;
     private boolean fought;
     private boolean possessing;
@@ -92,7 +91,7 @@ public class EntityWight extends EntityModelMob {
     }
 
     public void spawnVolatileParticles() {
-        level().broadcastEntityEvent(this, VOLATILE_PARTICLES);
+        MobEffectPayload.Effect.WIGHT_VOLATILE.send(this);
     }
 
     public void setCanTurnVolatile(boolean value) {
@@ -243,20 +242,6 @@ public class EntityWight extends EntityModelMob {
         boolean hit = super.doHurtTarget(target);
         if (hit && !level().isClientSide && getTarget() == target) fought = true;
         return hit;
-    }
-
-    @Override
-    public void handleEntityEvent(byte event) {
-        if (event == VOLATILE_PARTICLES) {
-            for (int i = 0; i < 80; i++) {
-                Vec3 offset = new Vec3(random.nextFloat() * 0.7F, random.nextFloat() * 2.2F, random.nextFloat() * 0.7F);
-                Vec3 motion = offset.subtract(0.35, 1.1, 0.35).normalize().scale(0.25);
-                level().addParticle(ParticleTypes.SMOKE, getX() + offset.x, getY() + offset.y, getZ() + offset.z,
-                        motion.x, motion.y, motion.z);
-            }
-        } else {
-            super.handleEntityEvent(event);
-        }
     }
 
     private HurtByTargetGoal retaliation() {

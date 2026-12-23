@@ -19,7 +19,7 @@ public record MobEffectPayload(Effect effect, ResourceLocation dimension, Vec3 p
     private static BiConsumer<ServerPlayer, MobEffectPayload> sender;
 
     public enum Effect {
-        DRUID_TELEPORT(64), SNAIL_HATCH(32), MUMMY_SUMMON(64);
+        DRUID_TELEPORT(64), SNAIL_HATCH(32), MUMMY_SUMMON(64), WIGHT_VOLATILE(32);
 
         private final int range;
 
