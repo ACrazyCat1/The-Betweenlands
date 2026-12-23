@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — [Shared AI](ENTITIES.md#shared-ai) now includes taming, Chiromaw incubation, recruitment commands, player scent timers and additional species behavior. All four classes in `common.entity.mobs` match original filenames.
-- **Evidence** — Fabric, Forge and NeoForge compiled. A temporary Fabric GameTest exercised saved ownership, accelerated incubation and feeding, puppet orders and refunds, scent expiry, Wight possession and selected other goals.
-- **Gaps** — The recruitment ring uses the offhand. Original equipment slots, blockade input, HUD, censer effects, barb shock and petrification and remaining species behavior need work. Client controls and multiplayer remain unverified.
-- **Next** — Restore the ring equipment slot and verify recruitment, unequip and reconnect with two players. Keep [recipe checks](RECIPES.md) with the altar work below.
+- **Result** — Moved AI and species behavior into the original classes. The [mob checklist](ENTITIES.md#original-mob-class-checklist) distinguishes 34 files with gameplay from 15 with setup only. The AI package matches the 31 original Java paths.
+- **Evidence** — Compiled Fabric, Forge and NeoForge. A temporary Fabric GameTest checked registered classes and NBT round trips for all 78 living types, puppet pathing, selected combat goals, taming, scent timers and possession. Registration data matched the previous dimensions, category, tracking, health and egg colors.
+- **Gaps** — 26 living types still use the shared preview body. Client rendering, multiplayer and full species parity remain unverified. Recruitment still uses the offhand and lacks the original equipment slot, blockade input and HUD.
+- **Next** — Compare EntityDarkDruid with its original implementation, including casting, teleport timing and particles. Update the checklist and verify the encounter in game.
 
 ## Next steps
 
