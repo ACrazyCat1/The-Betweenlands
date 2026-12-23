@@ -2,16 +2,16 @@
 
 ## Current handoff
 
-- **Result** — NeoForge now uses the same `Registries.INSTANCE.init` list as Fabric and Forge, including `SOUND_EVENT`. It still binds deferred registers to the mod event bus.
-- **Evidence** — Temporary startup listeners on all three dedicated servers reported exactly the 355 Betweenlands sound IDs in the legacy and shared registries and both `sounds.json` files. Removed the listeners after verification.
-- **Next check** — Join a NeoForge server and confirm playback of a registered sound such as `thebetweenlands:grub_hub_suck`. Server checks cover registration only.
+- **Result** — [Registry comparison](#registry-parity) covers all 20 original classes, the 13 shared classes and the three loader entry points at `a7dbeb1`. All loaders share `init`. NeoForge still duplicates `preInit`.
+- **Evidence** — Traced source declarations, callers and block item factories. Earlier dedicated server checks found the same 355 sound IDs on each loader. Client playback of `thebetweenlands:grub_hub_suck` on NeoForge remains open.
+- **Next feature** — Adapt [BetweenlandsNeoForge](The-Betweenlands-modern/neoforge/src/main/java/thebetweenlands/neoforge/BetweenlandsNeoForge.java) to the shared `preInit` path. Keep the current IDs and behavior stable during that change.
 - **Open discrepancies** — Structure random streams, missing underwater Goop ID, vanilla bedrock floor, language collisions and incomplete loot are tracked below. Keep [reported bugs](BUGS.md) open until their symptoms are checked.
 
 ## Next steps
 
 The proposed first survival milestone is a round trip from a Druid Circle into the Betweenlands, with a working return portal after reload. These steps are in suggested order. Take one feature per session and split larger steps at the listed dependencies.
 
-1. **Align loader registration.** Shared sound registration is verified on all three servers. Check client playback, then reconcile NeoForge's separate fluid, item and debug generator setup with shared `preInit`.
+1. **Align loader registration.** Start with [shared initialization](#registry-repair-order). Restore each registry's original responsibilities as its content is ported.
 2. **Make language conversion repeatable.** Fix `tools/convert_lang.py` against the modern translation keys. Resolve variant collisions against 1.12.2, retain debug and port-specific entries, then compare two preview runs across all eight languages. Require unique keys and review every lost translation before writing shared assets.
 3. **Restore the dimension floor.** Match [BiomeGenerator](The-Betweenlands/src/main/java/thebetweenlands/common/world/gen/biome/generator/BiomeGenerator.java) in [the noise settings](The-Betweenlands-modern/common/src/main/resources/data/thebetweenlands/worldgen/noise_settings/betweenlands.json). Check fresh bottom layers for `betweenlands_bedrock`, carver protection and tree replacement. Keep existing chunks intact.
 4. **Trace structure placement.** Follow [ChunkGeneratorBetweenlands.populate](The-Betweenlands/src/main/java/thebetweenlands/common/world/gen/ChunkGeneratorBetweenlands.java) through biome decoration. Record the sequence of random draws for a giant tree in `BiomeDecoratorSwamplands`. Compare attempts, coordinates, rejected sites and orientation with [LegacyStructureSites](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/world/gen/feature/structure/LegacyStructureSites.java) and `GiantTreeStructure` under equivalent inputs. Restore the original sequence, including preceding draws. Trace `RuinFeatures` and its Overworld Druid Circle path separately before building its encounter.
@@ -20,6 +20,33 @@ The proposed first survival milestone is a round trip from a Druid Circle into t
 7. **Connect both portal ends.** Restore `LocationPortal` storage and player portal state, frame and tree portal blocks, `WorldGenWeedwoodPortalTree` and `WorldGenSmallPortal`. Follow `PlayerPortalHandler`, `TeleporterHandler` and `TeleporterBetweenlands` for allowed dimensions, linking, cooldown, destination and return. Check a blocked site, two players, reconnect and server restart.
 8. **Populate the destination.** Port `WorldMobSpawner` and the original biome spawn entries. Start with Gecko in `BiomeSwamplands` (weight 40, groups 1–3, radius 32, interval 600 ticks). Verify caps, timing and bush hiding, then add other biomes and Swamp Hag surface and cave entries. Account for missing competing entries when judging spawn rates.
 9. **Connect the first weather event.** Persist and synchronize Dense Fog following the [atmosphere plan](SKY_ATMOSPHERE_PLAN.md). Compare activation, fade, terrain fog and ambience on entry, late join and reload. Use the same event state for every client effect.
+
+## Registry parity
+
+The [original package](The-Betweenlands/src/main/java/thebetweenlands/common/registries/) and [shared package](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/) have six class names in common. The original [TheBetweenlands](The-Betweenlands/src/main/java/thebetweenlands/common/TheBetweenlands.java) also registered event handlers, messages and gamerules outside `Registries`. Follow those call sites and the client proxy when comparing coverage.
+
+| Original responsibility | Current implementation and difference |
+| --- | --- |
+| `Registries` | The original delegates to domain registries. The port also constructs block items. Fabric registers immediately, Forge and NeoForge defer. Keep these timing differences in loader code. |
+| `BlockRegistry` | Original named block fields and `BLOCKS` / `ITEM_BLOCKS` collections became factory calls in `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks` and `WorldgenBlocks`. A catalog supplies 128 definitions. Callers have lost named references such as `BlockRegistry.WEEDWOOD_BUSH`. |
+| `ItemRegistry` | Originally registered the block items first, then its own named items. Now split across `Registries`, `ItemRegistry`, `PlantItems` and fluid registration. `CreativeTabRegistry` handles modern tab registration. Hiding an item from a tab still leaves it registered. |
+| `FluidRegistry` | The four `BetweenlandsLiquid` entries each create a source, flowing fluid, block and bucket. The original handled bucket eligibility separately, excluded Fog and Shallowbreath and linked Swamp Water to its original block. Check each remaining fluid individually. |
+| `EntityRegistry` | Original calls specify the type, ID, optional egg colors and tracking settings. Gecko and Swamp Hag now use lazy type holders. Their attributes are listed separately on each loader. Egg items are absent. |
+| `SoundRegistry` | All 355 field names, IDs and their order match. Iterating `SOUNDS` replaces field reflection. Keep this pattern. |
+| `TileEntityRegistry` | `WorldgenRegistry.registerBlockEntities` owns three types. Legacy `betweenlands_chest` and `offering_bowl` became `weedwood_chest` and `offering_table`. Several pot and urn types became `loot_vessel`. These are block entity IDs, separate from the block IDs. |
+| `BiomeRegistry` | Ten biome definitions live in data. `WorldgenRegistry` registers modern generation types. Legacy biome spawn entries remain open. |
+| `AmbienceRegistry`, `ModelRegistry`, `KeyBindRegistry` | The 19 ambience registrations retain their type order under `client.audio.ambience`. Resources, client mixins and renderer callbacks cover part of model registration. Key bindings remain open. Keep client code isolated. |
+| `MessageRegistry`, `StorageRegistry`, `CapabilityRegistry`, `GameruleRegistry` | The shared ambience snapshot and saved locations cover one use case. General packet definitions, location types, player state and gamerules remain open. |
+| `RecipeRegistry`, `CustomRecipeRegistry`, `AspectRegistry`, `AdvancementCriterionRegistry`, `LootTableRegistry` | Some loot tables and references exist. Custom loot conditions and functions, machine recipes, configurable recipes, aspects and advancement triggers still need their owning systems. |
+
+### Registry repair order
+
+1. **Share the declaration sequence.** Use [Forge's call](The-Betweenlands-modern/forge/src/main/java/thebetweenlands/forge/BetweenlandsForge.java) as the reference for NeoForge. Replace the duplicate static registration loop with [shared preInit](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/Registries.java). Preserve platform fluid types, bucket factories and event bus binding. Compare namespaced keys per registry before and after across all loaders, including the debug generator. Check bucket fill and empty behavior.
+2. **Restore ownership without changing IDs.** Move the generic registrar interfaces out of `WorldgenRegistry` into `Registries` or a shared registration helper. Move block lookup to `BlockRegistry` and block entity registration to `TileEntityRegistry`. Keep worldgen codecs and features in `WorldgenRegistry`. Verify existing chest, offering table and loot vessel saves before considering any ID migration.
+3. **Restore named references one family at a time.** Start with `WEEDWOOD_BUSH` in `EntityGecko` and `EntityAIGeckoHide`. Expose a typed, deferred reference on `BlockRegistry` backed by the existing registration. Resolve it only when needed. Check that both callers use the registered instance and that hiding still works. Apply the same pattern to items and fluids without duplicating declarations.
+4. **Restore block item choices.** Reproduce [the original item decision](The-Betweenlands/src/main/java/thebetweenlands/common/registries/BlockRegistry.java) with default, custom and absent item factories. Let `ItemRegistry` register the results. Start with `barnacle_1_2` (custom `ItemBlockBarnacle` using `item.thebetweenlands.barnacle_larvae`) and `barnacle_3_4` (none). Preserve existing stacks and reed and kelp aliases. Compare placement, pick block, drops, creative visibility and reload. Track `items_misc` metadata 14 (Slimy Bone) and 50 (Betweenstone Pebble) against the separate modern IDs.
+5. **Share entity declarations.** Keep one list of type and attribute suppliers in `EntityRegistry`. Let each loader bind it at its own callback. Restore Gecko egg colors `0xFF8000` / `0x22E0B1` and Swamp Hag colors `0x6E5B36` / `0x226124`. Check effective tracking distance, update intervals (1 and 3 ticks respectively) and velocity behavior. Keep renderer registration on the client.
+6. **Add remaining registries with real features.** Start with the spawner in `TileEntityRegistry`, the altar recipe in `RecipeRegistry` and portal state in `StorageRegistry`. Preserve source names and method boundaries where practical. Avoid empty registry shells and copies of obsolete Forge event code.
 
 ## Source inventory
 
