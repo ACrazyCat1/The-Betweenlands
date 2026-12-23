@@ -2,10 +2,13 @@ package thebetweenlands.common.entity.mobs;
 
 import java.util.EnumSet;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
@@ -63,7 +66,7 @@ public class EntityCryptCrawler extends EntityModelMob {
         super.tick();
         if (level().isClientSide || !isAlive()) return;
         if (chargeCooldown > 0) chargeCooldown--;
-        standing = Mth.clamp(standing + (getTarget() != null && distanceToSqr(getTarget()) <= 9 ? 0.1F : -0.1F), 0, 1);
+        standing = Mth.clamp(standing + (variant() == 0 && getTarget() != null && distanceToSqr(getTarget()) <= 9 ? 0.1F : -0.1F), 0, 1);
         setAnimationValue("Standing", standing);
         setAnimationFlag("Blocking", blocking);
         setAnimationFlag("LeftHand", isLeftHanded());
@@ -73,6 +76,7 @@ public class EntityCryptCrawler extends EntityModelMob {
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData group) {
         if (random.nextInt(3) == 0) {
             chief = random.nextInt(3) == 0;
+            setAnimationFlag("Chief", chief);
             entityData.set(VARIANT, 1);
             setLeftHanded(random.nextFloat() < 0.05F);
             setRandomEquipment();
@@ -83,6 +87,20 @@ public class EntityCryptCrawler extends EntityModelMob {
             setHealth(getMaxHealth());
         }
         return super.finalizeSpawn(level, difficulty, reason, group);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (VARIANT.equals(key) || ANIMATION.equals(key)) refreshDimensions();
+    }
+
+    @Override
+    public EntityDimensions getDefaultDimensions(Pose pose) {
+        if (animation().getBoolean("Chief")) return EntityDimensions.scalable(level().isClientSide ? 1.2F : 0.98F, 1.9F);
+        if (variant() == 1) return EntityDimensions.scalable(0.75F, 1.5F);
+        float angle = level().isClientSide ? animation().getFloat("Standing") : 0;
+        return EntityDimensions.scalable(0.95F - angle * 0.2F, 1 + angle * 0.75F);
     }
 
     private void setRandomEquipment() {
@@ -162,6 +180,8 @@ public class EntityCryptCrawler extends EntityModelMob {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("is_chief")) chief = tag.getBoolean("is_chief");
+        setAnimationFlag("Chief", chief);
+        if (chief) entityData.set(VARIANT, 1);
         if (tag.contains("chargeCooldown")) chargeCooldown = tag.getInt("chargeCooldown");
     }
 }

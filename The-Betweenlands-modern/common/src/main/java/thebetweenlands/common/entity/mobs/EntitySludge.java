@@ -1,10 +1,13 @@
 package thebetweenlands.common.entity.mobs;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -21,6 +24,7 @@ public class EntitySludge extends EntityModelMob {
     private float previousSquish;
     private float squishAmount;
     private boolean active = true;
+    private boolean initialized;
     private int jumpDelay;
 
     public EntitySludge(EntityType<? extends EntitySludge> type, Level level) {
@@ -57,11 +61,40 @@ public class EntitySludge extends EntityModelMob {
         if (level().isClientSide || isNoAi()) return;
         BlockState floor = level().getBlockState(blockPosition().below());
         boolean canHide = floor.is(BlockTags.DIRT) || floor.is(BlockTags.SAND);
-        if (tickCount == 1) active = random.nextInt(5) == 0 || !canHide;
-        if (!active && (getTarget() != null || level().getNearestPlayer(this, 7) != null || random.nextInt(2200) == 0)) active = true;
-        else if (active && getTarget() == null && onGround() && random.nextInt(350) == 0 && !isInWater() && canHide) active = false;
+        if (!initialized) {
+            initialized = true;
+            active = random.nextInt(5) == 0 || !canHide;
+        }
+        if (!active && (getTarget() != null || getIsPlayerNearby() || random.nextInt(2200) == 0)) {
+            active = true;
+            setDeltaMovement(getDeltaMovement().add(0, 0.6, 0));
+        }
+        if (active) {
+            if (getTarget() == null && onGround() && random.nextInt(350) == 0 && !isInWater() && canHide) active = false;
+        } else if (isInWater() || !onGround()) {
+            active = true;
+        } else {
+            getNavigation().stop();
+            setDeltaMovement(0, getDeltaMovement().y - 0.1, 0);
+        }
         setAnimationFlag("Hidden", !active);
-        if (!active) getNavigation().stop();
+    }
+
+    private boolean getIsPlayerNearby() {
+        return !level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(7, 3, 7),
+                player -> !player.isCreative() && !player.isSpectator() && distanceToSqr(player) <= 49
+                        && getSensing().hasLineOfSight(player)).isEmpty();
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (ANIMATION.equals(key)) refreshDimensions();
+    }
+
+    @Override
+    public EntityDimensions getDefaultDimensions(Pose pose) {
+        return animation().getBoolean("Hidden") ? EntityDimensions.scalable(0.5F, 0.6F) : super.getDefaultDimensions(pose);
     }
 
     public float squish(float partial) {
@@ -122,14 +155,18 @@ public class EntitySludge extends EntityModelMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putBoolean("active", active);
+        if (initialized) tag.putBoolean("active", active);
         tag.putBoolean("wasOnGround", groundedLastTick);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (tag.contains("active")) active = tag.getBoolean("active");
+        initialized = tag.contains("active");
+        if (initialized) {
+            active = tag.getBoolean("active");
+            setAnimationFlag("Hidden", !active);
+        }
         if (tag.contains("wasOnGround")) groundedLastTick = tag.getBoolean("wasOnGround");
     }
 }
