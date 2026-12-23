@@ -4,6 +4,7 @@
   "package": "thebetweenlands.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ServerMovementMixin",
     "AmbienceLocationSyncMixin",
     "LevelChunkMixin",
     "PlayerScentMixin",
@@ -15,6 +16,9 @@
     "PointedDripstoneBlockMixin"
   ],
   "client": [
+    "client.RenderLayerAccessor",
+    "client.UtilityRenderMixin",
+    "client.UtilityTickMixin",
     "client.AmbienceTickMixin",
     "client.AmbienceMusicMixin",
     "client.WeighedSoundEventsAccessor",
