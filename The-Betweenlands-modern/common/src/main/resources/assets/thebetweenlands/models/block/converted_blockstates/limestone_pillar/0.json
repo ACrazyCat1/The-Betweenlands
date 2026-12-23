@@ -1,0 +1,7 @@
+{
+  "parent": "thebetweenlands:block/base_pillar",
+  "textures": {
+    "side": "thebetweenlands:block/limestone_pillar",
+    "end": "thebetweenlands:block/limestone_pillar_top"
+  }
+}

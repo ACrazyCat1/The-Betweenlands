@@ -1,0 +1,172 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "type": "green"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_green_post"
+      }
+    },
+    {
+      "when": {
+        "type": "green",
+        "north": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_green_side"
+      }
+    },
+    {
+      "when": {
+        "type": "green",
+        "east": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_green_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "type": "green",
+        "south": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_green_side_alt"
+      }
+    },
+    {
+      "when": {
+        "type": "green",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_green_side_alt",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "type": "green",
+        "north": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_green_noside"
+      }
+    },
+    {
+      "when": {
+        "type": "green",
+        "east": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_green_noside_alt"
+      }
+    },
+    {
+      "when": {
+        "type": "green",
+        "south": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_green_noside_alt",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "type": "green",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_green_noside",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "type": "orange"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_orange_post"
+      }
+    },
+    {
+      "when": {
+        "type": "orange",
+        "north": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_orange_side"
+      }
+    },
+    {
+      "when": {
+        "type": "orange",
+        "east": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_orange_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "type": "orange",
+        "south": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_orange_side_alt"
+      }
+    },
+    {
+      "when": {
+        "type": "orange",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_orange_side_alt",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "type": "orange",
+        "north": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_orange_noside"
+      }
+    },
+    {
+      "when": {
+        "type": "orange",
+        "east": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_orange_noside_alt"
+      }
+    },
+    {
+      "when": {
+        "type": "orange",
+        "south": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_orange_noside_alt",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "type": "orange",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/polished_dentrothyst_orange_noside",
+        "y": 270
+      }
+    }
+  ]
+}

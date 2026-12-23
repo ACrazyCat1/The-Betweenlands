@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "all": "thebetweenlands:block/weedwood_planks",
+    "particle": "thebetweenlands:block/weedwood_planks"
+  },
+  "elements": [
+    {"from": [7, 0, 7], "to": [9, 9, 9], "faces": {"north": {"texture": "#all"}, "south": {"texture": "#all"}, "east": {"texture": "#all"}, "west": {"texture": "#all"}, "up": {"texture": "#all"}, "down": {"texture": "#all"}}, "rotation": {"axis": "y", "angle": 0, "origin": [8, 8, 8], "thebetweenlands:euler_degrees": [0, -45.0, 0]}},
+    {"from": [0, 8, 7], "to": [16, 16, 9], "faces": {"north": {"texture": "#all"}, "south": {"texture": "#all"}, "east": {"texture": "#all"}, "west": {"texture": "#all"}, "up": {"texture": "#all"}, "down": {"texture": "#all"}}, "rotation": {"axis": "y", "angle": 0, "origin": [8, 8, 8], "thebetweenlands:euler_degrees": [0, -45.0, 0]}}
+  ]
+}

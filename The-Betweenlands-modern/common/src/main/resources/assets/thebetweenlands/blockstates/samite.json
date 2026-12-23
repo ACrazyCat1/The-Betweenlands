@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "color=dull_lavender": {
+      "model": "thebetweenlands:block/samite_dull_lavender"
+    },
+    "color=maroon": {
+      "model": "thebetweenlands:block/samite_maroon"
+    },
+    "color=shadow_green": {
+      "model": "thebetweenlands:block/samite_shadow_green"
+    },
+    "color=camelot_magenta": {
+      "model": "thebetweenlands:block/samite_camelot_magenta"
+    },
+    "color=saffron": {
+      "model": "thebetweenlands:block/samite_saffron"
+    },
+    "color=caribbean_green": {
+      "model": "thebetweenlands:block/samite_caribbean_green"
+    },
+    "color=vivid_tangerine": {
+      "model": "thebetweenlands:block/samite_vivid_tangerine"
+    },
+    "color=champagne": {
+      "model": "thebetweenlands:block/samite_champagne"
+    },
+    "color=raisin_black": {
+      "model": "thebetweenlands:block/samite_raisin_black"
+    },
+    "color=sushi_green": {
+      "model": "thebetweenlands:block/samite_sushi_green"
+    },
+    "color=elm_cyan": {
+      "model": "thebetweenlands:block/samite_elm_cyan"
+    },
+    "color=cadmium_green": {
+      "model": "thebetweenlands:block/samite_cadmium_green"
+    },
+    "color=lavender_blue": {
+      "model": "thebetweenlands:block/samite_lavender_blue"
+    },
+    "color=brown_rust": {
+      "model": "thebetweenlands:block/samite_brown_rust"
+    },
+    "color=midnight_purple": {
+      "model": "thebetweenlands:block/samite_midnight_purple"
+    },
+    "color=pewter_grey": {
+      "model": "thebetweenlands:block/samite_pewter_grey"
+    }
+  }
+}

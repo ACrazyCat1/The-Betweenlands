@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/internal/infuser"
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/internal/infuser",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/internal/infuser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/internal/infuser",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/internal/purifier"
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/internal/purifier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/internal/purifier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/internal/purifier",
+      "y": 270
+    }
+  }
+}

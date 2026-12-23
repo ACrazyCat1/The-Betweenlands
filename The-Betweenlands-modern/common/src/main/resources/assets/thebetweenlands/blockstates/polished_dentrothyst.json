@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "type=green": {
+      "model": "thebetweenlands:block/polished_dentrothyst_green"
+    },
+    "type=orange": {
+      "model": "thebetweenlands:block/polished_dentrothyst_orange"
+    }
+  }
+}

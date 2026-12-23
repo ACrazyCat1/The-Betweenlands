@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/internal/moth_house"
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/internal/moth_house",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/internal/moth_house",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/internal/moth_house",
+      "y": 270
+    }
+  }
+}

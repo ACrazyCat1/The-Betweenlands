@@ -1,0 +1,8 @@
+{
+  "render_type": "minecraft:translucent",
+  "parent": "minecraft:block/template_glass_pane_noside_alt",
+  "textures": {
+    "edge": "thebetweenlands:block/silt_glass_pane_top",
+    "pane": "thebetweenlands:block/silt_glass"
+  }
+}

@@ -56,6 +56,26 @@ public final class BetweenlandsFabricClient implements ClientModInitializer {
             if (!BlockRegistry.MOD_ID.equals(id.getNamespace())) {
                 continue;
             }
+            switch (id.getPath()) {
+                case "black_ice", "silt_glass", "silt_glass_pane", "filtered_silt_glass",
+                        "filtered_silt_glass_stained", "filtered_silt_glass_pane", "dentrothyst",
+                        "polished_dentrothyst", "polished_dentrothyst_pane", "mist_bridge", "puddle", "tree_portal" -> {
+                    BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.translucent());
+                    continue;
+                }
+                case "algae", "root_pod", "sapling_spirit_tree", "aspectrus_crop", "fungus_crop", "middle_fruit_bush",
+                        "lattice", "lattice_fine", "amate_paper_pane_1", "amate_paper_pane_2", "amate_paper_pane_3",
+                        "sulfur_torch", "damp_torch", "sulfur_torch_extinguished", "lantern_paper_1", "lantern_paper_2",
+                        "lantern_paper_3", "lantern_silt_glass", "bauble", "dungeon_wall_candle", "mud_brick_alcove",
+                        "alembic", "animator", "censer", "compost_bin", "crab_pot", "crab_pot_filter", "fish_trimming_table",
+                        "fishing_tackle_box", "infuser", "mortar", "moth_house", "purifier", "repeller", "smoking_rack",
+                        "wind_chime", "weedwood_barrel", "syrmorite_barrel", "weedwood_rubber_tap", "syrmorite_rubber_tap",
+                        "silt_glass_jar", "filtered_silt_glass_jar", "present", "water_filter", "steeping_pot", "moss_bed",
+                        "walkway" -> {
+                    BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
+                    continue;
+                }
+            }
             if (id.equals(BlockRegistry.id("swamp_grass"))) {
                 BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
                 continue;

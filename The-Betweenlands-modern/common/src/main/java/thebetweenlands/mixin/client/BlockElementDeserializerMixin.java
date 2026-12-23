@@ -27,12 +27,17 @@ abstract class BlockElementDeserializerMixin {
         }
         JsonObject json = GsonHelper.getAsJsonObject(element, "rotation");
         String key = "thebetweenlands:euler_degrees";
-        if (json.has(key)) {
+        if (json.has("thebetweenlands:slope")) {
+            var slope = ModelElementRotation.Slope.valueOf(
+                    GsonHelper.getAsString(json, "thebetweenlands:slope").toUpperCase(java.util.Locale.ROOT));
+            ((ModelElementRotation) (Object) rotation).thebetweenlands$setTransform(
+                    new ModelElementRotation.Transform(new Quaternionf(), false, slope));
+        } else if (json.has(key)) {
             // Preserve the compound rotations of the legacy model parts.
             Vector3f angles = getVector3f(json, key).mul((float) (Math.PI / 180));
             var transform = new ModelElementRotation.Transform(
                     new Quaternionf().rotationZYX(angles.z, angles.y, angles.x),
-                    GsonHelper.getAsBoolean(json, "thebetweenlands:local_coordinates", false));
+                    GsonHelper.getAsBoolean(json, "thebetweenlands:local_coordinates", false), null);
             ((ModelElementRotation) (Object) rotation).thebetweenlands$setTransform(transform);
         }
     }

@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "skin": "thebetweenlands:block/fungus_crop_2",
+    "particle": "thebetweenlands:block/fungus_crop_2"
+  },
+  "elements": [
+    {"name": "hat1", "from": [6.992744, 5.38074, 5.006584], "to": [9.992744, 7.38074, 8.006584], "faces": {"east": {"texture": "#skin", "uv": [6.0, 3.0, 4.5, 5.0]}, "west": {"texture": "#skin", "uv": [9.0, 3.0, 7.5, 5.0]}, "up": {"texture": "#skin", "uv": [6.0, 3.0, 7.5, 0.0]}, "down": {"texture": "#skin", "uv": [7.5, 0.0, 9.0, 3.0]}, "north": {"texture": "#skin", "uv": [7.5, 3.0, 6.0, 5.0]}, "south": {"texture": "#skin", "uv": [10.5, 3.0, 9.0, 5.0]}}, "rotation": {"origin": [8.492744, 6.38074, 6.506584], "axis": "x", "angle": 0, "thebetweenlands:euler_degrees": [-2.61, -18.26, 0.0]}},
+    {"name": "stalk2", "from": [7.414162, 2.603298, 5.776667], "to": [9.414162, 5.603298, 7.776667], "faces": {"east": {"texture": "#skin", "uv": [1.0, 10.0, 0.0, 13.0]}, "west": {"texture": "#skin", "uv": [3.0, 10.0, 2.0, 13.0]}, "up": {"texture": "#skin", "uv": [1.0, 10.0, 2.0, 8.0]}, "down": {"texture": "#skin", "uv": [2.0, 8.0, 3.0, 10.0]}, "north": {"texture": "#skin", "uv": [2.0, 10.0, 1.0, 13.0]}, "south": {"texture": "#skin", "uv": [4.0, 10.0, 3.0, 13.0]}}, "rotation": {"origin": [8.414162, 4.103298, 6.776667], "axis": "x", "angle": 0, "thebetweenlands:euler_degrees": [-10.44, -18.26, 0.0]}},
+    {"name": "stalk1", "from": [7.055812, -2.032804, 6.830845], "to": [9.055812, 2.967196, 8.830845], "faces": {"east": {"texture": "#skin", "uv": [1.0, 2.0, 0.0, 7.0]}, "west": {"texture": "#skin", "uv": [3.0, 2.0, 2.0, 7.0]}, "up": {"texture": "#skin", "uv": [1.0, 2.0, 2.0, 0.0]}, "down": {"texture": "#skin", "uv": [2.0, 0.0, 3.0, 2.0]}, "north": {"texture": "#skin", "uv": [2.0, 2.0, 1.0, 7.0]}, "south": {"texture": "#skin", "uv": [4.0, 2.0, 3.0, 7.0]}}, "rotation": {"origin": [8.055812, 0.467196, 7.830845], "axis": "x", "angle": 0, "thebetweenlands:euler_degrees": [-20.87, -18.26, 0.0]}}
+  ]
+}

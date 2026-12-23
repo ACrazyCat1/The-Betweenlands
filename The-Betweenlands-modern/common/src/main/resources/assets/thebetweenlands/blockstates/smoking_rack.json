@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north,invisible=false": {
+      "model": "thebetweenlands:block/internal/smoking_rack"
+    },
+    "facing=east,invisible=false": {
+      "model": "thebetweenlands:block/internal/smoking_rack",
+      "y": 90
+    },
+    "facing=south,invisible=false": {
+      "model": "thebetweenlands:block/internal/smoking_rack",
+      "y": 180
+    },
+    "facing=west,invisible=false": {
+      "model": "thebetweenlands:block/internal/smoking_rack",
+      "y": 270
+    },
+    "invisible=true": {
+      "model": "thebetweenlands:block/internal/invisible"
+    }
+  }
+}

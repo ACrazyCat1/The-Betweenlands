@@ -35,6 +35,7 @@ public final class BlockRegistry {
         PlantBlocks.register(registrar);
         TreeBlocks.register(registrar);
         WorldgenBlocks.register(registrar);
+        LegacyVariantBlocks.register(registrar);
     }
 
     @FunctionalInterface

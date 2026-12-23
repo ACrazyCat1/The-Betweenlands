@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "composted=false,decayed=false": {
+      "model": "thebetweenlands:block/internal/dug_swamp_grass"
+    },
+    "composted=true,decayed=false": {
+      "model": "thebetweenlands:block/internal/dug_swamp_grass_composted"
+    },
+    "decayed=true": {
+      "model": "thebetweenlands:block/internal/dug_swamp_grass_decayed"
+    }
+  }
+}

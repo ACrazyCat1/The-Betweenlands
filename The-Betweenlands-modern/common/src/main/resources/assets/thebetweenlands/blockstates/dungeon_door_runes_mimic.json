@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north,invisible=false": {
+      "model": "thebetweenlands:block/dungeon_door_combination"
+    },
+    "facing=east,invisible=false": {
+      "model": "thebetweenlands:block/dungeon_door_combination",
+      "y": 90
+    },
+    "facing=south,invisible=false": {
+      "model": "thebetweenlands:block/dungeon_door_combination",
+      "y": 180
+    },
+    "facing=west,invisible=false": {
+      "model": "thebetweenlands:block/dungeon_door_combination",
+      "y": 270
+    },
+    "invisible=true": {
+      "model": "thebetweenlands:block/internal/invisible"
+    }
+  }
+}

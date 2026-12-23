@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thebetweenlands:block/compacted_mud"
+      },
+      {
+        "model": "thebetweenlands:block/compacted_mud",
+        "y": 90
+      },
+      {
+        "model": "thebetweenlands:block/compacted_mud",
+        "y": 180
+      },
+      {
+        "model": "thebetweenlands:block/compacted_mud",
+        "y": 270
+      }
+    ]
+  }
+}

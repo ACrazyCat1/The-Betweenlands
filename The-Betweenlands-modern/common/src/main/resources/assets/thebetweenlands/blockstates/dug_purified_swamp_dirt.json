@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "composted=false,decayed=false": {
+      "model": "thebetweenlands:block/internal/dug_purified_swamp_dirt"
+    },
+    "composted=true,decayed=false": {
+      "model": "thebetweenlands:block/internal/dug_purified_swamp_dirt_composted"
+    },
+    "decayed=true": {
+      "model": "thebetweenlands:block/internal/dug_purified_swamp_dirt_decayed"
+    }
+  }
+}

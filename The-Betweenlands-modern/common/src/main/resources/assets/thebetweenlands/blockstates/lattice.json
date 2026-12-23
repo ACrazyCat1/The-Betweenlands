@@ -1,0 +1,916 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/1"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/converted_blockstates/lattice/3",
+        "y": 270
+      }
+    }
+  ]
+}

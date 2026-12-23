@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:translucent",
   "parent": "minecraft:block/thin_block",
   "textures": {
     "particle": "thebetweenlands:block/mist_bridge",

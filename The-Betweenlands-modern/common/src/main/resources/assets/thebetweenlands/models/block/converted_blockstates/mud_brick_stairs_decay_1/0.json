@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/base_stairs",
+  "textures": {
+    "all": "thebetweenlands:block/mud_bricks_decay_1"
+  }
+}

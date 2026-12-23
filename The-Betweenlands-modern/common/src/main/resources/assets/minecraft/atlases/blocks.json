@@ -35,6 +35,106 @@
     {
       "type": "minecraft:single",
       "resource": "thebetweenlands:particle/block/weeping_blue_particle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:fluid/swamp_water_puddle_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:fluid/swamp_water_puddle_horizontal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:fluid/swamp_water_puddle_vertical"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/alembic"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/animator"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/censer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/compost_bin"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/crab_pot"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/crab_pot_filter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/fish_trimming_table"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/fishing_tackle_box"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/infuser"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/mothhouse_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/pestle_and_mortar"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/purifier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/repeller"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/smoking_rack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/wind_chime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/aspectrus_crop_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/aspectrus_crop_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/aspectrus_crop_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/aspectrus_crop_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/aspectrus_crop_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/aspectrus_crop_5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/aspectrus_crop_6"
     }
   ]
 }

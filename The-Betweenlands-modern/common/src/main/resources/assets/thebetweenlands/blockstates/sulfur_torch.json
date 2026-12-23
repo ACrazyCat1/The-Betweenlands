@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "thebetweenlands:block/converted_blockstates/sulfur_torch/0"
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/converted_blockstates/sulfur_torch/1"
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/converted_blockstates/sulfur_torch/1",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/converted_blockstates/sulfur_torch/1",
+      "y": 180
+    },
+    "facing=north": {
+      "model": "thebetweenlands:block/converted_blockstates/sulfur_torch/1",
+      "y": 270
+    }
+  }
+}

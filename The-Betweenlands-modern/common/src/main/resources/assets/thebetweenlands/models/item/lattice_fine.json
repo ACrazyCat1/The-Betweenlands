@@ -1,6 +1,6 @@
 {
 	"parent": "item/generated",
 	"textures": {
-		"layer0": "thebetweenlands:blocks/lattice_fine"
+		"layer0": "thebetweenlands:block/lattice_fine"
 	}
 }

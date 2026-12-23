@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "all": "thebetweenlands:block/dentrothyst_orange",
+    "particle": "thebetweenlands:block/dentrothyst_orange"
+  },
+  "elements": [
+    {"from": [6, 0, 6], "to": [10, 6, 10], "faces": {"north": {"texture": "#all"}, "south": {"texture": "#all"}, "east": {"texture": "#all"}, "west": {"texture": "#all"}, "up": {"texture": "#all"}, "down": {"texture": "#all"}}},
+    {"from": [7, 6, 7], "to": [9, 8, 9], "faces": {"north": {"texture": "#all"}, "south": {"texture": "#all"}, "east": {"texture": "#all"}, "west": {"texture": "#all"}, "up": {"texture": "#all"}, "down": {"texture": "#all"}}}
+  ]
+}

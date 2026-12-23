@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/internal/weedwood_bush",
+  "textures": {
+    "particle": "thebetweenlands:block/leaves_weedwood_bush_infested_0"
+  }
+}

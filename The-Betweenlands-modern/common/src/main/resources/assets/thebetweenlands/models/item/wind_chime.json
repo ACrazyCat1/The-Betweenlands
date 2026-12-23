@@ -1,5 +1,5 @@
 {
-    "parent": "builtin/entity",
+    "parent": "thebetweenlands:block/internal/wind_chime",
     "display": {
         "gui": {
             "rotation": [ 30, 45, 0 ],

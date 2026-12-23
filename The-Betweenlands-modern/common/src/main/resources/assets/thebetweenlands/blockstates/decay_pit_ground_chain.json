@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/lens_case_model",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/lens_case_model",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/lens_case_model"
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/lens_case_model",
+      "y": 90
+    }
+  }
+}

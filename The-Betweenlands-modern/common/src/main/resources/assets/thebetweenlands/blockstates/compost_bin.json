@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/internal/compost_bin"
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/internal/compost_bin",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/internal/compost_bin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/internal/compost_bin",
+      "y": 270
+    }
+  }
+}

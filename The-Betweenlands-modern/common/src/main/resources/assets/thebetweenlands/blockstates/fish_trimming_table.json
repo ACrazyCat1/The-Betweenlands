@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/internal/fish_trimming_table"
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/internal/fish_trimming_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/internal/fish_trimming_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/internal/fish_trimming_table",
+      "y": 270
+    }
+  }
+}

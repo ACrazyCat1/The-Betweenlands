@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thebetweenlands:block/internal/mud_brick_alcove"
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/internal/mud_brick_alcove",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/internal/mud_brick_alcove",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/internal/mud_brick_alcove",
+      "y": 270
+    }
+  }
+}

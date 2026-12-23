@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "thebetweenlands:block/lantern_rope"
+      }
+    },
+    {
+      "when": {
+        "diagonal": "true"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/bauble_diagonal"
+      }
+    },
+    {
+      "when": {
+        "diagonal": "false"
+      },
+      "apply": {
+        "model": "thebetweenlands:block/internal/bauble"
+      }
+    }
+  ]
+}

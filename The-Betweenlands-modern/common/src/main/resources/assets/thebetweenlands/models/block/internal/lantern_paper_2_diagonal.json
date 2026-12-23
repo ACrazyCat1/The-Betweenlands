@@ -1,0 +1,8 @@
+{
+  "parent": "thebetweenlands:block/internal/lantern_paper_1_diagonal",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "skin": "thebetweenlands:block/lantern_paper_2",
+    "particle": "thebetweenlands:block/lantern_paper_2"
+  }
+}

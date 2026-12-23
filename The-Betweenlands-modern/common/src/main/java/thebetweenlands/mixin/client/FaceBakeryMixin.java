@@ -18,6 +18,11 @@ abstract class FaceBakeryMixin {
         }
         var transform = ((ModelElementRotation) (Object) rotation).thebetweenlands$getTransform();
         if (transform != null) {
+            if (transform.slope() != null) {
+                vertex.y *= transform.slope().height(vertex.x, vertex.z);
+                callback.cancel();
+                return;
+            }
             Vector3f pivot = rotation.origin();
             // Local coordinates let tall models place parts beyond the element bounds of the JSON format.
             if (!transform.localCoordinates()) {

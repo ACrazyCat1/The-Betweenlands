@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north,half=bottom": {
+      "model": "thebetweenlands:block/internal/repeller"
+    },
+    "facing=east,half=bottom": {
+      "model": "thebetweenlands:block/internal/repeller",
+      "y": 90
+    },
+    "facing=south,half=bottom": {
+      "model": "thebetweenlands:block/internal/repeller",
+      "y": 180
+    },
+    "facing=west,half=bottom": {
+      "model": "thebetweenlands:block/internal/repeller",
+      "y": 270
+    },
+    "half=top": {
+      "model": "thebetweenlands:block/internal/invisible"
+    }
+  }
+}
