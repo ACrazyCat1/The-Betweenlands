@@ -18,6 +18,7 @@ import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.EntityBLLightningBolt;
 import thebetweenlands.common.entity.EntityShock;
+import thebetweenlands.common.entity.EntityFishBait;
 import thebetweenlands.common.entity.EntityShockwaveBlock;
 import thebetweenlands.common.entity.EntityTinyWormEggSac;
 import thebetweenlands.common.entity.EntityTriggeredFallingBlock;
@@ -311,7 +312,8 @@ public final class EntityRegistry {
                 MobCategory.MONSTER, 0.85F, 0.85F, 4, 3, () -> EntityStalker.createAttributes(40), new Egg(0xE4DCC9, 0xD58888)));
         SHARED_MODELS.add(EntityRegistry.<EntitySwarm>living("swarm", EntitySwarm::new,
                 MobCategory.MONSTER, 0.85F, 0.85F, 4, 3, () -> EntitySwarm.createAttributes(30), new Egg(0x292B3B, 0xE2D698)));
-        object("fish_bait_item", 0.25F, 0.25F, 4, 3);
+        SHARED_MODELS.add(EntityRegistry.<EntityFishBait>define("fish_bait_item", EntityFishBait::new,
+                MobCategory.MISC, 0.25F, 0.25F, 4, 3));
         SHARED_MODELS.add(EntityRegistry.<EntityAnadia>living("anadia", EntityAnadia::new,
                 MobCategory.CREATURE, 0.8F, 0.8F, 4, 3, () -> EntityAnadia.createAttributes(5), new Egg(0x5D633A, 0xB53D2F)));
         SHARED_MODELS.add(EntityRegistry.<EntityBLFishHook>define("betweenlands_fish_hook", EntityBLFishHook::new,

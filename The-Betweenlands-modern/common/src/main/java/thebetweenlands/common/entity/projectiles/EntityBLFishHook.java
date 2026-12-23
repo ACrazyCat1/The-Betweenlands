@@ -1,6 +1,8 @@
 package thebetweenlands.common.entity.projectiles;
 
-import java.util.UUID;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
@@ -13,7 +15,14 @@ import thebetweenlands.common.registries.ItemRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
 
 public class EntityBLFishHook extends EntityModelObject {
-    private UUID anglerId;
+    private static final EntityDataAccessor<Integer> ANGLER = SynchedEntityData.defineId(EntityBLFishHook.class, EntityDataSerializers.INT);
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(ANGLER, -1);
+    }
+
     private boolean baited;
     private boolean bobbing;
 
@@ -25,11 +34,11 @@ public class EntityBLFishHook extends EntityModelObject {
     public void setBaited(boolean value) { baited = value; }
 
     public Player getAngler() {
-        return anglerId == null ? null : level().getPlayerByUUID(anglerId);
+        return level().getEntity(entityData.get(ANGLER)) instanceof Player player ? player : null;
     }
 
     public void shoot(Player angler) {
-        anglerId = angler.getUUID();
+        entityData.set(ANGLER, angler.getId());
         float yaw = angler.getYRot() * Mth.DEG_TO_RAD;
         float pitch = angler.getXRot() * Mth.DEG_TO_RAD;
         double x = -Mth.sin(yaw);

@@ -41,6 +41,7 @@ import thebetweenlands.common.registries.ItemRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
 
 public class EntityAnadia extends EntityModelMob {
+    private AIFindBait aiFindBait;
     private int staminaTicks = 40;
     private int escapeTicks = 1024;
     private int escapeDelay = 80;
@@ -74,7 +75,8 @@ public class EntityAnadia extends EntityModelMob {
         goalSelector.addGoal(3, new EntityAIAFishCalledWander());
         goalSelector.addGoal(4, new EntityAIPanicWhenUnhooked());
         goalSelector.addGoal(5, new EntityAIPanicWhenHooked());
-        goalSelector.addGoal(6, new AIFindBait());
+        aiFindBait = new AIFindBait();
+        goalSelector.addGoal(6, aiFindBait);
         goalSelector.addGoal(7, new AIFindHook());
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 6));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -203,6 +205,13 @@ public class EntityAnadia extends EntityModelMob {
             for (int i = 0; i < 4; i++) obstructionTicks[i] = Math.max(obstructionTicks[i], i == 3 ? 512 : 256);
             treasureTicks = Math.max(treasureTicks, 1024);
         } else if (getFirstPassenger() instanceof EntityBLFishHook hook) {
+            setAnimationValue("StaminaTicks", staminaTicks);
+            setAnimationValue("EscapeTicks", escapeTicks);
+            setAnimationValue("EscapeDelay", escapeDelay);
+            setAnimationValue("TreasureTicks", treasureTicks);
+            setAnimationFlag("TreasureFish", lootState().getBoolean("isTreasureFish"));
+            setAnimationFlag("TreasureUnlocked", lootState().getBoolean("isTreasureUnlocked"));
+            for (int i = 0; i < 4; i++) setAnimationValue("Obstruction" + i, obstructionTicks[i]);
             if (staminaTicks <= 0 && playAnadiaWonSound) {
                 playSound(SoundRegistry.ANADIA_WON, 1, 1);
                 playAnadiaWonSound = false;
@@ -237,6 +246,13 @@ public class EntityAnadia extends EntityModelMob {
         getNavigation().moveTo(target, getAttributeValue(Attributes.MOVEMENT_SPEED));
         if (distanceTo(target) <= 2 && isInWater() && level().isEmptyBlock(target.blockPosition().above())
                 && hasLineOfSight(target)) leapAtTarget(target);
+    }
+
+    public void lureToBait(ItemEntity bait) {
+        if (aiFindBait != null && !isVehicle()) {
+            aiFindBait.bait = bait;
+            aiFindBait.tick();
+        }
     }
 
     private class AIFindBait extends Goal {
