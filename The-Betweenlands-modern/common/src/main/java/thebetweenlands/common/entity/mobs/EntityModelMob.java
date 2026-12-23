@@ -6,13 +6,17 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.EntityVisuals;
@@ -33,6 +37,7 @@ public final class EntityModelMob extends PathfinderMob {
     private CompoundTag lootState = new CompoundTag();
     private final ModelMobGoals speciesGoals;
     boolean smallJump;
+    boolean leader;
     private int glowTicks;
     private int previousGlowTicks;
     private int blinkTicks;
@@ -74,11 +79,25 @@ public final class EntityModelMob extends PathfinderMob {
                     "gas_cloud", "swarm", "fortress_boss", "fortress_boss_turret", "fortress_boss_spawner",
                     "fortress_boss_blockade", "wall_lamprey", "wall_living_root", "moving_spawner_hole",
                     "spirit_tree_face_small", "spirit_tree_face_large", "tamed_spirit_tree_face",
-                    "chiromaw", "chiromaw_tame", "chiromaw_greebling_rider", "draeton_chiromaw_tamed",
+                    "chiromaw", "chiromaw_greebling_rider", "draeton_chiromaw_tamed",
                     "chiromaw_matriarch" -> setNoGravity(true);
         }
         switch (id) {
-            case "firefly", "chiromaw", "chiromaw_greebling_rider", "chiromaw_tame", "gas_cloud" -> {
+            case "cave_fish" -> {
+                navigation = new WaterBoundPathNavigation(this, level);
+                moveControl = new CaveFishGoals.Swim(this);
+                setPathfindingMalus(PathType.WALKABLE, -8);
+                setPathfindingMalus(PathType.BLOCKED, -8);
+                setPathfindingMalus(PathType.WATER, 16);
+            }
+            case "pyrad" -> {
+                moveControl = new FlightMoveControl(this, id);
+                setPathfindingMalus(PathType.WATER, -1);
+                setPathfindingMalus(PathType.LAVA, 8);
+                setPathfindingMalus(PathType.DANGER_FIRE, 0);
+                setPathfindingMalus(PathType.DAMAGE_FIRE, 0);
+            }
+            case "firefly", "chiromaw", "chiromaw_greebling_rider", "gas_cloud" -> {
                 navigation = new FlyingPathNavigation(this, level);
                 moveControl = new FlightMoveControl(this, id);
                 if (id.equals("gas_cloud")) noPhysics = true;
@@ -101,7 +120,38 @@ public final class EntityModelMob extends PathfinderMob {
         noPhysics = false;
     }
 
+    void markSchoolChild() {
+        speciesGoals.markSchoolChild();
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float damage) {
+        return (speciesGoals == null || speciesGoals.acceptsHit(damage)) && super.hurt(source, damage);
+    }
+
+    @Override
+    public boolean fireImmune() {
+        return "pyrad".equals(modelId) || super.fireImmune();
+    }
+
+    @Override
+    public boolean isPushedByFluid() {
+        return !"cave_fish".equals(modelId) && super.isPushedByFluid();
+    }
+
+    @Override
+    public void travel(Vec3 input) {
+        if ("cave_fish".equals(modelId) && isEffectiveAi() && isInWater()) {
+            moveRelative(0.1F, input);
+            move(MoverType.SELF, getDeltaMovement());
+            setDeltaMovement(getDeltaMovement().scale(0.75).add(0, getTarget() == null ? -0.003 : 0, 0));
+        } else {
+            super.travel(input);
+        }
+    }
+
     void setAnimationValue(String key, float value) {
+        if (animation().contains(key) && animation().getFloat(key) == value) return;
         var pose = animation().copy();
         pose.putFloat(key, value);
         entityData.set(ANIMATION, pose);

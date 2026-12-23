@@ -15,10 +15,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.mobs.EntityBLArrow;
+import thebetweenlands.common.entity.mobs.EntityChiromawDroppings;
 import thebetweenlands.common.entity.mobs.EntityTameableBL;
 import thebetweenlands.common.entity.mobs.EntityThrownTarminion;
 import thebetweenlands.common.entity.mobs.EntityGecko;
 import thebetweenlands.common.entity.mobs.EntityModelMob;
+import thebetweenlands.common.entity.mobs.EntityPyradFlame;
 import thebetweenlands.common.entity.mobs.EntitySwampHag;
 
 public final class EntityRegistry {
@@ -60,7 +62,7 @@ public final class EntityRegistry {
         mob("tar_beast", 1.25F, 2F, 4, 3, MobCategory.MONSTER, 100, new Egg(0x000000, 0x202020));
         mob("silt_crab", 0.8F, 0.6F, 4, 3, MobCategory.MONSTER, 8, new Egg(0x468282, 0xBC4114));
         mob("pyrad", 0.7F, 1.2F, 4, 3, MobCategory.MONSTER, 60, new Egg(0x5E4726, 0x2D4231));
-        object("pyrad_flame", 0.3125F, 0.3125F, 4, 3);
+        SHARED_MODELS.add(EntityRegistry.<EntityPyradFlame>define("pyrad_flame", EntityPyradFlame::new, MobCategory.MISC, 0.3125F, 0.3125F, 4, 3));
         mob("peat_mummy", 1.0F, 1.2F, 4, 1, MobCategory.MONSTER, 110, new Egg(0x524D3A, 0x69463F));
         mob("tarminion", 0.3F, 0.5F, 4, 1, MobCategory.CREATURE, 60, new Egg(0x000000, 0x2E2E2E));
         SHARED_MODELS.add(EntityRegistry.<EntityThrownTarminion>define("thrown_tarminion", EntityThrownTarminion::new, MobCategory.MISC, 0.25F, 0.25F, 4, 10));
@@ -134,7 +136,8 @@ public final class EntityRegistry {
         object("betweenstone_pebble", 0.5F, 0.5F, 4, 20);
         mob("worm_ground_spawner", 3F, 0.5F, 4, 3, MobCategory.CREATURE, 5);
         mob("chiromaw_matriarch", 1.75F, 2F, 8, 3, MobCategory.MONSTER, 200, new Egg(0x142728, 0x4A2120));
-        object("chiromaw_droppings", 0.5F, 0.5F, 4, 20);
+        SHARED_MODELS.add(EntityRegistry.<EntityChiromawDroppings>define("chiromaw_droppings",
+                EntityChiromawDroppings::new, MobCategory.MISC, 0.5F, 0.5F, 4, 20));
         mob("chiromaw_hatchling", 0.75F, 1F, 4, 3, MobCategory.CREATURE, 5);
         mob("chiromaw_tame", 0.7F, 0.9F, 8, 3, MobCategory.CREATURE, 50);
         object("greebling_corpse", 0.6F, 0.2F, 5, 20);

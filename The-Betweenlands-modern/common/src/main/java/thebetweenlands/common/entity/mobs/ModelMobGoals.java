@@ -37,6 +37,9 @@ final class ModelMobGoals {
     private final GoalSelector goals;
     private final GoalSelector targets;
     private DruidGoals druid;
+    private LeechGoals leech;
+    private CaveFishGoals school;
+    private PyradGoals pyrad;
     private PeatMummyGoals mummy;
     private int volatileTicks;
     private boolean volatileForm;
@@ -47,6 +50,10 @@ final class ModelMobGoals {
         return switch (id) {
             case "root_sprite", "greebling_coracle" -> builder.add(Attributes.MOVEMENT_SPEED, 0.5);
             case "sporeling" -> builder.add(Attributes.MOVEMENT_SPEED, 0.49);
+            case "leech" -> builder.add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.ATTACK_DAMAGE, 3);
+            case "cave_fish" -> builder.add(Attributes.MOVEMENT_SPEED, 0.4).add(Attributes.ATTACK_DAMAGE, 1);
+            case "pyrad" -> builder.add(Attributes.MOVEMENT_SPEED, 0.1).add(Attributes.ATTACK_DAMAGE, 6)
+                    .add(Attributes.FOLLOW_RANGE, 28);
             case "firefly" -> builder.add(Attributes.MOVEMENT_SPEED, 0.035);
             case "gas_cloud" -> builder.add(Attributes.MOVEMENT_SPEED, 0.065);
             case "chiromaw", "chiromaw_greebling_rider" -> builder.add(Attributes.MOVEMENT_SPEED, 0.095)
@@ -71,6 +78,10 @@ final class ModelMobGoals {
         this.goals = goals;
         this.targets = targets;
         switch (id) {
+            case "chiromaw_matriarch" -> goals.addGoal(5, new EntityChiromawDroppings.DropGoal(mob));
+            case "leech" -> leech = new LeechGoals(mob, goals, targets);
+            case "cave_fish" -> school = new CaveFishGoals(mob, goals, targets);
+            case "pyrad" -> pyrad = new PyradGoals(mob, goals, targets);
             case "dark_druid" -> druid = new DruidGoals(mob, goals, targets);
             case "peat_mummy" -> mummy = new PeatMummyGoals(mob, goals, targets);
             case "wight" -> wight();
@@ -211,7 +222,18 @@ final class ModelMobGoals {
         mob.setVolatileFlight(active);
     }
 
+    boolean acceptsHit(float damage) {
+        return pyrad == null || pyrad.acceptsHit(damage);
+    }
+
+    void markSchoolChild() {
+        school.markSchoolChild();
+    }
+
     void tick() {
+        if (leech != null) leech.tick();
+        if (school != null) school.tick();
+        if (pyrad != null) pyrad.tick();
         if (druid != null) druid.tick();
         if (mummy != null) mummy.tick();
         if (crabCooldown > 0) crabCooldown--;
@@ -233,6 +255,9 @@ final class ModelMobGoals {
     }
 
     void save(CompoundTag tag) {
+        if (leech != null) leech.save(tag);
+        if (school != null) school.save(tag);
+        if (pyrad != null) pyrad.save(tag);
         if (druid != null) tag.putInt("Teleport", druid.teleportCooldown);
         if (mummy != null) mummy.save(tag);
         if (volatileForm) {
@@ -242,6 +267,9 @@ final class ModelMobGoals {
     }
 
     void load(CompoundTag tag) {
+        if (leech != null) leech.load(tag);
+        if (school != null) school.load(tag);
+        if (pyrad != null) pyrad.load(tag);
         if (druid != null) druid.teleportCooldown = tag.getInt("Teleport");
         if (mummy != null) mummy.load(tag);
         if (mob.species().equals("wight") && tag.getBoolean("volatileState")) {
