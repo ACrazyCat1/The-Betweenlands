@@ -4,8 +4,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -31,6 +36,7 @@ import thebetweenlands.common.entity.projectiles.EntityBLArrow;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.ItemRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
+import thebetweenlands.mixin.JumpInvoker;
 
 public class EntityChiromawTame extends EntityTameableBL {
     public EntityChiromawTame(EntityType<? extends EntityChiromawTame> type, Level level) {
@@ -63,6 +69,60 @@ public class EntityChiromawTame extends EntityTameableBL {
         defendOwner(1, true);
     }
 
+    private static final byte DOUBLE_JUMP = 80;
+    private int raisedWings;
+    private int previousRaisedWings;
+    private int previousWingTicks;
+    private int wingTicks;
+    private boolean jumped;
+
+    // Vanilla broadcasts passenger changes to trackers, excluding the player carrying us.
+    @Override
+    public boolean startRiding(Entity vehicle, boolean force) {
+        if (!super.startRiding(vehicle, force)) return false;
+        if (vehicle instanceof ServerPlayer player) {
+            player.connection.send(new ClientboundSetPassengersPacket(player));
+        }
+        return true;
+    }
+
+    @Override
+    public void removeVehicle() {
+        Entity vehicle = getVehicle();
+        super.removeVehicle();
+        if (vehicle instanceof ServerPlayer player && getVehicle() != player) {
+            player.connection.send(new ClientboundSetPassengersPacket(player));
+        }
+    }
+
+    public boolean doubleJump(Player player) {
+        if (!isAlive() || getVehicle() != player || jumped || player.onGround()) return false;
+        jumped = true;
+        previousWingTicks = wingTicks = 20;
+        ((JumpInvoker) player).betweenlands$jump();
+        player.fallDistance = -2;
+        if (!level().isClientSide) {
+            level().broadcastEntityEvent(this, DOUBLE_JUMP);
+            level().playSound(null, getX(), getY(), getZ(), SoundRegistry.CHIROMAW_MATRIARCH_FLAP,
+                    SoundSource.NEUTRAL, 1, 1);
+        }
+        return true;
+    }
+
+    @Override
+    public void handleEntityEvent(byte event) {
+        if (event == DOUBLE_JUMP) previousWingTicks = wingTicks = 20;
+        else super.handleEntityEvent(event);
+    }
+
+    public float wingTicks(float partial) {
+        return Mth.lerp(partial, (float) previousWingTicks, wingTicks);
+    }
+
+    public float raisedWings(float partial) {
+        return Mth.lerp(partial, (float) previousRaisedWings, raisedWings);
+    }
+
     public void setLightning(boolean lightning) {
         entityData.set(VARIANT, lightning ? 1 : 0);
     }
@@ -70,6 +130,16 @@ public class EntityChiromawTame extends EntityTameableBL {
     @Override
     public void tick() {
         super.tick();
+        previousWingTicks = wingTicks;
+        previousRaisedWings = raisedWings;
+        if (wingTicks > 1) wingTicks--;
+        if (!isPassenger() || getVehicle().onGround()) {
+            jumped = false;
+            if (raisedWings > 0) raisedWings--;
+            if (raisedWings == 0) wingTicks = 0;
+        } else if (raisedWings < 3) {
+            raisedWings++;
+        }
         if (level().isClientSide) return;
         if (!isPassenger()) {
             if (isInSittingPose()) {

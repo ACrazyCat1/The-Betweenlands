@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Heavy Rain now shares Dense Fog’s event storage and ambience snapshots. It controls local weather, rain rendering, ripples, sounds and puddles.
-- **Evidence** — Offline compilation passed for Fabric, Forge and NeoForge. Checked all 164 snapshot flag and strength combinations and the four atlas inputs.
-- **Gaps** — Runtime behavior is unverified. Use matching builds. Winter uses its default calendar pending seasonal event support. Check forced chunks and farmable plants.
-- **Next** — Verify simultaneous rain and fog, mid-ramp reload, late join and dimension changes before adding Thunderstorm.
+- **Result** — Restored perched Chiromaw double jump, the offhand recruitment ring shortcut, puppet and shield tracking, and Wight swamp smoke within 32 blocks. Use matching client and server builds.
+- **Evidence** — All three loaders passed offline classes tasks. A temporary Fabric GameTest covered jump validation, activation, guard state, cooldown, shield charging, saving, deflection and cleanup. An integrated Fabric client confirmed the second jump, dismount, two blockades and matching shield masks and rotation.
+- **Gaps** — Check visuals against 1.12.2, Wight range boundaries, remote observers and Forge/NeoForge runtime. The ring uses the existing offhand slot pending equipment support. Heavy Rain still needs runtime verification.
+- **Next** — Verify two-player recruitment, late tracking and release, then compare shield and puppet visuals from both players’ viewpoints.
 
 ## Next steps
 

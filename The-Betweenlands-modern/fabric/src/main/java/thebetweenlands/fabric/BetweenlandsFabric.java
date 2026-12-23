@@ -3,6 +3,7 @@ package thebetweenlands.fabric;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import thebetweenlands.common.network.clientbound.MobEffectPayload;
+import thebetweenlands.common.network.serverbound.PlayerActionPayload;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
@@ -28,6 +29,8 @@ import thebetweenlands.common.registries.WorldgenRegistry;
 public final class BetweenlandsFabric implements ModInitializer {
     @Override
     public void onInitialize() {
+        PayloadTypeRegistry.playC2S().register(PlayerActionPayload.TYPE, PlayerActionPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(PlayerActionPayload.TYPE, (payload, context) -> payload.handle(context.player()));
         PayloadTypeRegistry.playS2C().register(AmbienceSnapshot.TYPE, AmbienceSnapshot.CODEC);
         PayloadTypeRegistry.playS2C().register(MobEffectPayload.TYPE, MobEffectPayload.CODEC);
         MobEffectPayload.registerSender(ServerPlayNetworking::send);

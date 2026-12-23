@@ -1,5 +1,6 @@
 package thebetweenlands.mixin;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -19,6 +20,10 @@ public abstract class PuppetCombatMixin {
     private void betweenlands$checkAttack(DamageSource source, float amount, CallbackInfoReturnable<Boolean> result) {
         LivingEntity target = (LivingEntity) (Object) this;
         if (target.level().isClientSide) return;
+        if (target instanceof ServerPlayer defender && Puppeteer.of(defender).shield().deflect(defender, source)) {
+            result.setReturnValue(false);
+            return;
+        }
         if (target instanceof Mob mob && source.getEntity() instanceof Player player && Puppet.of(mob).belongsTo(player)) {
             result.setReturnValue(false);
             return;

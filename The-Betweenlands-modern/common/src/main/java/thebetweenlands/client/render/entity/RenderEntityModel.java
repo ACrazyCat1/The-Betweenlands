@@ -218,9 +218,13 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
     private void renderShield(EntityFortressBoss boss, PoseStack poses, MultiBufferSource buffers, float partial) {
         MotionInput frame = MotionInput.of(id, boss, partial);
         int shields = (int) frame.value("Shields", 0xFFFFF);
-        int removed = 20 - Integer.bitCount(shields);
         float rotation = frame.value("ShieldRotation", boss.tickCount) + partial;
-        int death = frame.deathTicks();
+        drawShield(poses, buffers, shields, rotation, frame.deathTicks(), frame.age(), 0.2, 0x808099FF, false);
+    }
+
+    static void drawShield(PoseStack poses, MultiBufferSource buffers, int shields, float rotation, int death,
+            float age, double spacing, int color, boolean inside) {
+        int removed = 20 - Integer.bitCount(shields);
         poses.pushPose();
         poses.translate(0, 1, 0);
         if (death > 0) {
@@ -232,10 +236,10 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
         }
         // All regular icosahedron faces have the same distance from the origin.
         double inradius = Math.sqrt((5 + 2 * Math.sqrt(5)) / 15);
-        double explosion = 0.2 + (death % 16) / 16.0 * death / 60.0;
+        double explosion = spacing + (death % 16) / 16.0 * death / 60.0;
         float scale = (float) ((inradius + explosion) / Math.cos(inradius * inradius));
         poses.scale(scale, scale, scale);
-        float scroll = frame.age() * 0.01F % 1;
+        float scroll = age * 0.01F % 1;
         var vertices = buffers.getBuffer(RenderType.energySwirl(
                 ResourceLocation.withDefaultNamespace("textures/entity/creeper/creeper_armor.png"), scroll, scroll));
         for (int i = 0; i < EntityFortressBoss.ICOSAHEDRON_INDICES.length; i++) {
@@ -244,9 +248,9 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
             // Duplicate the last corner to submit a triangle to the quad buffer.
             for (int j = 0; j < 4; j++) {
                 int corner = Math.min(j, 2);
-                double[] point = EntityFortressBoss.ICOSAHEDRON_VERTICES[face[2 - corner]];
+                double[] point = EntityFortressBoss.ICOSAHEDRON_VERTICES[face[inside ? corner : 2 - corner]];
                 float x = (float) point[0], y = (float) point[1], z = (float) point[2];
-                vertices.addVertex(poses.last(), x, y, z).setColor(0x808099FF)
+                vertices.addVertex(poses.last(), x, y, z).setColor(color)
                         .setUv(corner == 0 ? 0 : corner == 1 ? 1 : 0.5F, corner == 2 ? 1 : 0)
                         .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT)
                         .setNormal(poses.last(), x, y, z);
@@ -350,6 +354,7 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
             float scroll = frame.age() * 0.01F % 1;
             RenderType base = energy ? RenderType.energySwirl(skin, scroll, scroll) : RenderType.entityTranslucent(skin);
             root.render(poses, buffers.getBuffer(base), energy ? LightTexture.FULL_BRIGHT : light, damage);
+            if (living != null) RecruitmentRenderer.overlay(living, frame.partial(), poses, buffers, root::render);
             if (overlay != null) {
                 boolean glow = !overlay.getPath().endsWith("tarminion_overlay.png")
                         && !overlay.getPath().endsWith("rowboat_tar_overlay.png");

@@ -1,10 +1,13 @@
 package thebetweenlands.common.capability.recruitment;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -12,7 +15,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import thebetweenlands.common.entity.mobs.EntityFortressBossBlockade;
 import thebetweenlands.common.item.ItemRingOfRecruitment;
+import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.registries.SoundRegistry;
 
 public final class Puppeteer {
     public interface Holder {
@@ -23,6 +29,53 @@ public final class Puppeteer {
     private Mob activating;
     private UUID ringId;
     private int ticks;
+    private final RecruitmentShield shield = new RecruitmentShield();
+
+    public RecruitmentShield shield() {
+        return shield;
+    }
+
+    public static void useRing(ServerPlayer player) {
+        var ring = ItemRingOfRecruitment.active(player);
+        if (ring.isEmpty() || player.getCooldowns().isOnCooldown(ring.getItem())) return;
+        var level = player.serverLevel();
+        var spawned = new HashSet<EntityFortressBossBlockade>();
+        for (Mob target : puppets(player)) {
+            if (!target.onGround() || !Puppet.of(target).canSummon(player)) continue;
+            var blockade = (EntityFortressBossBlockade) BuiltInRegistries.ENTITY_TYPE
+                    .get(BlockRegistry.id("fortress_boss_blockade")).create(level);
+            if (blockade == null) continue;
+            for (var old : level.getEntitiesOfClass(EntityFortressBossBlockade.class, target.getBoundingBox().inflate(0.5))) {
+                if (!spawned.contains(old)) old.discard();
+            }
+            blockade.setOwner(player);
+            blockade.moveTo(target.getX(), target.getY() - 0.15F, target.getZ(), level.random.nextFloat() * 360, 0);
+            blockade.setMaxDespawnTicks(30 + level.random.nextInt(20));
+            blockade.setTriangleSize(0.75F + target.getBbWidth() * 0.5F);
+            if (level.addFreshEntity(blockade)) spawned.add(blockade);
+        }
+        if (!spawned.isEmpty()) {
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundRegistry.FORTRESS_BOSS_SUMMON_PROJECTILES,
+                    SoundSource.HOSTILE, 0.8F, 0.9F + level.random.nextFloat() * 0.15F);
+            player.getCooldowns().addCooldown(ring.getItem(), 40);
+        }
+    }
+
+    public void sync(ServerPlayer player) {
+        var data = RecruitmentData.of(player);
+        int target = activating == null ? -1 : activating.getId();
+        var previous = data.betweenlands$recruitment();
+        if (previous.getInt("target") == target + 1 && previous.getInt("faces") == shield.faces()
+                && (shield.faces() == 0 || player.tickCount % 5 != 0)) return;
+        var tag = new CompoundTag();
+        if (target >= 0) tag.putInt("target", target + 1);
+        if (shield.faces() != 0) {
+            tag.putInt("faces", shield.faces());
+            tag.putInt("rotation", shield.rotation());
+            tag.putLong("time", player.level().getGameTime());
+        }
+        data.betweenlands$recruitment(tag);
+    }
 
     public static Puppeteer of(ServerPlayer player) {
         return ((Holder) player).betweenlands$puppeteer();
@@ -79,6 +132,7 @@ public final class Puppeteer {
                 equipped.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, active);
             }
         }
+        shield.tick(!ItemRingOfRecruitment.active(player).isEmpty());
         if (activating == null) return;
         var ring = ItemRingOfRecruitment.active(player);
         if (ring.isEmpty() || !ringId.equals(ItemRingOfRecruitment.identity(ring))
@@ -91,9 +145,6 @@ public final class Puppeteer {
         }
         player.setDeltaMovement(player.getDeltaMovement().multiply(0.05, 1, 0.05));
         ItemRingOfRecruitment.pay(player, 2);
-        var direction = activating.getEyePosition().subtract(player.getEyePosition());
-        player.serverLevel().sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getEyeY(), player.getZ(),
-                0, direction.x, direction.y, direction.z, 1.0 / 15);
         if (++ticks > activating.getMaxHealth()) {
             int cost = ItemRingOfRecruitment.recruitmentCost(activating);
             if (!ItemRingOfRecruitment.active(player).isEmpty() && ring.getDamageValue() + cost <= ring.getMaxDamage()) {

@@ -6,6 +6,7 @@ import net.minecraftforge.network.PacketDistributor;
 import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
 import thebetweenlands.client.network.MobEffectHandler;
 import thebetweenlands.common.network.clientbound.MobEffectPayload;
+import thebetweenlands.common.network.serverbound.PlayerActionPayload;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
@@ -53,6 +54,14 @@ public final class BetweenlandsForge {
                 .consumerMainThread((snapshot, payloadContext) -> AmbienceEnvironment.receive(snapshot))
                 .add()
                 .build();
+        var actions = ChannelBuilder.named(PlayerActionPayload.TYPE.id()).networkProtocolVersion(1).simpleChannel()
+                .messageBuilder(PlayerActionPayload.class, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(PlayerActionPayload::write)
+                .decoder(PlayerActionPayload::read)
+                .consumerMainThread((payload, packet) -> payload.handle(packet.getSender()))
+                .add()
+                .build();
+        PlayerActionPayload.registerSender(payload -> actions.send(payload, PacketDistributor.SERVER.noArg()));
         var effectChannel = ChannelBuilder.named(MobEffectPayload.TYPE.id()).networkProtocolVersion(1).simpleChannel()
                 .messageBuilder(MobEffectPayload.class, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(MobEffectPayload::write)

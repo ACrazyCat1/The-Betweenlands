@@ -1,9 +1,12 @@
 package thebetweenlands.fabric;
 
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
 import thebetweenlands.client.network.MobEffectHandler;
+import thebetweenlands.client.network.RecruitmentKeys;
 import thebetweenlands.common.network.clientbound.MobEffectPayload;
+import thebetweenlands.common.network.serverbound.PlayerActionPayload;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
@@ -40,6 +43,8 @@ import thebetweenlands.common.registries.BlockRegistry;
 public final class BetweenlandsFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        PlayerActionPayload.registerSender(ClientPlayNetworking::send);
+        KeyBindingHelper.registerKeyBinding(RecruitmentKeys.USE_RING);
         ClientPlayNetworking.registerGlobalReceiver(AmbienceSnapshot.TYPE,
                 (payload, context) -> AmbienceEnvironment.receive(payload));
         ClientPlayNetworking.registerGlobalReceiver(MobEffectPayload.TYPE,

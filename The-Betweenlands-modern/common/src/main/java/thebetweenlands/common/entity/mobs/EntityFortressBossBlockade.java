@@ -3,6 +3,8 @@ package thebetweenlands.common.entity.mobs;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -12,6 +14,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import thebetweenlands.common.capability.recruitment.Puppet;
+import thebetweenlands.common.capability.recruitment.Puppeteer;
 import thebetweenlands.common.entity.EntityModelMob;
 
 public class EntityFortressBossBlockade extends EntityModelMob {
@@ -38,7 +42,7 @@ public class EntityFortressBossBlockade extends EntityModelMob {
         if (level().isClientSide || !isAlive()) return;
         setDeltaMovement(Vec3.ZERO);
         Entity owner = getOwner();
-        if (level().getDifficulty() == Difficulty.PEACEFUL || owner != null && !owner.isAlive()) {
+        if (playerControlled && owner == null || level().getDifficulty() == Difficulty.PEACEFUL || owner != null && !owner.isAlive()) {
             discard();
             return;
         }
@@ -49,9 +53,22 @@ public class EntityFortressBossBlockade extends EntityModelMob {
         triangleRotation++;
         setAnimationValue("Rotation", triangleRotation - tickCount);
         Vec3[] vertices = getTriangleVertices();
-        for (Player player : level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(triangleSize * 2, 0, triangleSize * 2))) {
-            if (owner instanceof Player) continue;
-            Vec3 origin = new Vec3(player.getX() - getX(), 1, player.getZ() - getZ());
+        var bounds = getBoundingBox().inflate(triangleSize * 2, 0, triangleSize * 2);
+        if (owner instanceof ServerPlayer controller) {
+            for (Mob mob : level().getEntitiesOfClass(Mob.class, bounds)) {
+                if (!Puppet.of(mob).belongsTo(controller) || mob.getHealth() * 0.7F <= 5) continue;
+                Vec3 origin = new Vec3(mob.getX() - getX(), 1, mob.getZ() - getZ());
+                if (!EntityFortressBoss.rayTraceTriangle(origin, new Vec3(0, -2, 0), vertices[0], vertices[1], vertices[2])) continue;
+                float health = mob.getHealth();
+                float cost = health * 0.3F;
+                if (mob.hurt(damageSources().magic(), cost) && health - mob.getHealth() >= cost * 0.5F) {
+                    Puppeteer.of(controller).shield().charge(random);
+                    maxDespawnTicks = despawnTicks + 8;
+                }
+            }
+            return;
+        }
+        for (Player player : level().getEntitiesOfClass(Player.class, bounds)) {            Vec3 origin = new Vec3(player.getX() - getX(), 1, player.getZ() - getZ());
             if (!EntityFortressBoss.rayTraceTriangle(origin, new Vec3(0, -2, 0), vertices[0], vertices[1], vertices[2])) continue;
             float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
             if (player.hurt(damageSources().magic(), damage) && owner instanceof LivingEntity living
@@ -60,8 +77,10 @@ public class EntityFortressBossBlockade extends EntityModelMob {
     }
 
     private UUID ownerId;
+    private boolean playerControlled;
 
     public void setOwner(Entity owner) {
+        playerControlled = owner instanceof Player;
         ownerId = owner == null ? null : owner.getUUID();
     }
 
@@ -94,6 +113,7 @@ public class EntityFortressBossBlockade extends EntityModelMob {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         if (ownerId != null) tag.putUUID("owner", ownerId);
+        tag.putBoolean("playerControlled", playerControlled);
         tag.putFloat("triangleSize", triangleSize);
         tag.putFloat("triangleRotation", triangleRotation);
         tag.putInt("despawnTicks", despawnTicks);
@@ -104,6 +124,7 @@ public class EntityFortressBossBlockade extends EntityModelMob {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         ownerId = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
+        playerControlled = tag.getBoolean("playerControlled");
         if (tag.contains("triangleSize")) setTriangleSize(tag.getFloat("triangleSize"));
         if (tag.contains("triangleRotation")) triangleRotation = tag.getFloat("triangleRotation");
         if (tag.contains("despawnTicks")) despawnTicks = tag.getInt("despawnTicks");

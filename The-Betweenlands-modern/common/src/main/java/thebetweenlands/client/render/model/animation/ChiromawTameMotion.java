@@ -2,6 +2,7 @@ package thebetweenlands.client.render.model.animation;
 
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
+import thebetweenlands.common.entity.mobs.EntityChiromawTame;
 
 final class ChiromawTameMotion extends ModelMotion {
     private final ModelPart leg_left1;
@@ -42,9 +43,11 @@ final class ChiromawTameMotion extends ModelMotion {
         float flap = Mth.sin((input.age()) * 0.5F) * 0.6F;
         float flapSlower = Mth.sin((input.age()) * 0.125F) * 0.1F;
         if (input.flag("Sitting") || input.riding()) {
-            float wingRaised = (input.value("RaisedWings", 0F)) / 2.5f;
+            float wingRaised = (input.entity() instanceof EntityChiromawTame pet
+                    ? pet.raisedWings(input.partial()) : input.value("RaisedWings", 0F)) / 2.5F;
             float wingFlapRaised = wingRaised;
-            float wingFlapTicks = input.value("WingTicks", 0F);
+            float wingFlapTicks = input.entity() instanceof EntityChiromawTame pet
+                    ? pet.wingTicks(input.partial()) : input.value("WingTicks", 0F);
             if (wingFlapTicks > 1) {
                 float wingSwing = (20 - wingFlapTicks) / 5.0f;
                 wingSwing = 1.0f / (1.0f + (float)Math.exp(3 - wingSwing * 6));

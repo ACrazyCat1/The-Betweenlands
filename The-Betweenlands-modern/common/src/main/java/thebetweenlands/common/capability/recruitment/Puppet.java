@@ -75,12 +75,27 @@ public final class Puppet {
         return owner;
     }
 
+    public boolean canSummon(Player player) {
+        return !staying && home == null || player.distanceToSqr(mob) < 36;
+    }
+
+    private void sync() {
+        CompoundTag tag = new CompoundTag();
+        if (bound()) {
+            tag.putUUID("puppeteer", ownerId);
+            tag.putBoolean("stay", staying);
+            tag.putBoolean("guard", home != null);
+        }
+        RecruitmentData.of(mob).betweenlands$recruitment(tag);
+    }
+
     public void bind(Player player, UUID ring, int price) {
         owner = player;
         ownerId = player.getUUID();
         ringId = ring;
         cost = price;
         ticks = Integer.MAX_VALUE;
+        sync();
         install();
     }
 
@@ -101,6 +116,7 @@ public final class Puppet {
         EntityAIPuppet.removePuppetAI(targets);
         stay = null;
         goTo = null;
+        sync();
     }
 
     public void cycle(Player player) {
@@ -113,6 +129,7 @@ public final class Puppet {
             home = mob.blockPosition();
         }
         if (stay != null) stay.setStay(staying);
+        sync();
         if (staying) mob.setTarget(null);
         String mode = staying ? "stay" : home != null ? "guard" : "follow";
         player.displayClientMessage(Component.translatable("chat.ring_of_recruitment.state." + mode,
@@ -240,5 +257,6 @@ public final class Puppet {
         ticks = tag.getInt("ticks");
         staying = tag.getBoolean("stay");
         home = tag.contains("guardHome") ? BlockPos.of(tag.getLong("guardHome")) : null;
+        sync();
     }
 }

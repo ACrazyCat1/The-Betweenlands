@@ -1,5 +1,6 @@
 package thebetweenlands.mixin;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -19,6 +20,18 @@ public abstract class PuppeteerMixin implements Puppeteer.Holder {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void betweenlands$recruit(CallbackInfo callback) {
-        betweenlands$puppeteer.tick((ServerPlayer) (Object) this);
+        ServerPlayer player = (ServerPlayer) (Object) this;
+        betweenlands$puppeteer.tick(player);
+        betweenlands$puppeteer.sync(player);
+    }
+
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    private void betweenlands$saveShield(CompoundTag tag, CallbackInfo callback) {
+        tag.putInt("thebetweenlands:shieldActiveData", betweenlands$puppeteer.shield().faces());
+    }
+
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void betweenlands$loadShield(CompoundTag tag, CallbackInfo callback) {
+        betweenlands$puppeteer.shield().restore(tag.getInt("thebetweenlands:shieldActiveData"));
     }
 }

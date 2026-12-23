@@ -5,11 +5,13 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
 import thebetweenlands.client.network.MobEffectHandler;
 import thebetweenlands.common.network.clientbound.MobEffectPayload;
+import thebetweenlands.common.network.serverbound.PlayerActionPayload;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Items;
@@ -79,6 +81,11 @@ public final class BetweenlandsNeoForge {
         modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").playToClient(
                 MobEffectPayload.TYPE, MobEffectPayload.CODEC, (payload, context) -> MobEffectHandler.receive(payload)));
         MobEffectPayload.registerSender(PacketDistributor::sendToPlayer);
+        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").playToServer(
+                PlayerActionPayload.TYPE, PlayerActionPayload.CODEC, (payload, context) -> {
+                    if (context.player() instanceof ServerPlayer player) payload.handle(player);
+                }));
+        PlayerActionPayload.registerSender(PacketDistributor::sendToServer);
         AmbienceSnapshot.registerSender(PacketDistributor::sendToPlayer);
         modBus.addListener((EntityAttributeCreationEvent event) -> {
             EntityRegistry.registerAttributes((type, attributes) -> event.put(type, attributes.build()));
