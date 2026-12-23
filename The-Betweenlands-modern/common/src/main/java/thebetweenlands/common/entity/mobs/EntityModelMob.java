@@ -1,16 +1,23 @@
 package thebetweenlands.common.entity.mobs;
 
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.EntityVisuals;
 
-/** Shared spawnable body until each species has its own behavior. No goals or natural spawn rules. */
+/** Shared spawnable body until each species has its own behavior. Species goals are installed after the ID is available. */
 public final class EntityModelMob extends PathfinderMob {
     private static final EntityDataAccessor<Integer> VARIANT =
             SynchedEntityData.defineId(EntityModelMob.class, EntityDataSerializers.INT);
@@ -21,7 +28,10 @@ public final class EntityModelMob extends PathfinderMob {
     private static final EntityDataAccessor<Float> GLOW =
             SynchedEntityData.defineId(EntityModelMob.class, EntityDataSerializers.FLOAT);
 
+    static final byte VOLATILE_PARTICLES = 100;
     private final String modelId;
+    private final ModelMobGoals speciesGoals;
+    boolean smallJump;
     private int glowTicks;
     private int previousGlowTicks;
     private int blinkTicks;
@@ -62,6 +72,67 @@ public final class EntityModelMob extends PathfinderMob {
                     "chiromaw", "chiromaw_tame", "chiromaw_greebling_rider", "draeton_chiromaw_tamed",
                     "chiromaw_matriarch" -> setNoGravity(true);
         }
+        switch (id) {
+            case "firefly", "chiromaw", "chiromaw_greebling_rider", "chiromaw_tame", "gas_cloud" -> {
+                navigation = new FlyingPathNavigation(this, level);
+                moveControl = new FlightMoveControl(this, id);
+                if (id.equals("gas_cloud")) noPhysics = true;
+            }
+        }
+        speciesGoals = level.isClientSide ? null : new ModelMobGoals(this, id, goalSelector, targetSelector);
+    }
+
+    public static AttributeSupplier.Builder createAttributes(String id, double health) {
+        return ModelMobGoals.attributes(id, health);
+    }
+
+    String species() {
+        return modelId;
+    }
+
+    void setVolatileFlight(boolean active) {
+        moveControl = active ? new FlightMoveControl(this, modelId) : new MoveControl(this);
+        setNoGravity(active);
+        noPhysics = false;
+    }
+
+    void setAnimationValue(String key, float value) {
+        var pose = animation().copy();
+        pose.putFloat(key, value);
+        entityData.set(ANIMATION, pose);
+    }
+
+    @Override
+    protected float getJumpPower() {
+        if (!smallJump) return super.getJumpPower();
+        smallJump = false;
+        return 0.2F;
+    }
+
+    @Override
+    public void playerTouch(Player player) {
+        super.playerTouch(player);
+        if (speciesGoals != null && (modelId.equals("silt_crab") || modelId.equals("bubbler_crab"))
+                && distanceTo(player) <= 1.5F) speciesGoals.flee();
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        return (speciesGoals == null || speciesGoals.canHit()) && super.doHurtTarget(target);
+    }
+
+    @Override
+    public void handleEntityEvent(byte event) {
+        if (event == VOLATILE_PARTICLES && modelId.equals("wight")) {
+            for (int i = 0; i < 80; i++) {
+                Vec3 offset = new Vec3(random.nextFloat() * 0.7F, random.nextFloat() * 2.2F, random.nextFloat() * 0.7F);
+                Vec3 motion = offset.subtract(0.35, 1.1, 0.35).normalize().scale(0.25);
+                level().addParticle(ParticleTypes.SMOKE, getX() + offset.x, getY() + offset.y, getZ() + offset.z,
+                        motion.x, motion.y, motion.z);
+            }
+        } else {
+            super.handleEntityEvent(event);
+        }
     }
 
     @Override
@@ -75,6 +146,7 @@ public final class EntityModelMob extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        if (speciesGoals != null) speciesGoals.load(tag);
         if (tag.contains("glowStrength", 99)) {
             entityData.set(GLOW, Mth.clamp(tag.getFloat("glowStrength"), 0F, 8F));
         }
@@ -87,6 +159,7 @@ public final class EntityModelMob extends PathfinderMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (speciesGoals != null) speciesGoals.save(tag);
         tag.putInt("Variant", variant());
         if (modelId.equals("firefly") || modelId.equals("draeton_firefly")) {
             tag.putFloat("glowStrength", entityData.get(GLOW));
@@ -99,6 +172,7 @@ public final class EntityModelMob extends PathfinderMob {
     @Override
     public void tick() {
         super.tick();
+        if (speciesGoals != null && !isNoAi()) speciesGoals.tick();
         switch (modelId) {
             case "firefly", "draeton_firefly" -> tickGlow();
             case "chiromaw_hatchling" -> tickHatchling();

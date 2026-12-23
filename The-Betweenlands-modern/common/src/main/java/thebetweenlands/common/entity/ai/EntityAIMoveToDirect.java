@@ -12,8 +12,8 @@ public abstract class EntityAIMoveToDirect<T extends Mob> extends Goal {
     public EntityAIMoveToDirect(T entity, double speed) {
         this.entity = entity;
         this.speed = speed;
-        // Legacy bit 256 conflicts only with the Wight's hag buff. Both use the same dedicated selector.
-        setFlags(EnumSet.of(Flag.MOVE));
+        // Reserve TARGET on the movement selector for legacy bit 256. Target selection runs separately.
+        setFlags(EnumSet.of(Flag.TARGET));
     }
 
     public void setSpeed(double speed) {

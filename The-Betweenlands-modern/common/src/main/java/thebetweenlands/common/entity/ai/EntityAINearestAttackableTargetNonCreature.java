@@ -38,15 +38,10 @@ public class EntityAINearestAttackableTargetNonCreature<T extends LivingEntity> 
         double range = getFollowDistance();
         AABB area = Player.class.isAssignableFrom(targetClass) ? mob.getBoundingBox().inflate(range)
                                                                : getTargetableArea(range);
-        targetEntity =
-                mob.level()
-                        .getEntitiesOfClass(targetClass, area,
-                                candidate
-                                -> !candidate.isSpectator() && (filter == null || filter.test(candidate))
-                                        && isSuitableTarget(candidate, false) && inPlayerRange(candidate, range))
-                        .stream()
-                        .min(Comparator.comparingDouble(mob::distanceToSqr))
-                        .orElse(null);
+        targetEntity = mob.level().getEntitiesOfClass(targetClass, area,
+                candidate -> !candidate.isSpectator() && (filter == null || filter.test(candidate))
+                        && isSuitableTarget(candidate, false) && inPlayerRange(candidate, range))
+                .stream().min(Comparator.comparingDouble(mob::distanceToSqr)).orElse(null);
         return targetEntity != null;
     }
 

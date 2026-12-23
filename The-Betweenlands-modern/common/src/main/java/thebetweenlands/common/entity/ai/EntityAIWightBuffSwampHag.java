@@ -24,7 +24,7 @@ public class EntityAIWightBuffSwampHag extends Goal {
         this.setVolatile = setVolatile;
         this.particles = particles;
         cooldown = 10 + wight.level().random.nextInt(20);
-        setFlags(EnumSet.of(Flag.MOVE));
+        setFlags(EnumSet.of(Flag.TARGET));
     }
 
     @Override

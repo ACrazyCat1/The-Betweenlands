@@ -11,7 +11,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import thebetweenlands.common.entity.EntityModelObject;
@@ -207,7 +206,7 @@ public final class EntityRegistry {
                             double health, Egg egg) {
         SHARED_MODELS.add(EntityRegistry.<EntityModelMob>living(id, (type, level) -> new EntityModelMob(type, level, id),
                 category, width, height, range, interval,
-                () -> Mob.createMobAttributes().add(Attributes.MAX_HEALTH, health), egg));
+                () -> EntityModelMob.createAttributes(id, health), egg));
     }
 
     private static <T extends Mob> Entry<T> living(String id, EntityType.EntityFactory<T> factory,
