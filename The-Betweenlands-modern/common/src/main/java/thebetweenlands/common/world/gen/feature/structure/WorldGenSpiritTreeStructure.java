@@ -1,4 +1,5 @@
 package thebetweenlands.common.world.gen.feature.structure;
+import thebetweenlands.common.block.terrain.BlockWisp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
@@ -77,7 +78,7 @@ final class WorldGenSpiritTreeStructure extends WorldGenHelper {
                 }
                 BlockPos wisp = pos.above(height);
                 if(rand.nextInt(4) == 0) {
-                    world.setBlock(wisp, state("wisp"));
+                    world.setBlock(wisp, state("wisp").setValue(BlockWisp.VISIBLE, true));
                 }
             }
         }

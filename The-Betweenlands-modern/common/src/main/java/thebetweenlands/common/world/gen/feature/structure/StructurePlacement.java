@@ -19,6 +19,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import thebetweenlands.common.block.WaterloggableBlock;
 import thebetweenlands.common.block.plant.ConnectedBushBlock;
 import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
+import thebetweenlands.common.block.terrain.BlockWisp;
 import thebetweenlands.common.block.terrain.RootBlock;
 import thebetweenlands.common.block.terrain.RubberLogBlock;
 import thebetweenlands.common.world.storage.location.AmbienceLocations;
@@ -26,6 +27,7 @@ import thebetweenlands.common.world.storage.location.AmbienceLocations;
 public final class StructurePlacement {
     private record Placement(BlockState state, ResourceKey<LootTable> loot, long seed) {}
 
+    private AmbienceLocations.Location pendingLocation;
     private final WorldGenLevel level;
     private final Map<BlockPos, Placement> placements = new LinkedHashMap<>();
 
@@ -80,6 +82,10 @@ public final class StructurePlacement {
         placements.put(pos.immutable(), new Placement(state, table, seed));
     }
 
+    void addAmbienceLocation(AmbienceLocations.Location location) {
+        pendingLocation = location;
+    }
+
     void addAmbienceLocation(AmbienceLocations.Kind kind, BlockPos origin) {
         AmbienceLocations.add(level, kind, origin);
     }
@@ -92,7 +98,12 @@ public final class StructurePlacement {
         for (var entry : placements.entrySet()) {
             var pos = entry.getKey();
             var placement = entry.getValue();
-            level.setBlock(pos, placement.state(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            var placed = placement.state();
+            if (placed.getBlock() instanceof BlockWisp) {
+                placed = placed.setValue(BlockWisp.COLOR, level.getRandom().nextInt(4));
+                level.scheduleTick(pos, placed.getBlock(), 40);
+            }
+            level.setBlock(pos, placed, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             if (placement.loot() != null && level.getBlockEntity(pos) instanceof RandomizableContainer container) {
                 container.setLootTable(placement.loot(), placement.seed());
                 container.setChanged();
@@ -115,6 +126,7 @@ public final class StructurePlacement {
                 }
             }
         }
+        if (pendingLocation != null) AmbienceLocations.add(level, pendingLocation);
         return true;
     }
 }

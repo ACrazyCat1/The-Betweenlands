@@ -82,6 +82,10 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "thebetweenlands:tiles/gecko_cage"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "thebetweenlands:tiles/infuser"
     },
     {

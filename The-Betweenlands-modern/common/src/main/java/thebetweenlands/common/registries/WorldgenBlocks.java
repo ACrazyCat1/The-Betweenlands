@@ -1,4 +1,6 @@
 package thebetweenlands.common.registries;
+import thebetweenlands.common.block.container.BlockGeckoCage;
+import thebetweenlands.common.block.terrain.BlockWisp;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -139,6 +141,8 @@ final class WorldgenBlocks {
         if (definition.id().matches("druid_stone_[1-6]")) return new BlockDruidStone(properties);
         if (definition.id().equals("weedwood_chest")) return new BlockWeedwoodChest(properties.mapColor(MapColor.WOOD));
         switch (definition.id()) {
+            case "wisp" -> { return new BlockWisp(properties); }
+            case "gecko_cage" -> { return new BlockGeckoCage(properties); }
             case "spike_trap" -> { return new BlockSpikeTrap(properties); }
             case "bulb_capped_mushroom", "flat_head_mushroom" -> { return new BetweenlandsMushroomBlock(properties); }
             case "edge_leaf", "edge_moss", "edge_shroom" -> { return new EdgePlantBlock(properties); }

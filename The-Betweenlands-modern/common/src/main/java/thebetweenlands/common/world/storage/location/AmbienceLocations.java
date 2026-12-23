@@ -9,6 +9,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -25,7 +26,8 @@ public final class AmbienceLocations extends SavedData {
         WIGHT_FORTRESS,
         FLOATING_ISLAND,
         SLUDGE_WORM_DUNGEON,
-        SLUDGE_WORM_DUNGEON_PIT
+        SLUDGE_WORM_DUNGEON_PIT,
+        CRAGROCK_TOWER
     }
 
     public record Location(Kind kind, BlockPos origin, List<AABB> areas) {
@@ -108,11 +110,21 @@ public final class AmbienceLocations extends SavedData {
         };
     }
 
+    public static boolean revealsWisp(ServerLevel level, BlockPos pos) {
+        var data = level.getDataStorage().computeIfAbsent(FACTORY, STORAGE_ID);
+        var block = new AABB(pos);
+        for (var location : data.locations) {
+            if ((location.kind == Kind.SPIRIT_TREE || location.kind == Kind.CRAGROCK_TOWER)
+                    && location.intersects(block)) return true;
+        }
+        return false;
+    }
+
     public static AmbienceSnapshot nearby(ServerPlayer player) {
         var level = player.serverLevel();
         var data = level.getDataStorage().computeIfAbsent(FACTORY, STORAGE_ID);
         var area = player.getBoundingBox().inflate(96);
-        var nearby = data.locations.stream().filter(location -> location.bounds().intersects(area)).toList();
+        var nearby = data.locations.stream().filter(location -> location.kind != Kind.CRAGROCK_TOWER && location.bounds().intersects(area)).toList();
         return new AmbienceSnapshot(level.dimension().location(), nearby);
     }
 

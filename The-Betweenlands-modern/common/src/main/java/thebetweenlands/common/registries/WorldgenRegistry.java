@@ -1,4 +1,6 @@
 package thebetweenlands.common.registries;
+import thebetweenlands.common.tile.TileEntityGeckoCage;
+import thebetweenlands.common.tile.TileEntityWisp;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -90,6 +92,8 @@ public final class WorldgenRegistry {
     }
 
     public static void registerBlockEntities(Registrar<BlockEntityType<?>> blockEntities) {
+        blockEntities.register("wisp", () -> BlockEntityType.Builder.of(TileEntityWisp::new, block("wisp")).build(null));
+        blockEntities.register("gecko_cage", () -> BlockEntityType.Builder.of(TileEntityGeckoCage::new, block("gecko_cage")).build(null));
         blockEntities.register("loot_vessel", () -> BlockEntityType.Builder.of(TileEntityLootVessel::new,
                 block("loot_pot"), block("loot_urn"), block("mud_loot_pot"), block("tar_loot_pot")).build(null));
         blockEntities.register("offering_table", () -> BlockEntityType.Builder.of(TileEntityOfferingTable::new,

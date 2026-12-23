@@ -1,4 +1,7 @@
 package thebetweenlands.common.world.gen.feature.structure;
+import java.util.List;
+import net.minecraft.world.phys.AABB;
+import thebetweenlands.common.world.storage.location.AmbienceLocations;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
@@ -960,6 +963,7 @@ final class WorldGenCragrockTower extends WorldGenHelper {
         rotatedCubeVolume(world, x, y, z, 11, 10, 17, getStateFromRotation(3, direction, SMOOTH_CRAGROCK_STAIRS, EnumRotationSequence.STAIR), 1, 1, 1, direction);
         rotatedCubeVolume(world, x, y, z, 11, 11, 17, AIR, 1, 1, 1, direction);
 
+        int stairsLength = 0;
         //STAIRS 1
 
         for(int steps = 0; steps < 17; steps++) {
@@ -978,6 +982,7 @@ final class WorldGenCragrockTower extends WorldGenHelper {
                     world.setBlock(stairPosLeft, SMOOTH_CRAGROCK);
                 }
 
+                stairsLength = Math.max(stairsLength, steps);
                 break;
             }
 
@@ -1019,6 +1024,7 @@ final class WorldGenCragrockTower extends WorldGenHelper {
                     world.setBlock(stairPosLeft, CRAGROCK_BRICKS);
                 }
 
+                stairsLength = Math.max(stairsLength, steps);
                 break;
             }
 
@@ -1340,7 +1346,24 @@ final class WorldGenCragrockTower extends WorldGenHelper {
         rotatedCubeVolume(world, x, y, z, 3, 0, 8, MOSSY_CRAGROCK_BOTTOM, 1, 1, 1, direction);
         rotatedCubeVolume(world, x, y, z, 3, 1, 8, MOSSY_CRAGROCK_TOP, 1, 1, 1, direction);
 
-
+        // Legacy location includes both stair runs and extends down to their lowest bound.
+        int bottom = -stairsLength - 8;
+        var stairs = switch (direction) {
+            case 1 -> new AABB(-stairsLength * 2, bottom, -7, 1, 0, 10);
+            case 2 -> new AABB(-8, bottom, 0, 9, 0, stairsLength * 2 + 2);
+            case 3 -> new AABB(0, bottom, -9, stairsLength * 2 + 1, 0, 8);
+            default -> new AABB(-8, bottom, -stairsLength * 2 - 1, 9, 0, 0);
+        };
+        var bounds = switch (direction) {
+            case 1 -> new AABB(1, -8, depth - width - 1, depth + 1, HEIGHT, depth + 1);
+            case 2 -> new AABB(-1, -8, -1, width + 1, HEIGHT, depth - 1);
+            case 3 -> new AABB(width - depth - 1, -8, -1, width - 1, HEIGHT, width + 1);
+            default -> new AABB(-1, -8, 1, width + 1, HEIGHT, depth + 1);
+        };
+        bounds = bounds.inflate(6).expandTowards(0, Math.min(0, bottom + 14), 0)
+                .move(x - width / 2, y, z - depth / 2);
+        world.addAmbienceLocation(new AmbienceLocations.Location(AmbienceLocations.Kind.CRAGROCK_TOWER,
+                highestPoint, List.of(bounds, stairs.inflate(4, 0, 4).move(x, y, z))));
         return true;
     }
 }

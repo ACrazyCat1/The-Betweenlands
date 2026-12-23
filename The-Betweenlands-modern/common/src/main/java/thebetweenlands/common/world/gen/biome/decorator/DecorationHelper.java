@@ -1,4 +1,5 @@
 package thebetweenlands.common.world.gen.biome.decorator;
+import thebetweenlands.common.block.terrain.BlockWisp;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -220,8 +221,10 @@ final class DecorationHelper {
         var pos = decorator.randomPos(8, false);
         var world = decorator.world();
         if (!world.isEmptyBlock(pos) || !isWater(world.getBlockState(pos.below()))) return false;
-        decorator.random().nextInt(4);
-        return decorator.setBlock(pos, state("wisp"));
+        var wisp = state("wisp").setValue(BlockWisp.COLOR, decorator.random().nextInt(4));
+        if (!decorator.setBlock(pos, wisp)) return false;
+        world.scheduleTick(pos, wisp.getBlock(), 40);
+        return true;
     }
 
     static boolean generateFallenLeaves(DecoratorPositionProvider decorator) {
