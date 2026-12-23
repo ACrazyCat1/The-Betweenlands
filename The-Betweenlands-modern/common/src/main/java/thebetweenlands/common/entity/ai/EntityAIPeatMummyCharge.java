@@ -1,32 +1,21 @@
 package thebetweenlands.common.entity.ai;
 
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
+import thebetweenlands.common.entity.mobs.EntityPeatMummy;
 
 public class EntityAIPeatMummyCharge extends Goal {
-    public interface ChargeState {
-        int getMaxChargingCooldown();
-        double getChargingTime();
-        float getSpawningProgress();
-        boolean isCharging();
-        boolean isPreparing();
-        void startCharging();
-        void stopCharging();
-    }
-    private final Mob mummy;
-    private final ChargeState state;
+    private final EntityPeatMummy mummy;
     private int chargingCooldown;
     private int chargingTime;
 
-    public EntityAIPeatMummyCharge(Mob mummy, ChargeState state) {
+    public EntityAIPeatMummyCharge(EntityPeatMummy mummy) {
         this.mummy = mummy;
-        this.state = state;
-        chargingCooldown = state.getMaxChargingCooldown();
+        chargingCooldown = mummy.getMaxChargingCooldown();
     }
 
     @Override
     public boolean canUse() {
-        return mummy.getTarget() != null && state.getSpawningProgress() == 1;
+        return mummy.getTarget() != null && mummy.getSpawningProgress() == 1;
     }
 
     @Override
@@ -41,21 +30,21 @@ public class EntityAIPeatMummyCharge extends Goal {
 
     @Override
     public void tick() {
-        if (!state.isCharging()) {
+        if (!mummy.isCharging()) {
             if (chargingCooldown == 0)
                 stop();
             if (chargingCooldown > 0 && mummy.getTarget() != null)
                 chargingCooldown--;
             if (chargingCooldown <= 0)
-                state.startCharging();
-        } else if (!state.isPreparing() && ++chargingTime >= state.getChargingTime())
-            state.stopCharging();
+                mummy.startCharging();
+        } else if (!mummy.isPreparing() && ++chargingTime >= mummy.getChargingTime())
+            mummy.stopCharging();
     }
 
     @Override
     public void stop() {
         chargingTime = 0;
-        int cooldown = state.getMaxChargingCooldown();
+        int cooldown = mummy.getMaxChargingCooldown();
         chargingCooldown = cooldown + mummy.level().random.nextInt(cooldown / 2 + 1);
     }
 }

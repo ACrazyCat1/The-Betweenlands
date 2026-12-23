@@ -1,28 +1,19 @@
 package thebetweenlands.common.entity.ai;
 
 import java.util.EnumSet;
-import java.util.function.BooleanSupplier;
-import java.util.function.Consumer;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import thebetweenlands.common.entity.mobs.EntitySwampHag;
+import thebetweenlands.common.entity.mobs.EntityWight;
 import thebetweenlands.common.registries.SoundRegistry;
 
 public class EntityAIWightBuffSwampHag extends Goal {
-    protected final PathfinderMob wight;
-    private final BooleanSupplier volatileForm;
-    private final Consumer<Boolean> setVolatile;
-    private final Runnable particles;
+    protected final EntityWight wight;
     protected EntitySwampHag hag;
     protected int cooldown;
 
-    public EntityAIWightBuffSwampHag(
-            PathfinderMob wight, BooleanSupplier volatileForm, Consumer<Boolean> setVolatile, Runnable particles) {
+    public EntityAIWightBuffSwampHag(EntityWight wight) {
         this.wight = wight;
-        this.volatileForm = volatileForm;
-        this.setVolatile = setVolatile;
-        this.particles = particles;
         cooldown = 10 + wight.level().random.nextInt(20);
         setFlags(EnumSet.of(Flag.TARGET));
     }
@@ -52,7 +43,7 @@ public class EntityAIWightBuffSwampHag extends Goal {
         wight.getNavigation().stop();
         cooldown = 80 + wight.level().random.nextInt(60);
         if (!wight.isPassenger() && (hag == null || !hag.isAlive()))
-            setVolatile.accept(false);
+            wight.setVolatile(false);
     }
 
     @Override
@@ -64,9 +55,9 @@ public class EntityAIWightBuffSwampHag extends Goal {
     public void tick() {
         if (hag == null)
             return;
-        if (!volatileForm.getAsBoolean()) {
-            setVolatile.accept(true);
-            particles.run();
+        if (!wight.isVolatile()) {
+            wight.setVolatile(true);
+            wight.spawnVolatileParticles();
             wight.level().playSound(null, wight.getX(), wight.getY(), wight.getZ(), SoundRegistry.WIGHT_ATTACK,
                     net.minecraft.sounds.SoundSource.HOSTILE, 1.6F, 1);
         }

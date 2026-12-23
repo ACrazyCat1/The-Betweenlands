@@ -12,7 +12,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.client.render.model.animation.MotionInput;
-import thebetweenlands.common.entity.EntityModelObject;
+import thebetweenlands.common.entity.mobs.EntityVolatileSoul;
 import thebetweenlands.common.registries.BlockRegistry;
 
 /** Textured quads for projectiles and the static portion of effect renderers. */
@@ -51,7 +51,7 @@ final class RenderEntitySprite extends EntityRenderer<Entity> {
                 return;
             }
             if (id.equals("volatile_soul")) {
-                trail((EntityModelObject) entity, partialTick, poses, buffers);
+                trail((EntityVolatileSoul) entity, partialTick, poses, buffers);
                 light = LightTexture.FULL_BRIGHT;
             }
             poses.pushPose();
@@ -105,7 +105,7 @@ final class RenderEntitySprite extends EntityRenderer<Entity> {
         return true;
     }
 
-    private void trail(EntityModelObject entity, float partial, PoseStack poses, MultiBufferSource buffers) {
+    private void trail(EntityVolatileSoul entity, float partial, PoseStack poses, MultiBufferSource buffers) {
         var points = entity.trail();
         if (points.size() < 2) return;
         var vertices = buffers.getBuffer(RenderType.eyes(TRAIL));

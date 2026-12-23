@@ -25,9 +25,10 @@ import thebetweenlands.client.render.model.animation.ModelMotion;
 import thebetweenlands.client.render.model.animation.MotionInput;
 import thebetweenlands.client.render.model.entity.EntityModelCatalog;
 import thebetweenlands.common.entity.EntityModelMob;
-import thebetweenlands.common.entity.mobs.EntityChiromawHatchling;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.EntityTameableBL;
+import thebetweenlands.common.entity.mobs.EntityChiromawHatchling;
+import thebetweenlands.common.entity.mobs.EntityFirefly;
 import thebetweenlands.common.registries.BlockRegistry;
 
 /** Shared renderer for types that have a ported mesh but no species-specific renderer yet. */
@@ -149,7 +150,7 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
                 : entity instanceof EntityTameableBL pet ? pet.variant()
                 : entity instanceof EntityModelObject object ? object.variant() : 0;
         if (id.equals("chiromaw_hatchling")) {
-            variant = ((EntityModelMob) entity).hatchlingSkin();
+            variant = ((EntityChiromawHatchling) entity).hatchlingSkin();
         }
         return variants.get(variant >= 0 && variant < variants.size() ? variant : 0);
     }
@@ -199,7 +200,7 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
             if (id.equals("decay_pit_target") && layers(entity).size() == 2) {
                 decayPit(MotionInput.of(id, entity, partialTick), poses, buffers, light);
             } else if (id.equals("firefly") || id.equals("draeton_firefly")) {
-                halo(poses, buffers, ((EntityModelMob) entity).glow(partialTick), age);
+                halo(poses, buffers, ((EntityFirefly) entity).glow(partialTick), age);
             } else if (id.equals("chiromaw_hatchling")) {
                 food(MotionInput.of(id, entity, partialTick), poses, buffers, light);
             }

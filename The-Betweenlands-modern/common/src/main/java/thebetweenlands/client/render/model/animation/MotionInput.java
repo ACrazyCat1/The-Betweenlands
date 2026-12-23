@@ -7,6 +7,7 @@ import net.minecraft.world.entity.LivingEntity;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.EntityTameableBL;
+import thebetweenlands.common.entity.mobs.EntityFrog;
 
 /** Per-frame values shared by the world renderer and the model browser. */
 public record MotionInput(String skin, Entity entity, float age, float partial, float swing, float speed,
@@ -62,7 +63,7 @@ public record MotionInput(String skin, Entity entity, float age, float partial, 
     }
 
     public float jumpFrame() {
-        return value("JumpTicks", entity instanceof EntityModelMob mob ? mob.jumpFrame(partial) : age % 14);
+        return value("JumpTicks", entity instanceof EntityFrog mob ? mob.jumpFrame(partial) : age % 14);
     }
 
     public float leap() {

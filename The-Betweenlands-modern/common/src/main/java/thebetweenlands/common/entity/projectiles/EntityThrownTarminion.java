@@ -10,7 +10,7 @@ import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import thebetweenlands.common.entity.EntityTameableBL;
+import thebetweenlands.common.entity.mobs.EntityTarminion;
 import thebetweenlands.common.registries.BlockRegistry;
 
 public final class EntityThrownTarminion extends ThrowableProjectile {
@@ -26,7 +26,7 @@ public final class EntityThrownTarminion extends ThrowableProjectile {
         super.onHit(hit);
         if (level().isClientSide) return;
         var type = BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("tarminion"));
-        var pet = (EntityTameableBL) type.create(level());
+        var pet = (EntityTarminion) type.create(level());
         if (hit instanceof EntityHitResult entityHit) {
             if (!(entityHit.getEntity() instanceof LivingEntity victim)) return;
             if (victim.getType() != type) {

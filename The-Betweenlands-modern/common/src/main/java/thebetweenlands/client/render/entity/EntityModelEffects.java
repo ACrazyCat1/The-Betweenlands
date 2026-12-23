@@ -4,7 +4,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.util.Mth;
 import thebetweenlands.client.render.model.animation.MotionInput;
-import thebetweenlands.common.entity.EntityModelMob;
+import thebetweenlands.common.entity.mobs.EntityFirefly;
+import thebetweenlands.common.entity.mobs.EntityMireSnailEgg;
+import thebetweenlands.common.entity.mobs.EntitySludge;
 
 /** Transforms around the feet, followed by transforms around the model origin. */
 final class EntityModelEffects {
@@ -52,11 +54,11 @@ final class EntityModelEffects {
                 }
             }
             case "mire_snail_egg" -> {
-                float size = 2.5F + ((EntityModelMob) frame.entity()).eggPulse();
+                float size = 2.5F + ((EntityMireSnailEgg) frame.entity()).eggPulse();
                 poses.scale(size, size, size);
             }
             case "sludge", "smoll_sludge" -> {
-                float squish = ((EntityModelMob) frame.entity()).squish(frame.partial());
+                float squish = ((EntitySludge) frame.entity()).squish(frame.partial());
                 float width = 1 / (1 + squish / 1.5F);
                 float emerge = Mth.sin(Mth.HALF_PI * Mth.clamp(frame.value("EmergeTicks", 5) / 5, 0, 1));
                 poses.translate(0, (1 - emerge) * 2.5F, 0);
@@ -138,7 +140,7 @@ final class EntityModelEffects {
 
     static float overlayAlpha(MotionInput frame) {
         return switch (frame.skin()) {
-            case "firefly" -> ((EntityModelMob) frame.entity()).glow(frame.partial());
+            case "firefly" -> ((EntityFirefly) frame.entity()).glow(frame.partial());
             case "pyrad" -> {
                 float active = frame.value("ActiveTicks", 60) / 60;
                 yield active == 0 ? frame.value("HitTicks", 0) / 20 * 0.45F : active;

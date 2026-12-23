@@ -1,5 +1,7 @@
 package thebetweenlands.common.entity.mobs;
 
+import java.util.ArrayDeque;
+import java.util.Collection;
 import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -15,20 +17,26 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.registries.BlockRegistry;
 
 public final class EntityVolatileSoul extends EntityModelObject {
+    private final ArrayDeque<Vec3> trail;
+
     private UUID owner;
     private int strikes;
     private LivingEntity target;
 
     public EntityVolatileSoul(EntityType<? extends EntityVolatileSoul> type, Level level) {
         super(type, level, "volatile_soul");
+        trail = level.isClientSide ? new ArrayDeque<>(4) : null;
     }
 
-    public static void spawn(EntityModelMob wight) {
+    public Collection<Vec3> trail() {
+        return trail == null ? java.util.List.of() : trail;
+    }
+
+    public static void spawn(EntityWight wight) {
         Level level = wight.level();
         if (level.getEntitiesOfClass(EntityVolatileSoul.class, wight.getBoundingBox().inflate(16)).size() >= 16) return;
         var soul = (EntityVolatileSoul) BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("volatile_soul")).create(level);
@@ -44,9 +52,13 @@ public final class EntityVolatileSoul extends EntityModelObject {
     @Override
     public void tick() {
         super.tick();
+        if (trail != null) {
+            if (trail.size() == 4) trail.removeLast();
+            trail.addFirst(position());
+        }
         if (level() instanceof ServerLevel server) {
             if (server.getDifficulty() == Difficulty.PEACEFUL || owner == null
-                    || !(server.getEntity(owner) instanceof EntityModelMob wight) || !wight.isAlive() || !wight.isVolatile()) {
+                    || !(server.getEntity(owner) instanceof EntityWight wight) || !wight.isAlive() || !wight.isVolatile()) {
                 discard();
                 return;
             }

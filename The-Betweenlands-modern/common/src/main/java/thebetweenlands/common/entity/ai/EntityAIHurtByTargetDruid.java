@@ -1,25 +1,24 @@
 package thebetweenlands.common.entity.ai;
 
-import java.util.function.IntSupplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import thebetweenlands.common.entity.mobs.EntityDarkDruid;
 
 public class EntityAIHurtByTargetDruid extends HurtByTargetGoal {
-    private final IntSupplier attackCounter;
+    private final EntityDarkDruid druid;
 
-    public EntityAIHurtByTargetDruid(PathfinderMob druid, IntSupplier attackCounter) {
+    public EntityAIHurtByTargetDruid(EntityDarkDruid druid) {
         super(druid);
-        this.attackCounter = attackCounter;
         setAlertOthers();
+        this.druid = druid;
     }
 
     @Override
     public boolean canUse() {
         LivingEntity target = mob.getLastHurtByMob();
         return super.canUse() && target != null && (target.onGround() || target.isPassenger())
-                && attackCounter.getAsInt() == 0;
+                && druid.getAttackCounter() == 0;
     }
 
     @Override
@@ -32,6 +31,6 @@ public class EntityAIHurtByTargetDruid extends HurtByTargetGoal {
     public boolean canContinueToUse() {
         LivingEntity target = mob.getTarget();
         return super.canContinueToUse()
-                && (attackCounter.getAsInt() != 0 || target != null && (target.onGround() || target.isPassenger()));
+                && (druid.getAttackCounter() != 0 || target != null && (target.onGround() || target.isPassenger()));
     }
 }

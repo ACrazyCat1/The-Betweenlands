@@ -2,30 +2,22 @@ package thebetweenlands.common.entity.ai;
 
 import java.util.Comparator;
 import java.util.EnumSet;
-import java.util.function.BooleanSupplier;
-import java.util.function.Consumer;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
+import thebetweenlands.common.entity.mobs.EntityDarkDruid;
 
 public class EntityAIDruidTeleport extends Goal {
-    private final PathfinderMob druid;
-    private final BooleanSupplier canTeleport;
-    private final Consumer<Entity> teleportNearEntity;
+    private final EntityDarkDruid druid;
     private Player target;
 
-    public EntityAIDruidTeleport(
-            PathfinderMob druid, BooleanSupplier canTeleport, Consumer<Entity> teleportNearEntity) {
+    public EntityAIDruidTeleport(EntityDarkDruid druid) {
         this.druid = druid;
-        this.canTeleport = canTeleport;
-        this.teleportNearEntity = teleportNearEntity;
         setFlags(EnumSet.of(Flag.MOVE));
     }
 
     @Override
     public boolean canUse() {
-        if (!canTeleport.getAsBoolean() || druid.getRandom().nextFloat() >= 0.4F)
+        if (!druid.canTeleport() || druid.getRandom().nextFloat() >= 0.4F)
             return false;
         target = druid.level()
                          .getEntitiesOfClass(Player.class, druid.getBoundingBox().inflate(24, 10, 24),
@@ -38,7 +30,7 @@ public class EntityAIDruidTeleport extends Goal {
 
     @Override
     public void start() {
-        teleportNearEntity.accept(target);
+        druid.teleportNearEntity(target);
     }
 
     @Override

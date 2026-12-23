@@ -5,6 +5,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.Goal;
+import thebetweenlands.common.entity.movement.FlightMoveHelper;
 
 public class EntityAIFlyRandomly<T extends Mob> extends Goal {
     protected final T entity;
@@ -38,14 +39,10 @@ public class EntityAIFlyRandomly<T extends Mob> extends Goal {
 
     @Override
     public void tick() {
-        if (entity.getMoveControl() instanceof FlightControl flight) {
+        if (entity.getMoveControl() instanceof FlightMoveHelper flight) {
             distanceMultiplier = flight.isBlocked() ? Math.max(distanceMultiplier - 0.04F, 0.1)
                                                     : Math.min(distanceMultiplier + 0.15F, 1);
         }
-    }
-
-    public interface FlightControl {
-        boolean isBlocked();
     }
 
     protected double getFlightSpeed() {

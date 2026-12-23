@@ -1,30 +1,34 @@
-package thebetweenlands.common.entity;
+package thebetweenlands.common.entity.mobs;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
+import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.ai.EntityAIFlyRandomly;
 import thebetweenlands.common.entity.ai.EntityAIMoveToDirect;
 import thebetweenlands.common.entity.ai.EntityAINearestAttackableTargetNonCreature;
+import thebetweenlands.common.entity.movement.FlightMoveHelper;
 import thebetweenlands.common.entity.projectiles.EntityPyradFlame;
 import thebetweenlands.common.registries.SoundRegistry;
 
-final class PyradGoals {
-    private final EntityModelMob mob;
-    private final GoalSelector goals;
-    private final GoalSelector targets;
-    private final Goal[] actions;
-    private final Goal[] targeting;
+public class EntityPyrad extends EntityModelMob {
+    private Goal[] actions;
+    private Goal[] targeting;
     private boolean aggressive;
     private boolean active;
     private boolean charging;
@@ -32,12 +36,26 @@ final class PyradGoals {
     private int activeTicks;
     private int glowTicks;
 
-    PyradGoals(EntityModelMob mob, GoalSelector goals, GoalSelector targets) {
-        this.mob = mob;
-        this.goals = goals;
-        this.targets = targets;
+    public EntityPyrad(EntityType<? extends EntityPyrad> type, Level level) {
+        super(type, level);
+        moveControl = new FlightMoveHelper(this);
+        setPathfindingMalus(PathType.WATER, -1);
+        setPathfindingMalus(PathType.LAVA, 8);
+        setPathfindingMalus(PathType.DANGER_FIRE, 0);
+        setPathfindingMalus(PathType.DAMAGE_FIRE, 0);
+    }
+
+    public static AttributeSupplier.Builder createAttributes(double health) {
+        return createMobAttributes().add(Attributes.MAX_HEALTH, health)
+                .add(Attributes.MOVEMENT_SPEED, 0.1)
+                .add(Attributes.ATTACK_DAMAGE, 6)
+                .add(Attributes.FOLLOW_RANGE, 28);
+    }
+
+    @Override
+    protected void registerGoals() {
         actions = new Goal[] {
-                new EntityAIMoveToDirect<>(mob, 1) {
+                new EntityAIMoveToDirect<>(this, 1) {
                     @Override
                     protected Vec3 getTarget() {
                         var victim = entity.getTarget();
@@ -51,7 +69,7 @@ final class PyradGoals {
                         return new Vec3(pos.x, Math.min(pos.y, ceiling), pos.z);
                     }
                 },
-                new EntityAIFlyRandomly<>(mob) {
+                new EntityAIFlyRandomly<>(this) {
                     @Override protected double getTargetX(RandomSource random, double scale) {
                         return entity.getX() + (random.nextFloat() * 2 - 1) * 10 * scale;
                     }
@@ -63,22 +81,22 @@ final class PyradGoals {
                     }
                     @Override protected double getFlightSpeed() { return 0.5; }
                 },
-                new Attack(), new MoveTowardsRestrictionGoal(mob, 0.04),
-                new LookAtPlayerGoal(mob, Player.class, 8), new RandomLookAroundGoal(mob)
+                new Attack(), new MoveTowardsRestrictionGoal(this, 0.04),
+                new LookAtPlayerGoal(this, Player.class, 8), new RandomLookAroundGoal(this)
         };
         targeting = new Goal[] {
-                new HurtByTargetGoal(mob) {
+                new HurtByTargetGoal(this) {
                     @Override protected void alertOther(Mob ally, net.minecraft.world.entity.LivingEntity attacker) {
-                        if (ally.getType() == mob.getType()) super.alertOther(ally, attacker);
+                        if (ally.getType() == EntityPyrad.this.getType()) super.alertOther(ally, attacker);
                     }
                 }.setAlertOthers(),
-                new EntityAINearestAttackableTargetNonCreature<>(mob, Player.class, true)
+                new EntityAINearestAttackableTargetNonCreature<>(this, Player.class, true)
         };
     }
 
     private int ground() {
-        var level = mob.level();
-        var pos = mob.blockPosition();
+        var level = level();
+        var pos = blockPosition();
         if (level.canSeeSky(pos)) return level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
         for (int i = 0; i < 16; i++) if (!level.isEmptyBlock(pos.below(i))) return pos.getY() - i;
         return pos.getY();
@@ -87,63 +105,71 @@ final class PyradGoals {
     private void activate(boolean value) {
         if (value == active) return;
         active = value;
-        mob.setNoGravity(active);
+        setNoGravity(active);
+        if (level().isClientSide) return;
         if (active) {
-            for (int i = 0; i < actions.length; i++) goals.addGoal(i, actions[i]);
-            for (int i = 0; i < targeting.length; i++) targets.addGoal(i, targeting[i]);
+            for (int i = 0; i < actions.length; i++) goalSelector.addGoal(i, actions[i]);
+            for (int i = 0; i < targeting.length; i++) targetSelector.addGoal(i, targeting[i]);
         } else {
-            for (var action : actions) goals.removeGoal(action);
-            for (var goal : targeting) targets.removeGoal(goal);
-            mob.getNavigation().stop();
+            for (var action : actions) goalSelector.removeGoal(action);
+            for (var goal : targeting) targetSelector.removeGoal(goal);
+            getNavigation().stop();
         }
     }
 
-    boolean acceptsHit(float amount) {
-        if (active || !mob.isAlive()) return true;
+    private boolean acceptsHit(float amount) {
+        if (active || !isAlive()) return true;
         if (hitTicks > 0) return false;
-        if (mob.getRandom().nextInt(12) == 0 || amount > 3) {
+        if (getRandom().nextInt(12) == 0 || amount > 3) {
             activate(true);
             return true;
         }
-        mob.playSound(SoundRegistry.PYRAD_HURT, 0.1F, 0.3F + mob.getRandom().nextFloat() * 0.3F);
+        playSound(SoundRegistry.PYRAD_HURT, 0.1F, 0.3F + getRandom().nextFloat() * 0.3F);
         hitTicks = 20;
         return false;
     }
 
-    void tick() {
-        if (!mob.isAlive()) return;
-        if (!active && (aggressive || !mob.level().isDay() || mob.isInWater())) activate(true);
-        if (!aggressive && active && mob.getTarget() == null && mob.getRandom().nextInt(800) == 0) activate(false);
-        if (active && mob.isInWater()) mob.getMoveControl().setWantedPosition(mob.getX(), mob.getY() + 1, mob.getZ(), 1);
-        if (!active) mob.setDeltaMovement(0, mob.getDeltaMovement().y, 0);
-        if (!mob.onGround() && mob.getDeltaMovement().y < 0) mob.setDeltaMovement(mob.getDeltaMovement().multiply(1, 0.6, 1));
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide || isNoAi()) return;
+        if (!isAlive()) return;
+        if (!active && (aggressive || !level().isDay() || isInWater())) activate(true);
+        if (!aggressive && active && getTarget() == null && getRandom().nextInt(800) == 0) activate(false);
+        if (active && isInWater()) getMoveControl().setWantedPosition(getX(), getY() + 1, getZ(), 1);
+        if (!active) setDeltaMovement(0, getDeltaMovement().y, 0);
+        if (!onGround() && getDeltaMovement().y < 0) setDeltaMovement(getDeltaMovement().multiply(1, 0.6, 1));
         if (hitTicks > 0) hitTicks--;
-        activeTicks = Mth.clamp(activeTicks + (active ? 1 : mob.onGround() ? -1 : 0), 0, 60);
+        activeTicks = Mth.clamp(activeTicks + (active ? 1 : onGround() ? -1 : 0), 0, 60);
         glowTicks = Mth.clamp(glowTicks + (charging ? 1 : -1), 0, 10);
-        mob.setAnimationValue("ActiveTicks", activeTicks);
-        mob.setAnimationValue("GlowTicks", glowTicks);
-        mob.setAnimationValue("HitTicks", hitTicks);
+        setAnimationValue("ActiveTicks", activeTicks);
+        setAnimationValue("GlowTicks", glowTicks);
+        setAnimationValue("HitTicks", hitTicks);
     }
 
-    void save(CompoundTag tag) {
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
         tag.putBoolean("active", active);
         tag.putBoolean("aggressive", aggressive);
     }
 
-    void load(CompoundTag tag) {
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
         aggressive = tag.getBoolean("aggressive");
         activate(tag.getBoolean("active"));
     }
 
     private void charge(boolean value) {
         charging = value;
-        mob.lootState().putBoolean("charging", value);
+        lootState().putBoolean("charging", value);
     }
 
     private final class Attack extends Goal {
         private int step;
         private int delay;
-        @Override public boolean canUse() { return mob.getTarget() != null && mob.getTarget().isAlive(); }
+        @Override public boolean canUse() { return getTarget() != null && getTarget().isAlive(); }
         @Override public boolean requiresUpdateEveryTick() { return true; }
         @Override public void start() { step = 0; }
         @Override public void stop() { charge(false); }
@@ -151,28 +177,28 @@ final class PyradGoals {
         @Override
         public void tick() {
             delay--;
-            var target = mob.getTarget();
+            var target = getTarget();
             if (target == null) return;
-            double distance = mob.distanceToSqr(target);
+            double distance = distanceToSqr(target);
             if (distance < 4) {
                 if (delay <= 0) {
                     delay = 20;
-                    mob.doHurtTarget(target);
+                    doHurtTarget(target);
                 }
-                mob.getMoveControl().setWantedPosition(target.getX(), target.getY(), target.getZ(), 1);
+                getMoveControl().setWantedPosition(target.getX(), target.getY(), target.getZ(), 1);
             } else if (distance < 256) {
                 if (delay <= 0) {
-                    var random = mob.getRandom();
+                    var random = getRandom();
                     if (++step == 1) {
                         delay = 20 + random.nextInt(40);
                         charge(true);
                     } else if (step <= 4) {
                         delay = 6;
                         float spread = Mth.sqrt(Mth.sqrt((float) distance)) * 0.8F;
-                        mob.playSound(SoundRegistry.PYRAD_SHOOT, 1, 0.8F + mob.level().random.nextFloat() * 0.4F);
-                        Vec3 delta = target.getBoundingBox().getCenter().subtract(mob.getBoundingBox().getCenter());
+                        playSound(SoundRegistry.PYRAD_SHOOT, 1, 0.8F + level().random.nextFloat() * 0.4F);
+                        Vec3 delta = target.getBoundingBox().getCenter().subtract(getBoundingBox().getCenter());
                         for (int i = 0; i < random.nextInt(6) + 1; i++) {
-                            EntityPyradFlame.fire(mob, delta.add(random.nextGaussian() * spread, 0, random.nextGaussian() * spread));
+                            EntityPyradFlame.fire(EntityPyrad.this, delta.add(random.nextGaussian() * spread, 0, random.nextGaussian() * spread));
                         }
                     } else {
                         delay = 60 + random.nextInt(40);
@@ -180,8 +206,18 @@ final class PyradGoals {
                         charge(false);
                     }
                 }
-                mob.getLookControl().setLookAt(target, 10, 10);
+                getLookControl().setLookAt(target, 10, 10);
             }
         }
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float damage) {
+        return (level().isClientSide || acceptsHit(damage)) && super.hurt(source, damage);
+    }
+
+    @Override
+    public boolean fireImmune() {
+        return true;
     }
 }

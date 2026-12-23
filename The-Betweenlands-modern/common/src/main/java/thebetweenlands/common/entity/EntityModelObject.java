@@ -1,9 +1,6 @@
 package thebetweenlands.common.entity;
 
-import java.util.ArrayDeque;
-import java.util.Collection;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -29,25 +26,15 @@ public class EntityModelObject extends Entity {
     }
 
     private final String modelId;
-    private final ArrayDeque<Vec3> trail;
 
     public EntityModelObject(EntityType<? extends EntityModelObject> type, Level level, String id) {
         super(type, level);
         modelId = id;
-        trail = level.isClientSide && id.equals("volatile_soul") ? new ArrayDeque<>(4) : null;
-    }
-
-    public Collection<Vec3> trail() {
-        return trail == null ? java.util.List.of() : trail;
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (trail != null) {
-            if (trail.size() == 4) trail.removeLast();
-            trail.addFirst(position());
-        }
         EntityVisuals.tick(modelId, this);
     }
 

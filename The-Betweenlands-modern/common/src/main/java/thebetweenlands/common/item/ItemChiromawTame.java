@@ -5,7 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
-import thebetweenlands.common.entity.EntityTameableBL;
+import thebetweenlands.common.entity.mobs.EntityChiromawTame;
 import thebetweenlands.common.registries.BlockRegistry;
 
 public final class ItemChiromawTame extends Item {
@@ -25,7 +25,7 @@ public final class ItemChiromawTame extends Item {
         if (!player.mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand())) return InteractionResult.FAIL;
         if (!level.isClientSide) {
             var stack = context.getItemInHand();
-            var pet = (EntityTameableBL) BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("chiromaw_tame")).create(level);
+            var pet = (EntityChiromawTame) BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("chiromaw_tame")).create(level);
             pet.setLightning(lightning);
             var data = stack.get(DataComponents.CUSTOM_DATA);
             if (data != null) {

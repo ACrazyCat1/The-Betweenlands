@@ -1,7 +1,6 @@
 package thebetweenlands.common.entity.mobs;
 
 import java.util.UUID;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -23,7 +22,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import thebetweenlands.common.entity.EntityModelMob;
-import thebetweenlands.common.entity.EntityTameableBL;
 import thebetweenlands.common.item.ItemCritter;
 import thebetweenlands.common.item.LegacyItem;
 import thebetweenlands.common.registries.BlockRegistry;
@@ -35,12 +33,14 @@ public final class EntityChiromawHatchling extends EntityModelMob {
             BlockRegistry.id("entities/chiromaw_hatchling"));
     private static final EntityDataAccessor<ItemStack> CRAVING =
             SynchedEntityData.defineId(EntityChiromawHatchling.class, EntityDataSerializers.ITEM_STACK);
+    private int blinkTicks;
+    private int armTicks;
     private UUID owner;
     private boolean electric, wild, hatched, hungry, rising, transforming;
     private int heat, rise, eaten, cooldown, transformTicks;
 
     public EntityChiromawHatchling(EntityType<? extends EntityChiromawHatchling> type, Level level) {
-        super(type, level, "chiromaw_hatchling");
+        super(type, level);
         entityData.set(VARIANT, 1);
     }
 
@@ -100,6 +100,7 @@ public final class EntityChiromawHatchling extends EntityModelMob {
     @Override
     public void tick() {
         super.tick();
+        tickHatchling();
         if (!(level() instanceof ServerLevel level) || !isAlive() || isNoAi()) return;
         if (wild) {
             hatched = true;
@@ -140,7 +141,7 @@ public final class EntityChiromawHatchling extends EntityModelMob {
 
     private void mature(ServerLevel level) {
         var adult = BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id(wild ? "chiromaw" : "chiromaw_tame")).create(level);
-        if (adult instanceof EntityTameableBL pet) {
+        if (adult instanceof EntityChiromawTame pet) {
             pet.setOwnerUUID(owner);
             pet.setTame(owner != null, true);
             pet.setLightning(electric);
@@ -202,5 +203,31 @@ public final class EntityChiromawHatchling extends EntityModelMob {
         wild = tag.getBoolean("Wild");
         entityData.set(CRAVING, ItemStack.parseOptional(registryAccess(), tag.getCompound("Items")));
         syncPose();
+    }
+
+    private void tickHatchling() {
+        if (!level().isClientSide || variant() == 1) return;
+        CompoundTag pose = animation();
+        if (!pose.getBoolean("Hungry") && !pose.getBoolean("Chewing")
+                && (!pose.contains("Rise", 99) || pose.getFloat("Rise") >= 40)) {
+            if (armTicks <= 0 && random.nextInt(200) == 0) armTicks = 30;
+            if (blinkTicks <= 0 && random.nextInt(200) == 0) blinkTicks = random.nextBoolean() ? 10 : 5;
+        }
+        if (armTicks > 0) armTicks--;
+        if (blinkTicks > 0) blinkTicks--;
+    }
+
+    public int armTicks() {
+        return armTicks;
+    }
+
+    public int hatchlingSkin() {
+        int skin = variant();
+        if (skin != 0 && skin != 2) return skin;
+        return switch (blinkTicks) {
+            case 10, 9, 4, 3 -> skin + 3;
+            case 8, 7, 2, 1 -> skin + 4;
+            default -> skin;
+        };
     }
 }
