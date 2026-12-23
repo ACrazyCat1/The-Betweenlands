@@ -1,4 +1,4 @@
-package thebetweenlands.common.item;
+package thebetweenlands.common.item.misc;
 
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -7,11 +7,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import thebetweenlands.common.entity.EntityTameableBL;
+import thebetweenlands.common.entity.mobs.EntityEmberling;
+import thebetweenlands.common.item.LegacyItem;
 import thebetweenlands.common.registries.BlockRegistry;
 
-public final class ItemTamingMisc extends LegacyItem {
-    public ItemTamingMisc(Properties properties, List<Variant> variants) {
+public final class ItemMisc extends LegacyItem {
+    public ItemMisc(Properties properties, List<Variant> variants) {
         super(properties, variants.getFirst().translation(), variants, false);
     }
 
@@ -23,7 +24,7 @@ public final class ItemTamingMisc extends LegacyItem {
         }
         var level = player.level();
         if (!level.isClientSide) {
-            var pet = (EntityTameableBL) BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("emberling")).create(level);
+            var pet = (EntityEmberling) BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("emberling")).create(level);
             pet.copyPosition(target);
             pet.tame(player);
             if (!level.addFreshEntity(pet)) return InteractionResult.FAIL;
