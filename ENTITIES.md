@@ -8,13 +8,23 @@ Use `/blmodels` in a world on Fabric, Forge or NeoForge. Left and right cycle th
 
 [EntityRegistry](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/EntityRegistry.java) registers 78 mobs and 51 nonliving types on all loaders. [Renderer registration](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/entity/BetweenlandsEntityRenderers.java) binds 92 model renderers, 20 sprites, one procedural blockade and 16 helpers or particle sources without meshes. The [catalog](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/model/entity/EntityModelCatalog.java) supplies skins, overlays and part visibility.
 
-Gecko and Swamp Hag keep their existing gameplay. The other types use persistent mobs without species-specific goals or stationary objects. They can be summoned for inspection. Natural spawning, attacks, loot, projectiles, transport and encounter logic remain separate work. Use `/kill @e[type=thebetweenlands:dark_druid,sort=nearest,limit=1]` with the relevant ID to remove a test entity, including an invisible one.
+Gecko and Swamp Hag keep their existing gameplay. The other types use shared persistent mobs or stationary objects. Some shared mobs now have species-specific goals. They can be summoned for inspection. Natural spawning, most attacks, loot, projectiles, transport and encounter logic remain open. Use `/kill @e[type=thebetweenlands:dark_druid,sort=nearest,limit=1]` with the relevant ID to remove a test entity, including an invisible one.
 
 Rendering status is independent of registration and gameplay.
 
 - **Complete (7)** — Gecko or a deliberately empty legacy renderer.
 - **Unfinished (120)** — A model, procedural effect, sprite or particle emitter is bound. Animation, placement, custom passes or visual comparisons remain.
 - **Todo (2)** — Multipart hitboxes need their parent entity and delegated rendering. Summoned alone they draw nothing.
+
+## Shared AI
+
+All 31 legacy classes have [modern counterparts](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ai). [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/mobs/ModelMobGoals.java) installs goals after construction so species sharing a class can have different priorities, attributes and ally filters. Gecko and Swamp Hag register their own goals.
+
+- Dark Druids cast and teleport. Teleport moves the existing mob and keeps its UUID. The original replaced it. Teleport particles and a visual timing comparison remain open.
+- Peat Mummies approach Shimmer Stones, prepare charges and save their state. Check emergence, melee reach and carried-stone drops. Wights can mount Hags. They use vanilla smoke pending the original particle. Player possession remains open.
+- Flight, avoidance, following, jumping, collision attacks and retaliation cover selected callers. The remaining species-specific overrides, movement controllers and phase changes still need comparison. In particular, Leech avoidance, Cave Fish leadership and Pyrad activation need their caller state.
+- Taming and puppet control still need gameplay callers. The player checks currently read entity tags `thebetweenlands:rot_smell`, `thebetweenlands:rot_smell_immunity` and `thebetweenlands:infestation_ignore`. Replace those inputs with the timed capabilities when ported.
+- A temporary Fabric GameTest constructed and serialized 24 species. It exercised puppet target clearing, same-species retaliation, immunity, Druid target selection, Wight mounting and delayed Shimmer Stone pickup. It did not test every goal or save reload.
 
 ## Animation and effects
 
@@ -95,7 +105,7 @@ Use `/summon thebetweenlands:frog ~ ~ ~ {Variant:4}` for the poison skin. The sh
 | `chiromaw_matriarch` | Mob | Yes | Model | Unfinished | ChiromawMatriarch |
 | `chiromaw_tame` | Mob | — | Model | Unfinished | ChiromawTame |
 | `crypt_crawler` | Mob | Yes | Model | Unfinished | CryptCrawler — Held equipment and pose switching |
-| `dark_druid` | Mob | Yes | Model | Unfinished | Walk and casting arms, attack timing pending |
+| `dark_druid` | Mob | Yes | Model | Unfinished | Walk and casting arms driven by the spell timer, visual comparison pending |
 | `decay_pit_target` | Object | — | Model | Unfinished | Plug, target, 16 orbiting shields and four scrolling chains. Encounter triggers and depth pass pending |
 | `draeton` | Object | — | Model | Unfinished | Carriage and balloon — rigging, attachments, upgrades and leakage pending |
 | `draeton_chiromaw_tamed` | Mob | — | Model | Unfinished | ChiromawTame |
