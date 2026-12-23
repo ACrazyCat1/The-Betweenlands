@@ -3,6 +3,7 @@ package thebetweenlands.common.registries;
 import java.util.List;
 import net.minecraft.world.item.Item;
 import thebetweenlands.common.item.ItemDrinkableBrew;
+import thebetweenlands.common.item.ItemTamingMisc;
 import thebetweenlands.common.item.LegacyItem;
 import thebetweenlands.common.item.LegacyItem.Variant;
 
@@ -348,6 +349,7 @@ final class ItemVariants {
                     variant(1, "bl_bucket_syrmorite"));
             default -> throw new IllegalArgumentException(path);
         };
+        if (path.equals("items_misc")) return new ItemTamingMisc(properties, variants);
         if (path.equals("drinkable_brew")) return new ItemDrinkableBrew(properties, variants);
         return new LegacyItem(properties, variants.getFirst().translation(), variants, false);
     }

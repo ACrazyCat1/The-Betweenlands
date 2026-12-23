@@ -14,6 +14,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import thebetweenlands.common.entity.EntityModelObject;
+import thebetweenlands.common.entity.mobs.EntityBLArrow;
+import thebetweenlands.common.entity.mobs.EntityTameableBL;
+import thebetweenlands.common.entity.mobs.EntityThrownTarminion;
 import thebetweenlands.common.entity.mobs.EntityGecko;
 import thebetweenlands.common.entity.mobs.EntityModelMob;
 import thebetweenlands.common.entity.mobs.EntitySwampHag;
@@ -41,7 +44,7 @@ public final class EntityRegistry {
         mob("blood_snail", 0.7F, 0.5F, 4, 3, MobCategory.MONSTER, 5, new Egg(0x8E9456, 0xB3261E));
         mob("mire_snail", 0.75F, 0.6F, 4, 3, MobCategory.CREATURE, 5, new Egg(0x8E9456, 0xF2FA96));
         mob("mire_snail_egg", 0.45F, 0.35F, 4, 3, MobCategory.CREATURE, 5);
-        object("bl_arrow", 0.5F, 0.5F, 4, 20);
+        SHARED_MODELS.add(EntityRegistry.<EntityBLArrow>define("bl_arrow", EntityBLArrow::new, MobCategory.MISC, 0.5F, 0.5F, 4, 20));
         object("snail_poison_jet", 0.25F, 0.25F, 4, 3);
         mob("lurker", 1.6F, 0.9F, 4, 3, MobCategory.CREATURE, 55, new Egg(0x283320, 0x827856));
         mob("termite", 0.9F, 0.6F, 4, 3, MobCategory.MONSTER, 8, new Egg(0xD9D7A7, 0xD99830));
@@ -60,7 +63,7 @@ public final class EntityRegistry {
         object("pyrad_flame", 0.3125F, 0.3125F, 4, 3);
         mob("peat_mummy", 1.0F, 1.2F, 4, 1, MobCategory.MONSTER, 110, new Egg(0x524D3A, 0x69463F));
         mob("tarminion", 0.3F, 0.5F, 4, 1, MobCategory.CREATURE, 60, new Egg(0x000000, 0x2E2E2E));
-        object("thrown_tarminion", 0.25F, 0.25F, 4, 10);
+        SHARED_MODELS.add(EntityRegistry.<EntityThrownTarminion>define("thrown_tarminion", EntityThrownTarminion::new, MobCategory.MISC, 0.25F, 0.25F, 4, 10));
         object("rope_node", 0.1F, 0.1F, 4, 1);
         object("grapping_hook_node", 0.1F, 0.1F, 4, 1);
         object("volarkite", 0.6F, 1.8F, 16, 20);
@@ -204,6 +207,11 @@ public final class EntityRegistry {
 
     private static void mob(String id, float width, float height, int range, int interval, MobCategory category,
                             double health, Egg egg) {
+        if (id.equals("emberling") || id.equals("chiromaw_tame") || id.equals("toad") || id.equals("tarminion")) {
+            SHARED_MODELS.add(EntityRegistry.<EntityTameableBL>living(id, (type, level) -> new EntityTameableBL(type, level, id),
+                    category, width, height, range, interval, () -> EntityTameableBL.attributes(id, health), egg));
+            return;
+        }
         SHARED_MODELS.add(EntityRegistry.<EntityModelMob>living(id, (type, level) -> new EntityModelMob(type, level, id),
                 category, width, height, range, interval,
                 () -> EntityModelMob.createAttributes(id, health), egg));

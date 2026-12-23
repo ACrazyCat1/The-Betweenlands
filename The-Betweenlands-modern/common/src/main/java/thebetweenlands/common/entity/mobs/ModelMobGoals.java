@@ -51,7 +51,6 @@ final class ModelMobGoals {
             case "gas_cloud" -> builder.add(Attributes.MOVEMENT_SPEED, 0.065);
             case "chiromaw", "chiromaw_greebling_rider" -> builder.add(Attributes.MOVEMENT_SPEED, 0.095)
                     .add(Attributes.FOLLOW_RANGE, id.equals("chiromaw") ? 20 : 30);
-            case "chiromaw_tame" -> builder.add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.FOLLOW_RANGE, 32);
             case "tar_beast" -> builder.add(Attributes.FOLLOW_RANGE, 25);
             case "shambler", "rock_snot" -> builder.add(Attributes.FOLLOW_RANGE, 20);
             case "swarm" -> builder.add(Attributes.FOLLOW_RANGE, 24);
@@ -94,7 +93,6 @@ final class ModelMobGoals {
                 goals.addGoal(2, new EntityAIFlyingWander(mob, 0.5));
             }
             case "chiromaw" -> goals.addGoal(2, new EntityAIFlyingWander(mob, 0.5));
-            case "chiromaw_tame" -> goals.addGoal(6, new EntityAIFlyingWander(mob, 0.5));
             case "chiromaw_greebling_rider" -> {
                 goals.addGoal(3, new EntityAIFlyingWander(mob, 0.75, 5));
                 targets.addGoal(4, new EntityAINearestAttackableSmellyTarget<>(mob, Player.class, true, PlayerScent::smelly));

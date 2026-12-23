@@ -26,6 +26,7 @@ import thebetweenlands.client.render.model.animation.MotionInput;
 import thebetweenlands.client.render.model.entity.EntityModelCatalog;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.mobs.EntityModelMob;
+import thebetweenlands.common.entity.mobs.EntityTameableBL;
 import thebetweenlands.common.registries.BlockRegistry;
 
 /** Shared renderer for types that have a ported mesh but no species-specific renderer yet. */
@@ -143,7 +144,9 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
     }
 
     private List<Layer> layers(Entity entity) {
-        int variant = entity instanceof EntityModelMob mob ? mob.variant() : ((EntityModelObject) entity).variant();
+        int variant = entity instanceof EntityModelMob mob ? mob.variant()
+                : entity instanceof EntityTameableBL pet ? pet.variant()
+                : entity instanceof EntityModelObject object ? object.variant() : 0;
         if (id.equals("chiromaw_hatchling")) {
             variant = ((EntityModelMob) entity).hatchlingSkin();
         }

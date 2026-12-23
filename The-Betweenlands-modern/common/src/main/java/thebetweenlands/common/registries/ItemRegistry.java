@@ -15,7 +15,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
+import thebetweenlands.common.item.ItemChiromawTame;
 import thebetweenlands.common.item.ItemCritter;
+import thebetweenlands.common.item.ItemTarminion;
 import thebetweenlands.common.item.ItemFumigant;
 import thebetweenlands.common.item.ItemMobAnadia;
 import thebetweenlands.common.item.ItemNet;
@@ -256,10 +258,10 @@ public enum ItemRegistry implements Supplier<Item> {
     FRESHWATER_URCHIN(Tab.ITEMS, stack(1)),
     CHIROMAW_EGG(Tab.ITEMS, stack(1)),
     CHIROMAW_EGG_LIGHTNING(Tab.ITEMS, stack(1)),
-    CHIROMAW_TAME(Tab.ITEMS, stack(1)),
-    CHIROMAW_TAME_LIGHTNING(Tab.ITEMS, stack(1)),
+    CHIROMAW_TAME(Tab.ITEMS, () -> new ItemChiromawTame(false)),
+    CHIROMAW_TAME_LIGHTNING(Tab.ITEMS, () -> new ItemChiromawTame(true)),
     SHIMMER_STONE(Tab.ITEMS, stack(1)),
-    TARMINION(Tab.ITEMS, stack(16)),
+    TARMINION(Tab.ITEMS, ItemTarminion::new),
     MOSS_BED_ITEM(Tab.BLOCKS, ItemRegistry::plain),
     SLUDGE_BALL(Tab.ITEMS, ItemRegistry::plain),
     ELIXIR(Tab.HERBLORE, variants("elixir", 1)),
