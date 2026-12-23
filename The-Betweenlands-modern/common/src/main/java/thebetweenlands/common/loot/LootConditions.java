@@ -108,7 +108,7 @@ public final class LootConditions {
     }
 
     // Like the original markers, exclude reserved drops from ordinary single-container rolls.
-    private record Shared(boolean entry, int guaranteedAfter, float guaranteedPercentage) implements LootItemCondition {
+    public record Shared(boolean entry, int guaranteedAfter, float guaranteedPercentage) implements LootItemCondition {
         static final LootItemConditionType POOL = type(false);
         static final LootItemConditionType ENTRY = type(true);
 
@@ -117,6 +117,11 @@ public final class LootConditions {
                     Codec.INT.optionalFieldOf("guaranteed_after", -1).forGetter(Shared::guaranteedAfter),
                     Codec.FLOAT.optionalFieldOf("guaranteed_after_percentage", -1F).forGetter(Shared::guaranteedPercentage)
             ).apply(b, (after, percentage) -> new Shared(entry, after, percentage))));
+        }
+
+        public boolean isGuaranteed(float percentage, int counter) {
+            return guaranteedPercentage >= 0 && percentage >= guaranteedPercentage
+                    || guaranteedAfter >= 0 && counter >= guaranteedAfter;
         }
 
         public LootItemConditionType getType() { return entry ? ENTRY : POOL; }

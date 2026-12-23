@@ -98,13 +98,21 @@ def entry(old):
 
 def table(path):
     pools = []
-    for old in json.loads(path.read_text()).get("pools", []):
+    source = json.loads(path.read_text()).get("pools", [])
+    shared = any(c["condition"] == MOD + "shared_pool" for pool in source for c in pool.get("conditions", []))
+    for old in source:
         pool = {"rolls": number(old["rolls"])}
         if "bonus_rolls" in old:
             pool["bonus_rolls"] = number(old["bonus_rolls"])
         if old.get("conditions"):
             pool["conditions"] = [condition(c) for c in old["conditions"]]
         pool["entries"] = [entry(e) for e in old["entries"]]
+        if shared:
+            # The storage keys must survive pack edits that reorder pools or entries.
+            pool["name"] = old["name"]
+            for before, after in zip(old["entries"], pool["entries"]):
+                if "entryName" in before:
+                    after["entryName"] = before["entryName"]
         pools.append(pool)
     kind = {"entities": "entity", "loot": "chest", "animator": "generic"}[path.parent.name]
     return {"type": "minecraft:" + kind, "pools": pools}

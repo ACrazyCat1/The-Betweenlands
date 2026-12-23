@@ -22,7 +22,8 @@
             }
           ]
         }
-      ]
+      ],
+      "name": "shared_lore_pool"
     },
     {
       "rolls": 1,
@@ -50,7 +51,8 @@
             }
           ]
         }
-      ]
+      ],
+      "name": "lore_scrap"
     },
     {
       "rolls": {
@@ -70,7 +72,8 @@
                 "minecraft:custom_model_data": 38
               }
             }
-          ]
+          ],
+          "entryName": "amulet_socket"
         },
         {
           "type": "minecraft:item",
@@ -91,7 +94,8 @@
                 "max": 3
               }
             }
-          ]
+          ],
+          "entryName": "scroll"
         },
         {
           "type": "minecraft:item",
@@ -106,7 +110,8 @@
                 "max": 3
               }
             }
-          ]
+          ],
+          "entryName": "wight_heart"
         },
         {
           "type": "minecraft:item",
@@ -121,7 +126,8 @@
                 "max": 3
               }
             }
-          ]
+          ],
+          "entryName": "angry_pebble"
         },
         {
           "type": "minecraft:item",
@@ -142,7 +148,8 @@
                 "minecraft:custom_model_data": 43
               }
             }
-          ]
+          ],
+          "entryName": "valonite_splinters"
         },
         {
           "type": "minecraft:item",
@@ -163,7 +170,8 @@
                 "minecraft:custom_model_data": 19
               }
             }
-          ]
+          ],
+          "entryName": "valonite_shard"
         },
         {
           "type": "minecraft:item",
@@ -178,7 +186,8 @@
                 "max": 3
               }
             }
-          ]
+          ],
+          "entryName": "orange_dentrothyst"
         },
         {
           "type": "minecraft:item",
@@ -193,7 +202,8 @@
                 "max": 3
               }
             }
-          ]
+          ],
+          "entryName": "green_marshmallow"
         },
         {
           "type": "minecraft:item",
@@ -208,7 +218,8 @@
                 "max": 3
               }
             }
-          ]
+          ],
+          "entryName": "pink_marshmallow"
         },
         {
           "type": "minecraft:item",
@@ -229,7 +240,8 @@
                 "minecraft:custom_model_data": 4
               }
             }
-          ]
+          ],
+          "entryName": "lurker_skin"
         },
         {
           "type": "minecraft:item",
@@ -244,7 +256,8 @@
                 "max": 20
               }
             }
-          ]
+          ],
+          "entryName": "angler_tooth_arrow"
         },
         {
           "type": "minecraft:item",
@@ -259,7 +272,8 @@
                 "max": 2
               }
             }
-          ]
+          ],
+          "entryName": "basilisk_arrow"
         },
         {
           "type": "minecraft:item",
@@ -274,7 +288,8 @@
                 "max": 2
               }
             }
-          ]
+          ],
+          "entryName": "shock_arrow"
         },
         {
           "type": "minecraft:item",
@@ -289,7 +304,8 @@
                 "max": 14
               }
             }
-          ]
+          ],
+          "entryName": "octine_arrow"
         },
         {
           "type": "minecraft:item",
@@ -310,7 +326,8 @@
                 "minecraft:custom_model_data": 41
               }
             }
-          ]
+          ],
+          "entryName": "syrmorite_nugget"
         },
         {
           "type": "minecraft:item",
@@ -331,7 +348,8 @@
                 "minecraft:custom_model_data": 42
               }
             }
-          ]
+          ],
+          "entryName": "octine_nugget"
         },
         {
           "type": "minecraft:item",
@@ -346,7 +364,8 @@
                 "max": 9
               }
             }
-          ]
+          ],
+          "entryName": "reed_donut"
         },
         {
           "type": "minecraft:item",
@@ -361,7 +380,8 @@
                 "max": 8
               }
             }
-          ]
+          ],
+          "entryName": "jam_donut"
         },
         {
           "type": "minecraft:item",
@@ -376,7 +396,8 @@
                 "max": 18
               }
             }
-          ]
+          ],
+          "entryName": "sap_ball"
         },
         {
           "type": "minecraft:item",
@@ -391,7 +412,8 @@
                 "max": 8
               }
             }
-          ]
+          ],
+          "entryName": "weeping_blue"
         },
         {
           "type": "minecraft:item",
@@ -406,7 +428,8 @@
                 "max": 10
               }
             }
-          ]
+          ],
+          "entryName": "green_dentrothyst"
         },
         {
           "type": "minecraft:item",
@@ -427,7 +450,8 @@
                 "minecraft:custom_model_data": 18
               }
             }
-          ]
+          ],
+          "entryName": "sulfur"
         },
         {
           "type": "minecraft:item",
@@ -448,9 +472,11 @@
                 "minecraft:custom_model_data": 7
               }
             }
-          ]
+          ],
+          "entryName": "swamp_reed"
         }
-      ]
+      ],
+      "name": "pot_loot"
     }
   ]
 }

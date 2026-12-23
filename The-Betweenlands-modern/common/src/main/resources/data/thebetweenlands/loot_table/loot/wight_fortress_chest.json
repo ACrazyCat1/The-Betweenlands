@@ -26,7 +26,8 @@
             }
           ]
         }
-      ]
+      ],
+      "name": "shared_lore_pool"
     },
     {
       "rolls": 1,
@@ -53,7 +54,8 @@
             }
           ]
         }
-      ]
+      ],
+      "name": "lore_scrap"
     },
     {
       "rolls": 1,
@@ -69,7 +71,8 @@
           "name": "thebetweenlands:gem_singer",
           "weight": 1
         }
-      ]
+      ],
+      "name": "shared_gemsinger_pool"
     },
     {
       "rolls": 1,
@@ -84,7 +87,8 @@
           "name": "thebetweenlands:ring_of_flight",
           "weight": 1
         }
-      ]
+      ],
+      "name": "shared_flight_ring_pool"
     },
     {
       "rolls": {
@@ -103,7 +107,8 @@
           "name": "thebetweenlands:wights_bane",
           "weight": 1
         }
-      ]
+      ],
+      "name": "shared_wight_pool"
     },
     {
       "rolls": {
@@ -122,7 +127,8 @@
           "name": "thebetweenlands:critter_cruncher",
           "weight": 1
         }
-      ]
+      ],
+      "name": "shared_critter_pool"
     },
     {
       "rolls": {
@@ -141,7 +147,8 @@
           "name": "thebetweenlands:sludge_slicer",
           "weight": 1
         }
-      ]
+      ],
+      "name": "shared_sludge_pool"
     },
     {
       "rolls": {
@@ -160,7 +167,8 @@
           "name": "thebetweenlands:hag_hacker",
           "weight": 1
         }
-      ]
+      ],
+      "name": "shared_hag_pool"
     },
     {
       "rolls": {
@@ -179,7 +187,8 @@
           "name": "thebetweenlands:forbidden_fig",
           "weight": 1
         }
-      ]
+      ],
+      "name": "shared_fig_pool"
     },
     {
       "rolls": 1,
@@ -194,7 +203,8 @@
           "name": "thebetweenlands:explorers_hat",
           "weight": 1
         }
-      ]
+      ],
+      "name": "shared_hat_pool"
     },
     {
       "rolls": {
@@ -213,7 +223,8 @@
           "name": "thebetweenlands:swift_pick",
           "weight": 1
         }
-      ]
+      ],
+      "name": "shared_pick_pool"
     },
     {
       "rolls": {
@@ -240,7 +251,8 @@
               "condition": "thebetweenlands:from_shared_pool",
               "guaranteed_after_percentage": 0.6
             }
-          ]
+          ],
+          "entryName": "ring_of_flight"
         },
         {
           "type": "minecraft:item",
@@ -250,7 +262,8 @@
             {
               "condition": "thebetweenlands:from_shared_pool"
             }
-          ]
+          ],
+          "entryName": "forbidden_fig"
         },
         {
           "type": "minecraft:item",
@@ -260,7 +273,8 @@
             {
               "condition": "thebetweenlands:from_shared_pool"
             }
-          ]
+          ],
+          "entryName": "explorers_hat"
         },
         {
           "type": "minecraft:item",
@@ -270,7 +284,8 @@
             {
               "condition": "thebetweenlands:from_shared_pool"
             }
-          ]
+          ],
+          "entryName": "swift_pick"
         },
         {
           "type": "minecraft:item",
@@ -280,7 +295,8 @@
             {
               "condition": "thebetweenlands:from_shared_pool"
             }
-          ]
+          ],
+          "entryName": "wights_bane"
         },
         {
           "type": "minecraft:item",
@@ -290,7 +306,8 @@
             {
               "condition": "thebetweenlands:from_shared_pool"
             }
-          ]
+          ],
+          "entryName": "critter_cruncher"
         },
         {
           "type": "minecraft:item",
@@ -300,7 +317,8 @@
             {
               "condition": "thebetweenlands:from_shared_pool"
             }
-          ]
+          ],
+          "entryName": "hag_hacker"
         },
         {
           "type": "minecraft:item",
@@ -310,7 +328,8 @@
             {
               "condition": "thebetweenlands:from_shared_pool"
             }
-          ]
+          ],
+          "entryName": "sludge_slicer"
         },
         {
           "type": "minecraft:item",
@@ -320,24 +339,28 @@
             {
               "condition": "thebetweenlands:from_shared_pool"
             }
-          ]
+          ],
+          "entryName": "gem_singer"
         },
         {
           "type": "minecraft:item",
           "name": "thebetweenlands:aspectrus_seeds",
-          "weight": 10
+          "weight": 10,
+          "entryName": "aspectrus_seeds"
         },
         {
           "type": "minecraft:item",
           "name": "thebetweenlands:life_crystal_fragment",
-          "weight": 8
+          "weight": 8,
+          "entryName": "life_crystal_fragment"
         },
         {
           "type": "minecraft:loot_table",
           "value": "thebetweenlands:loot/music_disc",
           "weight": 7
         }
-      ]
+      ],
+      "name": "rare_loot"
     },
     {
       "rolls": {
@@ -366,7 +389,8 @@
                 "minecraft:custom_model_data": 38
               }
             }
-          ]
+          ],
+          "entryName": "amulet_socket"
         },
         {
           "type": "minecraft:item",
@@ -379,7 +403,8 @@
                 "minecraft:custom_model_data": 40
               }
             }
-          ]
+          ],
+          "entryName": "scroll"
         },
         {
           "type": "minecraft:item",
@@ -394,7 +419,8 @@
                 "max": 2
               }
             }
-          ]
+          ],
+          "entryName": "wight_heart"
         },
         {
           "type": "minecraft:item",
@@ -409,12 +435,14 @@
                 "max": 3
               }
             }
-          ]
+          ],
+          "entryName": "angry_pebble"
         },
         {
           "type": "minecraft:item",
           "name": "thebetweenlands:bone_wayfinder",
-          "weight": 2
+          "weight": 2,
+          "entryName": "bone_wayfinder"
         },
         {
           "type": "minecraft:item",
@@ -435,7 +463,8 @@
                 "minecraft:custom_model_data": 43
               }
             }
-          ]
+          ],
+          "entryName": "valonite_splinters"
         },
         {
           "type": "minecraft:item",
@@ -450,7 +479,8 @@
                 "max": 2
               }
             }
-          ]
+          ],
+          "entryName": "octine_ingot"
         },
         {
           "type": "minecraft:item",
@@ -471,7 +501,8 @@
                 "minecraft:custom_model_data": 11
               }
             }
-          ]
+          ],
+          "entryName": "syrmorite_ingot"
         },
         {
           "type": "minecraft:item",
@@ -492,7 +523,8 @@
                 "minecraft:custom_model_data": 19
               }
             }
-          ]
+          ],
+          "entryName": "valonite_shard"
         },
         {
           "type": "minecraft:item",
@@ -507,7 +539,8 @@
                 "max": 3
               }
             }
-          ]
+          ],
+          "entryName": "basilisk_arrow"
         },
         {
           "type": "minecraft:item",
@@ -522,7 +555,8 @@
                 "max": 3
               }
             }
-          ]
+          ],
+          "entryName": "shock_arrow"
         },
         {
           "type": "minecraft:item",
@@ -537,9 +571,11 @@
                 "max": 4
               }
             }
-          ]
+          ],
+          "entryName": "orange_dentrothyst"
         }
-      ]
+      ],
+      "name": "uncommon_loot"
     },
     {
       "rolls": {
@@ -556,12 +592,14 @@
         {
           "type": "minecraft:item",
           "name": "thebetweenlands:marshmallow",
-          "weight": 26
+          "weight": 26,
+          "entryName": "green_marshmallow"
         },
         {
           "type": "minecraft:item",
           "name": "thebetweenlands:marshmallow_pink",
-          "weight": 26
+          "weight": 26,
+          "entryName": "pink_marshmallow"
         },
         {
           "type": "minecraft:item",
@@ -582,7 +620,8 @@
                 "minecraft:custom_model_data": 4
               }
             }
-          ]
+          ],
+          "entryName": "lurker_skin"
         },
         {
           "type": "minecraft:item",
@@ -597,7 +636,8 @@
                 "max": 16
               }
             }
-          ]
+          ],
+          "entryName": "angler_tooth_arrow"
         },
         {
           "type": "minecraft:item",
@@ -618,7 +658,8 @@
                 "minecraft:custom_model_data": 41
               }
             }
-          ]
+          ],
+          "entryName": "syrmorite_nugget"
         },
         {
           "type": "minecraft:item",
@@ -639,7 +680,8 @@
                 "minecraft:custom_model_data": 42
               }
             }
-          ]
+          ],
+          "entryName": "octine_nugget"
         },
         {
           "type": "minecraft:item",
@@ -654,7 +696,8 @@
                 "max": 3
               }
             }
-          ]
+          ],
+          "entryName": "reed_donut"
         },
         {
           "type": "minecraft:item",
@@ -669,7 +712,8 @@
                 "max": 2
               }
             }
-          ]
+          ],
+          "entryName": "jam_donut"
         },
         {
           "type": "minecraft:item",
@@ -684,7 +728,8 @@
                 "max": 12
               }
             }
-          ]
+          ],
+          "entryName": "sap_ball"
         },
         {
           "type": "minecraft:item",
@@ -699,7 +744,8 @@
                 "max": 2
               }
             }
-          ]
+          ],
+          "entryName": "weeping_blue"
         },
         {
           "type": "minecraft:item",
@@ -714,9 +760,11 @@
                 "max": 4
               }
             }
-          ]
+          ],
+          "entryName": "green_dentrothyst"
         }
-      ]
+      ],
+      "name": "common_loot"
     },
     {
       "rolls": {
@@ -749,7 +797,8 @@
                 "minecraft:custom_model_data": 18
               }
             }
-          ]
+          ],
+          "entryName": "sulfur"
         },
         {
           "type": "minecraft:item",
@@ -770,9 +819,11 @@
                 "minecraft:custom_model_data": 7
               }
             }
-          ]
+          ],
+          "entryName": "swamp_reed"
         }
-      ]
+      ],
+      "name": "filler_loot"
     }
   ]
 }
