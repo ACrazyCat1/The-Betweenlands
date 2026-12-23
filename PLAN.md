@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Removed nine invisible rope pieces that could render as a white panel over the inactive Menhir's stone side.
-- **Evidence** — All 114 remaining faces sample opaque pixels from the original inactive texture.
-- **Gaps** — In-game appearance remains unverified.
-- **Next** — Check all four Menhir orientations in Fabric after a resource reload.
+- **Result** — Betweenstone Pillar selection and collision follow its axis. The item uses the upright 3D block model.
+- **Evidence** — Checked all three bounds against the rotated 14 × 16 × 14 model and legacy boxes. Verified the item parent and both textures.
+- **Gaps** — No build or client check for this change.
+- **Next** — Check all three orientations, collision and inventory rendering in the debug world.
 
 ## Next steps
 
