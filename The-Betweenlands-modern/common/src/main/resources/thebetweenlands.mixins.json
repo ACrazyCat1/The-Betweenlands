@@ -6,6 +6,8 @@
   "mixins": [
     "AmbienceLocationSyncMixin",
     "LevelChunkMixin",
+    "PlayerScentMixin",
+    "PlayerScentRestoreMixin",
     "PointedDripstoneBlockMixin"
   ],
   "client": [

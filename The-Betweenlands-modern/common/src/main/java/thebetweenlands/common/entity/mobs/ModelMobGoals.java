@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import thebetweenlands.common.capability.PlayerScent;
 import thebetweenlands.common.entity.ai.EntityAIAttackOnCollide;
 import thebetweenlands.common.entity.ai.EntityAIFlyRandomly;
 import thebetweenlands.common.entity.ai.EntityAIFlyingWander;
@@ -96,13 +97,13 @@ final class ModelMobGoals {
             case "chiromaw_tame" -> goals.addGoal(6, new EntityAIFlyingWander(mob, 0.5));
             case "chiromaw_greebling_rider" -> {
                 goals.addGoal(3, new EntityAIFlyingWander(mob, 0.75, 5));
-                targets.addGoal(4, new EntityAINearestAttackableSmellyTarget<>(mob, Player.class, true, ModelMobGoals::smelly));
+                targets.addGoal(4, new EntityAINearestAttackableSmellyTarget<>(mob, Player.class, true, PlayerScent::smelly));
             }
             case "gas_cloud" -> gasCloud();
             case "silt_crab", "bubbler_crab" -> crab(id.equals("silt_crab") ? 4 : 5);
-            case "lurker" -> targets.addGoal(1, new EntityAINearestAttackableSmellyTarget<>(mob, Player.class, false, ModelMobGoals::smelly));
+            case "lurker" -> targets.addGoal(1, new EntityAINearestAttackableSmellyTarget<>(mob, Player.class, false, PlayerScent::smelly));
             case "swarm" -> targets.addGoal(0, new EntityAINearestAttackableTargetNonImmune<>(mob, Player.class,
-                    1, false, false, null, player -> player.getTags().contains("thebetweenlands:infestation_ignore")));
+                    1, false, false, null, PlayerScent::ignoresInfestation));
             case "wall_lamprey" -> targets.addGoal(0, new EntityAIHurtByTargetImproved(mob, false));
             case "sludge_menace", "wall_living_root" -> targets.addGoal(0, new EntityAIHurtByTargetImproved(mob, true) {
                 @Override
@@ -115,11 +116,6 @@ final class ModelMobGoals {
         }
     }
 
-    // External state inputs until the two timed player capabilities are ported.
-    private static boolean smelly(LivingEntity entity) {
-        return entity.getTags().contains("thebetweenlands:rot_smell")
-                && !entity.getTags().contains("thebetweenlands:rot_smell_immunity");
-    }
 
     private void pair(String partner, int priority) {
         var type = BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id(partner));
@@ -191,7 +187,7 @@ final class ModelMobGoals {
     }
 
     private void wight() {
-        targets.addGoal(0, new EntityAITargetNonSneaking(mob, ModelMobGoals::smelly));
+        targets.addGoal(0, new EntityAITargetNonSneaking(mob, PlayerScent::smelly));
         targets.addGoal(1, retaliation());
         goals.addGoal(1, new EntityAIWightAttack(mob, 1, false, () -> mob.getTarget() == null, () -> volatileForm));
         goals.addGoal(2, new EntityAIWightBuffSwampHag(mob, () -> volatileForm, this::setVolatile,

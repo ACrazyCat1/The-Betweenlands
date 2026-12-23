@@ -11,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
+import thebetweenlands.common.capability.PlayerScent;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.registries.WorldgenRegistry;
 import thebetweenlands.platform.PlatformLiquidBlock;
@@ -36,6 +37,9 @@ public final class BetweenlandsLiquidBlock extends PlatformLiquidBlock {
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (liquid == BetweenlandsLiquid.STAGNANT_WATER && !level.isClientSide && entity instanceof Player player) {
+            PlayerScent.of(player).expose(level.getGameTime());
+        }
         if (liquid.isWater()) return;
         int depth = state.getValue(LEVEL);
         double surface = pos.getY() + 1 - ((depth >= 8 ? 0 : depth) + 1) / 9.0F;

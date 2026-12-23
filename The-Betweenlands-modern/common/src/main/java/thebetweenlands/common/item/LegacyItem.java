@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
 
 /** A registered item identity for content whose gameplay has yet to be ported. */
-public final class LegacyItem extends Item {
+public class LegacyItem extends Item {
     public record Variant(int meta, String translation) {}
 
     private final String translation;

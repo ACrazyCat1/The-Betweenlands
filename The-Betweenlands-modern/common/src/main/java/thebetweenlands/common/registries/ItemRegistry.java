@@ -16,6 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
 import thebetweenlands.common.item.ItemCritter;
+import thebetweenlands.common.item.ItemFumigant;
+import thebetweenlands.common.item.ItemMobAnadia;
 import thebetweenlands.common.item.ItemNet;
 import thebetweenlands.common.item.LegacyItem;
 
@@ -29,7 +31,7 @@ public enum ItemRegistry implements Supplier<Item> {
     DENTROTHYST_SHARD_ORANGE(Tab.ITEMS, ItemRegistry::plain),
     DENTROTHYST_SHARD_GREEN(Tab.ITEMS, ItemRegistry::plain),
     FISH_BAIT(Tab.ITEMS, durable(64)),
-    FUMIGANT(Tab.ITEMS, ItemRegistry::plain),
+    FUMIGANT(Tab.ITEMS, ItemFumigant::new),
     SAP_BALL(Tab.ITEMS),
     ROTTEN_FOOD(Tab.HIDDEN, ItemRegistry::plain),
     MIDDLE_FRUIT_BUSH_SEEDS(Tab.PLANTS),
@@ -246,7 +248,7 @@ public enum ItemRegistry implements Supplier<Item> {
     SLUDGE_WORM_EGG_SAC(Tab.ITEMS, stack(16)),
     TINY_SLUDGE_WORM(Tab.ITEMS, stack(1)),
     TINY_SLUDGE_WORM_HELPER(Tab.ITEMS, stack(1)),
-    ANADIA(Tab.ITEMS, stack(1)),
+    ANADIA(Tab.ITEMS, ItemMobAnadia::new),
     JELLYFISH(Tab.ITEMS, stack(1)),
     SILT_CRAB(Tab.ITEMS, stack(1)),
     BUBBLER_CRAB(Tab.ITEMS, stack(1)),
