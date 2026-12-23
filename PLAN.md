@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Betweenstone, Pitstone and Cragrock pillars retain fresh, swamp or stagnant water. Pillars, panes and stairs share placement and water tick helpers.
-- **Evidence** — Reviewed dry defaults, axis placement and bucket handling. Each of 54 pillar state combinations matches one model variant.
-- **Gaps** — No build or in-game check for this change.
-- **Next** — Check submerged placement, bucket pickup, flow and reload on horizontal and vertical pillars.
+- **Result** — Audited legacy networking. Port behavior with each feature. Gecko rustling and Wight bursts already use vanilla events. All three loaders register `AmbienceSnapshot` for nearby locations.
+- **Evidence** — `MessageRegistry` registers 47 message classes in 48 directions (33 clientbound, 15 serverbound, Draeton physics both ways). The Fortress Boss idle send is commented out. `GenericDataManager` supports environment events and locations.
+- **Gaps** — Missing Dark Druid teleport particles at both ends, Mire Snail hatch slime and squish, and Peat Mummy summon particles. Restore altar progress and start effects with the ritual. Source review only. Pillar waterlogging still needs in-game verification.
+- **Next** — Restore Dark Druid teleport effects at both positions and check the original 64-block audience with two players.
 
 ## Next steps
 
