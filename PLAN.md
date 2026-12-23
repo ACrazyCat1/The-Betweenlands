@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — All 290 named item IDs and 97 legacy loot tables are registered or packaged. [ItemRegistry](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/ItemRegistry.java) resolves items after registration. The [converter](The-Betweenlands-modern/tools/convert_loot_tables.py) preserves existing block tables. Run `python3 tools/convert_loot_tables.py --check` from the modern project.
-- **Evidence** — All three loader builds passed and their JARs contain byte-identical copies of all 97 tables. Fabric resolved 290 item IDs, rolled all 97 tables, and returned Slimy Bone, a placed Rock Snot pod, Anadia data and Idol Heads loot. Source comparison matched 249 pools and 1,001 entries including weights and quality.
-- **Gaps** — Many item classes still use basic factories. Corrosion, fluid colors, custom renderers, species state producers and event overrides remain open. Shared-pool markers exclude reserved loot from ordinary rolls. No shared storage or cross-container guarantees yet. Forge and NeoForge runtime, client display, critter release and player inventory checks are unverified.
-- **Next** — Port shared loot storage and test two Cragrock Tower containers with the same structure seed across a reload.
+- **Result** — All 48 legacy [utility sources](The-Betweenlands-modern/common/src/main/java/thebetweenlands/util) are present, including five physics files. Kept the five existing ports. Copied the other 43 and the weight interface. Use `NBTHelper.updateStackNBT` for writes because `getStackNBTSafe` returns a snapshot. The pouch blacklist uses the `thebetweenlands:pouch_blacklist` item tag.
+- **Evidence** — Compared relative source paths. Fabric, Forge and NeoForge compileJava passed on JDK 21. Checked Euler and Runge–Kutta steps for exponential growth and weighted selection at a bucket boundary.
+- **Gaps** — No in-game checks. ModelConverter takes explicit legacy geometry, Mesh takes a vertex consumer, lighting returns packed values and stencil reservation requires an existing attachment. FakeClientWorld supplies an empty view. Forge extended state and capability data need caller-specific migration. RecipeHelper remains inactive as in the original.
+- **Next** — Check client render hooks and projection against a known point, then verify player teleport and floating resets on a dedicated server.
 
 ## Next steps
 
