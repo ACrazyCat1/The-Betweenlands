@@ -70,7 +70,7 @@ public final class BlockGeckoCage extends Block implements EntityBlock {
                 || !(level.getBlockEntity(pos) instanceof TileEntityGeckoCage cage)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (stack.getItem() instanceof ItemCritter) {
+        if (ItemCritter.isGecko(stack)) {
             if (cage.usages() > 0) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             if (!level.isClientSide) {
                 cage.setGecko((int) ItemCritter.health(stack), stack.get(DataComponents.CUSTOM_NAME));

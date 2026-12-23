@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -32,9 +33,23 @@ public final class ItemCritter extends Item {
         return tag.contains("Health") ? tag.getFloat("Health") : 12;
     }
 
+    // Net-caught geckos predate the Entity compound used by the legacy loot tables.
+    private static EntityType<?> species(ItemStack stack) {
+        var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        return switch (tag.getCompound("Entity").getString("id")) {
+            case "thebetweenlands:firefly" -> BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("firefly"));
+            case "thebetweenlands:dragonfly" -> BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("dragonfly"));
+            default -> EntityRegistry.gecko();
+        };
+    }
+
+    public static boolean isGecko(ItemStack stack) {
+        return stack.getItem() instanceof ItemCritter && species(stack) == EntityRegistry.gecko();
+    }
+
     @Override
     public Component getName(ItemStack stack) {
-        return EntityRegistry.gecko().getDescription();
+        return species(stack).getDescription();
     }
 
     @Override
@@ -42,14 +57,14 @@ public final class ItemCritter extends Item {
         var level = context.getLevel();
         var stack = context.getItemInHand();
         var pos = context.getClickedPos().relative(context.getClickedFace());
-        var gecko = EntityRegistry.gecko().create(level);
-        if (gecko == null) return InteractionResult.FAIL;
-        gecko.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
-        if (!level.noCollision(gecko)) return InteractionResult.FAIL;
+        var critter = species(stack).create(level);
+        if (critter == null) return InteractionResult.FAIL;
+        critter.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
+        if (!level.noCollision(critter)) return InteractionResult.FAIL;
         if (!level.isClientSide) {
-            gecko.setHealth(health(stack));
-            gecko.setCustomName(stack.get(DataComponents.CUSTOM_NAME));
-            if (!level.addFreshEntity(gecko)) return InteractionResult.FAIL;
+            if (critter instanceof EntityGecko gecko) gecko.setHealth(health(stack));
+            critter.setCustomName(stack.get(DataComponents.CUSTOM_NAME));
+            if (!level.addFreshEntity(critter)) return InteractionResult.FAIL;
             stack.consume(1, context.getPlayer());
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
