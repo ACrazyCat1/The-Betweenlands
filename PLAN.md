@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — [Weedwood Walkway](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/block/structure/BlockWalkway.java) now uses the original 128×128 texture mapping in both models. Restored the item display, particles, hardness, drops, rotations and one-tick Speed II effect. Existing water and support state keys are unchanged.
-- **Evidence** — Forge verified the walkway sprite, 42 supported or 30 suspended faces and cutout layer across 48 states. Fabric tested placement, support changes, drops, speed and fresh, swamp and stagnant water retention and restoration. NeoForge compiled.
-- **Gaps** — Tested the eight walkway files over `f3aac65` in isolation after unrelated Gecko Cage and Spirit Tree compilation errors in the working tree. Check the placed walkway against 1.12.2 and retest integration when those edits are complete.
-- **Next** — Compare the three trap tile entities with their base and overlay models before porting activation, cooldown, animation and damage.
+- **Result** — Restored four wisp colors, distance fade, visibility in Spirit Trees and newly generated Cragrock Towers, and player drops. Gecko cages face the placer and show their occupant. Nets capture geckos, sap spit heals them, and harvesting the cage releases them.
+- **Evidence** — All loaders compiled. A Fabric GameTest checked placement, loot, capture, saved name and health, healing, release, scheduled visibility, collision and drops. Forge resolved renderers for all 12 states and textured geometry for all five items.
+- **Gaps** — The [block checklist](BLOCKS_TODO.md) tracks missing visibility triggers, Herblore, recipes and advancements. The wisp uses full-bright quads and the cage item approximates angled mesh panels. No placed visual comparison or natural generation test yet.
+- **Next** — Check the glow from 10 to 50 blocks away and compare a named gecko in all four cage orientations with 1.12.2.
 
 ## Next steps
 

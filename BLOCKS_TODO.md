@@ -4,7 +4,7 @@ Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy im
 
 **Source inventory** — 580 of 581 active legacy IDs have matching registrations and blockstate JSON. `glowing_goop_underwater` maps to waterlogged `glowing_goop`. The [122 newest registrations](#newly-registered-blocks) still need gameplay and visual checks.
 
-To refresh the count, compare lowercased active block fields in the original `BlockRegistry` with `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks`, `WorldgenBlocks` (including `data/thebetweenlands/legacy/worldgen_blocks.json`), `LegacyVariantBlocks` and the four liquid blocks. Check blockstates and drops separately. The 356 block loot tables leave 224 IDs to classify against Java drops and intentional no-drop behavior.
+To refresh the count, compare lowercased active block fields in the original `BlockRegistry` with `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks`, `WorldgenBlocks` (including `data/thebetweenlands/legacy/worldgen_blocks.json`), `LegacyVariantBlocks` and the four liquid blocks. Check blockstates and drops separately. The 357 block loot tables leave 223 IDs to classify against Java drops and intentional no-drop behavior.
 
 ## Registered blocks with parity work remaining
 
@@ -54,7 +54,7 @@ Review state variants, tick and collision behavior, tool and equipment checks, a
 - **BlockSpreadingSludgyDirt** — `spreading_sludgy_dirt`
 - **Stalactites.** `stalactite` and `life_crystal_stalactite` use pointed dripstone. Check client rendering, natural cave and ore positioning, old columns on reload, and the Life Crystal ore creative entry. Gem Singer integration remains open.
 - **BlockSwampGrass** — `swamp_grass`
-- **BlockWisp** — `wisp`
+- **BlockWisp** — `wisp` has four colors, distance fade, 40-tick Spirit Tree and Cragrock Tower checks and visible player drops. Add aurora and active Wisp simulacrum checks when those systems exist. Verify shader lighting and naturally generated bounds. Existing towers lack saved bounds.
 
 ### Trees and plants
 
@@ -119,7 +119,7 @@ Review menus, processing rules, item interactions, and renderers for these regis
 
 - **BlockChestBetweenlands** — `weedwood_chest`
 - **BlockDruidAltar** — `druid_altar`. Port the altar block entity, inventory, ritual timing, spawner interaction and Swamp Talisman recipe.
-- **BlockGeckoCage** — `gecko_cage`
+- **BlockGeckoCage** — `gecko_cage` stores a net-caught gecko, accepts sap spit and releases it on player harvest. Add Herblore discovery, 600-tick recovery, aspect variants and advancements. Restore recipes when syrmorite ingots and swamp reed rope exist. The net and critter currently handle geckos only.
 - **BlockGroundItem** — `ground_item`
 - **BlockMudFlowerPot** — `mud_flower_pot`
 - **BlockMudFlowerPotCandle** — `mud_flower_pot_candle`
