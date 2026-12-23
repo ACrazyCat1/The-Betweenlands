@@ -1,12 +1,16 @@
 # Betweenlands Block Registry TODO
 
-Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation. The shared block registries and the worldgen block catalog determine registration status.
+Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation. See the [port roadmap](PLAN.md) for priorities.
+
+**Source inventory** — 458 of 581 legacy block IDs are registered. All 458 have blockstate JSON. The [123 absent IDs](#unregistered-block-ids) include one underwater variant currently represented by a waterlogged state. The registered section tracks known gaps and checks, so it lists only a subset of the 458.
+
+To refresh the count, compare lowercased active block fields in the original `BlockRegistry` with `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks`, `WorldgenBlocks` (including `data/thebetweenlands/legacy/worldgen_blocks.json`) and the four liquid blocks. Check blockstates and drops separately. The 354 block loot tables leave 104 IDs to classify against Java drops and intentional no-drop behavior.
 
 ## Registered blocks with parity work remaining
 
 - **Building blocks.** Slabs, stairs, fences, walls, ladders, and trapdoors expose waterlogged states through the modern block classes. Review fluid replacement, slab merging and silk touch, wall geometry and connections, trapdoor and ladder interactions, and redstone activation and sounds before calling the families complete.
 - **Substrates.** Swamp Dirt, Coarse Swamp Dirt, Purified Swamp Dirt, Mud Bricks, Mud Brick Shingles, and the Mud Brick Shingle Slab still need the legacy plains and beach plant support rules.
-- **Ores and bedrock.** Octine Ore still needs its ambient flame particle. Check mining tiers and break statistics, including the disabled legacy break statistics for Betweenlands Bedrock.
+- **Ores and bedrock.** Legacy `BiomeGenerator` uses `betweenlands_bedrock`. The modern floor rule in `worldgen/noise_settings/betweenlands.json` still places `minecraft:bedrock`. Restore the registered block and check carving and tree replacement in fresh chunks. Check mining tiers, disabled break statistics and Octine Ore's ambient flame particle.
 - **Drops and creative inventory.** Verify explosion drops across causes and gamerules. Verify the Swamp Grass icon and the all-bark and tarred log entries in the Blocks tab in-game. Check other legacy block inventory variants as their behavior is ported.
 - **Client visuals.** Verify converted models in-game, including connected walls and fences, mirage blocks, and inventory models.
 - **Fluids.** Swamp Water, Stagnant Water, Tar, and Rubber have liquid blocks. Stagnant Water still needs decay and rot smell. Tar Beast immunity, Marsh Runner Boots, rubber taps, and Betweenlands bucket variants depend on their corresponding systems.
@@ -65,6 +69,7 @@ Review growth, substrate support, models, color providers, and sickle and shears
 - **BlockLeavesSpiritTree** — `leaves_spirit_tree_top`, `leaves_spirit_tree_middle`, `leaves_spirit_tree_bottom`. Legacy placement and support checks are ported. Verify placement and strand breakage in-game.
 - **BlockNesting** — `nesting_block_sticks`, `nesting_block_bones`
 - **BlockRottenLog** — `log_rotten_bark`
+- **BlockSaplingBetweenlands** — `sapling_hearthgrove`. Registered in `TreeBlocks` with `WorldGenHearthgroveTree`. Check soil, growth, failed placement and sapling recovery.
 - **BlockSundew** — `sundew`
 - **BlockTintedLeaves** — `leaves_hearthgrove_tree`
 - **BlockVenusFlyTrap** — `venus_fly_trap`
@@ -99,13 +104,13 @@ Review block entities, spawners, traps, multiblock checks, and encounter hooks f
 - **BlockItemCage** — `item_cage`
 - **BlockLootPot** — `loot_pot`
 - **BlockLootUrn** — `loot_urn`
-- **BlockMobSpawnerBetweenlands** — `mob_spawner`
+- **BlockMobSpawnerBetweenlands** — `mob_spawner`. Structures place the block. Port `TileEntityMobSpawnerBetweenlands`, its spawn logic and per-structure settings.
 - **BlockMudLootPot** — `mud_loot_pot`
 - **BlockPossessedBlock** — `possessed_block`
 - **BlockSpikeTrap** — `spike_trap`
 - **BlockTarBeastSpawner** — `tar_beast_spawner`
 - **BlockTarLootPot** — `tar_loot_pot`
-- **BlockWaystone** — `waystone`. Player-facing placement and random worldgen facing are implemented. In-game orientation checks are pending.
+- **BlockWaystone** — `waystone`. Player-facing placement and random worldgen facing are implemented. Check placement, generation and reload for orientation and the reported white rectangle.
 - **BlockWormDungeonPillar** — `worm_dungeon_pillar`
 
 ### Workstations, storage, and interactive blocks
@@ -113,7 +118,7 @@ Review block entities, spawners, traps, multiblock checks, and encounter hooks f
 Review menus, processing rules, item interactions, and renderers for these registered blocks.
 
 - **BlockChestBetweenlands** — `weedwood_chest`
-- **BlockDruidAltar** — `druid_altar`
+- **BlockDruidAltar** — `druid_altar`. Port the altar block entity, inventory, ritual timing, spawner interaction and Swamp Talisman recipe.
 - **BlockGeckoCage** — `gecko_cage`
 - **BlockGroundItem** — `ground_item`
 - **BlockMudFlowerPot** — `mud_flower_pot`
@@ -135,6 +140,7 @@ Review attachment, orientation, and traversal behavior.
 Port the remaining fluid-sensitive interactions and special aquatic blocks.
 
 - **BlockAlgae** — `algae`
+- **BlockGlowingGoopUnderwater** — `glowing_goop_underwater`. The port waterlogs the regular Glowing Goop block. Reconcile the missing ID and compare facing, light, water restoration, drops and saved states before closing this entry.
 - **BlockMudTilesWater** — `mud_tiles_water` is a maze trap that collapses into stagnant water.
 - **BlockPuddle** — `puddle`
 - **BlockSludge** — `sludge`
@@ -161,7 +167,7 @@ Port growth, substrate checks, state variants, color providers, and sickle and s
 - **BlockAspectrusCrop** — `aspectrus_crop`
 - **BlockFungusCrop** — `fungus_crop`
 - **BlockMiddleFruitBush** — `middle_fruit_bush`
-- **BlockSaplingBetweenlands** — `sapling_hearthgrove`, `root_pod`
+- **BlockSaplingBetweenlands** — `root_pod`
 - **BlockSaplingSpiritTree** — `sapling_spirit_tree`
 - **BlockSpreadingRottenLog** — `log_spreading_rotten_bark`
 - **BlockWeedwoodBushInfested** — `weedwood_bush_infested_0`, `weedwood_bush_infested_1`, `weedwood_bush_infested_2`, `weedwood_bush_infested_3`, `weedwood_bush_infested_4`

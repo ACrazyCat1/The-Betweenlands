@@ -1,6 +1,6 @@
 # Betweenlands sky and atmosphere · Minecraft 1.21.1
 
-Port the 1.12.2 sky, weather, lighting, fog and world shaders to Forge, NeoForge and Fabric. Preserve the original artwork, formulas, random sequences, event timing and graphics settings. Work on one feature per session. Larger checkboxes can span sessions. Record discrepancies here and seek direction before accepting a visual or behavioral change.
+This is the atmosphere section of the [port roadmap](PLAN.md). Preserve the 1.12.2 artwork, formulas, random sequences, event timing and graphics settings on Forge, NeoForge and Fabric. Work on one feature per session. Record discrepancies here and seek direction before accepting a visual or behavioral change.
 
 ## Current handoff
 
@@ -16,7 +16,7 @@ Keep the legacy tree read-only. Put modern drawing code in `The-Betweenlands-mod
 | Integration | Forge and NeoForge | Fabric |
 | --- | --- | --- |
 | Sky, clouds and precipitation | Register custom dimension effects through `RegisterDimensionSpecialEffectsEvent` | Use `DimensionRenderingRegistry` for effects and level-specific renderers |
-| Fog color and distances | Check `ViewportEvent` against the required fog modes | Trace `FogRenderer` and use a narrow client mixin where needed |
+| Fog color and distances | Shared `BetweenlandsFogRendererMixin`, `BetweenlandsFogTickMixin` and `SwampWaterFogShaderMixin` | Same shared client mixins |
 | World passes | Check `RenderLevelStageEvent` timing | Check `WorldRenderEvents` timing |
 
 Treat world callbacks as candidates. Trace the corresponding 1.21.1 calls in `LevelRenderer` and `GameRenderer` before choosing hooks. If a required boundary has no matching callback, use a narrowly scoped client mixin and verify it runs once per intended pass.
@@ -25,7 +25,8 @@ Treat world callbacks as candidates. Trace the corresponding 1.21.1 calls in `Le
 
 ### 1. Base sky and distance fog
 
-- [ ] **Clear sky.** Register `thebetweenlands:betweenlands` effects and change the dimension JSON together. Replace display lists with reusable vertex buffers and explicit transforms. Preserve the sky color (0.1, 0.8, 0.55), dome UVs, Fast flat sky, Fancy dome and star mesh eligibility, including seed 10842 and 1,500 generation attempts. Check the horizon and zenith on each loader, vanilla cloud and celestial suppression, then return to the Overworld and check the debug world.
+- [x] **Clear sky fallback.** The dimension type selects `thebetweenlands:betweenlands`. All three loaders use `BetweenlandsSkyEffects` and `BetweenlandsSkyRenderer` with reusable Fast plane and Fancy dome buffers, legacy UVs, tint (0.1, 0.8, 0.55) and rain fade. Earlier client checks (`91dd087`) covered Fast and Fancy on each loader, buffer release, Overworld clouds and the debug world.
+- [ ] **Sky comparison and stars.** Compare the horizon and zenith with legacy captures and check Fabulous. Restore `BLSkyRenderer.createStarMesh` with seed 10842 and 1,500 attempts. Preserve shader availability and draw conditions separately from the starfield texture in step 3.
 - **Distance fog**
   - [x] Port clear-weather terrain fog from [FogHandler](The-Betweenlands/src/main/java/thebetweenlands/client/handler/FogHandler.java), including biome overrides, seeded Marsh variation, cave depth, view distance, tick smoothing and partial-tick interpolation.
   - [x] Apply linear falloff from view-space depth in dry terrain and exponential falloff in swamp water. Fabric, Forge and NeoForge verified the terrain shader modes, Water Breathing density and exclusion of linear fog from the sky pass.
@@ -34,7 +35,8 @@ Treat world callbacks as candidates. Trace the corresponding 1.21.1 calls in `Le
 
 ### 2. Events, lighting and weather
 
-- [ ] **Event inputs.** Follow [BLEnvironmentEventRegistry](The-Betweenlands/src/main/java/thebetweenlands/common/world/event/BLEnvironmentEventRegistry.java), world storage and each event's activation rules. Restore persistence and server synchronization incrementally, starting with Dense Fog. Preserve mutual exclusions, fades and random choices. Check late join, reconnect and reload during a transition. Track location ambience, Spirit Trees, Unclouded and Fogged Mind as dependencies of full fog parity.
+- [ ] **Dense Fog.** Start with [BLEnvironmentEventRegistry](The-Betweenlands/src/main/java/thebetweenlands/common/world/event/BLEnvironmentEventRegistry.java), `TimedEnvironmentEvent`, [EventDenseFog](The-Betweenlands/src/main/java/thebetweenlands/common/world/event/EventDenseFog.java) and `MessageSyncEnvironmentEventData`. Preserve off times of 30,000–39,999 ticks, on times of 5,000–9,999 ticks and the client fade step of 0.002. Persist server state and synchronize it to fog and `AmbienceEnvironment.setWeather`, which currently has no caller. Check late join, reconnect, reload during a transition and dimension exit.
+- [ ] **Other event inputs.** Port the other eight events individually with their activation rules, mutual exclusions, fades and random choices. Track location ambience, Spirit Trees, Unclouded and Fogged Mind as dependencies of full fog parity.
 - [ ] **Rift and light.** Port `EventRift`, `RiftVariant`, `RiftRenderer`, `RiftMaskRenderer` and `OverworldRiftSkyRenderer`. Preserve seed, transforms, mirroring, masks, overlays and optional clouds. Keep the base celestial angle at 0.8 and derive the rift sky from advancing world time. Reproduce rift-dependent brightness and surface-to-cave light tables. Verify the activation counter jumps from 108 to 289, caps at 350 and falls by four toward zero. Compare day and night through the same rift.
 - [ ] **Weather.** Port `BLRainRenderer` and `BLSnowRenderer` with Heavy Rain, Thunderstorm, Winter and Snowfall inputs. Check snowfall priority over rain, precipitation under roofs, intensity ramps and sky dimming.
 - [ ] **Auroras and event skies.** Preserve `AuroraRenderer` gradients, spawning, movement and removal. Restore Blood Sky and Spoopy overlays, fog changes and fades. Check entry and exit with the custom shaders disabled first.
@@ -46,7 +48,7 @@ Evaluate 1.21.1 `PostChain` for fullscreen passes. Use explicit render targets w
 - [ ] **Frame timing.** Trace [ShaderHandler](The-Betweenlands/src/main/java/thebetweenlands/client/handler/ShaderHandler.java), `ShaderHelper` and `PreRenderShadersHookTransformer`. Clear light and volume lists at frame start. At world end, capture matrices and scene depth including the held item and excluding the water overlay. Legacy composites immediately before entity outlines. Prove these boundaries with a foreground block, held item, water and outlined entity before adding effects.
 - [ ] **Starfield.** Port the faded starfield first. Replace implicit GLSL inputs, `gl_Fog` and fragment outputs with explicit attributes, uniforms and outputs. Preserve time scale, camera offset, pause behavior and texture update order. Use the textured sky until the shader target is ready. Check orientation, seams and resolution after resize and resource reload.
 - [ ] **World pass.** Reconstruct positions from depth and inverse camera matrices. Preserve the single sorted pass of up to 32 lights, including negative lights, and the gas and repeller shield color/depth inputs. Verify occlusion while moving and turning. Track missing entity and block-entity producers separately.
-- [ ] **Ground fog.** Bring over the original height map and metadata. Match [GroundFog](The-Betweenlands/src/main/java/thebetweenlands/client/render/shader/postprocessing/GroundFog.java) selection up to 16 volumes. Verify overlapping censer and Sludge Worm Dungeon volumes, terrain intersections and removal.
+- [ ] **Ground fog.** Bring over `textures/shaders/ground_fog_height_map.png` and its `.mcmeta` from the original assets. Match [GroundFog](The-Betweenlands/src/main/java/thebetweenlands/client/render/shader/postprocessing/GroundFog.java) selection up to 16 volumes. Verify overlapping censer and Sludge Worm Dungeon volumes, terrain intersections and removal.
 - [ ] **Light shafts and swirl.** Compare scene depth with the **flat sky clip-plane depth** written by `BLSkyRenderer.renderFlatSky`. The rift mask controls the projected Overworld view separately. Match Blood Sky's beat, Spoopy transparency, terrain occlusion and portal swirl from `PlayerPortalHandler`.
 
 Preserve both draw orders from [BLSkyRenderer](The-Betweenlands/src/main/java/thebetweenlands/client/render/sky/BLSkyRenderer.java) and [WorldShader](The-Betweenlands/src/main/java/thebetweenlands/client/render/shader/postprocessing/WorldShader.java).

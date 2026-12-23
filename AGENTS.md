@@ -30,10 +30,10 @@ To inspect the registered Betweenlands blockstates, cycle **World Type** on the 
 
 Put shared Java code in `The-Betweenlands-modern/common/src/main/java/` and shared assets and data in `The-Betweenlands-modern/common/src/main/resources/`. Each loader compiles and packages these directories with its own sources. Keep loader entry points and metadata under the corresponding `forge/`, `neoforge/`, or `fabric/` module.
 
-Regenerate the shared language JSON from `The-Betweenlands-modern/` with:
+Preview the legacy language conversion from `The-Betweenlands-modern/`. The converter still maps only one block translation key. Compare the preview with the shared language JSON before applying any changes so modern identifiers survive.
 
 ```sh
-python3 tools/convert_lang.py ../The-Betweenlands/src/main/resources/assets/thebetweenlands/lang common/src/main/resources/assets/thebetweenlands/lang
+python3 tools/convert_lang.py ../The-Betweenlands/src/main/resources/assets/thebetweenlands/lang build/converted-lang
 ```
 
 Convert legacy block and item model JSON from `The-Betweenlands-modern/`. The command below writes to a preview directory. Use the shared resource models directory as the destination to apply the conversions. Append `--check` to report pending changes without writing files.
