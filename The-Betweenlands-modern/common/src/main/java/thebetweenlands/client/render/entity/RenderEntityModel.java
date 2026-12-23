@@ -1,0 +1,235 @@
+package thebetweenlands.client.render.entity;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import thebetweenlands.client.render.model.entity.EntityModelCatalog;
+import thebetweenlands.client.render.model.entity.ModelBubblerCrab;
+import thebetweenlands.client.render.model.entity.ModelFrog;
+import thebetweenlands.client.render.model.entity.ModelMireSnail;
+import thebetweenlands.client.render.model.entity.ModelPyrad;
+import thebetweenlands.client.render.model.entity.ModelRootSprite;
+import thebetweenlands.client.render.model.entity.ModelSiltCrab;
+import thebetweenlands.client.render.model.entity.ModelTarminion;
+import thebetweenlands.client.render.model.entity.ModelTermite;
+import thebetweenlands.common.entity.EntityModelObject;
+import thebetweenlands.common.entity.mobs.EntityModelMob;
+
+/** Shared renderer for types that have a ported mesh but no species-specific renderer yet. */
+final class RenderEntityModel extends EntityRenderer<Entity> {
+    private final String id;
+    private final List<List<Layer>> variants;
+
+    RenderEntityModel(EntityRendererProvider.Context context, String id) {
+        super(context);
+        this.id = id;
+        variants = buildVariants(id);
+    }
+
+    private static List<List<Layer>> buildVariants(String id) {
+        return switch (id) {
+            case "anadia" -> {
+                List<List<Layer>> fish = new ArrayList<>();
+                for (int set = 1; set <= 3; set++) {
+                    for (String color : List.of("base", "silver", "purple", "green", "smoked", "rotten")) {
+                        fish.add(List.of(layer("anadia_" + set + "_" + color)));
+                    }
+                }
+                yield fish;
+            }
+            case "betweenlands_fish_hook" -> skins("bl_fish_hook");
+            case "bl_arrow" -> skins("worm_arrow");
+            case "cave_fish" -> skins("cave_fish", "cave_fish_leader");
+            case "chiromaw_greebling_rider" -> skins("chiromaw_rider");
+            case "chiromaw_hatchling" -> skins("chiromaw_hatchling", "chiromaw_egg", "chiromaw_hatchling_lightning",
+                    "chiromaw_hatchling_blink_1", "chiromaw_hatchling_blink_2",
+                    "chiromaw_hatchling_lightning_blink_1", "chiromaw_hatchling_lightning_blink_2");
+            case "chiromaw_tame", "draeton_chiromaw_tamed" -> skins("chiromaw_tame", "chiromaw_tame_lightning");
+            case "crypt_crawler" -> skins("crypt_crawler", "crypt_crawler_biped");
+            case "decay_pit_target" -> List.of(List.of(layer("decay_pit_plug"),
+                    layer("decay_pit_target", 4.5F, 0)), List.of(layer("decay_pit_target_shield")));
+            case "draeton" -> List.of(List.of(layer("draeton_carriage"), layer("draeton_balloon", 1.375F, 0)));
+            case "draeton_firefly" -> skins("firefly");
+            case "draeton_dragonfly", "dragonfly" -> skins("dragon_fly");
+            case "emberling" -> skins("emberling", "emberling_sleeping");
+            case "fishing_spear" -> skins("fishing_spear", "fishing_spear_urchin");
+            case "fortress_boss_projectile" -> skins("sword_energy");
+            case "fortress_boss_spawner", "fortress_boss_turret" -> skins("wight");
+            case "fortress_boss_teleporter" -> skins("fortress_boss");
+            case "frog" -> skins("frog_0", "frog_1", "frog_2", "frog_3", "frog_poison");
+            case "grapping_hook_node" -> skins("shambler_tongue_end");
+            case "greebling" -> skins("greebling_0", "greebling_1");
+            case "jellyfish" -> skins("jellyfish_1", "jellyfish_2", "jellyfish_3", "jellyfish_4", "jellyfish_5");
+            case "lurker_skin_raft" -> skins("lurker_skin_shield", "lurker_skin_raft");
+            case "moving_spawner_hole", "wall_living_root", "sludge_menace" -> skins("wall_hole");
+            case "rock_snot_tendril" -> skins("rock_snot_grabber");
+            case "small_sludge_worm" -> worm("smol_sludge_worm", 9, 0.3125F);
+            case "tiny_sludge_worm", "tiny_sludge_worm_helper" -> worm("tiny_sludge_worm", 6, 0.1875F);
+            case "spirit_tree_face_mask" -> skins("spirit_tree_face_mask_large", "spirit_tree_face_mask_small");
+            case "spirit_tree_face_small", "tamed_spirit_tree_face" -> skins("spirit_tree_face_small1", "spirit_tree_face_small2");
+            case "thrown_tarminion" -> skins("tarminion");
+            case "toad" -> skins("giant_toad");
+            case "triggered_sludge_wall_jet" -> skins("sludge_wall_jet");
+            case "weedwood_rowboat" -> skins("weedwood_rowboat", "weedwood_rowboat_tarred");
+            case "wight" -> skins("wight", "wight_frosty");
+            case "wild_emberling" -> skins("emberling_wild");
+            default -> skins(id);
+        };
+    }
+
+    private static List<List<Layer>> skins(String... names) {
+        List<List<Layer>> result = new ArrayList<>();
+        for (String name : names) {
+            result.add(List.of(layer(name)));
+        }
+        return result;
+    }
+
+    private static List<List<Layer>> worm(String name, int count, float spacing) {
+        List<Layer> segments = new ArrayList<>();
+        segments.add(layer(name + "_head"));
+        for (int index = 1; index < count; index++) {
+            segments.add(layer(name + (index == count - 1 ? "_tail" : "_body"), 1.5F, index * spacing));
+        }
+        return List.of(segments);
+    }
+
+    private static Layer layer(String name) {
+        // Some legacy meshes use a local origin instead of the standard 24-pixel foot plane.
+        float origin = switch (name) {
+            case "bl_fish_hook" -> 1.75F;
+            case "chiromaw_droppings" -> 0.25F;
+            case "greebling_coracle" -> 2.5F;
+            case "jellyfish_1", "jellyfish_2", "jellyfish_3", "jellyfish_4", "jellyfish_5" -> 2.5F;
+            case "jellyfish_cave" -> 2.29F;
+            case "lurker_skin_shield" -> 0.375F;
+            case "mummy_arm", "wall_hole" -> 1F;
+            case "rock_snot_grabber" -> 0.125F;
+            case "rope_node" -> 0.0625F;
+            case "shambler_tongue_end" -> 1.1F;
+            case "spirit_tree_face_small1" -> 0.5F;
+            case "volarkite" -> 1.35F;
+            case "weedwood_rowboat", "weedwood_rowboat_tarred" -> 0F;
+            default -> 1.5F;
+        };
+        return layer(name, origin, 0);
+    }
+
+    private static Layer layer(String name, float origin, float z) {
+        var entry = EntityModelCatalog.entries().stream().filter(e -> e.name().equals(name)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Missing entity model " + name));
+        ModelPart root = entry.bake();
+        HierarchicalModel<Entity> animation = switch (name) {
+            case "bubbler_crab" -> new ModelBubblerCrab<>(root);
+            case "frog_0", "frog_1", "frog_2", "frog_3", "frog_poison" -> new ModelFrog<>(root);
+            case "mire_snail" -> new ModelMireSnail<>(root);
+            case "pyrad" -> new ModelPyrad<>(root);
+            case "root_sprite" -> new ModelRootSprite<>(root);
+            case "silt_crab" -> new ModelSiltCrab<>(root);
+            case "tarminion" -> new ModelTarminion<>(root);
+            case "termite" -> new ModelTermite<>(root);
+            default -> null;
+        };
+        return new Layer(root, entry.skin().get(), entry.overlay(), animation, origin, z);
+    }
+
+    private List<Layer> layers(Entity entity) {
+        int variant = entity instanceof EntityModelMob mob ? mob.variant() : ((EntityModelObject) entity).variant();
+        return variants.get(variant >= 0 && variant < variants.size() ? variant : 0);
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(Entity entity) {
+        return layers(entity).getFirst().skin();
+    }
+
+    @Override
+    public void render(Entity entity, float yaw, float partialTick, PoseStack poses, MultiBufferSource buffers, int light) {
+        if (!entity.isInvisible()) {
+            poses.pushPose();
+            float scale = switch (id) {
+                case "cave_fish", "sludge_ball", "termite" -> 0.5F;
+                case "dragonfly", "draeton_dragonfly", "fortress_boss_projectile" -> 0.6F;
+                case "olm" -> 0.75F;
+                case "fortress_boss_teleporter", "betweenlands_fish_hook" -> 0.8F;
+                case "fortress_boss_spawner", "wight" -> 0.9F;
+                case "chiromaw_matriarch" -> 1.5F;
+                case "swarm" -> 0.4F;
+                default -> 1F;
+            };
+            poses.scale(-scale, -scale, scale);
+            float age = entity.tickCount + partialTick;
+            if (!id.equals("swarm")) {
+                poses.mulPose(Axis.YP.rotationDegrees(180 + yaw));
+            }
+            for (Layer layer : layers(entity)) {
+                if (id.equals("swarm")) {
+                    renderSwarm(layer, entity, poses, buffers, light, yaw, age, partialTick);
+                } else {
+                    poses.pushPose();
+                    poses.translate(0, -layer.origin(), layer.z());
+                    if (id.equals("firefly") || id.equals("draeton_firefly")) {
+                        poses.translate(0, Mth.sin(age / 10) * 0.15F, 0);
+                    }
+                    if (id.equals("lurker_skin_raft") && layer.origin() == 0.375F) {
+                        poses.mulPose(Axis.XP.rotationDegrees(90));
+                    }
+                    layer.draw(entity, poses, buffers, light, age, partialTick);
+                    poses.popPose();
+                }
+            }
+            poses.popPose();
+        }
+        super.render(entity, yaw, partialTick, poses, buffers, light);
+    }
+
+    private static void renderSwarm(Layer layer, Entity entity, PoseStack poses, MultiBufferSource buffers, int light,
+                                    float yaw, float age, float partialTick) {
+        float offset = Math.abs(Mth.sin(age * 0.01F) * 0.05F) + 0.15F;
+        for (int i = 0; i < 4; i++) {
+            float f = i / 4F;
+            float x = Mth.cos(f * Mth.TWO_PI) * 0.65F + Mth.sin(age * 0.1F * (1 + f * 0.3F) + i * 0.34F) * offset;
+            float y = f * 0.5F + 1.5F + Mth.sin(age * 0.2F * (1 + f * 0.2F) + i * 1.5F) * offset;
+            float z = Mth.sin(f * Mth.TWO_PI) * 0.65F + Mth.sin(age * 0.05F * (1 + f * 0.5F) - i * 2.4F) * offset;
+            poses.pushPose();
+            poses.translate(x, y - 3.75F, z);
+            poses.mulPose(Axis.YP.rotationDegrees(180 + yaw));
+            layer.draw(entity, poses, buffers, light, age, partialTick);
+            poses.popPose();
+        }
+    }
+
+    private record Layer(ModelPart root, ResourceLocation skin, ResourceLocation overlay,
+                         HierarchicalModel<Entity> animation, float origin, float z) {
+        void draw(Entity entity, PoseStack poses, MultiBufferSource buffers, int light, float age, float partialTick) {
+            LivingEntity living = entity instanceof LivingEntity mob ? mob : null;
+            if (animation != null) {
+                float swing = living == null ? 0 : living.walkAnimation.position(partialTick);
+                float speed = living == null ? 0 : living.walkAnimation.speed(partialTick);
+                animation.setupAnim(entity, swing, speed, age, 0, entity.getXRot());
+            }
+            int damage = living == null ? OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(living, 0);
+            root.render(poses, buffers.getBuffer(RenderType.entityTranslucent(skin)), light, damage);
+            if (overlay != null) {
+                boolean glow = !overlay.getPath().endsWith("tarminion_overlay.png")
+                        && !overlay.getPath().endsWith("rowboat_tar_overlay.png");
+                RenderType pass = glow ? RenderType.entityTranslucentEmissive(overlay) : RenderType.entityTranslucent(overlay);
+                root.render(poses, buffers.getBuffer(pass), glow ? LightTexture.FULL_BRIGHT : light, OverlayTexture.NO_OVERLAY);
+            }
+        }
+    }
+}

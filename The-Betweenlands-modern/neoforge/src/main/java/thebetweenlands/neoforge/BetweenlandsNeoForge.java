@@ -26,8 +26,6 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
-import thebetweenlands.common.entity.mobs.EntityGecko;
-import thebetweenlands.common.entity.mobs.EntitySwampHag;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.EntityRegistry;
@@ -78,8 +76,7 @@ public final class BetweenlandsNeoForge {
                 AmbienceSnapshot.TYPE, AmbienceSnapshot.CODEC, (snapshot, context) -> AmbienceEnvironment.receive(snapshot)));
         AmbienceSnapshot.registerSender(PacketDistributor::sendToPlayer);
         modBus.addListener((EntityAttributeCreationEvent event) -> {
-            event.put(EntityRegistry.gecko(), EntityGecko.createAttributes().build());
-            event.put(EntityRegistry.swampHag(), EntitySwampHag.createAttributes().build());
+            EntityRegistry.registerAttributes((type, attributes) -> event.put(type, attributes.build()));
         });
         FLUID_TYPES.register(modBus);
         FLUIDS.register(modBus);

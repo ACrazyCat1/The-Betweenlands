@@ -12,6 +12,7 @@ public final class ItemRegistry {
 
     public static void register(BiConsumer<String, Supplier<Item>> registrar) {
         PlantItems.register(registrar);
+        EntityRegistry.registerEggs(registrar);
         registrar.accept("net", ItemNet::new);
         registrar.accept("critter", ItemCritter::new);
         registrar.accept("sap_spit", () -> new Item(new Item.Properties()));
