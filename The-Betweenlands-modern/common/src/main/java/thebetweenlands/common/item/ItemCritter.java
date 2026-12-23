@@ -6,11 +6,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
-import thebetweenlands.common.entity.mobs.EntityGecko;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.EntityRegistry;
 
@@ -19,12 +19,21 @@ public final class ItemCritter extends Item {
         super(new Properties().stacksTo(1));
     }
 
-    public static ItemStack capture(EntityGecko gecko) {
+    static boolean canCapture(LivingEntity entity) {
+        var id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+        return entity.getType() == EntityRegistry.gecko() || id.equals(BlockRegistry.id("dragonfly"))
+                || id.equals(BlockRegistry.id("firefly"));
+    }
+
+    public static ItemStack capture(LivingEntity critter) {
         var stack = new ItemStack(BuiltInRegistries.ITEM.get(BlockRegistry.id("critter")));
         var data = new CompoundTag();
-        data.putFloat("Health", gecko.getHealth());
+        var entity = new CompoundTag();
+        entity.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(critter.getType()).toString());
+        data.put("Entity", entity);
+        data.putFloat("Health", critter.getHealth());
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
-        if (gecko.hasCustomName()) stack.set(DataComponents.CUSTOM_NAME, gecko.getCustomName());
+        if (critter.hasCustomName()) stack.set(DataComponents.CUSTOM_NAME, critter.getCustomName());
         return stack;
     }
 
@@ -34,7 +43,7 @@ public final class ItemCritter extends Item {
     }
 
     // Net-caught geckos predate the Entity compound used by the legacy loot tables.
-    private static EntityType<?> species(ItemStack stack) {
+    public static EntityType<?> species(ItemStack stack) {
         var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         return switch (tag.getCompound("Entity").getString("id")) {
             case "thebetweenlands:firefly" -> BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("firefly"));
@@ -62,7 +71,8 @@ public final class ItemCritter extends Item {
         critter.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
         if (!level.noCollision(critter)) return InteractionResult.FAIL;
         if (!level.isClientSide) {
-            if (critter instanceof EntityGecko gecko) gecko.setHealth(health(stack));
+            if (critter instanceof LivingEntity mob && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                    .copyTag().contains("Health")) mob.setHealth(health(stack));
             critter.setCustomName(stack.get(DataComponents.CUSTOM_NAME));
             if (!level.addFreshEntity(critter)) return InteractionResult.FAIL;
             stack.consume(1, context.getPlayer());

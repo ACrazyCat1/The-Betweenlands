@@ -16,6 +16,7 @@ import net.minecraft.world.item.SpawnEggItem;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.EntityTameableBL;
+import thebetweenlands.common.entity.mobs.EntityChiromawHatchling;
 import thebetweenlands.common.entity.mobs.EntityGecko;
 import thebetweenlands.common.entity.mobs.EntitySwampHag;
 import thebetweenlands.common.entity.mobs.EntityVolatileSoul;
@@ -139,7 +140,8 @@ public final class EntityRegistry {
         mob("chiromaw_matriarch", 1.75F, 2F, 8, 3, MobCategory.MONSTER, 200, new Egg(0x142728, 0x4A2120));
         SHARED_MODELS.add(EntityRegistry.<EntityChiromawDroppings>define("chiromaw_droppings",
                 EntityChiromawDroppings::new, MobCategory.MISC, 0.5F, 0.5F, 4, 20));
-        mob("chiromaw_hatchling", 0.75F, 1F, 4, 3, MobCategory.CREATURE, 5);
+        SHARED_MODELS.add(EntityRegistry.<EntityChiromawHatchling>living("chiromaw_hatchling", EntityChiromawHatchling::new,
+                MobCategory.CREATURE, 0.75F, 1F, 4, 3, () -> EntityModelMob.createAttributes("chiromaw_hatchling", 5), null));
         mob("chiromaw_tame", 0.7F, 0.9F, 8, 3, MobCategory.CREATURE, 50);
         object("greebling_corpse", 0.6F, 0.2F, 5, 20);
         mob("greebling_coracle", 1.0F, 1.0F, 4, 3, MobCategory.CREATURE, 20, new Egg(0x7CB2AA, 0xC3726C));

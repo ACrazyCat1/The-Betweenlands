@@ -15,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
+import thebetweenlands.common.item.ItemChiromawEgg;
 import thebetweenlands.common.item.ItemChiromawTame;
 import thebetweenlands.common.item.ItemCritter;
 import thebetweenlands.common.item.ItemTarminion;
@@ -257,8 +258,8 @@ public enum ItemRegistry implements Supplier<Item> {
     SILT_CRAB(Tab.ITEMS, stack(1)),
     BUBBLER_CRAB(Tab.ITEMS, stack(1)),
     FRESHWATER_URCHIN(Tab.ITEMS, stack(1)),
-    CHIROMAW_EGG(Tab.ITEMS, stack(1)),
-    CHIROMAW_EGG_LIGHTNING(Tab.ITEMS, stack(1)),
+    CHIROMAW_EGG(Tab.ITEMS, () -> new ItemChiromawEgg(false)),
+    CHIROMAW_EGG_LIGHTNING(Tab.ITEMS, () -> new ItemChiromawEgg(true)),
     CHIROMAW_TAME(Tab.ITEMS, () -> new ItemChiromawTame(false)),
     CHIROMAW_TAME_LIGHTNING(Tab.ITEMS, () -> new ItemChiromawTame(true)),
     SHIMMER_STONE(Tab.ITEMS, stack(1)),

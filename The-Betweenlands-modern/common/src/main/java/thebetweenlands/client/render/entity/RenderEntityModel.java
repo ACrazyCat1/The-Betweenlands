@@ -25,6 +25,7 @@ import thebetweenlands.client.render.model.animation.ModelMotion;
 import thebetweenlands.client.render.model.animation.MotionInput;
 import thebetweenlands.client.render.model.entity.EntityModelCatalog;
 import thebetweenlands.common.entity.EntityModelMob;
+import thebetweenlands.common.entity.mobs.EntityChiromawHatchling;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.EntityTameableBL;
 import thebetweenlands.common.registries.BlockRegistry;
@@ -231,7 +232,8 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
         if (!frame.flag("Hungry") || rise <= 0) return;
         var food = ResourceLocation.tryParse(frame.channels().getString("Food"));
         if (food == null) return;
-        var stack = BuiltInRegistries.ITEM.get(food).getDefaultInstance();
+        var stack = frame.entity() instanceof EntityChiromawHatchling baby && !baby.craving().isEmpty()
+                ? baby.craving() : BuiltInRegistries.ITEM.get(food).getDefaultInstance();
         if (stack.isEmpty()) return;
         float size = (0.25F + Mth.sin(frame.age() * 0.125F) * 0.0625F) * rise / 40;
         poses.pushPose();

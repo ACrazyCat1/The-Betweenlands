@@ -24,11 +24,11 @@ import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 
 /** Shared spawnable body until each species has its own behavior. Species goals are installed after the ID is available. */
-public final class EntityModelMob extends PathfinderMob {
-    private static final EntityDataAccessor<Integer> VARIANT =
+public class EntityModelMob extends PathfinderMob {
+    protected static final EntityDataAccessor<Integer> VARIANT =
             SynchedEntityData.defineId(EntityModelMob.class, EntityDataSerializers.INT);
 
-    private static final EntityDataAccessor<CompoundTag> ANIMATION =
+    protected static final EntityDataAccessor<CompoundTag> ANIMATION =
             SynchedEntityData.defineId(EntityModelMob.class, EntityDataSerializers.COMPOUND_TAG);
 
     private static final EntityDataAccessor<Float> GLOW =
