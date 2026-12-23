@@ -8,7 +8,7 @@ Use `/blmodels` in a world on Fabric, Forge or NeoForge. Left and right cycle th
 
 [EntityRegistry](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/EntityRegistry.java) registers 78 mobs and 51 nonliving types on all loaders. [Renderer registration](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/entity/BetweenlandsEntityRenderers.java) binds 92 model renderers, 20 sprites, one procedural blockade and 16 helpers or particle sources without meshes. The [catalog](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/model/entity/EntityModelCatalog.java) supplies skins, overlays and part visibility.
 
-Gecko and Swamp Hag keep their existing gameplay. The other types use shared persistent mobs or stationary objects. Some shared mobs now have species-specific goals. They can be summoned for inspection. Natural spawning, most attacks, loot, projectiles, transport and encounter logic remain open. Use `/kill @e[type=thebetweenlands:dark_druid,sort=nearest,limit=1]` with the relevant ID to remove a test entity, including an invisible one.
+Shared mobs and objects support model previews and summon tests. Some now have dedicated AI, ownership or projectile behavior. Natural spawning, most attacks, transport and encounter logic remain open. Use `/kill @e[type=thebetweenlands:dark_druid,sort=nearest,limit=1]` with the relevant ID to remove a test entity, including an invisible one.
 
 Rendering status is independent of registration and gameplay.
 
@@ -18,13 +18,17 @@ Rendering status is independent of registration and gameplay.
 
 ## Shared AI
 
-All 31 legacy classes have [modern counterparts](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ai). [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/mobs/ModelMobGoals.java) installs goals after construction so species sharing a class can have different priorities, attributes and ally filters. Gecko and Swamp Hag register their own goals.
+All 31 legacy classes have [modern counterparts](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ai). [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) installs goals after construction so species sharing a class can have different priorities, attributes and ally filters. Gecko and Swamp Hag register their own goals.
 
 - Dark Druids cast and teleport. Teleport moves the existing mob and keeps its UUID. The original replaced it. Teleport particles and a visual timing comparison remain open.
-- Peat Mummies approach Shimmer Stones, prepare charges and save their state. Check emergence, melee reach and carried-stone drops. Wights can mount Hags. They use vanilla smoke pending the original particle. Player possession remains open.
-- Flight, avoidance, following, jumping, collision attacks and retaliation cover selected callers. The remaining species-specific overrides, movement controllers and phase changes still need comparison. In particular, Leech avoidance, Cave Fish leadership and Pyrad activation need their caller state.
-- Taming and puppet control still need gameplay callers. The player checks currently read entity tags `thebetweenlands:rot_smell`, `thebetweenlands:rot_smell_immunity` and `thebetweenlands:infestation_ignore`. Replace those inputs with the timed capabilities when ported.
-- A temporary Fabric GameTest constructed and serialized 24 species. It exercised puppet target clearing, same-species retaliation, immunity, Druid target selection, Wight mounting and delayed Shimmer Stone pickup. It did not test every goal or save reload.
+- Peat Mummies approach Shimmer Stones, prepare charges and save their state. Check emergence, melee reach and carried-stone drops.
+- Wights can mount Hags or possess players. A Skull Mask ends player possession. Compare soul deflection, possession timing and particles in combat. Leeches attach and flee, Cave Fish form schools, Pyrads activate and shoot, and Matriarch droppings apply rot smell. Pyrads still use daylight for rift visibility and the droppings lack decay.
+- Toads, Emberlings, Chiromaws and Tarminions use shared ownership and species goals. Chiromaw eggs incubate on Octine, request food from the loot table and transfer ownership on transformation. Compare riding, barb petrification and chain shock, nest integration and visual effects.
+- Equip the Ring of Recruitment in the offhand and hold use on a mob with an empty main hand. Interact to cycle modes, sneak to dismiss, select a block to move or attack an enemy to direct combat. The original equipment inventory, blockade shortcut and HUD are outstanding.
+- Timed player data drives rot smell, fumigant immunity and pheromone protection. Stagnant water and rotten Anadia expose players. Check the remaining sources including censers.
+- A temporary Fabric GameTest covered 24 species, selected targeting, timed scent, recruitment and refunds, saved ownership, taming, accelerated incubation and feeding, Leech avoidance, Cave Fish leader persistence, Pyrad activation, droppings impact and Wight mounting and mask release. Full multiplayer and client input checks remain open.
+
+Only original class names belong in `common.entity.mobs`. Shared implementation classes live in `common.entity` and projectiles in `common.entity.projectiles`.
 
 ## Animation and effects
 
