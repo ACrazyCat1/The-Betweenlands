@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Started common.world.event with Dense Fog. Betweenlands SavedData keeps the phase and queued duration. Ambience snapshots carry activation to terrain fog, sky brightness and surface audio. Use matching client/server builds.
-- **Evidence** — Compared legacy timer ranges, fog caps and fade. JDK 21 offline compilation passed on all three loaders.
-- **Gaps** — No live transition or multiplayer checks yet. Timed-event gamerule, remote overrides, Unclouded effect and other environment events remain open.
-- **Next** — Verify step 9 with a short saved countdown, late join, reload, dimension exit and return.
+- **Result** — Reviewed remaining legacy messages against implemented features. Tame Chiromaw perching lacks double jump. The offhand Ring of Recruitment lacks its blockade shortcut and client tracking for puppet overlays, modes, activation and shields.
+- **Evidence** — Traced legacy registrations, senders and handlers. Vanilla use release covers recruitment cancellation. Gecko rustles use block events. Wight bursts use entity tracking and plain smoke instead of the original 32-block audience and green tint. Dense Fog activation travels in ambience snapshots.
+- **Gaps** — Source review only. Check Dense Fog transitions, late join, reload and dimension changes in game. Timed-event gamerule, remote overrides and Unclouded remain open.
+- **Next** — Restore `MessageChiromawDoubleJump` behavior with a validated passenger jump request, one boost per airborne interval, fall distance reset to −2, wing animation and flap sound.
 
 ## Next steps
 
