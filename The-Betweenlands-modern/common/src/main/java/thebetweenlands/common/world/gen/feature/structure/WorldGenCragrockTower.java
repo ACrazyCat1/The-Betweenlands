@@ -39,6 +39,7 @@ final class WorldGenCragrockTower extends WorldGenHelper {
 
     @Override
     protected boolean generate(StructurePlacement world, RandomSource random, BlockPos pos) {
+        world.beginSharedLoot(random, "cragrock_tower");
         return tower(world, random, pos.getX(), pos.getY(), pos.getZ());
     }
 

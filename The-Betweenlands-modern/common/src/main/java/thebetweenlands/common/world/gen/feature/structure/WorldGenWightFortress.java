@@ -67,6 +67,8 @@ final class WorldGenWightFortress extends WorldGenHelper {
             var state = world.getBlockState(pos);
             if (!isReplaceable(state) && !(state.getBlock() instanceof BetweenlandsPlantBlock)) return false;
         }
+        random.nextLong(); // Legacy fortress location seed precedes both loot seeds.
+        world.beginSharedLoot(random, "wight_fortress");
         return generateStructure(world, random, origin);
     }
     private BlockState getRandomWall(RandomSource rand) {

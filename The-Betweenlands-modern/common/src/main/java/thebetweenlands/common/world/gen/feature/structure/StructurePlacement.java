@@ -1,10 +1,13 @@
 package thebetweenlands.common.world.gen.feature.structure;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -17,16 +20,23 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootTable;
 import thebetweenlands.common.block.WaterloggableBlock;
+import thebetweenlands.common.block.container.BlockLootVessel;
+import thebetweenlands.common.block.container.BlockWeedwoodChest;
 import thebetweenlands.common.block.plant.ConnectedBushBlock;
 import thebetweenlands.common.block.terrain.BetweenlandsLiquidBlock;
 import thebetweenlands.common.block.terrain.BlockWisp;
 import thebetweenlands.common.block.terrain.RootBlock;
 import thebetweenlands.common.block.terrain.RubberLogBlock;
+import thebetweenlands.common.loot.shared.SharedLootContainer;
 import thebetweenlands.common.world.storage.location.AmbienceLocations;
 
 public final class StructurePlacement {
     private record Placement(BlockState state, ResourceKey<LootTable> loot, long seed) {}
 
+    private record SharedLoot(UUID id, RandomSource random, long seed,
+                              ResourceKey<LootTable> chest, ResourceKey<LootTable> pot) {}
+
+    private SharedLoot sharedLoot;
     private AmbienceLocations.Location pendingLocation;
     private final WorldGenLevel level;
     private final Map<BlockPos, Placement> placements = new LinkedHashMap<>();
@@ -71,7 +81,20 @@ public final class StructurePlacement {
         return getBlockState(pos).isAir();
     }
 
+    void beginSharedLoot(RandomSource random, String structure) {
+        sharedLoot = new SharedLoot(UUID.randomUUID(), RandomSource.create(random.nextLong()), random.nextLong(),
+                WorldGenHelper.loot(structure + "_chest"), WorldGenHelper.loot(structure + "_pot"));
+    }
+
     public void setBlock(BlockPos pos, BlockState state) {
+        if (sharedLoot != null) {
+            var table = state.getBlock() instanceof BlockWeedwoodChest ? sharedLoot.chest
+                    : state.getBlock() instanceof BlockLootVessel ? sharedLoot.pot : null;
+            if (table != null) {
+                setLoot(pos, state, table, sharedLoot.random.nextLong());
+                return;
+            }
+        }
         if (state.getBlock() instanceof RootBlock) {
             state = WaterloggableBlock.withWater(state, getBlockState(pos).getFluidState());
         }
@@ -95,6 +118,13 @@ public final class StructurePlacement {
         for (var pos : placements.keySet()) {
             if (!isBlockLoaded(pos) || !level.ensureCanWrite(pos)) return false;
         }
+        // Count final placements only. Defer SavedData access until a server-side inventory opens.
+        var inventories = new HashMap<ResourceKey<LootTable>, Integer>();
+        if (sharedLoot != null) {
+            for (var placement : placements.values()) {
+                if (placement.loot != null) inventories.merge(placement.loot, 1, Integer::sum);
+            }
+        }
         for (var entry : placements.entrySet()) {
             var pos = entry.getKey();
             var placement = entry.getValue();
@@ -105,8 +135,14 @@ public final class StructurePlacement {
             }
             level.setBlock(pos, placed, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             if (placement.loot() != null && level.getBlockEntity(pos) instanceof RandomizableContainer container) {
-                container.setLootTable(placement.loot(), placement.seed());
-                container.setChanged();
+                if (sharedLoot != null && container instanceof SharedLootContainer shared
+                        && (placement.loot == sharedLoot.chest || placement.loot == sharedLoot.pot)) {
+                    var link = new SharedLootContainer.Link(sharedLoot.id, sharedLoot.seed, inventories.get(placement.loot));
+                    shared.setSharedLootTable(link, placement.loot, placement.seed);
+                } else {
+                    container.setLootTable(placement.loot(), placement.seed());
+                    container.setChanged();
+                }
             }
         }
         for (var entry : placements.entrySet()) {
