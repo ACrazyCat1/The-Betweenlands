@@ -8,6 +8,10 @@
     "LevelChunkMixin",
     "PlayerScentMixin",
     "PlayerScentRestoreMixin",
+    "MobPuppetMixin",
+    "PuppeteerMixin",
+    "PuppetOrderMixin",
+    "PuppetCombatMixin",
     "PointedDripstoneBlockMixin"
   ],
   "client": [

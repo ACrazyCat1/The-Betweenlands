@@ -19,6 +19,7 @@ import thebetweenlands.common.item.ItemCritter;
 import thebetweenlands.common.item.ItemFumigant;
 import thebetweenlands.common.item.ItemMobAnadia;
 import thebetweenlands.common.item.ItemNet;
+import thebetweenlands.common.item.ItemRingOfRecruitment;
 import thebetweenlands.common.item.LegacyItem;
 
 // Resolve items after registration so deferred loaders never construct a second instance.
@@ -271,7 +272,7 @@ public enum ItemRegistry implements Supplier<Item> {
     ROPE_ITEM(Tab.ITEMS, ItemRegistry::plain),
     RING_OF_POWER(Tab.SPECIALS, durable(1800)),
     RING_OF_FLIGHT(Tab.SPECIALS, durable(1800)),
-    RING_OF_RECRUITMENT(Tab.SPECIALS, durable(100)),
+    RING_OF_RECRUITMENT(Tab.SPECIALS, ItemRingOfRecruitment::new),
     RING_OF_SUMMONING(Tab.SPECIALS, durable(256)),
     RING_OF_DISPERSION(Tab.SPECIALS, durable(300)),
     RING_OF_GATHERING(Tab.SPECIALS, stack(1)),
