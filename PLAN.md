@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — All 31 legacy classes in `common.entity.ai` have modern counterparts, including Gecko and puppet goals. [Entity notes](ENTITIES.md#shared-ai) list integrations and gaps. Shared mobs now run selected species goals, including Dark Druid casting, Peat Mummy distraction and Wight mounting.
-- **Evidence** — Fabric, Forge and NeoForge compiled. A temporary Fabric GameTest constructed and serialized 24 mob types and checked target selection, immunity, ally filtering, puppet control, Wight mounting and Shimmer Stone pickup.
-- **Gaps** — Taming, puppet commands, timed player capabilities, remaining species callers and full encounter parity are open. Forge and NeoForge runtime behavior and AI save reloads are unverified.
-- **Next** — Compare the Dark Druid’s cast, recovery and teleport in a survival world against 1.12.2. Verify the eight-tick arm transition and twenty-tick cast, then restore teleport particles.
+- **Result** — All 290 named item IDs and 97 legacy loot tables are registered or packaged. [ItemRegistry](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/ItemRegistry.java) resolves items after registration. The [converter](The-Betweenlands-modern/tools/convert_loot_tables.py) preserves existing block tables. Run `python3 tools/convert_loot_tables.py --check` from the modern project.
+- **Evidence** — All three loader builds passed and their JARs contain byte-identical copies of all 97 tables. Fabric resolved 290 item IDs, rolled all 97 tables, and returned Slimy Bone, a placed Rock Snot pod, Anadia data and Idol Heads loot. Source comparison matched 249 pools and 1,001 entries including weights and quality.
+- **Gaps** — Many item classes still use basic factories. Corrosion, fluid colors, custom renderers, species state producers and event overrides remain open. Shared-pool markers exclude reserved loot from ordinary rolls. No shared storage or cross-container guarantees yet. Forge and NeoForge runtime, client display, critter release and player inventory checks are unverified.
+- **Next** — Port shared loot storage and test two Cragrock Tower containers with the same structure seed across a reload.
 
 ## Next steps
 
@@ -29,7 +29,7 @@ The [original package](The-Betweenlands/src/main/java/thebetweenlands/common/reg
 | --- | --- |
 | `Registries` | The original delegates to domain registries. The port also constructs block items. Fabric registers immediately, Forge and NeoForge defer. Keep these timing differences in loader code. |
 | `BlockRegistry` | Original named block fields and `BLOCKS` / `ITEM_BLOCKS` collections became factory calls in `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks` and `WorldgenBlocks`. A catalog supplies 128 definitions. Callers have lost named references such as `BlockRegistry.WEEDWOOD_BUSH`. |
-| `ItemRegistry` | Originally registered the block items first, then its own named items. Now split across `Registries`, `ItemRegistry`, `PlantItems` and fluid registration. `CreativeTabRegistry` handles modern tab registration. Hiding an item from a tab still leaves it registered. |
+| `ItemRegistry` | 290 deferred lookups reuse block and plant factories where applicable. Fluid buckets and spawn eggs also register separately. Item tags and component checks preserve the 117 local ore dictionary mappings. Cross-mod tag compatibility remains open. |
 | `FluidRegistry` | The four `BetweenlandsLiquid` entries each create a source, flowing fluid, block and bucket. The original handled bucket eligibility separately, excluded Fog and Shallowbreath and linked Swamp Water to its original block. Check each remaining fluid individually. |
 | `EntityRegistry` | Shared declarations drive all 129 types, attributes for 78 mobs and 58 spawn eggs. The client binds 92 models, 22 sprites and 15 empty renderers. |
 | `SoundRegistry` | All 355 field names, IDs and their order match. Iterating `SOUNDS` replaces field reflection. Keep this pattern. |
@@ -37,7 +37,7 @@ The [original package](The-Betweenlands/src/main/java/thebetweenlands/common/reg
 | `BiomeRegistry` | Ten biome definitions live in data. `WorldgenRegistry` registers modern generation types. Legacy biome spawn entries remain open. |
 | `AmbienceRegistry`, `ModelRegistry`, `KeyBindRegistry` | The 19 ambience registrations retain their type order under `client.audio.ambience`. Resources, client mixins and renderer callbacks cover part of model registration. Key bindings remain open. Keep client code isolated. |
 | `MessageRegistry`, `StorageRegistry`, `CapabilityRegistry`, `GameruleRegistry` | The shared ambience snapshot and saved locations cover one use case. General packet definitions, location types, player state and gamerules remain open. |
-| `RecipeRegistry`, `CustomRecipeRegistry`, `AspectRegistry`, `AdvancementCriterionRegistry`, `LootTableRegistry` | Some loot tables and references exist. Custom loot conditions and functions, machine recipes, configurable recipes, aspects and advancement triggers still need their owning systems. |
+| `RecipeRegistry`, `CustomRecipeRegistry`, `AspectRegistry`, `AdvancementCriterionRegistry`, `LootTableRegistry` | Shared loot codecs register through `Registries.init`. Machine recipes, configurable recipes, aspects and advancement triggers still need their owning systems. |
 
 ### Registry repair order
 
@@ -55,11 +55,11 @@ Count active declarations and registration calls in the [legacy registries](The-
 | Area | 1.12.2 reference | 1.21.1 source and remaining work |
 | --- | --- | --- |
 | Blocks | 581 active IDs | 580 match by ID and have blockstates. `glowing_goop_underwater` maps to waterlogged `glowing_goop`. [122 newly registered blocks need gameplay checks](BLOCKS_TODO.md#newly-registered-blocks). Check the 128 [catalog entries](The-Betweenlands-modern/common/src/main/resources/data/thebetweenlands/legacy/worldgen_blocks.json) in `WorldgenBlocks.create` for missing behavior. |
-| Items and tabs | 290 item fields before block items and metadata variants | 19 explicit entries in `ItemRegistry` and `PlantItems`, including two aliases. Automatic block items and buckets are separate. Preserve subtype identity, e.g. Slimy Bone came from `EnumItemMisc`. Six tabs exist with temporary icons and an empty Specials tab. |
+| Items and tabs | 290 item fields before block items and metadata variants | All 290 IDs resolve. 316 metadata mappings cover 17 item families. Slimy Bone uses the existing standalone ID for misc 14. Restore specialized behavior and compare the six tabs in game. |
 | Fluids | 10 named fluids | Swamp Water, Stagnant Water, Tar and Rubber have source, flowing, block and bucket registrations. Fog, Shallowbreath, Dye Fluid, Drinkable Brew, Clean Water and Fish Oil remain. Check swimming audio, effects and equipment interactions. |
 | Block entities | 66 registrations | `loot_vessel` covers four blocks. `offering_table` and `weedwood_chest` are the other two types. Verify inventory, interaction, rendering, persistence and sync separately. |
 | Recipes and advancements | 516 recipe files plus `_factories.json`, Java recipes and 121 advancement files | No recipe or advancement data yet. Include custom factories, criteria, rewards and unlock conditions. |
-| Loot | 64 entity, 31 general and 2 animator tables | 2 entity and 356 block tables. Review the 224 blocks without tables for Java drops or intentional no-drop rules. `StructurePlacement` assigns keys such as `loot/idol_heads_chest` whose tables are absent. |
+| Loot | 64 entity, 31 general and 2 animator tables | All 97 converted alongside 357 block tables. Check missing block drops against Java and intentional no-drop rules. Shared structure pools, animator callers and some entity properties still need producers. |
 | World generation | 10 biomes, original layers, generators and decorators | All 10 biome IDs, density functions, caves, ravines, ores and surface and underground passes exist. Audit Floating Islands, giant roots and missing decoration passes. |
 | Structures | Biome and Overworld placement, layouts, location state and encounters | 15 `RuinFeatures` entries with configured and placed data, plus a separate giant tree structure. Check per-site placement and interiors. The Sludge Worm light tower covers only part of the dungeon. |
 | Entities | [129 entity registrations](ENTITIES.md) | All registered. Gecko and Swamp Hag have dedicated gameplay and loot tables. The other 127 use shared bodies, some with [species goals](ENTITIES.md#shared-ai). All 10 biome spawner maps are empty. |
