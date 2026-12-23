@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -17,20 +17,18 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import thebetweenlands.client.render.model.animation.EntityMotions;
+import thebetweenlands.client.render.model.animation.ModelMotion;
+import thebetweenlands.client.render.model.animation.MotionInput;
 import thebetweenlands.client.render.model.entity.EntityModelCatalog;
-import thebetweenlands.client.render.model.entity.ModelBubblerCrab;
-import thebetweenlands.client.render.model.entity.ModelFrog;
-import thebetweenlands.client.render.model.entity.ModelMireSnail;
-import thebetweenlands.client.render.model.entity.ModelPyrad;
-import thebetweenlands.client.render.model.entity.ModelRootSprite;
-import thebetweenlands.client.render.model.entity.ModelSiltCrab;
-import thebetweenlands.client.render.model.entity.ModelTarminion;
-import thebetweenlands.client.render.model.entity.ModelTermite;
+import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.mobs.EntityModelMob;
 
 /** Shared renderer for types that have a ported mesh but no species-specific renderer yet. */
 final class RenderEntityModel extends EntityRenderer<Entity> {
+    private static final ResourceLocation HALO = BlockRegistry.id("textures/entity/firefly_glow.png");
+    private final RandomSource random = RandomSource.create();
     private final String id;
     private final List<List<Layer>> variants;
 
@@ -103,7 +101,7 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
         List<Layer> segments = new ArrayList<>();
         segments.add(layer(name + "_head"));
         for (int index = 1; index < count; index++) {
-            segments.add(layer(name + (index == count - 1 ? "_tail" : "_body"), 1.5F, index * spacing));
+            segments.add(layer(name + (index == count - 1 ? "_tail" : "_body"), 1.5F, index * spacing, index));
         }
         return List.of(segments);
     }
@@ -130,21 +128,14 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
     }
 
     private static Layer layer(String name, float origin, float z) {
+        return layer(name, origin, z, 0);
+    }
+
+    private static Layer layer(String name, float origin, float z, int segment) {
         var entry = EntityModelCatalog.entries().stream().filter(e -> e.name().equals(name)).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Missing entity model " + name));
         ModelPart root = entry.bake();
-        HierarchicalModel<Entity> animation = switch (name) {
-            case "bubbler_crab" -> new ModelBubblerCrab<>(root);
-            case "frog_0", "frog_1", "frog_2", "frog_3", "frog_poison" -> new ModelFrog<>(root);
-            case "mire_snail" -> new ModelMireSnail<>(root);
-            case "pyrad" -> new ModelPyrad<>(root);
-            case "root_sprite" -> new ModelRootSprite<>(root);
-            case "silt_crab" -> new ModelSiltCrab<>(root);
-            case "tarminion" -> new ModelTarminion<>(root);
-            case "termite" -> new ModelTermite<>(root);
-            default -> null;
-        };
-        return new Layer(root, entry.skin().get(), entry.overlay(), animation, origin, z);
+        return new Layer(name, root, entry.skin().get(), entry.overlay(), EntityMotions.bind(name, root, segment), origin, z);
     }
 
     private List<Layer> layers(Entity entity) {
@@ -177,58 +168,88 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
                 poses.mulPose(Axis.YP.rotationDegrees(180 + yaw));
             }
             for (Layer layer : layers(entity)) {
+                MotionInput frame = MotionInput.of(layer.name(), entity, partialTick);
                 if (id.equals("swarm")) {
-                    renderSwarm(layer, entity, poses, buffers, light, yaw, age, partialTick);
+                    renderSwarm(layer, frame, poses, buffers, light, yaw);
                 } else {
                     poses.pushPose();
+                    EntityModelEffects.body(id, frame, poses);
                     poses.translate(0, -layer.origin(), layer.z());
-                    if (id.equals("firefly") || id.equals("draeton_firefly")) {
-                        poses.translate(0, Mth.sin(age / 10) * 0.15F, 0);
-                    }
+                    EntityModelEffects.model(frame, poses);
                     if (id.equals("lurker_skin_raft") && layer.origin() == 0.375F) {
                         poses.mulPose(Axis.XP.rotationDegrees(90));
                     }
-                    layer.draw(entity, poses, buffers, light, age, partialTick);
+                    layer.draw(frame, poses, buffers, light);
                     poses.popPose();
                 }
             }
             poses.popPose();
+            if (id.equals("firefly") || id.equals("draeton_firefly")) {
+                halo(poses, buffers, ((EntityModelMob) entity).glow(partialTick), age);
+            }
         }
         super.render(entity, yaw, partialTick, poses, buffers, light);
     }
 
-    private static void renderSwarm(Layer layer, Entity entity, PoseStack poses, MultiBufferSource buffers, int light,
-                                    float yaw, float age, float partialTick) {
+    private void halo(PoseStack poses, MultiBufferSource buffers, float strength, float age) {
+        if (strength <= 0) return;
+        poses.pushPose();
+        poses.translate(0, 0.25F + Mth.sin(age / 10) * 0.15F, 0);
+        poses.mulPose(entityRenderDispatcher.cameraOrientation());
+        var vertices = buffers.getBuffer(RenderType.eyes(HALO));
+        for (int i = 0; i < 10; i++) {
+            float red = 0.4F + (random.nextInt(10) <= 2 ? 0.3F * random.nextFloat() : 0);
+            int color = 0xFF000F00 | ((int) (red * 0.3F * 255) << 16);
+            EffectQuad.draw(poses, vertices, strength * (1 - i * 0.15F), 1, 0, 1, LightTexture.FULL_BRIGHT, color);
+            EffectQuad.draw(poses, vertices, strength / 4, 1, 0, 1, LightTexture.FULL_BRIGHT, 0xFF2E2E2E);
+        }
+        poses.popPose();
+    }
+
+    private static void renderSwarm(Layer layer, MotionInput frame, PoseStack poses, MultiBufferSource buffers,
+                                    int light, float yaw) {
+        float age = frame.age();
+        int count = Math.round(Mth.clamp(frame.value("SwarmSize", 1), 0, 1) * 4);
+        float radius = count == 1 ? 0 : count / 4F * 0.45F + 0.2F;
         float offset = Math.abs(Mth.sin(age * 0.01F) * 0.05F) + 0.15F;
-        for (int i = 0; i < 4; i++) {
-            float f = i / 4F;
-            float x = Mth.cos(f * Mth.TWO_PI) * 0.65F + Mth.sin(age * 0.1F * (1 + f * 0.3F) + i * 0.34F) * offset;
+        for (int i = 0; i < count; i++) {
+            float f = (float) i / count;
+            float x = Mth.cos(f * Mth.TWO_PI) * radius + Mth.sin(age * 0.1F * (1 + f * 0.3F) + i * 0.34F) * offset;
             float y = f * 0.5F + 1.5F + Mth.sin(age * 0.2F * (1 + f * 0.2F) + i * 1.5F) * offset;
-            float z = Mth.sin(f * Mth.TWO_PI) * 0.65F + Mth.sin(age * 0.05F * (1 + f * 0.5F) - i * 2.4F) * offset;
+            float z = Mth.sin(f * Mth.TWO_PI) * radius + Mth.sin(age * 0.05F * (1 + f * 0.5F) - i * 2.4F) * offset;
             poses.pushPose();
             poses.translate(x, y - 3.75F, z);
             poses.mulPose(Axis.YP.rotationDegrees(180 + yaw));
-            layer.draw(entity, poses, buffers, light, age, partialTick);
+            poses.translate(0, 0, Math.min(frame.speed() / 0.3F, 1) * 0.5F);
+            layer.draw(frame, poses, buffers, light);
             poses.popPose();
         }
     }
 
-    private record Layer(ModelPart root, ResourceLocation skin, ResourceLocation overlay,
-                         HierarchicalModel<Entity> animation, float origin, float z) {
-        void draw(Entity entity, PoseStack poses, MultiBufferSource buffers, int light, float age, float partialTick) {
-            LivingEntity living = entity instanceof LivingEntity mob ? mob : null;
+    private record Layer(String name, ModelPart root, ResourceLocation skin, ResourceLocation overlay,
+                         ModelMotion animation, float origin, float z) {
+        void draw(MotionInput frame, PoseStack poses, MultiBufferSource buffers, int light) {
+            LivingEntity living = frame.entity() instanceof LivingEntity mob ? mob : null;
             if (animation != null) {
-                float swing = living == null ? 0 : living.walkAnimation.position(partialTick);
-                float speed = living == null ? 0 : living.walkAnimation.speed(partialTick);
-                animation.setupAnim(entity, swing, speed, age, 0, entity.getXRot());
+                animation.apply(frame);
             }
             int damage = living == null ? OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(living, 0);
-            root.render(poses, buffers.getBuffer(RenderType.entityTranslucent(skin)), light, damage);
+            boolean energy = name.equals("sword_energy");
+            float scroll = frame.age() * 0.01F % 1;
+            RenderType base = energy ? RenderType.energySwirl(skin, scroll, scroll) : RenderType.entityTranslucent(skin);
+            root.render(poses, buffers.getBuffer(base), energy ? LightTexture.FULL_BRIGHT : light, damage);
             if (overlay != null) {
                 boolean glow = !overlay.getPath().endsWith("tarminion_overlay.png")
                         && !overlay.getPath().endsWith("rowboat_tar_overlay.png");
                 RenderType pass = glow ? RenderType.entityTranslucentEmissive(overlay) : RenderType.entityTranslucent(overlay);
-                root.render(poses, buffers.getBuffer(pass), glow ? LightTexture.FULL_BRIGHT : light, OverlayTexture.NO_OVERLAY);
+                if (name.equals("tarminion")) {
+                    pass = RenderType.energySwirl(overlay, 0, -frame.age() * 0.002F % 1);
+                }
+                int alpha = (int) (Mth.clamp(EntityModelEffects.overlayAlpha(frame), 0, 1) * 255);
+                if (alpha > 0) {
+                    root.render(poses, buffers.getBuffer(pass), glow ? LightTexture.FULL_BRIGHT : light,
+                            OverlayTexture.NO_OVERLAY, (alpha << 24) | 0xFFFFFF);
+                }
             }
         }
     }

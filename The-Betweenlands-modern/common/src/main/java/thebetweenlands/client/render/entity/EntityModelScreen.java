@@ -10,16 +10,24 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Vector3f;
 import org.lwjgl.glfw.GLFW;
+import thebetweenlands.client.render.model.animation.EntityMotions;
+import thebetweenlands.client.render.model.animation.ModelMotion;
+import thebetweenlands.client.render.model.animation.MotionInput;
 import thebetweenlands.client.render.model.entity.EntityModelCatalog;
 
 /** Inspect unregistered models without creating entity IDs or writing to a world. */
 public final class EntityModelScreen extends Screen {
     private final List<EntityModelCatalog.Entry> models = EntityModelCatalog.entries();
     private final Vector3f center = new Vector3f();
+    private final CompoundTag channels = new CompoundTag();
+    private ModelMotion motion;
+    private int ticks;
+    private boolean walking;
     private int index;
     private ModelPart root;
     private float size;
@@ -44,6 +52,7 @@ public final class EntityModelScreen extends Screen {
     private void select(int next) {
         index = Math.floorMod(next, models.size());
         root = models.get(index).bake();
+        motion = EntityMotions.bind(models.get(index).name(), root);
         Vector3f min = new Vector3f(Float.POSITIVE_INFINITY);
         Vector3f max = new Vector3f(Float.NEGATIVE_INFINITY);
         root.visit(new PoseStack(), (pose, path, id, cube) -> {
@@ -60,12 +69,22 @@ public final class EntityModelScreen extends Screen {
     }
 
     @Override
+    public void tick() {
+        ticks++;
+    }
+
+    @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         renderBackground(graphics, mouseX, mouseY, delta);
         var entry = models.get(index);
+        if (motion != null) {
+            float age = ticks + delta;
+            motion.apply(new MotionInput(entry.name(), null, age, delta, walking ? age : 0, walking ? 0.65F : 0,
+                    0, 0, channels));
+        }
         graphics.drawCenteredString(font, (index + 1) + " / " + models.size() + "   " + entry.name(),
                 width / 2, 12, 0xFFFFFF);
-        graphics.drawCenteredString(font, "← / → Browse    A–Z Jump    Drag to rotate    Esc Close",
+        graphics.drawCenteredString(font, "← / → Browse    A–Z Jump    Space Walk    Drag Rotate",
                 width / 2, height - 18, 0xFFFFFF);
         graphics.flush();
         PoseStack pose = graphics.pose();
@@ -92,6 +111,10 @@ public final class EntityModelScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scanCode, int modifiers) {
+        if (key == GLFW.GLFW_KEY_SPACE) {
+            walking = !walking;
+            return true;
+        }
         if (key == GLFW.GLFW_KEY_RIGHT || key == GLFW.GLFW_KEY_LEFT) {
             select(index + (key == GLFW.GLFW_KEY_RIGHT ? 1 : -1));
             return true;

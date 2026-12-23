@@ -1,26 +1,32 @@
 package thebetweenlands.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.LightTexture;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.texture.OverlayTexture;
+
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.registries.BlockRegistry;
 
 /** Textured quads for projectiles and the static portion of effect renderers. */
 final class RenderEntitySprite extends EntityRenderer<Entity> {
+    private static final ResourceLocation TRAIL = BlockRegistry.id("textures/entity/volatile_soul_trail.png");
     private final ResourceLocation texture;
+    private final String id;
     private final float size;
     private final float frame;
     private final boolean horizontal;
 
     RenderEntitySprite(EntityRendererProvider.Context context, String id, String path, float size) {
         super(context);
+        this.id = id;
         this.size = size;
         this.horizontal = id.endsWith("_ground_spawner") || id.equals("fortress_boss_blockade");
         this.texture = path.startsWith("minecraft:") ? ResourceLocation.parse(path)
@@ -40,23 +46,61 @@ final class RenderEntitySprite extends EntityRenderer<Entity> {
     @Override
     public void render(Entity entity, float yaw, float partialTick, PoseStack poses, MultiBufferSource buffers, int light) {
         if (!entity.isInvisible()) {
+            if (id.equals("volatile_soul")) {
+                trail((EntityModelObject) entity, partialTick, poses, buffers);
+                light = LightTexture.FULL_BRIGHT;
+            }
             poses.pushPose();
             poses.translate(0, horizontal ? 0.01F : entity.getBbHeight() / 2, 0);
             poses.mulPose(horizontal ? Axis.XP.rotationDegrees(-90) : entityRenderDispatcher.cameraOrientation());
             poses.scale(size, size, size);
-            var vertices = buffers.getBuffer(RenderType.entityTranslucent(texture));
-            float u = texture.getPath().endsWith("experience_orb.png") ? 0.25F : 1;
-            vertex(poses.last(), vertices, -0.5F, -0.5F, 0, frame, light);
-            vertex(poses.last(), vertices, 0.5F, -0.5F, u, frame, light);
-            vertex(poses.last(), vertices, 0.5F, 0.5F, u, 0, light);
-            vertex(poses.last(), vertices, -0.5F, 0.5F, 0, 0, light);
+            float age = entity.tickCount + partialTick;
+            float u = 1;
+            int color = -1;
+            int index = 0;
+            RenderType pass = RenderType.entityTranslucent(texture);
+            switch (id) {
+                case "angry_pebble", "silky_pebble" -> {
+                    int tick = entity.tickCount % 45;
+                    index = tick < 41 ? 0 : tick == 43 ? 2 : 1;
+                }
+                case "glowing_goop" -> index = 3 - Math.abs(3 - entity.tickCount / 4 % 6);
+                case "false_xp" -> {
+                    u = 0.25F;
+                    float phase = age / 2;
+                    int red = (int) ((Mth.sin(phase) + 1) * 127.5F);
+                    int blue = (int) ((Mth.sin(phase + 4.1887903F) + 1) * 12.75F);
+                    color = 0x8000FF00 | red << 16 | blue;
+                }
+                case "fortress_boss_blockade" -> pass = RenderType.energySwirl(texture, age * 0.01F % 1, age * 0.01F % 1);
+            }
+            EffectQuad.draw(poses, buffers.getBuffer(pass), 0.5F, u, index * frame, frame, light, color);
             poses.popPose();
         }
         super.render(entity, yaw, partialTick, poses, buffers, light);
     }
 
-    private static void vertex(PoseStack.Pose pose, VertexConsumer vertices, float x, float y, float u, float v, int light) {
-        vertices.addVertex(pose, x, y, 0).setColor(-1).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light).setNormal(pose, 0, 0, 1);
+    private void trail(EntityModelObject entity, float partial, PoseStack poses, MultiBufferSource buffers) {
+        var points = entity.trail();
+        if (points.size() < 2) return;
+        var vertices = buffers.getBuffer(RenderType.eyes(TRAIL));
+        Vec3 origin = entity.getPosition(partial);
+        Vec3 previous = null;
+        int step = 0;
+        for (Vec3 point : points) {
+            if (previous != null) {
+                for (int i = 0; i < 10; i++) {
+                    Vec3 offset = previous.lerp(point, i / 10.0).subtract(origin);
+                    int value = 255 - 255 * step++ / (points.size() * 10);
+                    poses.pushPose();
+                    poses.translate(offset.x, offset.y, offset.z);
+                    poses.mulPose(entityRenderDispatcher.cameraOrientation());
+                    EffectQuad.draw(poses, vertices, 0.08F, 1, 0, 1, LightTexture.FULL_BRIGHT,
+                            0xFF000000 | value * 0x010101);
+                    poses.popPose();
+                }
+            }
+            previous = point;
+        }
     }
 }

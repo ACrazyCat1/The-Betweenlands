@@ -194,7 +194,8 @@ public final class EntityRegistry {
     }
 
     private static void object(String id, float width, float height, int range, int interval) {
-        SHARED_MODELS.add(define(id, EntityModelObject::new, MobCategory.MISC, width, height, range, interval));
+        SHARED_MODELS.add(EntityRegistry.<EntityModelObject>define(id,
+                (type, level) -> new EntityModelObject(type, level, id), MobCategory.MISC, width, height, range, interval));
     }
 
     private static void mob(String id, float width, float height, int range, int interval, MobCategory category,

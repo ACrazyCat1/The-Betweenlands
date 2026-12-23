@@ -1,5 +1,8 @@
 {
   "sources": [
+    { "type": "minecraft:single", "resource": "thebetweenlands:particle/particle_beam" },
+    { "type": "minecraft:single", "resource": "thebetweenlands:particle/gas_cloud" },
+    { "type": "minecraft:single", "resource": "thebetweenlands:entity/urchin_spike" },
     {
       "type": "minecraft:unstitch",
       "resource": "thebetweenlands:particle/leaf",
