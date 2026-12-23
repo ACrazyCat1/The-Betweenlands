@@ -32,6 +32,14 @@ final class EntityModelEffects {
                 float width = size * (1 + 2 * pulse);
                 poses.scale(width, size * frame.value("Length", 1) * (1 - pulse), width);
             }
+            case "weedwood_rowboat" -> {
+                poses.translate(0, -frame.value("WaveHeight", 0), 0);
+                poses.mulPose(Axis.ZP.rotationDegrees(frame.value("Roll", 0)));
+                if (frame.skin().equals("lantern")) {
+                    poses.translate(0, -0.9922452370881644, 1.6755452654813303);
+                    poses.mulPose(Axis.XP.rotation(frame.value("LanternAngle", 0)));
+                }
+            }
             case "leech" -> {
                 float move = Mth.cos(frame.swing() * 0.6662F) * 1.4F * frame.speed();
                 if (frame.riding()) {
@@ -112,15 +120,20 @@ final class EntityModelEffects {
                     poses.translate(0, 0, -0.8F);
                 }
             }
-            default -> {
-                if (frame.skin().startsWith("chiromaw_hatchling")) {
-                    float rise = frame.value("Rise", 40);
-                    float flap = frame.flag("Transforming") ? Mth.sin(age * 0.5F) * 0.15F : 0;
-                    poses.translate(0, 0.5F - rise * 0.0125F - frame.value("TransformTicks", 0) * 0.01F
-                            - flap * 0.5F, 0.25F - rise * 0.00625F);
-                }
+            case "chiromaw_egg" -> {
+                float ticks = Mth.clamp(frame.value("HatchTick", 0), 0, 60);
+                float flap = Mth.sin(age * 0.125F) * 0.03125F * ticks / 60;
+                poses.scale(1 + flap, 1 - flap, 1 + flap);
+                poses.translate(0, flap * 2, 0);
             }
         }
+    }
+
+    static void hatchling(MotionInput frame, PoseStack poses) {
+        float rise = frame.value("Rise", 40);
+        float flap = frame.flag("Transforming") ? Mth.sin(frame.age() * 0.5F) * 0.15F : 0;
+        poses.translate(0, 0.5F - rise * 0.0125F - frame.value("TransformTicks", 0) * 0.01F
+                - flap * 0.5F, 0.25F - rise * 0.00625F);
     }
 
     static float overlayAlpha(MotionInput frame) {

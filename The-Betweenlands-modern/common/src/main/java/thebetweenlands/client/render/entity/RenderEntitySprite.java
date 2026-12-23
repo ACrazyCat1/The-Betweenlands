@@ -1,17 +1,17 @@
 package thebetweenlands.client.render.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.LightTexture;
 import com.mojang.math.Axis;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
+import thebetweenlands.client.render.model.animation.MotionInput;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.registries.BlockRegistry;
 
@@ -28,7 +28,7 @@ final class RenderEntitySprite extends EntityRenderer<Entity> {
         super(context);
         this.id = id;
         this.size = size;
-        this.horizontal = id.endsWith("_ground_spawner") || id.equals("fortress_boss_blockade");
+        this.horizontal = id.endsWith("_ground_spawner");
         this.texture = path.startsWith("minecraft:") ? ResourceLocation.parse(path)
                 : BlockRegistry.id("textures/" + path + ".png");
         this.frame = switch (id) {
@@ -51,14 +51,25 @@ final class RenderEntitySprite extends EntityRenderer<Entity> {
                 light = LightTexture.FULL_BRIGHT;
             }
             poses.pushPose();
-            poses.translate(0, horizontal ? 0.01F : entity.getBbHeight() / 2, 0);
+            float scale = size;
+            float y = horizontal ? 0.01F : entity.getBbHeight() / 2;
+            if (id.equals("bubbler_crab_bubble")) {
+                MotionInput frame = MotionInput.of(id, entity, partialTick);
+                float swell = frame.value("Swell", frame.flag("Impacted") ? frame.age() : 0);
+                scale = 1 + Mth.clamp(swell, 0, 120) * 0.0065F;
+                y = scale * 0.25F - 0.05F;
+            } else if (id.equals("pyrad_flame")) {
+                y = 0;
+            }
+            poses.translate(0, y, 0);
             poses.mulPose(horizontal ? Axis.XP.rotationDegrees(-90) : entityRenderDispatcher.cameraOrientation());
-            poses.scale(size, size, size);
+            poses.scale(scale, scale, scale);
+            if (id.equals("bubbler_crab_bubble")) poses.translate(0, 0.25F, 0);
             float age = entity.tickCount + partialTick;
             float u = 1;
             int color = -1;
             int index = 0;
-            RenderType pass = RenderType.entityTranslucent(texture);
+
             switch (id) {
                 case "angry_pebble", "silky_pebble" -> {
                     int tick = entity.tickCount % 45;
@@ -72,9 +83,8 @@ final class RenderEntitySprite extends EntityRenderer<Entity> {
                     int blue = (int) ((Mth.sin(phase + 4.1887903F) + 1) * 12.75F);
                     color = 0x8000FF00 | red << 16 | blue;
                 }
-                case "fortress_boss_blockade" -> pass = RenderType.energySwirl(texture, age * 0.01F % 1, age * 0.01F % 1);
             }
-            EffectQuad.draw(poses, buffers.getBuffer(pass), 0.5F, u, index * frame, frame, light, color);
+            EffectQuad.draw(poses, buffers.getBuffer(RenderType.entityTranslucent(texture)), 0.5F, u, index * frame, frame, light, color);
             poses.popPose();
         }
         super.render(entity, yaw, partialTick, poses, buffers, light);

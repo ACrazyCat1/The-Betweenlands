@@ -24,6 +24,8 @@ public final class EntityModelMob extends PathfinderMob {
     private final String modelId;
     private int glowTicks;
     private int previousGlowTicks;
+    private int blinkTicks;
+    private int armTicks;
     private int jumpTicks;
     private int previousJumpTicks;
     private boolean groundedLastTick;
@@ -99,7 +101,8 @@ public final class EntityModelMob extends PathfinderMob {
         super.tick();
         switch (modelId) {
             case "firefly", "draeton_firefly" -> tickGlow();
-            case "flame_jet", "gas_cloud" -> EntityVisuals.tick(modelId, this);
+            case "chiromaw_hatchling" -> tickHatchling();
+            case "flame_jet", "gas_cloud", "triggered_falling_block" -> EntityVisuals.tick(modelId, this);
             case "frog" -> {
                 previousJumpTicks = jumpTicks;
                 jumpTicks = onGround() || (isInWater() && getDeltaMovement().lengthSqr() < 1.0E-6) ? 0 : jumpTicks + 1;
@@ -118,6 +121,32 @@ public final class EntityModelMob extends PathfinderMob {
                 pulsePhase += pulseSpeed * 0.5F;
             }
         }
+    }
+
+    private void tickHatchling() {
+        if (!level().isClientSide || variant() == 1) return;
+        CompoundTag pose = animation();
+        if (!pose.getBoolean("Hungry") && !pose.getBoolean("Chewing")
+                && (!pose.contains("Rise", 99) || pose.getFloat("Rise") >= 40)) {
+            if (armTicks <= 0 && random.nextInt(200) == 0) armTicks = 30;
+            if (blinkTicks <= 0 && random.nextInt(200) == 0) blinkTicks = random.nextBoolean() ? 10 : 5;
+        }
+        if (armTicks > 0) armTicks--;
+        if (blinkTicks > 0) blinkTicks--;
+    }
+
+    public int armTicks() {
+        return armTicks;
+    }
+
+    public int hatchlingSkin() {
+        int skin = variant();
+        if (skin != 0 && skin != 2) return skin;
+        return switch (blinkTicks) {
+            case 10, 9, 4, 3 -> skin + 3;
+            case 8, 7, 2, 1 -> skin + 4;
+            default -> skin;
+        };
     }
 
     private void tickGlow() {

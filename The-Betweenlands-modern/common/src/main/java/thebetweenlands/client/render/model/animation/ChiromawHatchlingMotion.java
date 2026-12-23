@@ -2,6 +2,7 @@ package thebetweenlands.client.render.model.animation;
 
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
+import thebetweenlands.common.entity.mobs.EntityModelMob;
 
 final class ChiromawHatchlingMotion extends ModelMotion {
     private final ModelPart arm_right2;
@@ -46,11 +47,12 @@ final class ChiromawHatchlingMotion extends ModelMotion {
             arm_left1.yRot = convertDegtoRad(20F + smootherHead * 1.5F);
             arm_right2.yRot = convertDegtoRad(60F - smootherHead * 1.5F);
             arm_left2.yRot = convertDegtoRad(-60F + smootherHead * 1.5F);
-            if (input.flag("FlapArms")) {
-                flap(arm_right2, globalSpeed, globalDegree * 0.25f, false, 2.0f, 0f, input.value("ArmTicks", 0F), 1F);
-                flap(arm_left2, globalSpeed, globalDegree * 0.25f, true, 2.0f, 0f, input.value("ArmTicks", 0F), 1F);
-                flap(arm_right1, globalSpeed, globalDegree * 0.25f, false, 2.0f, 0f, input.value("ArmTicks", 0F), 1F);
-                flap(arm_left1, globalSpeed, globalDegree * 0.25f, true, 2.0f, 0f, input.value("ArmTicks", 0F), 1F);
+            float armTicks = input.value("ArmTicks", input.entity() instanceof EntityModelMob mob ? mob.armTicks() : 0);
+            if (armTicks > 0 || input.flag("FlapArms")) {
+                flap(arm_right2, globalSpeed, globalDegree * 0.25f, false, 2.0f, 0f, armTicks, 1F);
+                flap(arm_left2, globalSpeed, globalDegree * 0.25f, true, 2.0f, 0f, armTicks, 1F);
+                flap(arm_right1, globalSpeed, globalDegree * 0.25f, false, 2.0f, 0f, armTicks, 1F);
+                flap(arm_left1, globalSpeed, globalDegree * 0.25f, true, 2.0f, 0f, armTicks, 1F);
             }
             if (input.value("Rise", 40F) >= 40 - 20 && input.flag("Hungry")) {
                 neck.yRot = 0F + flap;

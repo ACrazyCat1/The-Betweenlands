@@ -34,7 +34,7 @@ public final class BetweenlandsEntityRenderers {
             case "cc_ground_spawner", "worm_ground_spawner" -> sprite(id, "entity/cc_ground_spawner_hole", 3);
             case "false_xp" -> sprite(id, "minecraft:textures/entity/experience_orb.png", 0.5F);
             case "fish_bait_item" -> sprite(id, "item/fish_bait", 0.5F);
-            case "fortress_boss_blockade" -> sprite(id, "minecraft:textures/entity/creeper/creeper_armor.png", 1);
+            case "fortress_boss_blockade" -> RenderFortressBossBlockade::new;
             case "gallery_frame" -> sprite(id, "entity/gallery_frame_empty_background", 1);
             case "item_frame" -> sprite(id, "item/weedwood_item_frame", 1);
             case "predator_arrow_guide" -> sprite(id, "particle/beam", 0.1F);

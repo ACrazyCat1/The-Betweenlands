@@ -67,6 +67,7 @@ public final class EntityMotions {
             case "tarminion" -> new TarminionMotion(root);
             case "termite" -> new TermiteMotion(root);
             case "wall_lamprey" -> new WallLampreyMotion(root);
+            case "weedwood_rowboat", "weedwood_rowboat_tarred" -> new RowboatMotion(root);
             case "wight", "wight_frosty" -> new WightMotion(root);
             default -> null;
         };

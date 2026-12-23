@@ -5,6 +5,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.TextureSheetParticle;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,17 +13,35 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.phys.Vec3;
+import thebetweenlands.client.render.model.animation.MotionInput;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.mixin.client.ParticleEngineAccess;
 
 final class EntityParticles {
+    // Four corners numbered 0..3 and a raised center at 4.
+    private static final int[] SLUDGE_CORNERS = {1, 2, 3, 0, 4, 0};
+    private static final int[] SPORE_CORNERS = {0, 1, 2, 3, 0, 4, 0};
+
     private EntityParticles() {}
 
     static void emit(String id, Entity entity) {
         ClientLevel level = (ClientLevel) entity.level();
         RandomSource random = level.random;
         switch (id) {
+            case "triggered_falling_block" -> {
+                var pos = entity.blockPosition();
+                if (random.nextInt(16) != 0 || !FallingBlock.isFree(level.getBlockState(pos.below()))) return;
+                var state = level.getBlockState(pos);
+                if (state.isAir()) return;
+                boolean walkway = MotionInput.channels(entity).getBoolean("Walkway");
+                level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), pos.getX() + random.nextFloat(),
+                        pos.getY() + (walkway ? 1 : -0.05), pos.getZ() + random.nextFloat(),
+                        walkway ? random.nextDouble() * 0.1 - 0.05 : 0,
+                        walkway ? random.nextDouble() * 0.025 + 0.025 : 0,
+                        walkway ? random.nextDouble() * 0.1 - 0.05 : 0);
+            }
             case "gas_cloud" -> {
                 Vec3 velocity = entity.getDeltaMovement();
                 Vec3 center = entity.position().add(velocity).add(0, entity.getBbHeight() / 2, 0);
@@ -71,8 +90,7 @@ final class EntityParticles {
             for (int row = 0; row < (sludge ? 5 : 4); row++) {
                 double y = offset + row * 0.5;
                 for (int i = 0; i < count; i++) {
-                    int corner = sludge ? (i + 1) % 5 : i == 5 ? 4 : i % 4;
-                    if (!sludge && !spore) corner = i;
+                    int corner = sludge ? SLUDGE_CORNERS[i] : spore ? SPORE_CORNERS[i] : i;
                     Vec3 pos = corner == 4 ? origin.add(0, y + 0.25, sludge ? offset : 0)
                             : origin.add((corner & 2) == 0 ? -0.075 : 0.075, y, (corner & 1) == 0 ? -0.075 : 0.075);
                     if (spore) {

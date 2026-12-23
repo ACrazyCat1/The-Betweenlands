@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.util.RandomSource;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -13,17 +13,20 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemDisplayContext;
 import thebetweenlands.client.render.model.animation.EntityMotions;
 import thebetweenlands.client.render.model.animation.ModelMotion;
 import thebetweenlands.client.render.model.animation.MotionInput;
 import thebetweenlands.client.render.model.entity.EntityModelCatalog;
-import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.mobs.EntityModelMob;
+import thebetweenlands.common.registries.BlockRegistry;
 
 /** Shared renderer for types that have a ported mesh but no species-specific renderer yet. */
 final class RenderEntityModel extends EntityRenderer<Entity> {
@@ -82,7 +85,8 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
             case "thrown_tarminion" -> skins("tarminion");
             case "toad" -> skins("giant_toad");
             case "triggered_sludge_wall_jet" -> skins("sludge_wall_jet");
-            case "weedwood_rowboat" -> skins("weedwood_rowboat", "weedwood_rowboat_tarred");
+            case "weedwood_rowboat" -> List.of(List.of(layer("weedwood_rowboat"), layer("lantern", 0, 0)),
+                    List.of(layer("weedwood_rowboat_tarred"), layer("lantern", 0, 0)));
             case "wight" -> skins("wight", "wight_frosty");
             case "wild_emberling" -> skins("emberling_wild");
             default -> skins(id);
@@ -140,6 +144,9 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
 
     private List<Layer> layers(Entity entity) {
         int variant = entity instanceof EntityModelMob mob ? mob.variant() : ((EntityModelObject) entity).variant();
+        if (id.equals("chiromaw_hatchling")) {
+            variant = ((EntityModelMob) entity).hatchlingSkin();
+        }
         return variants.get(variant >= 0 && variant < variants.size() ? variant : 0);
     }
 
@@ -169,6 +176,7 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
             }
             for (Layer layer : layers(entity)) {
                 MotionInput frame = MotionInput.of(layer.name(), entity, partialTick);
+                if (layer.name().equals("lantern") && !frame.flag("Lantern")) continue;
                 if (id.equals("swarm")) {
                     renderSwarm(layer, frame, poses, buffers, light, yaw);
                 } else {
@@ -186,9 +194,28 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
             poses.popPose();
             if (id.equals("firefly") || id.equals("draeton_firefly")) {
                 halo(poses, buffers, ((EntityModelMob) entity).glow(partialTick), age);
+            } else if (id.equals("chiromaw_hatchling")) {
+                food(MotionInput.of(id, entity, partialTick), poses, buffers, light);
             }
         }
         super.render(entity, yaw, partialTick, poses, buffers, light);
+    }
+
+    private void food(MotionInput frame, PoseStack poses, MultiBufferSource buffers, int light) {
+        float rise = frame.value("Rise", 40);
+        if (!frame.flag("Hungry") || rise <= 0) return;
+        var food = ResourceLocation.tryParse(frame.channels().getString("Food"));
+        if (food == null) return;
+        var stack = BuiltInRegistries.ITEM.get(food).getDefaultInstance();
+        if (stack.isEmpty()) return;
+        float size = (0.25F + Mth.sin(frame.age() * 0.125F) * 0.0625F) * rise / 40;
+        poses.pushPose();
+        poses.translate(0, 0.5F + rise * 0.025F, 0);
+        poses.mulPose(Axis.YP.rotationDegrees(-entityRenderDispatcher.camera.getYRot()));
+        poses.scale(size, size, size);
+        Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, light,
+                OverlayTexture.NO_OVERLAY, poses, buffers, frame.entity().level(), frame.entity().getId());
+        poses.popPose();
     }
 
     private void halo(PoseStack poses, MultiBufferSource buffers, float strength, float age) {
@@ -234,6 +261,16 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
                 animation.apply(frame);
             }
             int damage = living == null ? OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(living, 0);
+            if (name.startsWith("chiromaw_hatchling")) {
+                var vertices = buffers.getBuffer(RenderType.entityTranslucent(skin));
+                int alpha = (int) (Mth.clamp(1 - frame.value("TransformTicks", 0) * 0.02F, 0, 1) * 255);
+                if (alpha > 0) {
+                    root.getChild("egg_base").render(poses, vertices, light, damage, (alpha << 24) | 0xFFFFFF);
+                }
+                EntityModelEffects.hatchling(frame, poses);
+                root.getChild("chiromaw_base").render(poses, vertices, light, damage);
+                return;
+            }
             boolean energy = name.equals("sword_energy");
             float scroll = frame.age() * 0.01F % 1;
             RenderType base = energy ? RenderType.energySwirl(skin, scroll, scroll) : RenderType.entityTranslucent(skin);
@@ -248,7 +285,7 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
                 int alpha = (int) (Mth.clamp(EntityModelEffects.overlayAlpha(frame), 0, 1) * 255);
                 if (alpha > 0) {
                     root.render(poses, buffers.getBuffer(pass), glow ? LightTexture.FULL_BRIGHT : light,
-                            OverlayTexture.NO_OVERLAY, (alpha << 24) | 0xFFFFFF);
+                            OverlayTexture.NO_OVERLAY, (alpha << 24) | (name.equals("tarminion") ? 0x808080 : 0xFFFFFF));
                 }
             }
         }

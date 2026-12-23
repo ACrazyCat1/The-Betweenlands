@@ -41,7 +41,7 @@ final class ChiromawTameMotion extends ModelMotion {
     protected void animate(MotionInput input) {
         float flap = Mth.sin((input.age()) * 0.5F) * 0.6F;
         float flapSlower = Mth.sin((input.age()) * 0.125F) * 0.1F;
-        if ((input.flag("Sitting") || input.skin().equals("emberling_sleeping")) || input.riding()) {
+        if (input.flag("Sitting") || input.riding()) {
             float wingRaised = (input.value("RaisedWings", 0F)) / 2.5f;
             float wingFlapRaised = wingRaised;
             float wingFlapTicks = input.value("WingTicks", 0F);
