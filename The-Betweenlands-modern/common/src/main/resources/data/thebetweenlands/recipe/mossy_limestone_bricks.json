@@ -1,0 +1,28 @@
+{
+  "type": "thebetweenlands:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "thebetweenlands:items_plant_drop"
+      },
+      {
+        "item": "thebetweenlands:cave_moss"
+      },
+      {
+        "item": "thebetweenlands:moss"
+      }
+    ],
+    {
+      "item": "thebetweenlands:limestone_bricks"
+    }
+  ],
+  "variants": [
+    "thebetweenlands:items_plant_drop=30|thebetweenlands:items_plant_drop=29|thebetweenlands:cave_moss=*|thebetweenlands:moss=*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:mossy_limestone_bricks",
+    "count": 1
+  }
+}

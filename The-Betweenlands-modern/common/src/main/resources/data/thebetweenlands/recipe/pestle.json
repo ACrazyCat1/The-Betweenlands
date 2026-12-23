@@ -1,0 +1,26 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "x",
+    "x"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:cragrock"
+    },
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "20",
+    "0",
+    "0"
+  ],
+  "result": {
+    "id": "thebetweenlands:pestle",
+    "count": 1
+  }
+}

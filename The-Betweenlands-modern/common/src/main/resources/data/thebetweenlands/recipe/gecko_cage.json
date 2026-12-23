@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sps",
+    "rrr",
+    "sps"
+  ],
+  "key": {
+    "s": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "p": {
+      "item": "thebetweenlands:weedwood_plank_slab"
+    },
+    "r": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "11",
+    "*",
+    "11",
+    "7",
+    "7",
+    "7",
+    "11",
+    "*",
+    "11"
+  ],
+  "result": {
+    "id": "thebetweenlands:gecko_cage",
+    "count": 1
+  }
+}

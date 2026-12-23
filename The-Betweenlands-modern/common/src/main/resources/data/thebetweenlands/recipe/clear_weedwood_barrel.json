@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "thebetweenlands:weedwood_barrel"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:weedwood_barrel",
+    "count": 1
+  }
+}

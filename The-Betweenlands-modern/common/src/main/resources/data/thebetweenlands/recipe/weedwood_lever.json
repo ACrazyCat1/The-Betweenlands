@@ -1,0 +1,26 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "x"
+  ],
+  "key": {
+    "x": [
+      {
+        "item": "thebetweenlands:log_weedwood"
+      }
+    ],
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "20",
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12"
+  ],
+  "result": {
+    "id": "thebetweenlands:weedwood_lever",
+    "count": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#I#",
+    "###",
+    " # "
+  ],
+  "key": {
+    "#": [
+      {
+        "item": "thebetweenlands:log_weedwood"
+      }
+    ],
+    "I": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12",
+    "7",
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12",
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12",
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12",
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12",
+    "*",
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:weedwood_shield",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:polished_limestone"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:polished_limestone_stairs",
+    "count": 4
+  }
+}

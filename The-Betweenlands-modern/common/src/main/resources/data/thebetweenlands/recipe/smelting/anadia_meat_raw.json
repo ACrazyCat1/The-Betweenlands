@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:anadia_meat_raw"
+  },
+  "experience": 0.3,
+  "cookingtime": 200,
+  "result": {
+    "id": "thebetweenlands:anadia_meat_cooked",
+    "count": 1
+  }
+}

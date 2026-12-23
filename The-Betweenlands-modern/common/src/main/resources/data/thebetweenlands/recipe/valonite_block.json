@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "19",
+    "19",
+    "19",
+    "19",
+    "19",
+    "19",
+    "19",
+    "19",
+    "19"
+  ],
+  "result": {
+    "id": "thebetweenlands:valonite_block",
+    "count": 1
+  }
+}

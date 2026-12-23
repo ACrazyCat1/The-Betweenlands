@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:cragrock"
+    }
+  },
+  "variants": [
+    "0",
+    "*",
+    "*",
+    "0",
+    "0",
+    "*",
+    "0",
+    "0",
+    "0"
+  ],
+  "result": {
+    "id": "thebetweenlands:cragrock_stairs",
+    "count": 4
+  }
+}

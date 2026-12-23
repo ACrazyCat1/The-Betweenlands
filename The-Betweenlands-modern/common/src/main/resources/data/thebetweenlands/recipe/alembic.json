@@ -1,0 +1,38 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " o ",
+    " dv",
+    "coc"
+  ],
+  "key": {
+    "o": {
+      "item": "thebetweenlands:octine_ingot"
+    },
+    "d": {
+      "item": "thebetweenlands:dentrothyst"
+    },
+    "v": {
+      "item": "thebetweenlands:dentrothyst_vial"
+    },
+    "c": {
+      "item": "thebetweenlands:cragrock"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "*",
+    "0",
+    "0",
+    "0",
+    "*",
+    "0"
+  ],
+  "result": {
+    "id": "thebetweenlands:alembic",
+    "count": 1
+  }
+}

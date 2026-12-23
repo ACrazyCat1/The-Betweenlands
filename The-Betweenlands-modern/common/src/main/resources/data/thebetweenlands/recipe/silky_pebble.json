@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "P": {
+      "item": "thebetweenlands:angry_pebble"
+    }
+  },
+  "variants": [
+    "*",
+    "63",
+    "*",
+    "63",
+    "*",
+    "63",
+    "*",
+    "63",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:silky_pebble",
+    "count": 1
+  }
+}

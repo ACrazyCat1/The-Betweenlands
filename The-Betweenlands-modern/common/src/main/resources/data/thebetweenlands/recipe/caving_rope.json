@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rrr",
+    "ror",
+    "rrr"
+  ],
+  "key": {
+    "r": {
+      "item": "thebetweenlands:rope_item"
+    },
+    "o": {
+      "item": "thebetweenlands:bulb_capped_mushroom_item"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:caving_rope",
+    "count": 16
+  }
+}

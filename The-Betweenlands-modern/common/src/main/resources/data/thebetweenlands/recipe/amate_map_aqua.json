@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#T#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "T": {
+      "item": "thebetweenlands:aqua_middle_gem"
+    }
+  },
+  "variants": [
+    "32",
+    "32",
+    "32",
+    "32",
+    "*",
+    "32",
+    "32",
+    "32",
+    "32"
+  ],
+  "result": {
+    "id": "thebetweenlands:empty_amate_map",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:octine_ore"
+  },
+  "experience": 0.7,
+  "cookingtime": 200,
+  "result": {
+    "id": "thebetweenlands:octine_ingot",
+    "count": 1
+  }
+}

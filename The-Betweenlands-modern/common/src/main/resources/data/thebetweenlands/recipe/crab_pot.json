@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "R R",
+    "WWW"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "W": {
+      "item": "thebetweenlands:weedwood_planks"
+    }
+  },
+  "variants": [
+    "20",
+    "20",
+    "20",
+    "7",
+    "*",
+    "7",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:crab_pot",
+    "count": 1
+  }
+}

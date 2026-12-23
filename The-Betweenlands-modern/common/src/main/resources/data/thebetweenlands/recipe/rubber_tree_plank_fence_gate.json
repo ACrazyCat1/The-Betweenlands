@@ -1,0 +1,28 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xSx",
+    "xSx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "S": {
+      "item": "thebetweenlands:rubber_tree_planks"
+    }
+  },
+  "variants": [
+    "20",
+    "*",
+    "20",
+    "20",
+    "*",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:rubber_tree_plank_fence_gate",
+    "count": 1
+  }
+}

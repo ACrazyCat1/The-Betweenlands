@@ -1,0 +1,30 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SxS",
+    "SxS"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "S": [
+      {
+        "item": "thebetweenlands:log_weedwood"
+      }
+    ]
+  },
+  "variants": [
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12",
+    "20",
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12",
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12",
+    "20",
+    "thebetweenlands:log_weedwood=0|thebetweenlands:log_weedwood=12"
+  ],
+  "result": {
+    "id": "thebetweenlands:weedwood_log_fence",
+    "count": 3
+  }
+}

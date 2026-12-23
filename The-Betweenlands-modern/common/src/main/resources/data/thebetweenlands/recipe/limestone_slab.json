@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:limestone"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:limestone_slab",
+    "count": 6
+  }
+}

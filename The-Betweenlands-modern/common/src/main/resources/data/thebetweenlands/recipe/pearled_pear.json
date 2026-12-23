@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#P#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:rock_snot_pearl"
+    },
+    "P": {
+      "item": "thebetweenlands:middle_fruit"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:pearled_pear",
+    "count": 1
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "RER",
+    "SWS"
+  ],
+  "key": {
+    "B": {
+      "item": "thebetweenlands:draeton_balloon"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "E": {
+      "item": "thebetweenlands:draeton_burner"
+    },
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "W": {
+      "item": "thebetweenlands:weedwood_rowboat"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "7",
+    "*",
+    "7",
+    "11",
+    "*",
+    "11"
+  ],
+  "result": {
+    "id": "thebetweenlands:draeton",
+    "count": 1
+  }
+}

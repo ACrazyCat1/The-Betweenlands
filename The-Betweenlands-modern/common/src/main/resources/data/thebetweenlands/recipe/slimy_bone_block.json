@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "14",
+    "14",
+    "14",
+    "14",
+    "14",
+    "14",
+    "14",
+    "14",
+    "14"
+  ],
+  "result": {
+    "id": "thebetweenlands:slimy_bone_block",
+    "count": 1
+  }
+}

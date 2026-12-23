@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x",
+    "x"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:betweenstone_brick_slab"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:betweenstone_chiseled",
+    "count": 1
+  }
+}

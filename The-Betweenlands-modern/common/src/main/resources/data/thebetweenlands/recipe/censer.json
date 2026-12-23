@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SCS",
+    "MMM"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "C": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "M": {
+      "item": "thebetweenlands:mud_bricks"
+    }
+  },
+  "variants": [
+    "47",
+    "47",
+    "47",
+    "47",
+    "44",
+    "47",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:censer",
+    "count": 1
+  }
+}

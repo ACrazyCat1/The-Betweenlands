@@ -1,0 +1,37 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "L L",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "63",
+    "63",
+    "63",
+    "4",
+    "*",
+    "4",
+    "4",
+    "4",
+    "4"
+  ],
+  "result": {
+    "id": "thebetweenlands:lurker_skin_pouch",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "type": 7
+      }
+    }
+  }
+}

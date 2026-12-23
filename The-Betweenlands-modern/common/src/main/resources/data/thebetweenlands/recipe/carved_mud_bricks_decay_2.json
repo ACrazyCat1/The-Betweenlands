@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "sss",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:mud_bricks_carved"
+    },
+    "s": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "11",
+    "11",
+    "11",
+    "10",
+    "10",
+    "10",
+    "11",
+    "11",
+    "11"
+  ],
+  "result": {
+    "id": "thebetweenlands:mud_bricks_carved",
+    "count": 4,
+    "components": {
+      "minecraft:custom_model_data": 2
+    }
+  }
+}

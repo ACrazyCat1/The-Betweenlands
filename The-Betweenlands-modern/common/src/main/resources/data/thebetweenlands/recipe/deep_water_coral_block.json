@@ -1,0 +1,23 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_plant_drop"
+    }
+  },
+  "variants": [
+    "6",
+    "6",
+    "6",
+    "6"
+  ],
+  "result": {
+    "id": "thebetweenlands:deep_water_coral_block",
+    "count": 4
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ACA",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "E": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "C": {
+      "item": "thebetweenlands:censer"
+    }
+  },
+  "variants": [
+    "47",
+    "47",
+    "47",
+    "47",
+    "*",
+    "47",
+    "*",
+    "45",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:draeton_burner",
+    "count": 1
+  }
+}

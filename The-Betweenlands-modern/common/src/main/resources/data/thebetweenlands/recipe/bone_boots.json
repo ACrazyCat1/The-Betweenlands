@@ -1,0 +1,25 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "14",
+    "*",
+    "14",
+    "14",
+    "*",
+    "14"
+  ],
+  "result": {
+    "id": "thebetweenlands:bone_boots",
+    "count": 1
+  }
+}

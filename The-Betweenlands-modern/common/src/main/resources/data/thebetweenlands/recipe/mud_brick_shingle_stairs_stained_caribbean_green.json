@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:mud_brick_shingle_stained"
+    }
+  },
+  "variants": [
+    "5",
+    "*",
+    "*",
+    "5",
+    "5",
+    "*",
+    "5",
+    "5",
+    "5"
+  ],
+  "result": {
+    "id": "thebetweenlands:mud_brick_shingle_stairs_stained_caribbean_green",
+    "count": 4
+  }
+}

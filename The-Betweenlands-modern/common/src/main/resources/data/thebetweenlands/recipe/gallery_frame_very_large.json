@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FF",
+    "FF"
+  ],
+  "key": {
+    "F": {
+      "item": "thebetweenlands:gallery_frame_large"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:gallery_frame_very_large",
+    "count": 1
+  }
+}

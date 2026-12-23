@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:aa_upgrade_trigger"
+    }
+  ],
+  "result": {
+    "id": "thebetweenlands:aa_upgrade_toggle",
+    "count": 1
+  }
+}

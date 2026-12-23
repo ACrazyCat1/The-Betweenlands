@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#I#",
+    "###",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "I": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "14",
+    "7",
+    "14",
+    "14",
+    "14",
+    "14",
+    "*",
+    "14",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:bone_shield",
+    "count": 1
+  }
+}

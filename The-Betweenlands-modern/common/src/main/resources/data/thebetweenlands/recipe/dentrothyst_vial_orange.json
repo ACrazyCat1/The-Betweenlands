@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "X X",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:dentrothyst_shard_orange"
+    },
+    "I": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "23",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:dentrothyst_vial",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 2
+    }
+  }
+}

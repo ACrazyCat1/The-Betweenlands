@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    " X ",
+    " X "
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:weedwood_planks"
+    },
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "*",
+    "20",
+    "*",
+    "*",
+    "20",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:weedwood_pickaxe",
+    "count": 1
+  }
+}

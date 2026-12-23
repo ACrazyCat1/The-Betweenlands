@@ -1,0 +1,28 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xSx",
+    "xSx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "S": {
+      "item": "thebetweenlands:hearthgrove_planks_treated"
+    }
+  },
+  "variants": [
+    "20",
+    "*",
+    "20",
+    "20",
+    "*",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:hearthgrove_plank_fence_gate_treated",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "O"
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:smooth_betweenstone_slab"
+    },
+    "O": {
+      "item": "thebetweenlands:log_weedwood"
+    }
+  },
+  "variants": [
+    "*",
+    "0"
+  ],
+  "result": {
+    "id": "thebetweenlands:fish_trimming_table",
+    "count": 1
+  }
+}

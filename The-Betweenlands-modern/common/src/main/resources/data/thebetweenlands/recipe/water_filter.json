@@ -1,0 +1,38 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L L",
+    "WLW",
+    "RPR"
+  ],
+  "key": {
+    "L": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "W": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "P": {
+      "item": "thebetweenlands:weedwood_planks"
+    }
+  },
+  "variants": [
+    "4",
+    "*",
+    "4",
+    "20",
+    "4",
+    "20",
+    "7",
+    "*",
+    "7"
+  ],
+  "result": {
+    "id": "thebetweenlands:water_filter",
+    "count": 1
+  }
+}

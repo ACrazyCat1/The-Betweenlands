@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:rotten_planks"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:rotten_plank_slab",
+    "count": 6
+  }
+}

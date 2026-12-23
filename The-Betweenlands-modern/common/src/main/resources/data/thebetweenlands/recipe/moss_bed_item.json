@@ -1,0 +1,36 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "PPP"
+  ],
+  "key": {
+    "x": [
+      {
+        "item": "thebetweenlands:cave_moss"
+      },
+      {
+        "item": "thebetweenlands:moss"
+      },
+      {
+        "item": "thebetweenlands:items_plant_drop"
+      }
+    ],
+    "P": {
+      "item": "thebetweenlands:weedwood_planks"
+    }
+  },
+  "variants": [
+    "thebetweenlands:cave_moss=*|thebetweenlands:moss=*|thebetweenlands:items_plant_drop=29|thebetweenlands:items_plant_drop=30",
+    "thebetweenlands:cave_moss=*|thebetweenlands:moss=*|thebetweenlands:items_plant_drop=29|thebetweenlands:items_plant_drop=30",
+    "thebetweenlands:cave_moss=*|thebetweenlands:moss=*|thebetweenlands:items_plant_drop=29|thebetweenlands:items_plant_drop=30",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:moss_bed_item",
+    "count": 1
+  }
+}

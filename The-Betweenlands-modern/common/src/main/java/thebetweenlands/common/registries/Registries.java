@@ -46,6 +46,7 @@ public final class Registries {
 
     public void init(WorldgenRegistry.RegistryRegistrar registrar) {
         LootTableRegistry.register(registrar);
+        registrar.register(BuiltInRegistries.RECIPE_SERIALIZER, RecipeRegistry::register);
         registrar.register(BuiltInRegistries.CREATIVE_MODE_TAB, CreativeTabRegistry::register);
         registrar.register(BuiltInRegistries.SOUND_EVENT, SoundRegistry::registerSounds);
         registrar.register(BuiltInRegistries.ENTITY_TYPE, EntityRegistry::register);

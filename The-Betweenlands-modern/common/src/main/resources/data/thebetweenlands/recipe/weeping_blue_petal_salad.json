@@ -1,0 +1,40 @@
+{
+  "type": "thebetweenlands:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:items_misc"
+    },
+    {
+      "item": "thebetweenlands:weeping_blue_petal"
+    },
+    {
+      "item": "thebetweenlands:weeping_blue_petal"
+    },
+    {
+      "item": "thebetweenlands:weeping_blue_petal"
+    },
+    {
+      "item": "thebetweenlands:weeping_blue_petal"
+    },
+    {
+      "item": "thebetweenlands:weeping_blue_petal"
+    },
+    {
+      "item": "thebetweenlands:weeping_blue_petal"
+    }
+  ],
+  "variants": [
+    "22",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:weeping_blue_petal_salad",
+    "count": 1
+  }
+}

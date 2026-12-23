@@ -1,0 +1,19 @@
+{
+  "type": "thebetweenlands:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:bl_bucket_rubber"
+  },
+  "experience": 0.5,
+  "cookingtime": 200,
+  "variants": [
+    "0"
+  ],
+  "result": {
+    "id": "thebetweenlands:items_misc",
+    "count": 3,
+    "components": {
+      "minecraft:custom_model_data": 23
+    }
+  }
+}

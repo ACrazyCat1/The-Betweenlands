@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRR",
+    "SRR",
+    "S  "
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "20",
+    "7",
+    "7",
+    "20",
+    "7",
+    "7",
+    "20",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:net",
+    "count": 1
+  }
+}

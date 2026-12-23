@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SBS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "B": {
+      "item": "thebetweenlands:weedwood_barrel"
+    }
+  },
+  "variants": [
+    "11",
+    "11",
+    "11",
+    "11",
+    "*",
+    "11",
+    "11",
+    "11",
+    "11"
+  ],
+  "result": {
+    "id": "thebetweenlands:syrmorite_barrel",
+    "count": 1
+  }
+}

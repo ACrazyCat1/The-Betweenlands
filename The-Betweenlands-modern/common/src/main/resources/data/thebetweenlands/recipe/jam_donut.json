@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:reed_donut"
+    },
+    {
+      "item": "thebetweenlands:middle_fruit"
+    }
+  ],
+  "result": {
+    "id": "thebetweenlands:jam_donut",
+    "count": 1
+  }
+}

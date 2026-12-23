@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:valonite_block"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:items_misc",
+    "count": 9,
+    "components": {
+      "minecraft:custom_model_data": 19
+    }
+  }
+}

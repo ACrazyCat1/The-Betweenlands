@@ -1,0 +1,38 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "FLF",
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "L": {
+      "item": "thebetweenlands:lurker_skin_boots"
+    },
+    "F": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "B": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "54",
+    "54",
+    "54",
+    "57",
+    "*",
+    "57",
+    "54",
+    "55",
+    "54"
+  ],
+  "result": {
+    "id": "thebetweenlands:amphibious_boots",
+    "count": 1
+  }
+}

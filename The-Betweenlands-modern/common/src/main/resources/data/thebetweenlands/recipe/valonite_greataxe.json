@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " VA",
+    " XV",
+    "X  "
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "A": {
+      "item": "thebetweenlands:valonite_axe"
+    },
+    "V": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "19",
+    "*",
+    "*",
+    "20",
+    "19",
+    "20",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:valonite_greataxe",
+    "count": 1
+  }
+}

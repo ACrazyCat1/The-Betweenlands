@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ttt",
+    "tht",
+    "ttt"
+  ],
+  "key": {
+    "t": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "h": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "26",
+    "26",
+    "26",
+    "26",
+    "25",
+    "26",
+    "26",
+    "26",
+    "26"
+  ],
+  "result": {
+    "id": "thebetweenlands:tarminion",
+    "count": 1
+  }
+}

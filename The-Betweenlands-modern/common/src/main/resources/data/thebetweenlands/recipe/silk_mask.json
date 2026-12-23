@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "R R",
+    "SSS"
+  ],
+  "key": {
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "7",
+    "*",
+    "7",
+    "*",
+    "7",
+    "63",
+    "63",
+    "63"
+  ],
+  "result": {
+    "id": "thebetweenlands:silk_mask",
+    "count": 1
+  }
+}

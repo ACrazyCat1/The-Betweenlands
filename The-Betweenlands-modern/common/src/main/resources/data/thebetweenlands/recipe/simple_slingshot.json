@@ -1,0 +1,28 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "r r",
+    " s "
+  ],
+  "key": {
+    "r": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "s": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "7",
+    "*",
+    "7",
+    "*",
+    "20",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:simple_slingshot",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:giant_root"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:giant_root_planks",
+    "count": 4
+  }
+}

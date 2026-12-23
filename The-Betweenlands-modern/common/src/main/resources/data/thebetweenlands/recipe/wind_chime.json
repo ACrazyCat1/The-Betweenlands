@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "ARA",
+    "ADA"
+  ],
+  "key": {
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "A": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "D": {
+      "item": "thebetweenlands:dentrothyst_shard_orange"
+    }
+  },
+  "variants": [
+    "*",
+    "7",
+    "*",
+    "47",
+    "7",
+    "47",
+    "47",
+    "*",
+    "47"
+  ],
+  "result": {
+    "id": "thebetweenlands:wind_chime",
+    "count": 1
+  }
+}

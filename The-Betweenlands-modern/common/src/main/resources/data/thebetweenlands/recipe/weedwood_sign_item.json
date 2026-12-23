@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SSS",
+    " x "
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "S": {
+      "item": "thebetweenlands:weedwood_planks"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "20",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:weedwood_sign_item",
+    "count": 3
+  }
+}

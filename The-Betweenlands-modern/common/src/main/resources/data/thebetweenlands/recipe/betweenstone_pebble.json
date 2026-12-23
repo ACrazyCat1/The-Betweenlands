@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:betweenstone"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:items_misc",
+    "count": 2,
+    "components": {
+      "minecraft:custom_model_data": 50
+    }
+  }
+}

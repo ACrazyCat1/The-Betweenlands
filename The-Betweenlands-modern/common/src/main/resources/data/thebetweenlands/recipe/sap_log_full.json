@@ -1,0 +1,26 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:log_sap"
+    }
+  },
+  "variants": [
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "result": {
+    "id": "thebetweenlands:log_sap",
+    "count": 4,
+    "components": {
+      "minecraft:custom_model_data": 12
+    }
+  }
+}

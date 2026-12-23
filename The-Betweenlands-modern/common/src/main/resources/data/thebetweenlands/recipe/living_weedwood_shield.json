@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:spirit_tree_face_small_mask_animated"
+    },
+    {
+      "item": "thebetweenlands:weedwood_shield"
+    }
+  ],
+  "result": {
+    "id": "thebetweenlands:living_weedwood_shield",
+    "count": 1
+  }
+}

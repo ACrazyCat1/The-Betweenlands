@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x x",
+    "xxx",
+    "ooo"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:weedwood_planks"
+    },
+    "o": {
+      "item": "thebetweenlands:octine_ingot"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:purifier",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "42",
+    "42",
+    "42",
+    "42",
+    "42",
+    "42",
+    "42",
+    "42",
+    "42"
+  ],
+  "result": {
+    "id": "thebetweenlands:octine_ingot",
+    "count": 1
+  }
+}

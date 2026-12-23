@@ -1,0 +1,40 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VVV",
+    "RXR",
+    " X "
+  ],
+  "key": {
+    "V": [
+      {
+        "item": "thebetweenlands:volarpad"
+      },
+      {
+        "item": "thebetweenlands:items_plant_drop"
+      }
+    ],
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "thebetweenlands:volarpad=*|thebetweenlands:items_plant_drop=36",
+    "thebetweenlands:volarpad=*|thebetweenlands:items_plant_drop=36",
+    "thebetweenlands:volarpad=*|thebetweenlands:items_plant_drop=36",
+    "7",
+    "20",
+    "7",
+    "*",
+    "20",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:volarkite",
+    "count": 1
+  }
+}

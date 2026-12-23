@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:frog_legs_raw"
+  },
+  "experience": 0.3,
+  "cookingtime": 200,
+  "result": {
+    "id": "thebetweenlands:frog_legs_cooked",
+    "count": 1
+  }
+}

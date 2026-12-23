@@ -12,7 +12,7 @@
       "thebetweenlands.fabric.BetweenlandsFabricEntityRenderers"
     ]
   },
-  "mixins": ["thebetweenlands.mixins.json"],
+  "mixins": ["thebetweenlands.mixins.json", "thebetweenlands.fabric.mixins.json"],
   "depends": {
     "fabricloader": ">=${fabric_loader_version}",
     "fabric-api": ">=${fabric_api_version}",

@@ -1,0 +1,34 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "SIS"
+  ],
+  "key": {
+    "W": {
+      "item": "thebetweenlands:weedwood_plank_slab"
+    },
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "I": {
+      "item": "thebetweenlands:octine_ingot"
+    },
+    "C": {
+      "item": "thebetweenlands:weedwood_workbench"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "20",
+    "*",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:draeton_upgrade_crafting",
+    "count": 1
+  }
+}

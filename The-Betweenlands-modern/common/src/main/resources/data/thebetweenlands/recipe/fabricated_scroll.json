@@ -1,0 +1,31 @@
+{
+  "type": "thebetweenlands:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:items_misc"
+    },
+    {
+      "item": "thebetweenlands:items_misc"
+    },
+    {
+      "item": "thebetweenlands:items_misc"
+    },
+    {
+      "item": "thebetweenlands:items_misc"
+    }
+  ],
+  "variants": [
+    "32",
+    "48",
+    "48",
+    "48"
+  ],
+  "result": {
+    "id": "thebetweenlands:items_misc",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 49
+    }
+  }
+}

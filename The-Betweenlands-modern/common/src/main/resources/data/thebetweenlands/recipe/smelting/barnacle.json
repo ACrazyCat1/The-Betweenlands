@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:barnacle"
+  },
+  "experience": 0.1,
+  "cookingtime": 200,
+  "result": {
+    "id": "thebetweenlands:barnacle_cooked",
+    "count": 1
+  }
+}

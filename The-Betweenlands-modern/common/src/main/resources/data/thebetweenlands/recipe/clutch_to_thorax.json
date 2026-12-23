@@ -1,0 +1,19 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "65"
+  ],
+  "result": {
+    "id": "thebetweenlands:pheromone_thorax",
+    "count": 4
+  }
+}

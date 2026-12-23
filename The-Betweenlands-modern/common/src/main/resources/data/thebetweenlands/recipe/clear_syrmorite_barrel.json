@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "thebetweenlands:syrmorite_barrel"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:syrmorite_barrel",
+    "count": 1
+  }
+}

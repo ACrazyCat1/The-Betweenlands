@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "xxx",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "4",
+    "4",
+    "4",
+    "32",
+    "32",
+    "32",
+    "4",
+    "4",
+    "4"
+  ],
+  "result": {
+    "id": "thebetweenlands:manual_hl",
+    "count": 1
+  }
+}

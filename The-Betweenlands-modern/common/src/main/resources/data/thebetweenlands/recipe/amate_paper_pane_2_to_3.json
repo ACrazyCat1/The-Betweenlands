@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:amate_paper_pane_2"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:amate_paper_pane_3",
+    "count": 1
+  }
+}

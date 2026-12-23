@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "#X",
+    " X"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "14",
+    "14",
+    "14",
+    "20",
+    "*",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:bone_axe",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "10",
+    "*",
+    "*",
+    "10",
+    "10",
+    "*",
+    "10",
+    "10",
+    "10"
+  ],
+  "result": {
+    "id": "thebetweenlands:mud_brick_roof",
+    "count": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:swamp_dirt"
+    },
+    {
+      "item": "thebetweenlands:silt"
+    }
+  ],
+  "result": {
+    "id": "thebetweenlands:coarse_swamp_dirt",
+    "count": 2
+  }
+}

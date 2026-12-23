@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:anadia_meat_raw"
+    },
+    {
+      "item": "thebetweenlands:anadia_meat_raw"
+    }
+  ],
+  "result": {
+    "id": "thebetweenlands:items_misc",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 56
+    }
+  }
+}

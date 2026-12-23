@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:nibbletwig_planks"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:nibbletwig_plank_slab",
+    "count": 6
+  }
+}

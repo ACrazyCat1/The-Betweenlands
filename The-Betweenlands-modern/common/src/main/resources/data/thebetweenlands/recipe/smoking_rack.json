@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "STS",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "T": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "20",
+    "7",
+    "20",
+    "20",
+    "21",
+    "20",
+    "20",
+    "*",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:smoking_rack",
+    "count": 1
+  }
+}

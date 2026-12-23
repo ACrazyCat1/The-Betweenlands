@@ -1,0 +1,34 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WFW",
+    "SIS"
+  ],
+  "key": {
+    "W": {
+      "item": "thebetweenlands:weedwood_plank_slab"
+    },
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "I": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "F": {
+      "item": "thebetweenlands:sulfur_furnace"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "20",
+    "11",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:draeton_upgrade_furnace",
+    "count": 1
+  }
+}

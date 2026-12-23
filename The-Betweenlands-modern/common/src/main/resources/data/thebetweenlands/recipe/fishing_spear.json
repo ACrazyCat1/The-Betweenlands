@@ -1,0 +1,26 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#",
+    "X",
+    "X"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "21",
+    "20",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:fishing_spear",
+    "count": 1
+  }
+}

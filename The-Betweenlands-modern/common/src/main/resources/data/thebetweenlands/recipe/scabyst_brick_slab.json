@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:scabyst_bricks"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:scabyst_brick_slab",
+    "count": 6
+  }
+}

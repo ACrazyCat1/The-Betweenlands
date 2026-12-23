@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x",
+    "x"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:pitstone_brick_slab"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:pitstone_chiseled",
+    "count": 1
+  }
+}

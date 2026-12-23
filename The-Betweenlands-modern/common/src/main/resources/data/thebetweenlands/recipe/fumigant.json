@@ -1,0 +1,24 @@
+{
+  "type": "thebetweenlands:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:items_misc"
+    },
+    {
+      "item": "thebetweenlands:items_crushed"
+    },
+    {
+      "item": "thebetweenlands:sap_ball"
+    }
+  ],
+  "variants": [
+    "27",
+    "43",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:fumigant",
+    "count": 1
+  }
+}

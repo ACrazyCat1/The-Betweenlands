@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:hearthgrove_planks"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:hearthgrove_plank_slab",
+    "count": 6
+  }
+}

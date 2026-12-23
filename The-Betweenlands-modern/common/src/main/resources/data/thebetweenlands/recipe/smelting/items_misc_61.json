@@ -1,0 +1,16 @@
+{
+  "type": "thebetweenlands:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:items_misc"
+  },
+  "experience": 0.1,
+  "cookingtime": 200,
+  "variants": [
+    "61"
+  ],
+  "result": {
+    "id": "thebetweenlands:olmlette",
+    "count": 1
+  }
+}

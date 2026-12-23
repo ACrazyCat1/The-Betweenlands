@@ -1,0 +1,23 @@
+{
+  "type": "thebetweenlands:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:sludge_ball"
+    },
+    {
+      "item": "thebetweenlands:mud_bricks_carved"
+    }
+  ],
+  "variants": [
+    "*",
+    "10"
+  ],
+  "result": {
+    "id": "thebetweenlands:mud_bricks_carved",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 11
+    }
+  }
+}

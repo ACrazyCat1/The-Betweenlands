@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:sludge_jello"
+    },
+    {
+      "item": "thebetweenlands:sap_ball"
+    }
+  ],
+  "result": {
+    "id": "thebetweenlands:sap_jello",
+    "count": 1
+  }
+}

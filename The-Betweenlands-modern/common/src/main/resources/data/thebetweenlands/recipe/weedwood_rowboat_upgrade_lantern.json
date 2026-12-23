@@ -1,0 +1,38 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "RFR",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:weedwood_plank_slab"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "F": {
+      "item": "thebetweenlands:critter"
+    },
+    "P": {
+      "item": "thebetweenlands:weedwood_planks"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "7",
+    "firefly",
+    "7",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:weedwood_rowboat_upgrade_lantern",
+    "count": 1
+  }
+}

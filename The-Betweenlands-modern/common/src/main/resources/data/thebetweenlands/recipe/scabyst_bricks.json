@@ -1,0 +1,23 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "39",
+    "39",
+    "39",
+    "39"
+  ],
+  "result": {
+    "id": "thebetweenlands:scabyst_bricks",
+    "count": 4
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "18",
+    "18",
+    "18",
+    "18",
+    "18",
+    "18",
+    "18",
+    "18",
+    "18"
+  ],
+  "result": {
+    "id": "thebetweenlands:sulfur_block",
+    "count": 1
+  }
+}

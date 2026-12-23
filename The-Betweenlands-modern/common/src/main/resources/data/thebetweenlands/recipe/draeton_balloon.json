@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "RRR",
+    "R R"
+  ],
+  "key": {
+    "L": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "4",
+    "4",
+    "4",
+    "23",
+    "23",
+    "23",
+    "23",
+    "*",
+    "23"
+  ],
+  "result": {
+    "id": "thebetweenlands:draeton_balloon",
+    "count": 1
+  }
+}

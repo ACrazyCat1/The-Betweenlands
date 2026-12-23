@@ -1,0 +1,19 @@
+{
+  "type": "thebetweenlands:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:mud"
+  },
+  "experience": 0.2,
+  "cookingtime": 200,
+  "variants": [
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:items_misc",
+    "count": 4,
+    "components": {
+      "minecraft:custom_model_data": 10
+    }
+  }
+}

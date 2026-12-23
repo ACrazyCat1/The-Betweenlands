@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:rubber_tree_planks_treated"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:rubber_tree_plank_slab_treated",
+    "count": 6
+  }
+}

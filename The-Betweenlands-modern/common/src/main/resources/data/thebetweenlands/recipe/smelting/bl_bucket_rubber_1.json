@@ -1,0 +1,16 @@
+{
+  "type": "thebetweenlands:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:bl_bucket_rubber"
+  },
+  "experience": 0.5,
+  "cookingtime": 200,
+  "variants": [
+    "1"
+  ],
+  "result": {
+    "id": "thebetweenlands:syrmorite_bucket_solid_rubber",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:damp_torch"
+  },
+  "experience": 0.0,
+  "cookingtime": 200,
+  "result": {
+    "id": "minecraft:torch",
+    "count": 1
+  }
+}

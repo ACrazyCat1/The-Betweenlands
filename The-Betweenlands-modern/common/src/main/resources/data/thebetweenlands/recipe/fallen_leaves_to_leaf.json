@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:fallen_leaves"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:items_plant_drop",
+    "count": 3
+  }
+}

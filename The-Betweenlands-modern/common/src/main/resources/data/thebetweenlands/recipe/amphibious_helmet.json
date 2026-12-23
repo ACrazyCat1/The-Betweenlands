@@ -1,0 +1,41 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "EHE",
+    "GBG"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "H": {
+      "item": "thebetweenlands:lurker_skin_helmet"
+    },
+    "G": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "E": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "B": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "54",
+    "54",
+    "54",
+    "52",
+    "*",
+    "52",
+    "53",
+    "55",
+    "53"
+  ],
+  "result": {
+    "id": "thebetweenlands:amphibious_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  W",
+    "SWR",
+    "WSF"
+  ],
+  "key": {
+    "W": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "F": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "20",
+    "11",
+    "20",
+    "63",
+    "20",
+    "11",
+    "60"
+  ],
+  "result": {
+    "id": "thebetweenlands:weedwood_fishing_rod",
+    "count": 1
+  }
+}

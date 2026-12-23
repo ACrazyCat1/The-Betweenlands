@@ -1,0 +1,21 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:cragrock"
+    }
+  },
+  "variants": [
+    "0",
+    "0",
+    "0"
+  ],
+  "result": {
+    "id": "thebetweenlands:cragrock_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:log_weedwood"
+    }
+  },
+  "variants": [
+    "12",
+    "12",
+    "12",
+    "12"
+  ],
+  "result": {
+    "id": "thebetweenlands:log_weedwood",
+    "count": 4
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FR",
+    " H"
+  ],
+  "key": {
+    "F": {
+      "item": "thebetweenlands:weedwood_fishing_rod"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "H": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "63",
+    "*",
+    "60"
+  ],
+  "result": {
+    "id": "thebetweenlands:weedwood_fishing_rod",
+    "count": 1
+  }
+}

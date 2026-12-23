@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xfx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:betweenstone"
+    },
+    "f": {
+      "item": "thebetweenlands:sulfur_furnace"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:sulfur_furnace_dual",
+    "count": 1
+  }
+}

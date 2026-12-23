@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s s",
+    "scs",
+    " s "
+  ],
+  "key": {
+    "s": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "c": {
+      "item": "thebetweenlands:weedwood_chest"
+    }
+  },
+  "variants": [
+    "11",
+    "*",
+    "11",
+    "11",
+    "*",
+    "11",
+    "*",
+    "11",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:syrmorite_hopper",
+    "count": 1
+  }
+}

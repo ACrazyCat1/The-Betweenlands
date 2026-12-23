@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:smooth_cragrock"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:cragrock_tiles",
+    "count": 4
+  }
+}

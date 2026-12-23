@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bxb",
+    "x x",
+    "x x"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:weedwood_planks"
+    },
+    "b": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "11",
+    "*",
+    "11",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:compost_bin",
+    "count": 1
+  }
+}

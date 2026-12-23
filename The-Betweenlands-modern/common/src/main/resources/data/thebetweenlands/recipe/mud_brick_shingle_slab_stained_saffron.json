@@ -1,0 +1,21 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:mud_brick_shingle_stained"
+    }
+  },
+  "variants": [
+    "4",
+    "4",
+    "4"
+  ],
+  "result": {
+    "id": "thebetweenlands:mud_brick_shingle_slab_stained_saffron",
+    "count": 6
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " #X",
+    "# X",
+    " #X"
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "20",
+    "7",
+    "20",
+    "*",
+    "7",
+    "*",
+    "20",
+    "7"
+  ],
+  "result": {
+    "id": "thebetweenlands:weedwood_bow",
+    "count": 1
+  }
+}

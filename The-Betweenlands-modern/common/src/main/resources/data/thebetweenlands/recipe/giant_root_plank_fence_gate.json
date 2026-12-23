@@ -1,0 +1,28 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xSx",
+    "xSx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "S": {
+      "item": "thebetweenlands:giant_root_planks"
+    }
+  },
+  "variants": [
+    "20",
+    "*",
+    "20",
+    "20",
+    "*",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:giant_root_plank_fence_gate",
+    "count": 1
+  }
+}

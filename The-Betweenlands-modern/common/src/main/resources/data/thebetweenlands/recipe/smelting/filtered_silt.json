@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:filtered_silt"
+  },
+  "experience": 0.3,
+  "cookingtime": 200,
+  "result": {
+    "id": "thebetweenlands:filtered_silt_glass",
+    "count": 1
+  }
+}

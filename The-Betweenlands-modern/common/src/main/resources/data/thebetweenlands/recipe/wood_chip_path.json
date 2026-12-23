@@ -1,0 +1,21 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:items_crushed"
+    }
+  },
+  "variants": [
+    "16",
+    "16",
+    "16"
+  ],
+  "result": {
+    "id": "thebetweenlands:wood_chip_path",
+    "count": 4
+  }
+}

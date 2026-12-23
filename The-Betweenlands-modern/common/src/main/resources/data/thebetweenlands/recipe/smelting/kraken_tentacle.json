@@ -1,0 +1,16 @@
+{
+  "type": "thebetweenlands:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:kraken_tentacle"
+  },
+  "experience": 0.3,
+  "cookingtime": 200,
+  "variants": [
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:kraken_calamari",
+    "count": 5
+  }
+}

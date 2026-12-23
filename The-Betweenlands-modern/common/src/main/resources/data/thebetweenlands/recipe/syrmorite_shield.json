@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "*",
+    "11",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:syrmorite_shield",
+    "count": 1
+  }
+}

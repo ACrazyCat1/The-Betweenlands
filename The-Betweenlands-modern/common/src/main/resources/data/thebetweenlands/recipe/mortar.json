@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x x",
+    "xxx",
+    "s s"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:cragrock"
+    },
+    "s": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "0",
+    "*",
+    "0",
+    "0",
+    "0",
+    "0",
+    "20",
+    "*",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:mortar",
+    "count": 1
+  }
+}

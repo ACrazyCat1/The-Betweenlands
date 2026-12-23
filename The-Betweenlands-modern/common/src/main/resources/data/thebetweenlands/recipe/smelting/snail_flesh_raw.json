@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:snail_flesh_raw"
+  },
+  "experience": 0.3,
+  "cookingtime": 200,
+  "result": {
+    "id": "thebetweenlands:snail_flesh_cooked",
+    "count": 1
+  }
+}

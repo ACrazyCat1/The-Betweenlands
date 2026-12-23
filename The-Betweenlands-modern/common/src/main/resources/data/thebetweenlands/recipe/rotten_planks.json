@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": [
+      {
+        "item": "thebetweenlands:log_rotten_bark"
+      }
+    ]
+  },
+  "result": {
+    "id": "thebetweenlands:rotten_planks",
+    "count": 4
+  }
+}

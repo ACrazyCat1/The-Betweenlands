@@ -1,0 +1,25 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x x",
+    " x "
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "10",
+    "*",
+    "10",
+    "*",
+    "10",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:mud_flower_pot",
+    "count": 1
+  }
+}

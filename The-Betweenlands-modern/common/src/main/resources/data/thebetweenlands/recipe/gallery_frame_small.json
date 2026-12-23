@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SLS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "L": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "20",
+    "20",
+    "20",
+    "20",
+    "4",
+    "20",
+    "20",
+    "20",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:gallery_frame_small",
+    "count": 1
+  }
+}

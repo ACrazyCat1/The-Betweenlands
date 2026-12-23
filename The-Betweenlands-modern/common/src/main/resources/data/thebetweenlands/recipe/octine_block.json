@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:octine_ingot"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:octine_block",
+    "count": 1
+  }
+}

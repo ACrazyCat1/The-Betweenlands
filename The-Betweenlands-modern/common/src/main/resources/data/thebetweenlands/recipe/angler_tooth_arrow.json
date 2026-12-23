@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "#",
+    "Y"
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "Y": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "21",
+    "20",
+    "3"
+  ],
+  "result": {
+    "id": "thebetweenlands:angler_tooth_arrow",
+    "count": 4
+  }
+}

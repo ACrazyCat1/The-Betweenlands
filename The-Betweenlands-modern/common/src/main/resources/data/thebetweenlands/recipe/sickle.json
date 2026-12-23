@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " VV",
+    "V S",
+    "  R"
+  ],
+  "key": {
+    "V": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "19",
+    "19",
+    "19",
+    "*",
+    "20",
+    "*",
+    "*",
+    "7"
+  ],
+  "result": {
+    "id": "thebetweenlands:sickle",
+    "count": 1
+  }
+}

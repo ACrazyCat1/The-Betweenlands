@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#I#",
+    "###",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "I": {
+      "item": "thebetweenlands:pitstone"
+    }
+  },
+  "variants": [
+    "19",
+    "*",
+    "19",
+    "19",
+    "19",
+    "19",
+    "*",
+    "19",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:valonite_shield",
+    "count": 1
+  }
+}

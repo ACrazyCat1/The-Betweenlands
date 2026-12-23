@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:dentrothyst_shard_orange"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:dentrothyst",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "11",
+    "*",
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "11",
+    "11"
+  ],
+  "result": {
+    "id": "thebetweenlands:syrmorite_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "R R",
+    "WWW"
+  ],
+  "key": {
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "W": {
+      "item": "thebetweenlands:rotten_planks"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "7",
+    "*",
+    "7",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:crab_pot_filter",
+    "count": 1
+  }
+}

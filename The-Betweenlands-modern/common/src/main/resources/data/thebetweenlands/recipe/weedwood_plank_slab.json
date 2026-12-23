@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:weedwood_planks"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:weedwood_plank_slab",
+    "count": 6
+  }
+}

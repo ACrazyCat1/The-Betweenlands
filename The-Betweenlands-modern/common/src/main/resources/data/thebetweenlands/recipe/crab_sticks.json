@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  #",
+    " # ",
+    "#  "
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:silt_crab_claw"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:crab_stick",
+    "count": 1
+  }
+}

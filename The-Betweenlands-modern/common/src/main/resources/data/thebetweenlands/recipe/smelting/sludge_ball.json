@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:sludge_ball"
+  },
+  "experience": 0.3,
+  "cookingtime": 200,
+  "result": {
+    "id": "thebetweenlands:sludge_jello",
+    "count": 1
+  }
+}

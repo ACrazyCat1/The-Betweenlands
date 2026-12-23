@@ -1,0 +1,24 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#",
+    "I"
+  ],
+  "key": {
+    "I": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "18",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:sulfur_torch",
+    "count": 4
+  }
+}

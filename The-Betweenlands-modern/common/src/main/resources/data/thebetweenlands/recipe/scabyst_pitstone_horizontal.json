@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "sss",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:pitstone_bricks"
+    },
+    "s": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "39",
+    "39",
+    "39",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:scabyst_pitstone_horizontal",
+    "count": 4
+  }
+}

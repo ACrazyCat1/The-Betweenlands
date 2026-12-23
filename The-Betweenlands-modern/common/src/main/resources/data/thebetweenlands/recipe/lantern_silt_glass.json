@@ -1,0 +1,38 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "RFR",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:weedwood_plank_slab"
+    },
+    "R": {
+      "item": "thebetweenlands:silt_glass_pane"
+    },
+    "F": {
+      "item": "thebetweenlands:critter"
+    },
+    "P": {
+      "item": "thebetweenlands:weedwood_planks"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "*",
+    "firefly",
+    "*",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:lantern_silt_glass",
+    "count": 1
+  }
+}

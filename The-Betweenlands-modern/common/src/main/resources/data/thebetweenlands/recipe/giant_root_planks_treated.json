@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#B#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:giant_root_planks"
+    },
+    "B": {
+      "item": "thebetweenlands:bl_bucket_fish_oil"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "*",
+    "oil_bucket",
+    "*",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:giant_root_planks_treated",
+    "count": 8
+  }
+}

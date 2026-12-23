@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "X X",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:dentrothyst_shard_green"
+    },
+    "I": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "23",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:dentrothyst_vial",
+    "count": 1
+  }
+}

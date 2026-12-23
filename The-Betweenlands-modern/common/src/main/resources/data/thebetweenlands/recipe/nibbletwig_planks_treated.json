@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#B#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:nibbletwig_planks"
+    },
+    "B": {
+      "item": "thebetweenlands:bl_bucket_fish_oil"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "*",
+    "oil_bucket",
+    "*",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:nibbletwig_planks_treated",
+    "count": 8
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:smooth_pitstone"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:smooth_pitstone_wall",
+    "count": 6
+  }
+}

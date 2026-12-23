@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " X ",
+    "Y#Y",
+    " Y "
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "#": {
+      "item": "thebetweenlands:fishing_spear_amphibious"
+    },
+    "Y": {
+      "item": "thebetweenlands:shambler_tongue"
+    }
+  },
+  "variants": [
+    "*",
+    "59",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:fishing_spear_amphibious_robust",
+    "count": 1
+  }
+}

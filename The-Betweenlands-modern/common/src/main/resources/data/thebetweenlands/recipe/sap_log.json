@@ -1,0 +1,23 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:log_sap"
+    }
+  },
+  "variants": [
+    "12",
+    "12",
+    "12",
+    "12"
+  ],
+  "result": {
+    "id": "thebetweenlands:log_sap",
+    "count": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:lantern_paper_1"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:lantern_paper_2",
+    "count": 1
+  }
+}

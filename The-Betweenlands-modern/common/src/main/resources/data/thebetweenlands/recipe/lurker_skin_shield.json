@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XIX",
+    "XXX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "I": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "4",
+    "20",
+    "4",
+    "4",
+    "4",
+    "4",
+    "*",
+    "4",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:lurker_skin_shield",
+    "count": 1
+  }
+}

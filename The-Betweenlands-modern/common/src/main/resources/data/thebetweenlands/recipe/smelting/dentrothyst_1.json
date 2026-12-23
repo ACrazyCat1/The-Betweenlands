@@ -1,0 +1,19 @@
+{
+  "type": "thebetweenlands:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:dentrothyst"
+  },
+  "experience": 0.3,
+  "cookingtime": 200,
+  "variants": [
+    "1"
+  ],
+  "result": {
+    "id": "thebetweenlands:polished_dentrothyst",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 1
+    }
+  }
+}

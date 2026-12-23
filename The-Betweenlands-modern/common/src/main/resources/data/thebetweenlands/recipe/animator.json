@@ -1,0 +1,38 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "shs",
+    "bbb"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:weedwood_planks"
+    },
+    "s": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "h": {
+      "item": "thebetweenlands:wight_heart"
+    },
+    "b": {
+      "item": "thebetweenlands:betweenstone"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "20",
+    "*",
+    "20",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:animator",
+    "count": 1
+  }
+}

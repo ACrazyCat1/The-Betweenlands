@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:thatch"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:thatch_slab",
+    "count": 6
+  }
+}

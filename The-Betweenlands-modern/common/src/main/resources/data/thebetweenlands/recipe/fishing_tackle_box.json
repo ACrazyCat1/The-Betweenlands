@@ -1,0 +1,38 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "RCR",
+    "SSS"
+  ],
+  "key": {
+    "M": {
+      "item": "thebetweenlands:reed_mat"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "C": {
+      "item": "thebetweenlands:weedwood_chest"
+    },
+    "S": {
+      "item": "thebetweenlands:swamp_reed_item"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "7",
+    "*",
+    "7",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:fishing_tackle_box",
+    "count": 1
+  }
+}

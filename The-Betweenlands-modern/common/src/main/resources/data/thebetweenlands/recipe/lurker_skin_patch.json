@@ -1,0 +1,20 @@
+{
+  "type": "thebetweenlands:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:items_misc"
+    },
+    {
+      "item": "thebetweenlands:items_misc"
+    }
+  ],
+  "variants": [
+    "26",
+    "4"
+  ],
+  "result": {
+    "id": "thebetweenlands:lurker_skin_patch",
+    "count": 4
+  }
+}

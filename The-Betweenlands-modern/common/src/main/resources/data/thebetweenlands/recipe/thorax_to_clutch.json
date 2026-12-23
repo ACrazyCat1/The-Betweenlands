@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:pheromone_thorax"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:items_misc",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 65
+    }
+  }
+}

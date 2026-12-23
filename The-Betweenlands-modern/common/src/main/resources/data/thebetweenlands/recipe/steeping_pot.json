@@ -1,0 +1,38 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "SBS",
+    "CCC"
+  ],
+  "key": {
+    "B": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "R": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "C": {
+      "item": "thebetweenlands:smooth_cragrock_slab"
+    }
+  },
+  "variants": [
+    "10",
+    "7",
+    "10",
+    "14",
+    "10",
+    "14",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:steeping_pot",
+    "count": 1
+  }
+}

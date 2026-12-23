@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:giant_root_planks"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:giant_root_plank_trapdoor",
+    "count": 2
+  }
+}

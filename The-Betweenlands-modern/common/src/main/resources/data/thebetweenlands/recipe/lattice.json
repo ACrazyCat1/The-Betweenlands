@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    " W ",
+    "W W"
+  ],
+  "key": {
+    "W": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "20",
+    "*",
+    "20",
+    "*",
+    "20",
+    "*",
+    "20",
+    "*",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:lattice",
+    "count": 3
+  }
+}

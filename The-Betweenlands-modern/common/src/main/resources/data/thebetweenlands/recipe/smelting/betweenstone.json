@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thebetweenlands:betweenstone"
+  },
+  "experience": 0.1,
+  "cookingtime": 200,
+  "result": {
+    "id": "thebetweenlands:smooth_betweenstone",
+    "count": 1
+  }
+}

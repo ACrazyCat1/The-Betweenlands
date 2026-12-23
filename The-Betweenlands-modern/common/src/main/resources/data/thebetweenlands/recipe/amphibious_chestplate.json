@@ -1,0 +1,41 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "LCL",
+    "FBF"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "C": {
+      "item": "thebetweenlands:lurker_skin_chestplate"
+    },
+    "L": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "F": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "B": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "54",
+    "54",
+    "54",
+    "53",
+    "*",
+    "53",
+    "57",
+    "55",
+    "57"
+  ],
+  "result": {
+    "id": "thebetweenlands:amphibious_chestplate",
+    "count": 1
+  }
+}

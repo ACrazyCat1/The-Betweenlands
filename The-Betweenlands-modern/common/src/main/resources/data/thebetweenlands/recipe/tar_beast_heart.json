@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#T#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "T": {
+      "item": "thebetweenlands:wight_heart"
+    }
+  },
+  "variants": [
+    "26",
+    "26",
+    "26",
+    "26",
+    "*",
+    "26",
+    "26",
+    "26",
+    "26"
+  ],
+  "result": {
+    "id": "thebetweenlands:items_misc",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 24
+    }
+  }
+}

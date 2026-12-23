@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BHB",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "thebetweenlands:cragrock"
+    },
+    "H": {
+      "item": "thebetweenlands:wight_heart"
+    },
+    "B": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "55",
+    "*",
+    "55",
+    "*",
+    "55",
+    "*",
+    "0",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:aa_upgrade_toggle",
+    "count": 1
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "STS",
+    "IBI",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:weedwood_plank_slab"
+    },
+    "P": {
+      "item": "thebetweenlands:weedwood_planks"
+    },
+    "B": {
+      "item": "thebetweenlands:bl_bucket"
+    },
+    "T": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "I": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "26",
+    "*",
+    "11",
+    "0",
+    "11",
+    "*",
+    "*",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:weedwood_barrel",
+    "count": 1
+  }
+}

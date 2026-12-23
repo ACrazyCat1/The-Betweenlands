@@ -1,0 +1,21 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:mud_bricks_carved"
+    }
+  },
+  "variants": [
+    "12",
+    "12",
+    "12"
+  ],
+  "result": {
+    "id": "thebetweenlands:mud_brick_slab_decay_3",
+    "count": 6
+  }
+}

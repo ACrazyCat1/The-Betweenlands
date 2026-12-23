@@ -1,0 +1,21 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "6",
+    "6",
+    "6"
+  ],
+  "result": {
+    "id": "thebetweenlands:reed_mat",
+    "count": 1
+  }
+}

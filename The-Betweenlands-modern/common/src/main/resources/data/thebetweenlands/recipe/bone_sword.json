@@ -1,0 +1,26 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#",
+    "#",
+    "X"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "14",
+    "14",
+    "20"
+  ],
+  "result": {
+    "id": "thebetweenlands:bone_sword",
+    "count": 1
+  }
+}

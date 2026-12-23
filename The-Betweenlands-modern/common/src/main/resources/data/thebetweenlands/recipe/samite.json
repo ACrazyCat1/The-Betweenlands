@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "63",
+    "63",
+    "63",
+    "63",
+    "63",
+    "63",
+    "63",
+    "63",
+    "63"
+  ],
+  "result": {
+    "id": "thebetweenlands:samite",
+    "count": 1,
+    "components": {
+      "minecraft:custom_model_data": 7
+    }
+  }
+}

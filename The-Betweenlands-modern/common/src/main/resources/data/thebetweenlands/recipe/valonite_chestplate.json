@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "19",
+    "*",
+    "19",
+    "19",
+    "19",
+    "19",
+    "19",
+    "19",
+    "19"
+  ],
+  "result": {
+    "id": "thebetweenlands:valonite_chestplate",
+    "count": 1
+  }
+}

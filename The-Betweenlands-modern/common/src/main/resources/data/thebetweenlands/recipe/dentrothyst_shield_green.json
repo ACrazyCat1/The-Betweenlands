@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XIX",
+    "XXX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:dentrothyst"
+    },
+    "I": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "0",
+    "20",
+    "0",
+    "0",
+    "0",
+    "0",
+    "*",
+    "0",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:dentrothyst_shield_green",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": [
+      {
+        "item": "thebetweenlands:weedwood"
+      },
+      {
+        "item": "thebetweenlands:log_weedwood"
+      }
+    ]
+  },
+  "result": {
+    "id": "thebetweenlands:weedwood_planks",
+    "count": 4
+  }
+}

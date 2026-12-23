@@ -1,0 +1,25 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "19",
+    "19",
+    "19",
+    "19",
+    "*",
+    "19"
+  ],
+  "result": {
+    "id": "thebetweenlands:valonite_helmet",
+    "count": 1
+  }
+}

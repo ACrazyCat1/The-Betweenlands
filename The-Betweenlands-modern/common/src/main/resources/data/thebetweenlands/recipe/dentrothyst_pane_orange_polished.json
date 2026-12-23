@@ -1,0 +1,28 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:polished_dentrothyst"
+    }
+  },
+  "variants": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "result": {
+    "id": "thebetweenlands:polished_dentrothyst_pane",
+    "count": 16,
+    "components": {
+      "minecraft:custom_model_data": 1
+    }
+  }
+}

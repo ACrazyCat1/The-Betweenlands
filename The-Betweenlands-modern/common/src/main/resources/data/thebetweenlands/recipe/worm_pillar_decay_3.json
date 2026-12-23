@@ -1,0 +1,24 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x",
+    "x"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:mud_bricks_carved"
+    }
+  },
+  "variants": [
+    "12",
+    "12"
+  ],
+  "result": {
+    "id": "thebetweenlands:worm_dungeon_pillar",
+    "count": 2,
+    "components": {
+      "minecraft:custom_model_data": 3
+    }
+  }
+}

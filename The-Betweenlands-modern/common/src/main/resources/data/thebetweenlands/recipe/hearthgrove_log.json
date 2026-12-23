@@ -1,0 +1,26 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:log_hearthgrove"
+    }
+  },
+  "variants": [
+    "3",
+    "3",
+    "3",
+    "3"
+  ],
+  "result": {
+    "id": "thebetweenlands:log_hearthgrove",
+    "count": 4,
+    "components": {
+      "minecraft:custom_model_data": 1
+    }
+  }
+}

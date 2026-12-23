@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x  ",
+    "xx ",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:mossy_smooth_betweenstone"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:mossy_smooth_betweenstone_stairs",
+    "count": 4
+  }
+}

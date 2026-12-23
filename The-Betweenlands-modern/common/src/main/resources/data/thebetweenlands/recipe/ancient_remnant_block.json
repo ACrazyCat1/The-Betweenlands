@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "47",
+    "47",
+    "47",
+    "47",
+    "47",
+    "47",
+    "47",
+    "47",
+    "47"
+  ],
+  "result": {
+    "id": "thebetweenlands:ancient_remnant_block",
+    "count": 1
+  }
+}

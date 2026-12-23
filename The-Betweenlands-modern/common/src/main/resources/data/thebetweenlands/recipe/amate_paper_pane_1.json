@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    "s#s",
+    " s "
+  ],
+  "key": {
+    "s": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "20",
+    "*",
+    "20",
+    "32",
+    "20",
+    "*",
+    "20",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:amate_paper_pane_1",
+    "count": 1
+  }
+}

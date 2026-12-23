@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:compacted_mud"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:compacted_mud_slab",
+    "count": 6
+  }
+}

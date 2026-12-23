@@ -1,0 +1,28 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#",
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": [
+      {
+        "item": "thebetweenlands:hanger"
+      },
+      {
+        "item": "thebetweenlands:items_misc"
+      }
+    ]
+  },
+  "variants": [
+    "thebetweenlands:hanger=0|thebetweenlands:hanger=1|thebetweenlands:hanger=2|thebetweenlands:hanger=3|thebetweenlands:items_misc=7",
+    "thebetweenlands:hanger=0|thebetweenlands:hanger=1|thebetweenlands:hanger=2|thebetweenlands:hanger=3|thebetweenlands:items_misc=7",
+    "thebetweenlands:hanger=0|thebetweenlands:hanger=1|thebetweenlands:hanger=2|thebetweenlands:hanger=3|thebetweenlands:items_misc=7"
+  ],
+  "result": {
+    "id": "thebetweenlands:rope_item",
+    "count": 1
+  }
+}

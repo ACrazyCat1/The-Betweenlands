@@ -1,0 +1,25 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "39",
+    "39",
+    "39",
+    "39",
+    "39",
+    "39"
+  ],
+  "result": {
+    "id": "thebetweenlands:scabyst_trapdoor",
+    "count": 2
+  }
+}

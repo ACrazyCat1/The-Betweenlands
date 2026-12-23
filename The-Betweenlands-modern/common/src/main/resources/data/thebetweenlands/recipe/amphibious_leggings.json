@@ -1,0 +1,38 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "FLF",
+    "FBF"
+  ],
+  "key": {
+    "S": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "L": {
+      "item": "thebetweenlands:lurker_skin_leggings"
+    },
+    "F": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "B": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "54",
+    "54",
+    "54",
+    "57",
+    "*",
+    "57",
+    "57",
+    "55",
+    "57"
+  ],
+  "result": {
+    "id": "thebetweenlands:amphibious_leggings",
+    "count": 1
+  }
+}

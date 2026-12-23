@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TA ",
+    "ATA",
+    " AB"
+  ],
+  "key": {
+    "T": {
+      "item": "thebetweenlands:shambler_tongue"
+    },
+    "A": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "B": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "*",
+    "21",
+    "*",
+    "21",
+    "*",
+    "21",
+    "*",
+    "21",
+    "14"
+  ],
+  "result": {
+    "id": "thebetweenlands:grappling_hook",
+    "count": 1
+  }
+}

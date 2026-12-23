@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "MJM",
+    " M "
+  ],
+  "key": {
+    "P": {
+      "item": "thebetweenlands:weedwood_planks"
+    },
+    "M": {
+      "item": "thebetweenlands:spirit_tree_face_small_mask_animated"
+    },
+    "J": {
+      "item": "thebetweenlands:filtered_silt_glass_jar"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:grub_hub",
+    "count": 1
+  }
+}

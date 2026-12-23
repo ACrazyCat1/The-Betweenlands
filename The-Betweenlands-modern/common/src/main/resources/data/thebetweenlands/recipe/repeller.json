@@ -1,0 +1,32 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wv",
+    "w ",
+    "c "
+  ],
+  "key": {
+    "w": {
+      "item": "thebetweenlands:items_misc"
+    },
+    "v": {
+      "item": "thebetweenlands:dentrothyst_vial"
+    },
+    "c": {
+      "item": "thebetweenlands:cragrock"
+    }
+  },
+  "variants": [
+    "20",
+    "0",
+    "20",
+    "*",
+    "0",
+    "*"
+  ],
+  "result": {
+    "id": "thebetweenlands:repeller",
+    "count": 1
+  }
+}

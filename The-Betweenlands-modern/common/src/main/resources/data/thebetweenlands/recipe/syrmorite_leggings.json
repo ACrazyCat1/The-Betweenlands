@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "11",
+    "11",
+    "11",
+    "11",
+    "*",
+    "11",
+    "11",
+    "*",
+    "11"
+  ],
+  "result": {
+    "id": "thebetweenlands:syrmorite_leggings",
+    "count": 1
+  }
+}

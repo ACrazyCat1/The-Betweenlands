@@ -1,0 +1,35 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "kkk",
+    "aaa",
+    "lll"
+  ],
+  "key": {
+    "k": {
+      "item": "thebetweenlands:swamp_kelp_item"
+    },
+    "a": {
+      "item": "thebetweenlands:anadia_meat_raw"
+    },
+    "l": {
+      "item": "thebetweenlands:items_crushed"
+    }
+  },
+  "variants": [
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "*",
+    "34",
+    "34",
+    "34"
+  ],
+  "result": {
+    "id": "thebetweenlands:sushi",
+    "count": 3
+  }
+}

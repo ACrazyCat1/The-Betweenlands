@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:mud_bricks"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:mud_brick_wall",
+    "count": 6
+  }
+}

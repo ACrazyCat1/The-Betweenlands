@@ -1,0 +1,23 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "thebetweenlands:items_plant_drop"
+    }
+  },
+  "variants": [
+    "5",
+    "5",
+    "5",
+    "5"
+  ],
+  "result": {
+    "id": "thebetweenlands:mire_coral_block",
+    "count": 4
+  }
+}

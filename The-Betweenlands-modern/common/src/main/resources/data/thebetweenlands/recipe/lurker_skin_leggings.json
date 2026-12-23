@@ -1,0 +1,29 @@
+{
+  "type": "thebetweenlands:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "thebetweenlands:items_misc"
+    }
+  },
+  "variants": [
+    "4",
+    "4",
+    "4",
+    "4",
+    "*",
+    "4",
+    "4",
+    "*",
+    "4"
+  ],
+  "result": {
+    "id": "thebetweenlands:lurker_skin_leggings",
+    "count": 1
+  }
+}

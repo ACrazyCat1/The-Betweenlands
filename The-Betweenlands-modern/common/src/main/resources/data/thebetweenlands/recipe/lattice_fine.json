@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "thebetweenlands:lattice"
+    }
+  },
+  "result": {
+    "id": "thebetweenlands:lattice_fine",
+    "count": 1
+  }
+}
