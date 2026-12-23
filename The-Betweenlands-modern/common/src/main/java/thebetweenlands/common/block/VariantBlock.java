@@ -26,8 +26,8 @@ public final class VariantBlock {
 
     public enum Color implements StringRepresentable {
         DULL_LAVENDER, MAROON, SHADOW_GREEN, CAMELOT_MAGENTA, SAFFRON, CARIBBEAN_GREEN,
-        VIVID_TANGERINE, CHAMPAGNE, RAISIN_BLACK, PEWTER_GREY, SUSHI_GREEN, ELM_CYAN,
-        MIDNIGHT_PURPLE, LAVENDER_BLUE, BROWN_RUST, CADMIUM_GREEN;
+        VIVID_TANGERINE, CHAMPAGNE, RAISIN_BLACK, SUSHI_GREEN, ELM_CYAN, CADMIUM_GREEN,
+        LAVENDER_BLUE, BROWN_RUST, MIDNIGHT_PURPLE, PEWTER_GREY;
 
         public String getSerializedName() {
             return name().toLowerCase(Locale.ROOT);

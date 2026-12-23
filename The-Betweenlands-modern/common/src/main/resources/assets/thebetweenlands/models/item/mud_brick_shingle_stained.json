@@ -1,3 +1,101 @@
 {
-  "parent": "thebetweenlands:block/mud_brick_shingle_stained_dull_lavender"
+  "parent": "thebetweenlands:block/mud_brick_shingle_stained_dull_lavender",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_dull_lavender"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_maroon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_shadow_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_camelot_magenta"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_saffron"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_caribbean_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_vivid_tangerine"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_champagne"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_raisin_black"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_sushi_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 11
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_elm_cyan"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_cadmium_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_lavender_blue"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 14
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_brown_rust"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 15
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_midnight_purple"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 16
+      },
+      "model": "thebetweenlands:block/mud_brick_shingle_stained_pewter_grey"
+    }
+  ]
 }

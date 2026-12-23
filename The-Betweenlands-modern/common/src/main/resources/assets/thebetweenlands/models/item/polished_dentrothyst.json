@@ -1,3 +1,17 @@
 {
-  "parent": "thebetweenlands:block/polished_dentrothyst_green"
+  "parent": "thebetweenlands:block/polished_dentrothyst_green",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "thebetweenlands:block/polished_dentrothyst_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "thebetweenlands:block/polished_dentrothyst_orange"
+    }
+  ]
 }
