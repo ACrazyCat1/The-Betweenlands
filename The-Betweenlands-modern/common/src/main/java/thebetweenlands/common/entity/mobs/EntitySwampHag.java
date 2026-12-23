@@ -26,16 +26,14 @@ import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
-import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import thebetweenlands.common.entity.ai.EntityAIHurtByTargetImproved;
 import thebetweenlands.common.registries.BlockRegistry;
 
 public class EntitySwampHag extends Monster {
@@ -92,7 +90,7 @@ public class EntitySwampHag extends Monster {
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 
-        targetSelector.addGoal(0, new RetaliateGoal());
+        targetSelector.addGoal(0, new EntityAIHurtByTargetImproved(this, true));
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Villager.class, false));
     }
@@ -263,46 +261,6 @@ public class EntitySwampHag extends Monster {
     /** Implemented by the Peat Mummy so its rider can track its emergence. */
     public interface PeatMummyMount {
         boolean isSpawningFinished();
-    }
-
-    private final class RetaliateGoal extends TargetGoal {
-        private final TargetingConditions conditions = TargetingConditions.forCombat().ignoreLineOfSight();
-        private int lastHurtTimestamp;
-
-        private RetaliateGoal() {
-            super(EntitySwampHag.this, false);
-            setFlags(EnumSet.of(Flag.TARGET));
-        }
-
-        @Override
-        public boolean canUse() {
-            LivingEntity attacker = getLastHurtByMob();
-            return attacker != null && getLastHurtByMobTimestamp() != lastHurtTimestamp
-                    && canAttack(attacker, conditions);
-        }
-
-        @Override
-        public void start() {
-            LivingEntity attacker = getLastHurtByMob();
-            lastHurtTimestamp = getLastHurtByMobTimestamp();
-            targetMob = attacker;
-            setTarget(attacker);
-            double range = getFollowDistance();
-            AABB area = new AABB(getX(), getY(), getZ(), getX() + 1, getY() + 1, getZ() + 1)
-                    .inflate(range, 10.0D, range);
-            for (EntitySwampHag ally : level().getEntitiesOfClass(EntitySwampHag.class, area)) {
-                if (ally != EntitySwampHag.this && ally != attacker && ally.getClass() == EntitySwampHag.this.getClass()
-                        && ally.getTarget() == null && !ally.isAlliedTo(attacker)) {
-                    ally.setTarget(attacker);
-                }
-            }
-            super.start();
-        }
-
-        @Override
-        public void stop() {
-            targetMob = null;
-        }
     }
 
     private final class ThrowWormGoal extends Goal {
