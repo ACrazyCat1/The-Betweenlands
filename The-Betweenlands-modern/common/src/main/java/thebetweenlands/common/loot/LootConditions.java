@@ -16,6 +16,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.item.LegacyItem;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.world.event.BLEnvironmentEventRegistry;
 import thebetweenlands.common.registries.ItemRegistry;
 import thebetweenlands.common.registries.WorldgenRegistry.Registrar;
 
@@ -97,13 +98,13 @@ public final class LootConditions {
 
         public boolean test(LootContext context) {
             if (!context.getLevel().dimension().location().equals(BlockRegistry.id("betweenlands"))) return false;
-            boolean winter = event.equals("thebetweenlands:winter");
-            if (!winter && !event.equals("thebetweenlands:spook")) return false;
+            if (event.equals("thebetweenlands:winter")) return BLEnvironmentEventRegistry.isWinter(context.getLevel());
+            if (!event.equals("thebetweenlands:spook")) return false;
             Calendar now = Calendar.getInstance();
             Calendar start = new GregorianCalendar(now.get(Calendar.YEAR),
-                    winter ? Calendar.DECEMBER : Calendar.OCTOBER, winter ? 24 : 23);
+                    Calendar.OCTOBER, 23);
             long days = TimeUnit.MILLISECONDS.toDays(now.getTimeInMillis() - start.getTimeInMillis());
-            return days >= 0 && days <= (winter ? 7 : 8);
+            return days >= 0 && days <= 8;
         }
     }
 

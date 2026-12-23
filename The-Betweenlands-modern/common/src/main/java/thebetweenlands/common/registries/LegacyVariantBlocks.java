@@ -1,16 +1,18 @@
 package thebetweenlands.common.registries;
 
 import java.util.function.Supplier;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlimeBlock;
-import net.minecraft.world.level.block.SnowLayerBlock;
+import thebetweenlands.common.block.terrain.BlockSnowBetweenlands;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import thebetweenlands.common.block.BlockBauble;
+import thebetweenlands.common.block.container.BlockPresent;
+import thebetweenlands.common.block.terrain.BlockBlackIce;
 import thebetweenlands.common.block.ConnectedSurfaceBlock;
 import thebetweenlands.common.block.VariantBlock;
 import thebetweenlands.common.block.structure.BlockMossBed;
@@ -46,14 +48,14 @@ final class LegacyVariantBlocks {
         add(registry, () -> dry(copy(Blocks.MUD_BRICKS), HORIZONTAL_FACING), "mud_tiles_water");
         add(registry, () -> ConnectedSurfaceBlock.puddle(copy(Blocks.LILY_PAD)), "puddle");
         add(registry, () -> new thebetweenlands.common.block.misc.BlockSludge(copy(Blocks.MUD)), "sludge");
-        add(registry, () -> new Block(copy(Blocks.ICE).noOcclusion()), "black_ice");
+        add(registry, () -> new BlockBlackIce(copy(Blocks.ICE)), "black_ice");
         add(registry, () -> new SlimeBlock(copy(Blocks.SLIME_BLOCK)), "rubber_block");
         add(registry, () -> dry(copy(Blocks.DIRT), flag("composted"), flag("decayed"), flag("fogged")),
                 "dug_purified_swamp_dirt", "dug_swamp_grass");
         add(registry, () -> ConnectedSurfaceBlock.bridge(copy(Blocks.GLASS)), "mist_bridge");
         add(registry, () -> new Block(copy(Blocks.DIRT)), "peat_smouldering", "filtered_silt", "slimy_grass");
         add(registry, () -> new Block(copy(Blocks.GLASS)), "shadow_walker");
-        add(registry, () -> new SnowLayerBlock(copy(Blocks.SNOW)), "snow");
+        add(registry, () -> new BlockSnowBetweenlands(copy(Blocks.SNOW)), "snow");
         add(registry, () -> crop(15), "aspectrus_crop");
         add(registry, () -> crop(3), "fungus_crop");
         add(registry, () -> crop(5), "middle_fruit_bush");
@@ -154,7 +156,7 @@ final class LegacyVariantBlocks {
         add(registry, () -> wet(copy(Blocks.IRON_BLOCK), MACHINE, FACING_HOPPER, ENABLED), "syrmorite_hopper");
         add(registry, () -> new BlockMossBed(copy(Blocks.GREEN_BED).strength(0.2F)), "moss_bed");
         add(registry, () -> wet(copy(Blocks.OAK_PLANKS), LegacyVariantBlocks::mothHouseShape, HORIZONTAL_FACING, ON_WALL), "moth_house");
-        add(registry, () -> dry(copy(Blocks.WHITE_WOOL).noOcclusion(), EnumProperty.create("color", DyeColor.class)), "present");
+        add(registry, () -> new BlockPresent(copy(Blocks.WHITE_WOOL)), "present");
         add(registry, () -> dry(copy(Blocks.STONE).noOcclusion(), HORIZONTAL_FACING, HALF), "repeller");
         add(registry, () -> new BlockRubberTap(copy(Blocks.OAK_PLANKS).strength(2), 540), "weedwood_rubber_tap");
         add(registry, () -> new BlockRubberTap(copy(Blocks.IRON_BLOCK).strength(2), 260), "syrmorite_rubber_tap");
@@ -164,8 +166,7 @@ final class LegacyVariantBlocks {
         add(registry, () -> dry(copy(Blocks.JUKEBOX), HAS_RECORD), "weedwood_jukebox");
         add(registry, () -> new Block(copy(Blocks.CRAFTING_TABLE)), "weedwood_workbench");
         add(registry, () -> wet(copy(Blocks.OAK_PLANKS).noCollission(), JAR), "wind_chime");
-        add(registry, () -> wet(copy(Blocks.GLASS).lightLevel(s -> 15), JAR, IntegerProperty.create("color", 0, 7),
-                flag("diagonal")), "bauble");
+        add(registry, () -> new BlockBauble(copy(Blocks.GLASS)), "bauble");
         add(registry, () -> new Block(copy(Blocks.AIR).lightLevel(s -> 6)), "caving_rope_light");
         add(registry, () -> dry(copy(Blocks.TORCH).lightLevel(s -> 0), TORCH), "damp_torch", "sulfur_torch_extinguished");
         add(registry, () -> dry(copy(Blocks.TORCH), TORCH), "sulfur_torch");

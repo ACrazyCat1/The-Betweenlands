@@ -88,7 +88,19 @@ public final class BetweenlandsFog {
             // Legacy initialization starts at the ambient range and the unscaled biome RGB.
             current = new Fog(target.start, target.end, biomeFog.red, biomeFog.green, biomeFog.blue);
         }
-        if (client.player.getY() > CAVE_START && AmbienceEnvironment.isActive(level, AmbienceEnvironment.DENSE_FOG)) {
+        float colorRate = COLOR_INCREMENT;
+        if (AmbienceEnvironment.isActive(level, AmbienceEnvironment.WINTER)) {
+            // Winter's low-priority handler starts from ambient fog, superseding Dense Fog.
+            float blend = Mth.clamp((float) (client.player.getY() - CAVE_START + 10) / 10, 0, 1);
+            float snow = AmbienceEnvironment.snowfall(level);
+            float winterStart = Math.min(2 + distance * 0.8F / (1 + snow), target.start);
+            float winterEnd = Math.min(8 + distance / (1 + snow * 0.5F), target.end);
+            float brightness = Mth.clamp(0.2F * snow, 0.5F, 0.8F);
+            target = new Fog(Mth.lerp(blend, target.start, winterStart), Mth.lerp(blend, target.end, winterEnd),
+                    Mth.lerp(blend, target.red, brightness), Mth.lerp(blend, target.green, brightness),
+                    Mth.lerp(blend, target.blue, brightness));
+            colorRate = Math.max(colorRate, 0.008F);
+        } else if (client.player.getY() > CAVE_START && AmbienceEnvironment.isActive(level, AmbienceEnvironment.DENSE_FOG)) {
             var range = DENSE_FOG.sample(client.player.getX(), client.player.getZ(), 0.2F, 1.0F);
             float reduction = end > 64.0F ? 1.0F : (64.0F - end) / 64.0F;
             float denseStart = Math.min(144.0F, start) / Math.max(8.0F * reduction, 1.0F) * range.start();
@@ -103,9 +115,9 @@ public final class BetweenlandsFog {
         current = new Fog(
                 approachDistance(current.start, target.start, distance, distanceRate),
                 approachDistance(current.end, target.end, distance, distanceRate),
-                Mth.approach(current.red, target.red, COLOR_INCREMENT),
-                Mth.approach(current.green, target.green, COLOR_INCREMENT),
-                Mth.approach(current.blue, target.blue, COLOR_INCREMENT));
+                Mth.approach(current.red, target.red, colorRate),
+                Mth.approach(current.green, target.green, colorRate),
+                Mth.approach(current.blue, target.blue, colorRate));
         // Legacy updates the Marsh instance at the player's feet after calculating the target at eye height.
         MarshFog feetMarsh = marshFog(level.getBiome(client.player.blockPosition())
                 .unwrapKey().map(key -> key.location()).orElse(null));

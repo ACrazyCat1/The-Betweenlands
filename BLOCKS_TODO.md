@@ -152,7 +152,7 @@ Check whether a waterlogged state can express each underwater variant. Preserve 
 
 Port state variants, tick and collision behavior, tool and equipment checks, and the legacy item, particle, and XP drops.
 
-- **BlockBlackIce** — `black_ice`
+- **BlockBlackIce** — `black_ice` freezes at supported swamp shores. Verify thaw above block light 8, Silk Touch and swamp water restoration.
 - **BlockBouncyBetweenlands** — `rubber_block`
 - **BlockDugDirt** — `dug_purified_swamp_dirt`
 - **BlockDugGrass** — `dug_swamp_grass`
@@ -161,7 +161,7 @@ Port state variants, tick and collision behavior, tool and equipment checks, and
 - **BlockShadowWalker** — `shadow_walker`
 - **BlockSilt** — `filtered_silt`
 - **BlockSlimyGrass** — `slimy_grass`
-- **BlockSnowBetweenlands** — `snow`
+- **BlockSnowBetweenlands** — `snow` loses one layer per random tick outside Winter or above block light 11. Verify placement and melting with Snowfall.
 
 ### Trees and plants
 
@@ -252,7 +252,7 @@ Port inventory and block-entity data, menus and processing rules, placement and 
 - **BlockMortar** — `mortar`
 - **BlockMossBed** — `moss_bed`. Both halves, support checks, item, foot loot and Betweenlands spawn action are ported. Verify spawn after reload and sleeping in other dimensions.
 - **BlockMothHouse** — `moth_house`
-- **BlockPresent** — `present`
+- **BlockPresent** — `present` uses a seeded three-slot loot inventory. Check reload, break drops and all 16 colors.
 - **BlockPurifier** — `purifier`
 - **BlockRepeller** — `repeller`
 - **BlockRubberTap** — `weedwood_rubber_tap`, `syrmorite_rubber_tap`. Both types mount on natural rubber logs and render 16 levels. Check the 540/260-tick intervals after reload and restore the original bucket variants and harvesting.
@@ -269,7 +269,7 @@ Port inventory and block-entity data, menus and processing rules, placement and 
 
 Port attachment and orientation, light and extinction rules, particle effects, and traversal interactions.
 
-- **BlockBauble** — `bauble`. Forge verified the shared rope cutout on baubles and paper lanterns. Verify tints and hanging alignment in a placed scene.
+- **BlockBauble** — `bauble` now hangs under leaves during Winter and clears on random ticks afterward. Forge verified the shared rope cutout on baubles and paper lanterns. Verify tints and hanging alignment in a placed scene.
 - **BlockCavingRopeLight** — `caving_rope_light`
 - **BlockDampTorch** — `damp_torch`
 - **BlockLantern** — `lantern_paper_1`, `lantern_paper_2`, `lantern_paper_3`

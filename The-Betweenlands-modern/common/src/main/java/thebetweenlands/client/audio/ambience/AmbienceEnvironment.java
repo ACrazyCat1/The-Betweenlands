@@ -8,6 +8,7 @@ import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -16,12 +17,13 @@ import thebetweenlands.common.world.event.BLEnvironmentEventRegistry;
 import thebetweenlands.common.world.event.EventDenseFog;
 import thebetweenlands.common.world.event.EventThunderstorm;
 import thebetweenlands.common.world.event.EventHeavyRain;
+import thebetweenlands.common.world.event.EventWinter;
 import thebetweenlands.common.world.storage.location.AmbienceLocations.Location;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 
 public final class AmbienceEnvironment {
     public static final ResourceLocation DENSE_FOG = EventDenseFog.ID;
-    public static final ResourceLocation WINTER = BlockRegistry.id("winter");
+    public static final ResourceLocation WINTER = EventWinter.ID;
 
     private static final Map<Level, List<Location>> LOCATIONS = new WeakHashMap<>();
     private static final Map<Level, Weather> WEATHER = new WeakHashMap<>();
@@ -34,16 +36,17 @@ public final class AmbienceEnvironment {
         if (level != null && level.dimension().location().equals(snapshot.dimension())) {
             LOCATIONS.put(level, snapshot.locations());
             var active = new HashSet<ResourceLocation>();
-            if ((snapshot.weather() & 1) != 0) active.add(DENSE_FOG);
-            int strength;
-            if (snapshot.weather() >= BLEnvironmentEventRegistry.STORM_BASE) {
-                active.add(EventHeavyRain.ID);
-                active.add(EventThunderstorm.ID);
-                strength = (snapshot.weather() - BLEnvironmentEventRegistry.STORM_BASE) >> 1;
-            } else {
-                if ((snapshot.weather() & 2) != 0) active.add(EventHeavyRain.ID);
-                strength = snapshot.weather() >> 2;
+            int weather = snapshot.weather();
+            if ((weather & BLEnvironmentEventRegistry.DENSE_FOG) != 0) active.add(DENSE_FOG);
+            if ((weather & BLEnvironmentEventRegistry.HEAVY_RAIN) != 0) active.add(EventHeavyRain.ID);
+            if ((weather & BLEnvironmentEventRegistry.THUNDERSTORM) != 0) active.add(EventThunderstorm.ID);
+            if ((weather & BLEnvironmentEventRegistry.WINTER) != 0) {
+                active.add(WINTER);
+                if (!isActive(level, WINTER)) {
+                    Minecraft.getInstance().gui.setOverlayMessage(Component.translatable("chat.event.winter"), false);
+                }
             }
+            int strength = weather >> BLEnvironmentEventRegistry.RAIN_SHIFT;
             setWeather(level, active, 0.0F, strength * 0.0125F);
         }
     }

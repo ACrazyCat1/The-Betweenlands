@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Restored two ring slots, one to three amulet slots, 32 miscellaneous slots, the C wheel and equipment HUD. Recruitment uses equipped rings. Existing offhand recruitment rings with an identity migrate on first load. Use matching builds.
-- **Evidence** — All three loaders passed offline classes tasks. A temporary Fabric GameTest covered slot limits, NBT, migration, cancellation, recruitment, shortcuts, unequipping and death rules. A Fabric client equipped and removed one ring using C, kept a shield in the offhand and charged a shield face with R.
-- **Gaps** — Verify a dedicated reconnect, death and respawn, and Forge/NeoForge input and rendering. Other equipment powers and circle gem combat remain separate features.
-- **Next** — Check two players with different ring orders, a bound puppet across reload, and equipment drops with keepInventory both ways.
+- **Result** — Added saved Winter state, rain suppression, surface freezing, baubles, seeded presents, seasonal loot, ambience, fog and frosty Wights. Use matching builds for the changed ambience packet.
+- **Evidence** — Offline JDK 21 compilation passed on all loaders. Temporary Java checks covered calendar boundaries, NBT, shutdown of rain and storms, 656 packet round trips, and isolated construction of the four seasonal block types.
+- **Gaps** — Check seasonal transitions, gifts, ice, tints and sound in game. The legacy 0.1 biome temperature override is pending. Winter reads a server JVM property pending shared configuration.
+- **Next** — Port Snowfall against the Winter state, then check snow depth, light-driven melting and precipitation priority.
 
 ## Next steps
 

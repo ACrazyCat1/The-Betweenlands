@@ -10,6 +10,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import thebetweenlands.common.block.BlockBauble;
+import thebetweenlands.common.block.container.BlockPresent;
 import thebetweenlands.common.block.plant.BetweenlandsDoublePlantBlock;
 import thebetweenlands.common.block.plant.BetweenlandsPlantBlock;
 import thebetweenlands.common.block.plant.ConnectedBushBlock;
@@ -26,6 +28,10 @@ abstract class BlockColorsMixin {
     @Inject(method = "createDefault", at = @At("RETURN"))
     private static void registerPlantColors(CallbackInfoReturnable<BlockColors> callback) {
         BlockColors colors = callback.getReturnValue();
+        colors.register((state, level, pos, index) -> BlockBauble.tint(state),
+                BuiltInRegistries.BLOCK.get(BlockRegistry.id("bauble")));
+        colors.register((state, level, pos, index) -> index == 0 ? state.getValue(BlockPresent.COLOR).getTextureDiffuseColor() : -1,
+                BuiltInRegistries.BLOCK.get(BlockRegistry.id("present")));
         Block swampGrass = BuiltInRegistries.BLOCK.get(BlockRegistry.id("swamp_grass"));
         colors.register((state, level, pos, index) -> level != null && pos != null
                 ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.get(0.5, 1.0), swampGrass);

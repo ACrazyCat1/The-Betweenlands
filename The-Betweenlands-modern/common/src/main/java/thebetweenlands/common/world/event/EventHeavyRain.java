@@ -1,8 +1,5 @@
 package thebetweenlands.common.world.event;
 
-import java.util.Calendar;
-import java.util.GregorianCalendar;
-import java.util.concurrent.TimeUnit;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -16,11 +13,13 @@ import thebetweenlands.common.registries.BlockRegistry;
 public final class EventHeavyRain extends TimedEnvironmentEvent {
     public static final ResourceLocation ID = BlockRegistry.id("heavy_rain");
     private static final ResourceLocation PUDDLE = BlockRegistry.id("puddle");
-    // SeasonalEnvironmentEvent uses whole days truncated toward zero, including before the start.
-    private static final long WINTER_START = new GregorianCalendar(Calendar.getInstance().get(Calendar.YEAR),
-            Calendar.DECEMBER, 24).getTimeInMillis();
+    private final EventWinter winter;
     private boolean seedPuddles;
     private int strength;
+
+    EventHeavyRain(EventWinter winter) {
+        this.winter = winter;
+    }
 
     @Override
     protected int getOffTime(RandomSource random) {
@@ -35,8 +34,7 @@ public final class EventHeavyRain extends TimedEnvironmentEvent {
     @Override
     public void tick(RandomSource random) {
         super.tick(random);
-        long winterDay = TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis() - WINTER_START);
-        if (winterDay >= 0 && winterDay <= 7) {
+        if (winter.isActive()) {
             resetInactive(random);
         }
         strength = isActive() ? Math.min(40, strength + 1) : Math.max(0, strength - 1);

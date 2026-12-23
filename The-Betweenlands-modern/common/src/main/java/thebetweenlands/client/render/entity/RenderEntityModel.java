@@ -20,6 +20,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
+import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
 import thebetweenlands.client.render.model.animation.EntityMotions;
 import thebetweenlands.client.render.model.animation.ModelMotion;
 import thebetweenlands.client.render.model.animation.MotionInput;
@@ -150,6 +151,7 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
         int variant = entity instanceof EntityModelMob mob ? mob.variant()
                 : entity instanceof EntityTameableBL pet ? pet.variant()
                 : entity instanceof EntityModelObject object ? object.variant() : 0;
+        if (id.equals("wight") && AmbienceEnvironment.isActive(entity.level(), AmbienceEnvironment.WINTER)) variant = 1;
         if (id.equals("chiromaw_hatchling")) {
             variant = ((EntityChiromawHatchling) entity).hatchlingSkin();
         }

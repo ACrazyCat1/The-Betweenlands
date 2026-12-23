@@ -36,7 +36,7 @@ public record AmbienceSnapshot(ResourceLocation dimension, List<AmbienceLocation
 
     public void write(FriendlyByteBuf buf) {
         buf.writeResourceLocation(dimension);
-        buf.writeByte(weather);
+        buf.writeVarInt(weather);
         buf.writeVarInt(locations.size());
         for (var location : locations) {
             buf.writeNbt(location.save());
@@ -45,7 +45,7 @@ public record AmbienceSnapshot(ResourceLocation dimension, List<AmbienceLocation
 
     public static AmbienceSnapshot read(FriendlyByteBuf buf) {
         var dimension = buf.readResourceLocation();
-        int weather = buf.readUnsignedByte();
+        int weather = buf.readVarInt();
         int count = buf.readVarInt();
         var locations = new ArrayList<AmbienceLocations.Location>();
         for (int i = 0; i < count; i++) {

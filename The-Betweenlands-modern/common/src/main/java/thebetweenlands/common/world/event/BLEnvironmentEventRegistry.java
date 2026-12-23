@@ -15,11 +15,14 @@ public final class BLEnvironmentEventRegistry extends SavedData {
             () -> new BLEnvironmentEventRegistry(new CompoundTag()),
             (tag, registries) -> new BLEnvironmentEventRegistry(tag), null);
     private final EventDenseFog denseFog = new EventDenseFog();
-    private final EventHeavyRain heavyRain = new EventHeavyRain();
-
+    private static final boolean SEASONAL_EVENTS = Boolean.parseBoolean(
+            System.getProperty("thebetweenlands.enableSeasonalEvents", "true"));
+    private final EventWinter winter = new EventWinter();
+    private final EventHeavyRain heavyRain = new EventHeavyRain(winter);
     private final EventThunderstorm thunderstorm = new EventThunderstorm(heavyRain);
 
     private BLEnvironmentEventRegistry(CompoundTag tag) {
+        winter.load(tag.getCompound(EventWinter.ID.toString()));
         thunderstorm.load(tag.getCompound(EventThunderstorm.ID.toString()));
         heavyRain.load(tag.getCompound(EventHeavyRain.ID.toString()));
         denseFog.load(tag.getCompound(EventDenseFog.ID.toString()));
@@ -37,24 +40,30 @@ public final class BLEnvironmentEventRegistry extends SavedData {
         return isBetweenlands(level) && get(level).heavyRain.isActive();
     }
 
-    // Preserve the old 0..163 weather codes. Storms imply rain, leaving just strength and fog.
-    public static final int STORM_BASE = 41 * 4;
+    public static boolean isWinter(ServerLevel level) {
+        return isBetweenlands(level) && get(level).winter.isActive();
+    }
+
+    public static final int DENSE_FOG = 1;
+    public static final int HEAVY_RAIN = 2;
+    public static final int THUNDERSTORM = 4;
+    public static final int WINTER = 8;
+    public static final int RAIN_SHIFT = 4;
 
     public static int weather(ServerLevel level) {
-        if (!isBetweenlands(level)) {
-            return 0;
-        }
+        if (!isBetweenlands(level)) return 0;
         var events = get(level);
-        if (events.thunderstorm.isActive()) {
-            return STORM_BASE + events.heavyRain.strength() * 2 + (events.denseFog.isActive() ? 1 : 0);
-        }
-        return (events.denseFog.isActive() ? 1 : 0) | (events.heavyRain.isActive() ? 2 : 0)
-                | (events.heavyRain.strength() << 2);
+        return (events.denseFog.isActive() ? DENSE_FOG : 0)
+                | (events.heavyRain.isActive() ? HEAVY_RAIN : 0)
+                | (events.thunderstorm.isActive() ? THUNDERSTORM : 0)
+                | (events.winter.isActive() ? WINTER : 0)
+                | (events.heavyRain.strength() << RAIN_SHIFT);
     }
 
     public static void tickChunk(ServerLevel level, LevelChunk chunk) {
         if (isBetweenlands(level)) {
             var events = get(level);
+            events.winter.tickChunk(level, chunk);
             events.heavyRain.tickChunk(level, chunk);
             events.thunderstorm.tickChunk(level, chunk);
         }
@@ -64,6 +73,7 @@ public final class BLEnvironmentEventRegistry extends SavedData {
         if (isBetweenlands(level) && level.tickRateManager().runsNormally()) {
             var events = get(level);
             events.denseFog.tick(level.random);
+            events.winter.tick(level.random, SEASONAL_EVENTS);
             events.heavyRain.tick(level.random);
             events.thunderstorm.tick(level.random);
             level.setThunderLevel(events.thunderstorm.isActive() ? 1.0F : 0.0F);
@@ -74,6 +84,7 @@ public final class BLEnvironmentEventRegistry extends SavedData {
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
+        tag.put(EventWinter.ID.toString(), winter.save());
         tag.put(EventThunderstorm.ID.toString(), thunderstorm.save());
         tag.put(EventHeavyRain.ID.toString(), heavyRain.save());
         tag.put(EventDenseFog.ID.toString(), denseFog.save());

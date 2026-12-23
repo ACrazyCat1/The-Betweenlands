@@ -23,7 +23,15 @@ public final class TileEntityLootVessel extends RandomizableContainerBlockEntity
 
 
     public TileEntityLootVessel(BlockPos pos, BlockState state) {
-        super(BuiltInRegistries.BLOCK_ENTITY_TYPE.get(BlockRegistry.id("loot_vessel")), pos, state);
+        this("loot_vessel", pos, state);
+    }
+
+    public static TileEntityLootVessel present(BlockPos pos, BlockState state) {
+        return new TileEntityLootVessel("present", pos, state);
+    }
+
+    private TileEntityLootVessel(String type, BlockPos pos, BlockState state) {
+        super(BuiltInRegistries.BLOCK_ENTITY_TYPE.get(BlockRegistry.id(type)), pos, state);
     }
 
     @Override
