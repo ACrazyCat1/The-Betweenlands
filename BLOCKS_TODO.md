@@ -4,7 +4,7 @@ Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy im
 
 **Source inventory** — 580 of 581 active legacy IDs have matching registrations and blockstate JSON. `glowing_goop_underwater` maps to waterlogged `glowing_goop`. The [122 newest registrations](#newly-registered-blocks) still need gameplay and visual checks.
 
-To refresh the count, compare lowercased active block fields in the original `BlockRegistry` with `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks`, `WorldgenBlocks` (including `data/thebetweenlands/legacy/worldgen_blocks.json`), `LegacyVariantBlocks` and the four liquid blocks. Check blockstates and drops separately. The 355 block loot tables leave 225 IDs to classify against Java drops and intentional no-drop behavior.
+To refresh the count, compare lowercased active block fields in the original `BlockRegistry` with `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks`, `WorldgenBlocks` (including `data/thebetweenlands/legacy/worldgen_blocks.json`), `LegacyVariantBlocks` and the four liquid blocks. Check blockstates and drops separately. The 356 block loot tables leave 224 IDs to classify against Java drops and intentional no-drop behavior.
 
 ## Registered blocks with parity work remaining
 
@@ -202,7 +202,7 @@ Check creative dye and crystal variants, rotated panel placement, slope corners 
 - **BlockStairsBetweenlands** — `cragrock_stairs`, `mud_brick_stairs_decay_1`, `mud_brick_stairs_decay_2`, `mud_brick_stairs_decay_3`, `mud_brick_stairs_decay_4`
 - **BlockTemplePillar** — `temple_pillar`, `limestone_pillar`
 - **BlockThatchRoof** — `thatch_roof`
-- **BlockWalkway** — `walkway`
+- **BlockWalkway** — `walkway`. Restored the 128×128 texture mapping, Weedwood particles, item transforms, self-drop and one-tick Speed II effect. Fabric verified placement, support changes, drops and fresh, swamp and stagnant water retention and restoration. Check the placed models against 1.12.2.
 
 ### Dungeon blocks and portals
 

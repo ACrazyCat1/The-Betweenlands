@@ -16,6 +16,7 @@ import thebetweenlands.common.block.VariantBlock;
 import thebetweenlands.common.block.structure.BlockMossBed;
 import thebetweenlands.common.block.structure.BlockRubberTap;
 import thebetweenlands.common.block.structure.BlockSpikeTrap;
+import thebetweenlands.common.block.structure.BlockWalkway;
 import thebetweenlands.common.block.plant.ConnectedBushBlock;
 
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.*;
@@ -102,8 +103,7 @@ final class LegacyVariantBlocks {
         add(registry, () -> new Stairs(WorldgenRegistry.block("mud_bricks").defaultBlockState(), copy(Blocks.MUD_BRICK_STAIRS)), "mud_brick_roof");
         add(registry, () -> new Stairs(Blocks.HAY_BLOCK.defaultBlockState(), copy(Blocks.HAY_BLOCK).noOcclusion()), "thatch_roof");
         add(registry, () -> dry(copy(Blocks.STONE), PILLAR), "temple_pillar", "limestone_pillar");
-        add(registry, () -> wet(copy(Blocks.OAK_PLANKS), Block.box(0, 0, 0, 16, 9.6, 16),
-                HORIZONTAL_FACING, STANDS), "walkway");
+        add(registry, () -> new BlockWalkway(copy(Blocks.OAK_PLANKS).strength(1.0F)), "walkway");
     }
 
     private static void dungeon(BlockRegistry.Registrar registry) {

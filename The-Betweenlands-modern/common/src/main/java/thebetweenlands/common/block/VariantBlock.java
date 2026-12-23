@@ -64,13 +64,12 @@ public final class VariantBlock {
     public static final EnumProperty<Color> COLOR = EnumProperty.create("color", Color.class);
     public static final DirectionProperty TORCH = DirectionProperty.create("facing", d -> d != Direction.DOWN);
     public static final BooleanProperty ON_WALL = BooleanProperty.create("on_wall");
-    public static final BooleanProperty STANDS = BooleanProperty.create("has_stands");
     public static final IntegerProperty TURN = IntegerProperty.create("rotation", 0, 7);
 
     private static BlockState initial(BlockState state) {
         for (Property<?> property : state.getProperties()) {
             if (property instanceof BooleanProperty flag) {
-                state = state.setValue(flag, flag == ENABLED || flag == STANDS || flag.getName().startsWith("is_"));
+                state = state.setValue(flag, flag == ENABLED || flag.getName().startsWith("is_"));
             }
         }
         if (state.hasProperty(TORCH)) state = state.setValue(TORCH, Direction.UP);
@@ -88,10 +87,6 @@ public final class VariantBlock {
             boolean wall = face.getAxis().isHorizontal();
             return state.setValue(ON_WALL, wall)
                     .setValue(HORIZONTAL_FACING, wall ? face.getOpposite() : context.getHorizontalDirection());
-        }
-        if (state.hasProperty(STANDS)) {
-            BlockPos below = context.getClickedPos().below();
-            state = state.setValue(STANDS, context.getLevel().getBlockState(below).isFaceSturdy(context.getLevel(), below, Direction.UP));
         }
         if (state.hasProperty(FACING_HOPPER)) {
             state = state.setValue(FACING_HOPPER, face.getAxis().isVertical() ? Direction.DOWN : face.getOpposite());
@@ -150,9 +145,6 @@ public final class VariantBlock {
             @Override
             protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor,
                                              LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-                if (side == Direction.DOWN && state.hasProperty(STANDS)) {
-                    state = state.setValue(STANDS, neighbor.isFaceSturdy(level, neighborPos, Direction.UP));
-                }
                 if (side == Direction.UP && state.hasProperty(TURN)) {
                     state = state.setValue(HANGING, neighbor.isFaceSturdy(level, neighborPos, Direction.DOWN));
                 }
