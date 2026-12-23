@@ -1,4 +1,4 @@
-package thebetweenlands.common.entity.mobs;
+package thebetweenlands.common.entity.projectiles;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;

@@ -24,9 +24,9 @@ import thebetweenlands.client.render.model.animation.EntityMotions;
 import thebetweenlands.client.render.model.animation.ModelMotion;
 import thebetweenlands.client.render.model.animation.MotionInput;
 import thebetweenlands.client.render.model.entity.EntityModelCatalog;
+import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
-import thebetweenlands.common.entity.mobs.EntityModelMob;
-import thebetweenlands.common.entity.mobs.EntityTameableBL;
+import thebetweenlands.common.entity.EntityTameableBL;
 import thebetweenlands.common.registries.BlockRegistry;
 
 /** Shared renderer for types that have a ported mesh but no species-specific renderer yet. */

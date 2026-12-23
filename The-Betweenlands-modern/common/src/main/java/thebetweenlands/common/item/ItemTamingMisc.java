@@ -7,7 +7,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import thebetweenlands.common.entity.mobs.EntityTameableBL;
+import thebetweenlands.common.entity.EntityTameableBL;
 import thebetweenlands.common.registries.BlockRegistry;
 
 public final class ItemTamingMisc extends LegacyItem {

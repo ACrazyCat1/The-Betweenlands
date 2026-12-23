@@ -2,7 +2,7 @@ package thebetweenlands.client.render.model.animation;
 
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
-import thebetweenlands.common.entity.mobs.EntityModelMob;
+import thebetweenlands.common.entity.EntityModelMob;
 
 final class ChiromawHatchlingMotion extends ModelMotion {
     private final ModelPart arm_right2;

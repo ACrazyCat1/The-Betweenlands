@@ -1,4 +1,4 @@
-package thebetweenlands.common.entity.mobs;
+package thebetweenlands.common.entity;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import thebetweenlands.common.entity.ai.EntityAIBLAvoidEntity;
 import thebetweenlands.common.entity.ai.EntityAINearestAttackableTargetNonCreature;
+import thebetweenlands.common.entity.mobs.EntitySwampHag;
 
 final class LeechGoals {
     private final EntityModelMob leech;

@@ -1,4 +1,4 @@
-package thebetweenlands.common.entity.mobs;
+package thebetweenlands.common.entity;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -29,6 +29,7 @@ import thebetweenlands.common.entity.ai.EntityAITargetNonSneaking;
 import thebetweenlands.common.entity.ai.EntityAIWightAttack;
 import thebetweenlands.common.entity.ai.EntityAIWightBuffSwampHag;
 import thebetweenlands.common.entity.ai.EntityAvoidEntityFlatPath;
+import thebetweenlands.common.entity.projectiles.EntityChiromawDroppings;
 import thebetweenlands.common.registries.BlockRegistry;
 
 /** Register after construction of the shared body, once the species ID is known. */
@@ -41,8 +42,7 @@ final class ModelMobGoals {
     private CaveFishGoals school;
     private PyradGoals pyrad;
     private PeatMummyGoals mummy;
-    private int volatileTicks;
-    private boolean volatileForm;
+    WightPossession possession;
     private int crabCooldown;
 
     static AttributeSupplier.Builder attributes(String id, double health) {
@@ -196,30 +196,25 @@ final class ModelMobGoals {
     }
 
     private void wight() {
+        possession = new WightPossession(mob);
         targets.addGoal(0, new EntityAITargetNonSneaking(mob, PlayerScent::smelly));
         targets.addGoal(1, retaliation());
-        goals.addGoal(1, new EntityAIWightAttack(mob, 1, false, () -> mob.getTarget() == null, () -> volatileForm));
-        goals.addGoal(2, new EntityAIWightBuffSwampHag(mob, () -> volatileForm, this::setVolatile,
+        goals.addGoal(1, new EntityAIWightAttack(mob, 1, false, () -> mob.getTarget() == null, () -> possession.active));
+        goals.addGoal(2, new EntityAIWightBuffSwampHag(mob, () -> possession.active, possession::setVolatile,
                 () -> mob.level().broadcastEntityEvent(mob, EntityModelMob.VOLATILE_PARTICLES)));
         goals.addGoal(3, new EntityAIMoveToDirect<>(mob, 0.32) {
             @Override
             protected Vec3 getTarget() {
                 var target = mob.getTarget();
-                return volatileTicks >= 20 && target != null ? target.position().add(0, target.getEyeHeight() / 2, 0) : null;
+                return possession.ticks >= 20 && target != null ? target.position().add(0, target.getEyeHeight() / 2, 0) : null;
             }
         });
         goals.addGoal(9, new EntityAIFlyRandomly<>(mob) {
             @Override public boolean canUse() {
-                return volatileForm && volatileTicks >= 20 && mob.getTarget() == null && super.canUse();
+                return possession.active && possession.ticks >= 20 && mob.getTarget() == null && super.canUse();
             }
             @Override protected double getFlightSpeed() { return 0.1; }
         });
-    }
-
-    private void setVolatile(boolean active) {
-        volatileForm = active;
-        volatileTicks = 0;
-        mob.setVolatileFlight(active);
     }
 
     boolean acceptsHit(float damage) {
@@ -237,11 +232,7 @@ final class ModelMobGoals {
         if (druid != null) druid.tick();
         if (mummy != null) mummy.tick();
         if (crabCooldown > 0) crabCooldown--;
-        if (volatileForm) {
-            if (++volatileTicks < 20) mob.getMoveControl().setWantedPosition(mob.getX(), mob.getY() + 1, mob.getZ(), 0.15);
-            mob.noPhysics = volatileTicks >= 20 && volatileTicks <= 600;
-            if (volatileTicks > 600) mob.setDeltaMovement(mob.getDeltaMovement().add(0, -0.075, 0));
-        }
+        if (possession != null) possession.tick();
     }
 
     void flee() {
@@ -260,10 +251,7 @@ final class ModelMobGoals {
         if (pyrad != null) pyrad.save(tag);
         if (druid != null) tag.putInt("Teleport", druid.teleportCooldown);
         if (mummy != null) mummy.save(tag);
-        if (volatileForm) {
-            tag.putBoolean("volatileState", true);
-            tag.putInt("volatileTicks", volatileTicks);
-        }
+        if (possession != null) possession.save(tag);
     }
 
     void load(CompoundTag tag) {
@@ -272,9 +260,6 @@ final class ModelMobGoals {
         if (pyrad != null) pyrad.load(tag);
         if (druid != null) druid.teleportCooldown = tag.getInt("Teleport");
         if (mummy != null) mummy.load(tag);
-        if (mob.species().equals("wight") && tag.getBoolean("volatileState")) {
-            setVolatile(true);
-            volatileTicks = tag.getInt("volatileTicks");
-        }
+        if (possession != null) possession.load(tag);
     }
 }

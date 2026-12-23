@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import thebetweenlands.common.entity.mobs.EntityThrownTarminion;
+import thebetweenlands.common.entity.projectiles.EntityThrownTarminion;
 import thebetweenlands.common.registries.BlockRegistry;
 
 public final class ItemTarminion extends Item {

@@ -13,15 +13,16 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
+import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
-import thebetweenlands.common.entity.mobs.EntityBLArrow;
-import thebetweenlands.common.entity.mobs.EntityChiromawDroppings;
-import thebetweenlands.common.entity.mobs.EntityTameableBL;
-import thebetweenlands.common.entity.mobs.EntityThrownTarminion;
+import thebetweenlands.common.entity.EntityTameableBL;
 import thebetweenlands.common.entity.mobs.EntityGecko;
-import thebetweenlands.common.entity.mobs.EntityModelMob;
-import thebetweenlands.common.entity.mobs.EntityPyradFlame;
 import thebetweenlands.common.entity.mobs.EntitySwampHag;
+import thebetweenlands.common.entity.mobs.EntityVolatileSoul;
+import thebetweenlands.common.entity.projectiles.EntityBLArrow;
+import thebetweenlands.common.entity.projectiles.EntityChiromawDroppings;
+import thebetweenlands.common.entity.projectiles.EntityPyradFlame;
+import thebetweenlands.common.entity.projectiles.EntityThrownTarminion;
 
 public final class EntityRegistry {
     private static final List<Entry<?>> TYPES = new ArrayList<>();
@@ -58,7 +59,7 @@ public final class EntityRegistry {
         object("shockwave_sword_item", 0.25F, 1.0F, 4, 3);
         object("shockwave_block", 1.0F, 1.0F, 4, 3);
         mob("gas_cloud", 1.75F, 1.75F, 4, 3, MobCategory.MONSTER, 16, new Egg(0x61988D, 0x4C7F76));
-        object("volatile_soul", 0.3F, 0.3F, 4, 3);
+        SHARED_MODELS.add(EntityRegistry.<EntityVolatileSoul>define("volatile_soul", EntityVolatileSoul::new, MobCategory.MISC, 0.3F, 0.3F, 4, 3));
         mob("tar_beast", 1.25F, 2F, 4, 3, MobCategory.MONSTER, 100, new Egg(0x000000, 0x202020));
         mob("silt_crab", 0.8F, 0.6F, 4, 3, MobCategory.MONSTER, 8, new Egg(0x468282, 0xBC4114));
         mob("pyrad", 0.7F, 1.2F, 4, 3, MobCategory.MONSTER, 60, new Egg(0x5E4726, 0x2D4231));

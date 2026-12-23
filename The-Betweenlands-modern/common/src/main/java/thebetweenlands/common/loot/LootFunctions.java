@@ -18,7 +18,7 @@ import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import thebetweenlands.common.entity.mobs.EntityModelMob;
+import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.item.LegacyItem;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.ItemRegistry;

@@ -4,9 +4,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
-import thebetweenlands.common.entity.mobs.EntityModelMob;
-import thebetweenlands.common.entity.mobs.EntityTameableBL;
+import thebetweenlands.common.entity.EntityTameableBL;
 
 /** Per-frame values shared by the world renderer and the model browser. */
 public record MotionInput(String skin, Entity entity, float age, float partial, float swing, float speed,

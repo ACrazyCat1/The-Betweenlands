@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.util.Mth;
 import thebetweenlands.client.render.model.animation.MotionInput;
-import thebetweenlands.common.entity.mobs.EntityModelMob;
+import thebetweenlands.common.entity.EntityModelMob;
 
 /** Transforms around the feet, followed by transforms around the model origin. */
 final class EntityModelEffects {

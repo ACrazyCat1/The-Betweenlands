@@ -1,4 +1,4 @@
-package thebetweenlands.common.entity.mobs;
+package thebetweenlands.common.entity;
 
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
@@ -43,6 +43,7 @@ import thebetweenlands.common.entity.ai.EntityAIFlyingWander;
 import thebetweenlands.common.entity.ai.EntityAIFollowOwnerBL;
 import thebetweenlands.common.entity.ai.EntityAINearestAttackableTargetNonCreature;
 import thebetweenlands.common.entity.ai.EntityAISitBL;
+import thebetweenlands.common.entity.projectiles.EntityBLArrow;
 import thebetweenlands.common.item.LegacyItem;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.ItemRegistry;

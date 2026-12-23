@@ -22,6 +22,7 @@ import thebetweenlands.common.item.ItemFumigant;
 import thebetweenlands.common.item.ItemMobAnadia;
 import thebetweenlands.common.item.ItemNet;
 import thebetweenlands.common.item.ItemRingOfRecruitment;
+import thebetweenlands.common.item.ItemSkullMask;
 import thebetweenlands.common.item.LegacyItem;
 
 // Resolve items after registration so deferred loaders never construct a second instance.
@@ -128,7 +129,7 @@ public enum ItemRegistry implements Supplier<Item> {
     AMPHIBIOUS_BOOTS(Tab.GEARS, durable(156)),
     RUBBER_BOOTS(Tab.GEARS, durable(130)),
     MARSH_RUNNER_BOOTS(Tab.GEARS, durable(130)),
-    SKULL_MASK(Tab.SPECIALS, durable(66)),
+    SKULL_MASK(Tab.SPECIALS, ItemSkullMask::new),
     EXPLORERS_HAT(Tab.SPECIALS, durable(132)),
     SPIRIT_TREE_FACE_LARGE_MASK(Tab.SPECIALS, durable(66)),
     SPIRIT_TREE_FACE_SMALL_MASK(Tab.SPECIALS, durable(66)),

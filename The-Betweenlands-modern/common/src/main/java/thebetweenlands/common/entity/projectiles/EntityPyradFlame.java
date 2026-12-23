@@ -1,4 +1,4 @@
-package thebetweenlands.common.entity.mobs;
+package thebetweenlands.common.entity.projectiles;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
@@ -14,7 +14,7 @@ public final class EntityPyradFlame extends SmallFireball {
         super(type, level);
     }
 
-    static void fire(Mob shooter, Vec3 direction) {
+    public static void fire(Mob shooter, Vec3 direction) {
         var flame = (EntityPyradFlame) BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("pyrad_flame")).create(shooter.level());
         flame.setOwner(shooter);
         flame.setPos(shooter.getX(), shooter.getY(0.5) + 0.5, shooter.getZ());

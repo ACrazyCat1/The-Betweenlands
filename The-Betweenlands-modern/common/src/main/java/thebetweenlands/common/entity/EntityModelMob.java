@@ -1,4 +1,4 @@
-package thebetweenlands.common.entity.mobs;
+package thebetweenlands.common.entity;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -7,19 +7,21 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
-import thebetweenlands.common.entity.EntityVisuals;
 
 /** Shared spawnable body until each species has its own behavior. Species goals are installed after the ID is available. */
 public final class EntityModelMob extends PathfinderMob {
@@ -32,6 +34,8 @@ public final class EntityModelMob extends PathfinderMob {
     private static final EntityDataAccessor<Float> GLOW =
             SynchedEntityData.defineId(EntityModelMob.class, EntityDataSerializers.FLOAT);
 
+    private static final EntityDataAccessor<Boolean> VOLATILE =
+            SynchedEntityData.defineId(EntityModelMob.class, EntityDataSerializers.BOOLEAN);
     static final byte VOLATILE_PARTICLES = 100;
     private final String modelId;
     private CompoundTag lootState = new CompoundTag();
@@ -114,7 +118,23 @@ public final class EntityModelMob extends PathfinderMob {
         return modelId;
     }
 
+    public boolean isVolatile() {
+        return entityData.get(VOLATILE);
+    }
+
+    @Override
+    public EntityDimensions getDefaultDimensions(Pose pose) {
+        return "wight".equals(modelId) && isVolatile() ? EntityDimensions.scalable(0.7F, 0.7F) : super.getDefaultDimensions(pose);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (VOLATILE.equals(key)) refreshDimensions();
+    }
+
     void setVolatileFlight(boolean active) {
+        entityData.set(VOLATILE, active);
         moveControl = active ? new FlightMoveControl(this, modelId) : new MoveControl(this);
         setNoGravity(active);
         noPhysics = false;
@@ -126,7 +146,14 @@ public final class EntityModelMob extends PathfinderMob {
 
     @Override
     public boolean hurt(DamageSource source, float damage) {
-        return (speciesGoals == null || speciesGoals.acceptsHit(damage)) && super.hurt(source, damage);
+        if (isVolatile() && source.is(DamageTypes.IN_WALL)) return false;
+        float before = getHealth();
+        boolean hit = (speciesGoals == null || speciesGoals.acceptsHit(damage)) && super.hurt(source, damage);
+        if (speciesGoals != null && speciesGoals.possession != null) {
+            speciesGoals.possession.hurt(before - getHealth());
+            if (getTarget() != null && source.getEntity() == getTarget()) speciesGoals.possession.fought();
+        }
+        return hit;
     }
 
     @Override
@@ -173,7 +200,12 @@ public final class EntityModelMob extends PathfinderMob {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        return (speciesGoals == null || speciesGoals.canHit()) && super.doHurtTarget(target);
+        if (isVolatile()) return false;
+        boolean hit = (speciesGoals == null || speciesGoals.canHit()) && super.doHurtTarget(target);
+        if (hit && speciesGoals != null && speciesGoals.possession != null && getTarget() == target) {
+            speciesGoals.possession.fought();
+        }
+        return hit;
     }
 
     @Override
@@ -193,6 +225,7 @@ public final class EntityModelMob extends PathfinderMob {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
+        builder.define(VOLATILE, false);
         builder.define(VARIANT, 0);
         builder.define(GLOW, 1F);
         builder.define(ANIMATION, new CompoundTag());

@@ -1,4 +1,4 @@
-package thebetweenlands.common.entity.mobs;
+package thebetweenlands.common.entity.projectiles;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -22,6 +22,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.capability.PlayerScent;
+import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
 
@@ -95,10 +96,10 @@ public final class EntityChiromawDroppings extends ThrowableProjectile {
         entityData.set(CLOUD, tag.getFloat("Cloud"));
     }
 
-    static final class DropGoal extends Goal {
+    public static final class DropGoal extends Goal {
         private final EntityModelMob matriarch;
 
-        DropGoal(EntityModelMob matriarch) {
+        public DropGoal(EntityModelMob matriarch) {
             this.matriarch = matriarch;
         }
 

@@ -1,4 +1,4 @@
-package thebetweenlands.common.entity.mobs;
+package thebetweenlands.common.entity;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
@@ -16,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.ai.EntityAIFlyRandomly;
 import thebetweenlands.common.entity.ai.EntityAIMoveToDirect;
 import thebetweenlands.common.entity.ai.EntityAINearestAttackableTargetNonCreature;
+import thebetweenlands.common.entity.projectiles.EntityPyradFlame;
 import thebetweenlands.common.registries.SoundRegistry;
 
 final class PyradGoals {

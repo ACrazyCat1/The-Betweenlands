@@ -13,7 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
 /** A stationary object for summonable projectiles, effects and vehicles awaiting their own logic. */
-public final class EntityModelObject extends Entity {
+public class EntityModelObject extends Entity {
     private static final EntityDataAccessor<Integer> VARIANT =
             SynchedEntityData.defineId(EntityModelObject.class, EntityDataSerializers.INT);
 
