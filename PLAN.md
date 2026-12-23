@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — [SharedLootPoolStorage](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/world/storage/SharedLootPoolStorage.java), [SharedLootPool and SharedLootTableView](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/loot/shared) now serve newly placed Cragrock Tower and Wight Fortress chests and pots. Each structure has a UUID and each table has its own supply. Final container counts travel with unopened containers so only the server thread touches SavedData.
-- **Evidence** — Fabric rolled all seven shared tables. Two tower chests replayed the same request across a restart and delivered one lore scrap between them. The pot received its own scrap. Count and percentage guarantees, refill, regeneration and ordinary chest isolation passed. Forge and NeoForge compiled against the same isolated sources.
-- **Gaps** — Natural generation, Forge and NeoForge runtime and full Sludge Worm Dungeon placement remain unverified. Existing unlinked containers keep their old behavior. The view tracks each roll separately so repeated rolls of the same entry cannot reuse a claim.
-- **Next** — Visit a naturally generated tower and fortress. Check linked containers across chunk boundaries, then reopen after a save.
+- **Result** — [Recipe status](RECIPES.md) covers 516 fixed crafting recipes, 23 special recipes and 52 furnace recipes. Verify generated definitions with `python3 tools/convert_recipes.py --check` from the modern project.
+- **Evidence** — Isolated shared sources compiled on all three loaders. Fabric loaded 591 recipes, matched and assembled one sample per recipe and rejected 304 incorrect variants. Multi-item furnace outputs include 4 mud bricks, 5 calamari and 3 rubber balls.
+- **Gaps** — 279 workstation registration sites await their own systems. Check item component producers, gear eligibility, variant placement, recipe book autofill, furnace stacking in play and Forge and NeoForge runtime. Special recipes were sampled with valid inputs. Edge cases and cross-mod compatibility remain unverified.
+- **Next** — Port the Druid Altar inventory and four-fragment talisman recipe together. Keep the ritual timing and spawner checks in the next steps below.
 
 ## Next steps
 
@@ -37,7 +37,7 @@ The [original package](The-Betweenlands/src/main/java/thebetweenlands/common/reg
 | `BiomeRegistry` | Ten biome definitions live in data. `WorldgenRegistry` registers modern generation types. Legacy biome spawn entries remain open. |
 | `AmbienceRegistry`, `ModelRegistry`, `KeyBindRegistry` | The 19 ambience registrations retain their type order under `client.audio.ambience`. Resources, client mixins and renderer callbacks cover part of model registration. Key bindings remain open. Keep client code isolated. |
 | `MessageRegistry`, `StorageRegistry`, `CapabilityRegistry`, `GameruleRegistry` | The shared ambience snapshot and saved locations cover one use case. General packet definitions, location types, player state and gamerules remain open. |
-| `RecipeRegistry`, `CustomRecipeRegistry`, `AspectRegistry`, `AdvancementCriterionRegistry`, `LootTableRegistry` | Shared loot codecs register through `Registries.init`. Machine recipes, configurable recipes, aspects and advancement triggers still need their owning systems. |
+| `RecipeRegistry`, `CustomRecipeRegistry`, `AspectRegistry`, `AdvancementCriterionRegistry`, `LootTableRegistry` | Shared loot and [crafting and smelting](RECIPES.md) codecs register through `Registries.init`. Machine recipes, configurable recipes, aspects and advancement triggers still need their owning systems. |
 
 ### Registry repair order
 
