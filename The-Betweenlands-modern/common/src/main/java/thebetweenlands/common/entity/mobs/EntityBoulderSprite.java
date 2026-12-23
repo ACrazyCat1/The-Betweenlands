@@ -2,6 +2,8 @@ package thebetweenlands.common.entity.mobs;
 
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -13,6 +15,7 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.EntityModelMob;
@@ -67,11 +70,63 @@ public class EntityBoulderSprite extends EntityModelMob {
             setAnimationValue("AirWeight", onGround() ? 0 : 1);
             for (var other : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.1))) {
                 if (other == this || !canAttack(other) || other.invulnerableTime > 0) continue;
-                if (doHurtTarget(other)) other.push(rollDir.x, 0.3, rollDir.z);
+                if (doHurtTarget(other)) other.knockback(speed * 3, -rollDir.x, -rollDir.z);
             }
-            if (horizontalCollision) rollingTicks = Math.min(rollingTicks, deceleration);
+            if (horizontalCollision) {
+                Direction side = Direction.getNearest(rollDir.x, 0, rollDir.z);
+                bumpWall(side);
+                setDeltaMovement(getDeltaMovement().multiply(side.getStepX() == 0 ? 1 : -3, 1, side.getStepZ() == 0 ? 1 : -3));
+                hasImpulse = true;
+                rollingTicks = 1;
+            }
             if (--rollingTicks == 0) setAnimationValue("RollWeight", 0);
         }
+    }
+
+    @Override
+    public void knockback(double strength, double x, double z) {}
+
+    protected void bumpWall(Direction direction) {
+        if (!level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return;
+        for (int side = -1; side <= 1; side++) {
+            for (int y = 0; y <= 1; y++) {
+                BlockPos pos = blockPosition().relative(direction)
+                        .offset(direction.getStepX() == 0 ? side : 0, y, direction.getStepZ() == 0 ? side : 0);
+                if (!level().isEmptyBlock(pos.relative(direction.getOpposite()))) continue;
+                var state = level().getBlockState(pos);
+                float hardness = state.getDestroySpeed(level(), pos);
+                if (!state.isAir() && !state.hasBlockEntity() && hardness >= 0 && hardness <= 2.5F
+                        && random.nextInt(y + side + 2) == 0) level().destroyBlock(pos, false, this);
+            }
+        }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putDouble("rollingSpeed", rollingSpeed);
+        tag.putInt("rollingTicks", rollingTicks);
+        tag.putInt("rollingAccelerationTime", acceleration);
+        tag.putInt("rollingDecelerationTime", deceleration);
+        tag.putInt("rollingDuration", rollingDuration);
+        tag.putDouble("rollingDirX", rollDir.x);
+        tag.putDouble("rollingDirY", rollDir.y);
+        tag.putDouble("rollingDirZ", rollDir.z);
+        if (hideout != null) tag.putLong("hideout", hideout.asLong());
+        tag.putBoolean("hidden", hidden);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        rollingSpeed = tag.getDouble("rollingSpeed");
+        rollingTicks = tag.getInt("rollingTicks");
+        acceleration = Math.max(1, tag.getInt("rollingAccelerationTime"));
+        deceleration = Math.max(1, tag.getInt("rollingDecelerationTime"));
+        rollingDuration = tag.getInt("rollingDuration");
+        rollDir = new Vec3(tag.getDouble("rollingDirX"), tag.getDouble("rollingDirY"), tag.getDouble("rollingDirZ"));
+        hideout = tag.contains("hideout") ? BlockPos.of(tag.getLong("hideout")) : null;
+        hidden = hideout != null && tag.getBoolean("hidden");
     }
 
     public void startRolling(int duration, int accelerate, int decelerate, Vec3 direction, double speed) {
@@ -89,7 +144,7 @@ public class EntityBoulderSprite extends EntityModelMob {
         private int cooldown = 18;
         AIRollTowardsTarget() { setFlags(EnumSet.of(Flag.MOVE)); }
         @Override public boolean canUse() {
-            return !hidden && getTarget() != null && onGround() && --cooldown <= 0 && hasLineOfSight(getTarget());
+            return rollingTicks == 0 && !hidden && getTarget() != null && onGround() && --cooldown <= 0 && hasLineOfSight(getTarget());
         }
         @Override public void start() {
             startRolling(160, 35, 15, getTarget().position().subtract(position()), 1.8);

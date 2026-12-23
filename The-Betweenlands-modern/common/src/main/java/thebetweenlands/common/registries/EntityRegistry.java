@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
+import thebetweenlands.common.entity.EntityShockwaveBlock;
 import thebetweenlands.common.entity.EntityTinyWormEggSac;
 import thebetweenlands.common.entity.EntityTriggeredFallingBlock;
 import thebetweenlands.common.entity.draeton.EntityPullerChiromaw;
@@ -157,7 +158,8 @@ public final class EntityRegistry {
                 MobCategory.CREATURE, 0.7F, 0.5F, 4, 20, () -> EntityFrog.createAttributes(3), new Egg(0x1E4921, 0x479219)));
         object("sword_energy", 1F, 1F, 4, 3);
         object("shockwave_sword_item", 0.25F, 1.0F, 4, 3);
-        object("shockwave_block", 1.0F, 1.0F, 4, 3);
+        SHARED_MODELS.add(EntityRegistry.<EntityShockwaveBlock>define("shockwave_block", EntityShockwaveBlock::new,
+                MobCategory.MISC, 1.0F, 1.0F, 4, 3));
         SHARED_MODELS.add(EntityRegistry.<EntityGasCloud>living("gas_cloud", EntityGasCloud::new,
                 MobCategory.MONSTER, 1.75F, 1.75F, 4, 3, () -> EntityGasCloud.createAttributes(16), new Egg(0x61988D, 0x4C7F76)));
         SHARED_MODELS.add(EntityRegistry.<EntityVolatileSoul>define("volatile_soul", EntityVolatileSoul::new, MobCategory.MISC, 0.3F, 0.3F, 4, 3));
