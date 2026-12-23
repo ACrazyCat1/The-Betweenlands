@@ -1,20 +1,46 @@
-# Entity models and textures
+# Entity models, animations and effects
 
 Use `/summon thebetweenlands:dark_druid ~ ~ ~` or substitute any ID below. In Creative, find the 58 original spawn eggs in the Betweenlands items tab. For example, `/give @s thebetweenlands:dark_druid_spawn_egg`.
 
-Use `/blmodels` in a world on Fabric, Forge or NeoForge. Left and right cycle through 142 previews. Type a letter to jump by name, drag to rotate and press Esc to close. This client command creates no entities or save data.
+Use `/blmodels` in a world on Fabric, Forge or NeoForge. Left and right cycle through 142 previews. Type a letter to jump by name, press Space to toggle a walking sample, drag to rotate and press Esc to close. This client command creates no entities or save data.
 
 ## Spawn and rendering status
 
-[EntityRegistry](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/EntityRegistry.java) registers 78 mobs and 51 nonliving types on all loaders. [Renderer registration](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/entity/BetweenlandsEntityRenderers.java) binds 92 model renderers, 22 textured sprites and 15 invisible helpers or effect sources. The [catalog](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/model/entity/EntityModelCatalog.java) supplies skins, overlays and part visibility.
+[EntityRegistry](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/EntityRegistry.java) registers 78 mobs and 51 nonliving types on all loaders. [Renderer registration](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/entity/BetweenlandsEntityRenderers.java) binds 92 model renderers, 20 sprites, one procedural blockade and 16 helpers or particle sources without meshes. The [catalog](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/model/entity/EntityModelCatalog.java) supplies skins, overlays and part visibility.
 
 Gecko and Swamp Hag keep their existing gameplay. The other types use persistent mobs without species-specific goals or stationary objects. They can be summoned for inspection. Natural spawning, attacks, loot, projectiles, transport and encounter logic remain separate work. Use `/kill @e[type=thebetweenlands:dark_druid,sort=nearest,limit=1]` with the relevant ID to remove a test entity, including an invisible one.
 
 Rendering status is independent of registration and gameplay.
 
 - **Complete (7)** — Gecko or a deliberately empty legacy renderer.
-- **Unfinished (113)** — A mesh or sprite is bound. Animation, placement, custom passes or visual comparisons remain.
-- **Todo (9)** — A particle effect, delegate or owner is needed. These types currently draw nothing.
+- **Unfinished (120)** — A model, procedural effect, sprite or particle emitter is bound. Animation, placement, custom passes or visual comparisons remain.
+- **Todo (2)** — Multipart hitboxes need their parent entity and delegated rendering. Summoned alone they draw nothing.
+
+## Animation and effects
+
+- **Joint motion** — [EntityMotions](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/model/animation/EntityMotions.java) binds the original pose calculations in-world and in the model browser. A headless check sampled 98 animated skin and part selections with movement, action inputs and a repeated initial frame. All changed pose and returned to their initial sample with finite coordinates.
+- **Action inputs** — The shared entities accept an optional `Animation` compound of pose inputs. For example, `/summon thebetweenlands:dark_druid ~ ~ ~ {Animation:{Attack:1f}}` raises the casting arms. An input sets the pose and does not trigger gameplay. Use `/data remove entity @e[type=thebetweenlands:dark_druid,sort=nearest,limit=1] Animation` to restore the normal inputs.
+- **World rendering** — Flight, swimming, riding, growth and squish transforms, firefly halos, Pyrad glow, energy and tar texture scroll, animated projectile textures, the rotating fortress blockade, Decay Pit shields and beams, and the volatile soul trail are wired.
+- **Particles** — Jets, urchin spikes, falling-block dust and the gas cloud emit from client ticks. The urchin uses sprites pending its procedural spike mesh. The gas cloud still needs heat distortion. The Fabric vertex check skips particle-only renderers.
+- **Unfinished** — AI, projectile impacts, riding controls and boss phases still need to supply their original inputs. Remaining work includes dynamic lights, stencil holes, procedural roots and worm hulls, multipart owners, equipment and rider rendering. Scrolling overlays use modern render types and need visual checks for blending and depth.
+
+### Inspect action poses
+
+Pass these fields inside the `Animation` compound. A fixed timer holds the corresponding pose. Timers supplied by the mob itself, such as idle blinking and firefly glow, advance normally. The model browser samples joint movement. Use summons for world transforms and effects.
+
+| Entity | Example fields | What to inspect |
+| --- | --- | --- |
+| `chiromaw` | `Hanging:1b` | Inverted resting pose |
+| `chiromaw_hatchling` | `Hungry:1b,Rise:40f,Food:"minecraft:apple"` | Raised head and floating food. Use `Transforming:1b,TransformTicks:25f` for a half-faded shell. |
+| `chiromaw_hatchling` with `Variant:1` outside the compound | `HatchTick:55f` | Egg wobble |
+| `chiromaw_matriarch` | `Landing:0.5f` | Blend between flight and landing |
+| `barrishee` | `Screaming:1b,ScreamTicks:35f` | Mid-scream pose |
+| `bubbler_crab_bubble` | `Impacted:1b` | Growth over the first 120 ticks |
+| `splodeshroom` | `SwellCount:15f` | Swollen, shaking cap |
+| `swarm` | `SwarmSize:0.5f` | Two insects instead of four |
+| `weedwood_rowboat` | `RowForce:1f,Lantern:1b,LanternAngle:0.2f` | Moving oars and mounted lantern. Set `PortProgress` and `StarboardProgress` for fixed strokes. |
+| `fortress_boss_blockade` | `TriangleSize:2f` | Eight scrolling shield layers and outline |
+| `decay_pit_target` | `Progress:128f,EastBeam:0f` | Raise chain endpoints by one block and disable the east beam. |
 
 ## Variants
 
@@ -33,11 +59,13 @@ Use `/summon thebetweenlands:frog ~ ~ ~ {Variant:4}` for the poison skin. The sh
 
 ## Coverage and checks
 
+- From `The-Betweenlands-modern/`, run `./gradlew --offline -I tools/check_entity_rendering.gradle :fabric:checkEntityMotion` with JDK 21 to check poses, finite transforms and reset behavior without launching the game.
+
 - The 129 active [legacy registrations](The-Betweenlands/src/main/java/thebetweenlands/common/registries/EntityRegistry.java) include the nested `EntitySludgeMenace.DummyPart`. The table keeps legacy spellings. Model names omit the `Model` prefix.
 - From `The-Betweenlands-modern/`, run `python3 tools/port_entity_models.py` to regenerate 92 layers from 2,498 cuboids. It leaves the hand-written Gecko, Swamp Hag and rower alone. Preserve hand edits in the generator for generated files.
 - Additional previews include Puffin and Dark Light Skull from inactive registrations, Decay Pit Chain, the alternate Lurker Skin Raft mesh and three player poses. Colored and Volarkite reuse the modern player mesh. The colored preview uses a neutral tint. The rower uses separate forearms. Live player, armor and animation hooks remain unfinished.
-- All three loaders compiled. A headless Fabric check baked 139 fixed-skin entries, emitted vertices and compared each mod texture with the legacy bytes. It also exercised all three player poses with wide and slim meshes. No side-by-side visual comparison yet. Static previews use full lighting and do not simulate gameplay state or timing.
-- An isolated Fabric client and integrated server tested all 129 summons, entity NBT save and load, client synchronization, base texture lookup and vertex emission for the 114 visible types. All 58 egg items resolved to the expected type, spawned a mob through the egg spawn path and had a baked item model. The command test used no gravity, no AI and invulnerability to keep test entities in place.
+- All three loader JARs built. A headless Fabric check baked 139 fixed-skin entries, emitted vertices and compared each mod texture with the legacy bytes. It also exercised all three player poses with wide and slim meshes. No side-by-side visual comparison yet. The browser uses full lighting and sample movement. It does not simulate gameplay.
+- An isolated Fabric client and integrated server tested all 129 summons, entity NBT save and load, client synchronization, base texture lookup and vertex emission for 113 directly rendered types. All 58 egg items resolved to the expected type, spawned a mob through the egg spawn path and had a baked item model. The command test used no gravity, no AI and invulnerability to keep test entities in place.
 - Forge and NeoForge client startup checks each resolved 129 renderers, 78 attribute sets and 58 correctly mapped eggs with baked models. Actual world spawning on these two loaders and dedicated server joins remain unverified.
 - Tracking distances round up to whole chunks. Original update intervals are retained. Velocity behavior, dynamic hitboxes, variant-specific stats and migration of older saves remain open. Fabric logs missing data fixers for the mod entity IDs.
 
@@ -47,7 +75,7 @@ Use `/summon thebetweenlands:frog ~ ~ ~ {Variant:4}` for the poison skin. The sh
 | --- | --- | --- | --- | --- | --- |
 | `anadia` | Mob | Yes | Model | Unfinished | Anadia — Mixed head, body and tail skins |
 | `angler` | Mob | Yes | Model | Unfinished | Angler |
-| `angry_pebble` | Object | — | Sprite | Unfinished | RenderAngryPebble — static texture only |
+| `angry_pebble` | Object | — | Sprite | Unfinished | 45-tick texture sequence, interpolation pending |
 | `ash_sprite` | Mob | Yes | Model | Unfinished | AshSprite |
 | `barrishee` | Mob | Yes | Model | Unfinished | Barrishee |
 | `betweenlands_fish_hook` | Object | — | Model | Unfinished | BLFishHook |
@@ -57,18 +85,18 @@ Use `/summon thebetweenlands:frog ~ ~ ~ {Variant:4}` for the poison skin. The sh
 | `blood_snail` | Mob | Yes | Model | Unfinished | BloodSnail |
 | `boulder_sprite` | Mob | Yes | Model | Unfinished | BoulderSprite — Procedural stalactites |
 | `bubbler_crab` | Mob | Yes | Model | Unfinished | BubblerCrab |
-| `bubbler_crab_bubble` | Object | — | Sprite | Unfinished | RenderBubblerCrabBubble — static texture only |
+| `bubbler_crab_bubble` | Object | — | Sprite | Unfinished | Impact swell, burst particles pending |
 | `cave_fish` | Mob | Yes | Model | Unfinished | CaveFish |
 | `cc_ground_spawner` | Mob | — | Sprite | Unfinished | RenderCCGroundSpawner — static texture only |
 | `chiromaw` | Mob | Yes | Model | Unfinished | Chiromaw |
 | `chiromaw_droppings` | Object | — | Model | Unfinished | ChiromawDroppings |
 | `chiromaw_greebling_rider` | Mob | Yes | Model | Unfinished | Chiromaw |
-| `chiromaw_hatchling` | Mob | — | Model | Unfinished | ChiromawEgg, ChiromawHatchling — Hatching sequence and food item |
+| `chiromaw_hatchling` | Mob | — | Model | Unfinished | Egg wobble and fade, baby rise, blinking, wing flaps and food. Feeding and hatching triggers pending |
 | `chiromaw_matriarch` | Mob | Yes | Model | Unfinished | ChiromawMatriarch |
 | `chiromaw_tame` | Mob | — | Model | Unfinished | ChiromawTame |
 | `crypt_crawler` | Mob | Yes | Model | Unfinished | CryptCrawler — Held equipment and pose switching |
-| `dark_druid` | Mob | Yes | Model | Unfinished | DarkDruid |
-| `decay_pit_target` | Object | — | Model | Unfinished | Plug and target, separate shield variant — beams and moving parts pending |
+| `dark_druid` | Mob | Yes | Model | Unfinished | Walk and casting arms, attack timing pending |
+| `decay_pit_target` | Object | — | Model | Unfinished | Plug, target, 16 orbiting shields and four scrolling chains. Encounter triggers and depth pass pending |
 | `draeton` | Object | — | Model | Unfinished | Carriage and balloon — rigging, attachments, upgrades and leakage pending |
 | `draeton_chiromaw_tamed` | Mob | — | Model | Unfinished | ChiromawTame |
 | `draeton_dragonfly` | Mob | — | Model | Unfinished | DragonFly — Wing edge extrusion |
@@ -77,25 +105,25 @@ Use `/summon thebetweenlands:frog ~ ~ ~ {Variant:4}` for the poison skin. The sh
 | `dreadful_mummy` | Mob | Yes | Model | Unfinished | DreadfulMummy |
 | `emberling` | Mob | — | Model | Unfinished | Emberling |
 | `emberling_shaman` | Mob | Yes | Model | Unfinished | EmberlingShaman |
-| `false_xp` | Object | — | Sprite | Unfinished | RenderXPOrb — static texture only |
-| `firefly` | Mob | Yes | Model | Unfinished | Firefly — Glow billboard |
+| `false_xp` | Object | — | Sprite | Unfinished | Orb color pulse, value-based sizing pending |
+| `firefly` | Mob | Yes | Model | Unfinished | Glow timer, overlay and billboard. World light pending |
 | `fish_bait_item` | Object | — | Sprite | Unfinished | Vanilla dropped item — static texture only |
 | `fish_vortex` | Object | — | Invisible | Complete | No geometry in the original |
 | `fishing_spear` | Object | — | Model | Unfinished | FishingSpear |
 | `fishing_tackle_box_seat` | Object | — | Invisible | Complete | No geometry in the original |
-| `flame_jet` | Mob | — | Invisible | Todo | RenderFlameJet — effect or owner rendering pending |
+| `flame_jet` | Mob | — | Particles | Unfinished | First-tick flame column |
 | `fortress_boss` | Mob | Yes | Model | Unfinished | FortressBoss, SwordEnergy |
-| `fortress_boss_blockade` | Mob | — | Sprite | Unfinished | RenderFortressBossBlockade — static texture only |
-| `fortress_boss_projectile` | Object | — | Model | Unfinished | SwordEnergy |
+| `fortress_boss_blockade` | Mob | — | Procedural | Unfinished | Rotating triangle, scrolling layers and outline. Owner and hit reaction pending |
+| `fortress_boss_projectile` | Object | — | Model | Unfinished | Pulsing scale and scrolling energy |
 | `fortress_boss_spawner` | Mob | — | Model | Unfinished | Wight |
 | `fortress_boss_teleporter` | Object | — | Model | Unfinished | FortressBoss |
 | `fortress_boss_turret` | Mob | — | Model | Unfinished | Wight |
 | `freshwater_urchin` | Mob | Yes | Model | Unfinished | FreshwaterUrchin |
-| `frog` | Mob | Yes | Model | Unfinished | Frog |
+| `frog` | Mob | Yes | Model | Unfinished | Jump timer and limb poses |
 | `gallery_frame` | Object | — | Sprite | Unfinished | RenderGalleryFrame — static texture only |
-| `gas_cloud` | Mob | Yes | Sprite | Unfinished | RenderGasCloud — static texture only |
+| `gas_cloud` | Mob | Yes | Particles | Unfinished | Rolling cloud particles, heat haze pending |
 | `gecko` | Mob | Yes | Model | Complete | Gecko |
-| `glowing_goop` | Object | — | Sprite | Unfinished | RenderGlowingGoop — static texture only |
+| `glowing_goop` | Object | — | Sprite | Unfinished | Animated texture, dynamic light pending |
 | `grapping_hook_node` | Object | — | Model | Unfinished | Shambler — Tongue tip only. Rope and hook passes remain |
 | `greebling` | Mob | Yes | Model | Unfinished | Greebling |
 | `greebling_coracle` | Mob | Yes | Model | Unfinished | GreeblingCoracle |
@@ -105,7 +133,7 @@ Use `/summon thebetweenlands:frog ~ ~ ~ {Variant:4}` for the poison skin. The sh
 | `jellyfish` | Mob | Yes | Model | Unfinished | Jellyfish |
 | `jellyfish_cave` | Mob | Yes | Model | Unfinished | JellyfishCave |
 | `large_sludge_worm` | Mob | Yes | Model | Unfinished | LargeSludgeWorm, TinyWormEggSac — Segment placement and procedural hull |
-| `leech` | Mob | Yes | Model | Unfinished | Leech |
+| `leech` | Mob | Yes | Model | Unfinished | Stretch and width from movement, riding and BloodConsumed |
 | `lightning` | Object | — | Invisible | Complete | No geometry in the original |
 | `lurker` | Mob | Yes | Model | Unfinished | Lurker |
 | `lurker_skin_raft` | Object | — | Model | Unfinished | LurkerSkinShield |
@@ -118,8 +146,8 @@ Use `/summon thebetweenlands:frog ~ ~ ~ {Variant:4}` for the poison skin. The sh
 | `mummy_arm` | Mob | — | Model | Unfinished | MummyArm |
 | `olm` | Mob | Yes | Model | Unfinished | Olm |
 | `peat_mummy` | Mob | Yes | Model | Unfinished | PeatMummy |
-| `predator_arrow_guide` | Object | — | Sprite | Unfinished | RenderPredatorArrowGuide — static texture only |
-| `pyrad` | Mob | Yes | Model | Unfinished | Pyrad |
+| `predator_arrow_guide` | Object | — | Sprite | Unfinished | Target beam when Animation.TargetId resolves to a live entity ID. Automatic targeting pending |
+| `pyrad` | Mob | Yes | Model | Unfinished | Hover, leaf visibility and glow from ActiveTicks and HitTicks |
 | `pyrad_flame` | Object | — | Sprite | Unfinished | RenderPyradFlame — static texture only |
 | `resurrection` | Object | — | Invisible | Complete | No geometry in the original |
 | `rock_snot` | Mob | Yes | Model | Unfinished | RockSnot |
@@ -132,45 +160,45 @@ Use `/summon thebetweenlands:frog ~ ~ ~ {Variant:4}` for the poison skin. The sh
 | `shock` | Object | — | Invisible | Complete | No geometry in the original |
 | `shockwave_block` | Object | — | Sprite | Unfinished | RenderShockwaveBlock — static texture only |
 | `shockwave_sword_item` | Object | — | Sprite | Unfinished | RenderShockwaveSwordItem — static texture only |
-| `silky_pebble` | Object | — | Sprite | Unfinished | RenderSilkyPebble — static texture only |
+| `silky_pebble` | Object | — | Sprite | Unfinished | 45-tick texture sequence, interpolation pending |
 | `silt_crab` | Mob | Yes | Model | Unfinished | SiltCrab |
 | `sludge` | Mob | Yes | Model | Unfinished | Sludge |
 | `sludge_ball` | Object | — | Model | Unfinished | SludgeBall |
-| `sludge_jet` | Object | — | Invisible | Todo | RenderSludgeJet — effect or owner rendering pending |
+| `sludge_jet` | Object | — | Particles | Unfinished | Three staggered drip columns |
 | `sludge_menace` | Mob | Yes | Model | Unfinished | WallHole — procedural hull, multipart effects and block UVs pending |
 | `sludge_menace_multipart_dummy` | Object | — | Invisible | Todo | RenderMultipartDummy — effect or owner rendering pending |
-| `sludge_wall_jet` | Object | — | Invisible | Todo | RenderSludgeWallJet — effect or owner rendering pending |
+| `sludge_wall_jet` | Object | — | Particles | Unfinished | Mud brick debris trail, hit event pending |
 | `small_sludge_worm` | Mob | Yes | Model | Unfinished | SmolSludgeWorm — Segment placement |
 | `smoll_sludge` | Mob | Yes | Model | Unfinished | SmollSludge |
-| `snail_poison_jet` | Object | — | Invisible | Todo | RenderSnailPoisonJet — effect or owner rendering pending |
+| `snail_poison_jet` | Object | — | Particles | Unfinished | Red spell trail |
 | `spike_wave` | Object | — | Sprite | Unfinished | RenderSpikeWave — static texture only |
 | `spirit_tree_face_large` | Mob | — | Model | Unfinished | SpiritTreeFaceLarge |
 | `spirit_tree_face_mask` | Object | — | Model | Unfinished | SpiritTreeFaceMaskLarge, SpiritTreeFaceMaskSmall |
 | `spirit_tree_face_small` | Mob | — | Model | Unfinished | SpiritTreeFaceSmall1, SpiritTreeFaceSmall2 |
-| `splodeshroom` | Mob | Yes | Model | Unfinished | Splodeshroom |
-| `spore_jet` | Object | — | Invisible | Todo | RenderSporeJet — effect or owner rendering pending |
+| `splodeshroom` | Mob | Yes | Model | Unfinished | Cap swelling and shake, proximity trigger pending |
+| `spore_jet` | Object | — | Particles | Unfinished | Spinning, fading spore burst |
 | `sporeling` | Mob | Yes | Model | Unfinished | Sporeling |
 | `stalker` | Mob | Yes | Model | Unfinished | Stalker |
 | `swamp_hag` | Mob | Yes | Model | Unfinished | SwampHag — Check duplicate attachment and eye pass |
-| `swarm` | Mob | Yes | Model | Unfinished | Swarm — default four insects, dynamic size pending |
-| `sword_energy` | Object | — | Model | Unfinished | SwordEnergy |
+| `swarm` | Mob | Yes | Model | Unfinished | Variable insect count, spread and forward drift |
+| `sword_energy` | Object | — | Model | Unfinished | Pulsing scale and scrolling energy |
 | `tamed_spirit_tree_face` | Mob | — | Model | Unfinished | SpiritTreeFaceSmall1, SpiritTreeFaceSmall2 |
 | `tar_beast` | Mob | Yes | Model | Unfinished | TarBeast |
-| `tarminion` | Mob | Yes | Model | Unfinished | Tarminion — Animated overlay |
+| `tarminion` | Mob | Yes | Model | Unfinished | Scrolling overlay, compare blending |
 | `termite` | Mob | Yes | Model | Unfinished | Termite |
 | `thrown_tarminion` | Object | — | Model | Unfinished | Tarminion |
 | `tiny_sludge_worm` | Mob | Yes | Model | Unfinished | TinySludgeWorm — Segment placement |
 | `tiny_sludge_worm_helper` | Mob | Yes | Model | Unfinished | TinySludgeWorm |
 | `tiny_worm_egg_sac` | Mob | — | Model | Unfinished | TinyWormEggSac |
 | `toad` | Mob | Yes | Model | Unfinished | GiantToad |
-| `triggered_falling_block` | Mob | — | Invisible | Todo | RenderTriggeredFallingBlock — effect or owner rendering pending |
+| `triggered_falling_block` | Mob | — | Particles | Unfinished | Dust from the occupied block above a gap, walkway mode via Walkway |
 | `triggered_sludge_wall_jet` | Mob | Yes | Model | Unfinished | SludgeWallJet |
-| `urchin_spike_aoe` | Object | — | Invisible | Todo | Check inherited rendering — effect or owner rendering pending |
+| `urchin_spike_aoe` | Object | — | Particles | Unfinished | Radial burst, 3D spike mesh pending |
 | `volarkite` | Object | — | Model | Unfinished | Volarkite — Bind player and armor poses |
-| `volatile_soul` | Object | — | Sprite | Unfinished | RenderVolatileSoul — static texture only |
+| `volatile_soul` | Object | — | Sprite | Unfinished | Four-position additive trail, needs projectile movement |
 | `wall_lamprey` | Mob | Yes | Model | Unfinished | WallLamprey — surrounding wall and stencil pending |
 | `wall_living_root` | Mob | Yes | Model | Unfinished | WallHole — Block UVs and procedural roots |
-| `weedwood_rowboat` | Object | — | Model | Unfinished | WeedwoodRowboat — oar motion, lantern and rider pending |
+| `weedwood_rowboat` | Object | — | Model | Unfinished | Oar strokes, wave offsets and lantern. Rider, physics and lantern light pending |
 | `wight` | Mob | Yes | Model | Unfinished | Wight |
 | `wild_emberling` | Mob | Yes | Model | Unfinished | EmberlingWild |
 | `worm_ground_spawner` | Mob | — | Sprite | Unfinished | RenderCCGroundSpawner — static texture only |
