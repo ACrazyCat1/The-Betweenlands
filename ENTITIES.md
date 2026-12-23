@@ -6,6 +6,8 @@ Use `/blmodels` in a world on Fabric, Forge or NeoForge. Left and right cycle th
 
 ## Spawn and rendering status
 
+For gameplay progress, see the [original mob class checklist](#original-mob-class-checklist). The legacy ID table below tracks rendering separately.
+
 [EntityRegistry](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/EntityRegistry.java) registers 78 mobs and 51 nonliving types on all loaders. [Renderer registration](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/entity/BetweenlandsEntityRenderers.java) binds 92 model renderers, 20 sprites, one procedural blockade and 16 helpers or particle sources without meshes. The [catalog](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/render/model/entity/EntityModelCatalog.java) supplies skins, overlays and part visibility.
 
 Shared mobs and objects support model previews and summon tests. Some now have dedicated AI, ownership or projectile behavior. Natural spawning, most attacks, transport and encounter logic remain open. Use `/kill @e[type=thebetweenlands:dark_druid,sort=nearest,limit=1]` with the relevant ID to remove a test entity, including an invisible one.
@@ -28,7 +30,7 @@ All 31 legacy classes have [modern counterparts](The-Betweenlands-modern/common/
 - Timed player data drives rot smell, fumigant immunity and pheromone protection. Stagnant water and rotten Anadia expose players. Check the remaining sources including censers.
 - A temporary Fabric GameTest covered 24 species, selected targeting, timed scent, recruitment and refunds, saved ownership, taming, accelerated incubation and feeding, Leech avoidance, Cave Fish leader persistence, Pyrad activation, droppings impact and Wight mounting and mask release. Full multiplayer and client input checks remain open.
 
-Only original class names belong in `common.entity.mobs`. Shared implementation classes live in `common.entity` and projectiles in `common.entity.projectiles`.
+Keep each mob’s AI registration and state in its original class as it is ported. The checklist identifies temporary shared implementations to migrate.
 
 ## Animation and effects
 
@@ -216,3 +218,100 @@ Use `/summon thebetweenlands:frog ~ ~ ~ {Variant:4}` for the poison skin. The sh
 | `wight` | Mob | Yes | Model | Unfinished | Wight |
 | `wild_emberling` | Mob | Yes | Model | Unfinished | EmberlingWild |
 | `worm_ground_spawner` | Mob | — | Sprite | Unfinished | RenderCCGroundSpawner — static texture only |
+
+## Original mob class checklist
+
+**4 of 85 original Java files have a matching modern file in `common.entity.mobs`.** Click an original class to read its 1.12.2 source. The last column points to current gameplay code. Update the row when moving behavior back into its original class.
+
+- **Matching file** means the class exists under its original name. Check gameplay separately before marking a port complete.
+- **Partial** means species goals, taming or another interaction live in shared code. The original class is still missing.
+- **Shared mob** and **Shared object** mean the registry uses [EntityModelMob](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/EntityModelMob.java) or [EntityModelObject](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/EntityModelObject.java) without a dedicated class or a species entry in the goal switch. These may still have animation, loot or other behavior.
+- **Base missing** tracks unregistered base classes. **Inactive** tracks registrations commented out in the original.
+
+| Original class | Active ID | Port status | Modern implementation |
+|---|---|---|---|
+| [EntityAnadia](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityAnadia.java) | `anadia` | Shared mob | EntityModelMob |
+| [EntityAngler](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityAngler.java) | `angler` | Shared mob | EntityModelMob |
+| [EntityAshSprite](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityAshSprite.java) | `ash_sprite` | Shared mob | EntityModelMob |
+| [EntityBarrishee](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityBarrishee.java) | `barrishee` | Shared mob | EntityModelMob |
+| [EntityBloodSnail](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityBloodSnail.java) | `blood_snail` | Shared mob | EntityModelMob |
+| [EntityBoulderSprite](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityBoulderSprite.java) | `boulder_sprite` | Shared mob | EntityModelMob |
+| [EntityBubblerCrab](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityBubblerCrab.java) | `bubbler_crab` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntityCaveFish](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityCaveFish.java) | `cave_fish` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [CaveFishGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/CaveFishGoals.java) |
+| [EntityChiromaw](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityChiromaw.java) | `chiromaw` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [FlightMoveControl](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/FlightMoveControl.java) |
+| [EntityChiromawGreeblingRider](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityChiromawGreeblingRider.java) | `chiromaw_greebling_rider` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [FlightMoveControl](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/FlightMoveControl.java) |
+| [EntityChiromawHatchling](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityChiromawHatchling.java) | `chiromaw_hatchling` | Matching file | [EntityChiromawHatchling](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/mobs/EntityChiromawHatchling.java) |
+| [EntityChiromawMatriarch](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityChiromawMatriarch.java) | `chiromaw_matriarch` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [EntityChiromawDroppings](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/projectiles/EntityChiromawDroppings.java) |
+| [EntityChiromawTame](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityChiromawTame.java) | `chiromaw_tame` | Partial | [EntityTameableBL](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/EntityTameableBL.java), [FlightMoveControl](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/FlightMoveControl.java) |
+| [EntityClimberBase](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityClimberBase.java) | — | Base missing | — |
+| [EntityCryptCrawler](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityCryptCrawler.java) | `crypt_crawler` | Shared mob | EntityModelMob |
+| [EntityDarkDruid](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityDarkDruid.java) | `dark_druid` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [DruidGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/DruidGoals.java) |
+| [EntityDarkLight](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityDarkLight.java) | — | Inactive | Registration commented out in 1.12.2 |
+| [EntityDragonFly](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityDragonFly.java) | `dragonfly` | Shared mob | EntityModelMob |
+| [EntityDreadfulMummy](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityDreadfulMummy.java) | `dreadful_mummy` | Shared mob | EntityModelMob |
+| [EntityEmberling](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityEmberling.java) | `emberling` | Partial | [EntityTameableBL](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/EntityTameableBL.java) |
+| [EntityEmberlingShaman](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityEmberlingShaman.java) | `emberling_shaman` | Shared mob | EntityModelMob |
+| [EntityEmberlingWild](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityEmberlingWild.java) | `wild_emberling` | Partial | [ItemTamingMisc](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/../item/ItemTamingMisc.java) (conversion) |
+| [EntityFirefly](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFirefly.java) | `firefly` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [FlightMoveControl](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/FlightMoveControl.java) |
+| [EntityFlameJet](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFlameJet.java) | `flame_jet` | Shared mob | EntityModelMob |
+| [EntityFlyingCreature](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFlyingCreature.java) | — | Base missing | — |
+| [EntityFlyingMob](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFlyingMob.java) | — | Base missing | — |
+| [EntityFortressBoss](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFortressBoss.java) | `fortress_boss` | Shared mob | EntityModelMob |
+| [EntityFortressBossBlockade](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFortressBossBlockade.java) | `fortress_boss_blockade` | Shared mob | EntityModelMob |
+| [EntityFortressBossProjectile](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFortressBossProjectile.java) | `fortress_boss_projectile` | Shared object | EntityModelObject |
+| [EntityFortressBossSpawner](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFortressBossSpawner.java) | `fortress_boss_spawner` | Shared mob | EntityModelMob |
+| [EntityFortressBossTeleporter](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFortressBossTeleporter.java) | `fortress_boss_teleporter` | Shared object | EntityModelObject |
+| [EntityFortressBossTurret](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFortressBossTurret.java) | `fortress_boss_turret` | Shared mob | EntityModelMob |
+| [EntityFreshwaterUrchin](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFreshwaterUrchin.java) | `freshwater_urchin` | Shared mob | EntityModelMob |
+| [EntityFrog](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityFrog.java) | `frog` | Shared mob | EntityModelMob |
+| [EntityGasCloud](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityGasCloud.java) | `gas_cloud` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [FlightMoveControl](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/FlightMoveControl.java) |
+| [EntityGecko](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityGecko.java) | `gecko` | Matching file | [EntityGecko](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/mobs/EntityGecko.java) |
+| [EntityGiantToad](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityGiantToad.java) | `toad` | Partial | [EntityTameableBL](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/EntityTameableBL.java) |
+| [EntityGreebling](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityGreebling.java) | `greebling` | Shared mob | EntityModelMob |
+| [EntityGreeblingCoracle](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityGreeblingCoracle.java) | `greebling_coracle` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntityGreeblingVolarpadFloater](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityGreeblingVolarpadFloater.java) | `greebling_volarpad_floater` | Shared object | EntityModelObject |
+| [EntityJellyfish](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityJellyfish.java) | `jellyfish` | Shared mob | EntityModelMob |
+| [EntityJellyfishCave](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityJellyfishCave.java) | `jellyfish_cave` | Shared mob | EntityModelMob |
+| [EntityLargeSludgeWorm](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityLargeSludgeWorm.java) | `large_sludge_worm` | Shared mob | EntityModelMob |
+| [EntityLeech](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityLeech.java) | `leech` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [LeechGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/LeechGoals.java) |
+| [EntityLurker](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityLurker.java) | `lurker` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntityMireSnail](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityMireSnail.java) | `mire_snail` | Shared mob | EntityModelMob |
+| [EntityMireSnailEgg](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityMireSnailEgg.java) | `mire_snail_egg` | Shared mob | EntityModelMob |
+| [EntityMovingSpawnerHole](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityMovingSpawnerHole.java) | `moving_spawner_hole` | Shared mob | EntityModelMob |
+| [EntityMovingWallFace](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityMovingWallFace.java) | — | Base missing | — |
+| [EntityMultipartDummy](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityMultipartDummy.java) | `multipart_dummy` | Shared object | EntityModelObject |
+| [EntityMummyArm](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityMummyArm.java) | `mummy_arm` | Shared mob | EntityModelMob |
+| [EntityOlm](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityOlm.java) | `olm` | Shared mob | EntityModelMob |
+| [EntityPeatMummy](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityPeatMummy.java) | `peat_mummy` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [PeatMummyGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/PeatMummyGoals.java) |
+| [EntityPuffin](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityPuffin.java) | — | Inactive | Registration commented out in 1.12.2 |
+| [EntityPyrad](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityPyrad.java) | `pyrad` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [PyradGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/PyradGoals.java), [FlightMoveControl](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/FlightMoveControl.java) |
+| [EntityRockSnot](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityRockSnot.java) | `rock_snot` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntityRockSnotTendril](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityRockSnotTendril.java) | `rock_snot_tendril` | Shared object | EntityModelObject |
+| [EntityRootSprite](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityRootSprite.java) | `root_sprite` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntityShambler](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityShambler.java) | `shambler` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntitySiltCrab](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySiltCrab.java) | `silt_crab` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntitySludge](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySludge.java) | `sludge` | Shared mob | EntityModelMob |
+| [EntitySludgeJet](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySludgeJet.java) | `sludge_jet` | Shared object | EntityModelObject |
+| [EntitySludgeMenace](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySludgeMenace.java) | `sludge_menace` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntitySludgeWorm](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySludgeWorm.java) | `small_sludge_worm` | Shared mob | EntityModelMob |
+| [EntitySmollSludge](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySmollSludge.java) | `smoll_sludge` | Shared mob | EntityModelMob |
+| [EntitySpiritTreeFace](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySpiritTreeFace.java) | — | Base missing | — |
+| [EntitySpiritTreeFaceLarge](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySpiritTreeFaceLarge.java) | `spirit_tree_face_large` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntitySpiritTreeFaceSmall](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySpiritTreeFaceSmall.java) | `spirit_tree_face_small` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntitySpiritTreeFaceSmallBase](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySpiritTreeFaceSmallBase.java) | — | Base missing | — |
+| [EntitySporeJet](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySporeJet.java) | `spore_jet` | Shared object | EntityModelObject |
+| [EntitySporeling](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySporeling.java) | `sporeling` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntityStalker](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityStalker.java) | `stalker` | Shared mob | EntityModelMob |
+| [EntitySwampHag](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySwampHag.java) | `swamp_hag` | Matching file | [EntitySwampHag](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/mobs/EntitySwampHag.java) |
+| [EntitySwarm](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntitySwarm.java) | `swarm` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntityTamedSpiritTreeFace](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityTamedSpiritTreeFace.java) | `tamed_spirit_tree_face` | Shared mob | EntityModelMob |
+| [EntityTarBeast](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityTarBeast.java) | `tar_beast` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntityTarminion](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityTarminion.java) | `tarminion` | Partial | [EntityTameableBL](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/EntityTameableBL.java) |
+| [EntityTermite](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityTermite.java) | `termite` | Shared mob | EntityModelMob |
+| [EntityTinySludgeWorm](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityTinySludgeWorm.java) | `tiny_sludge_worm` | Shared mob | EntityModelMob |
+| [EntityTinySludgeWormHelper](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityTinySludgeWormHelper.java) | `tiny_sludge_worm_helper` | Shared mob | EntityModelMob |
+| [EntityVolatileSoul](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityVolatileSoul.java) | `volatile_soul` | Matching file | [EntityVolatileSoul](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/mobs/EntityVolatileSoul.java) |
+| [EntityWallFace](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityWallFace.java) | — | Base missing | — |
+| [EntityWallLamprey](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityWallLamprey.java) | `wall_lamprey` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntityWallLivingRoot](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityWallLivingRoot.java) | `wall_living_root` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java) |
+| [EntityWight](The-Betweenlands/src/main/java/thebetweenlands/common/entity/mobs/EntityWight.java) | `wight` | Partial | [ModelMobGoals](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/ModelMobGoals.java), [WightPossession](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/WightPossession.java), [FlightMoveControl](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/entity/FlightMoveControl.java) |
