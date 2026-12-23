@@ -11,12 +11,11 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
-import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.projectiles.EntityChiromawDroppings;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
 
-public class EntityChiromawMatriarch extends EntityModelMob {
+public class EntityChiromawMatriarch extends EntityFlyingMob {
     public EntityChiromawMatriarch(EntityType<? extends EntityChiromawMatriarch> type, Level level) {
         super(type, level);
         setNoGravity(true);

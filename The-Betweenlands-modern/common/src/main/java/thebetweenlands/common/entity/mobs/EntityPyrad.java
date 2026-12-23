@@ -18,7 +18,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
-import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.ai.EntityAIFlyRandomly;
 import thebetweenlands.common.entity.ai.EntityAIMoveToDirect;
 import thebetweenlands.common.entity.ai.EntityAINearestAttackableTargetNonCreature;
@@ -26,7 +25,7 @@ import thebetweenlands.common.entity.movement.FlightMoveHelper;
 import thebetweenlands.common.entity.projectiles.EntityPyradFlame;
 import thebetweenlands.common.registries.SoundRegistry;
 
-public class EntityPyrad extends EntityModelMob {
+public class EntityPyrad extends EntityFlyingMob {
     private Goal[] actions;
     private Goal[] targeting;
     private boolean aggressive;

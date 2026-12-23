@@ -8,14 +8,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.level.Level;
-import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.ai.EntityAIFlyingWander;
 import thebetweenlands.common.entity.ai.EntityAISeekRainShelter;
 import thebetweenlands.common.entity.movement.FlightMoveHelper;
 
-public class EntityFirefly extends EntityModelMob {
+public class EntityFirefly extends EntityFlyingCreature {
     private static final EntityDataAccessor<Float> GLOW =
             SynchedEntityData.defineId(EntityFirefly.class, EntityDataSerializers.FLOAT);
     private int glowTicks;
@@ -24,7 +22,6 @@ public class EntityFirefly extends EntityModelMob {
     public EntityFirefly(EntityType<? extends EntityFirefly> type, Level level) {
         super(type, level);
         setNoGravity(true);
-        navigation = new FlyingPathNavigation(this, level);
         moveControl = new FlightMoveHelper(this);
     }
 

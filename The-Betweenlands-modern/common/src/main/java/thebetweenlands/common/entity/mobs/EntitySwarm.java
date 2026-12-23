@@ -6,10 +6,9 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import thebetweenlands.common.capability.PlayerScent;
-import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.ai.EntityAINearestAttackableTargetNonImmune;
 
-public class EntitySwarm extends EntityModelMob {
+public class EntitySwarm extends EntityClimberBase {
     public EntitySwarm(EntityType<? extends EntitySwarm> type, Level level) {
         super(type, level);
         setNoGravity(true);

@@ -4,10 +4,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
-import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.ai.EntityAIHurtByTargetImproved;
 
-public class EntitySludgeMenace extends EntityModelMob {
+public class EntitySludgeMenace extends EntityWallLivingRoot {
     public EntitySludgeMenace(EntityType<? extends EntitySludgeMenace> type, Level level) {
         super(type, level);
     }

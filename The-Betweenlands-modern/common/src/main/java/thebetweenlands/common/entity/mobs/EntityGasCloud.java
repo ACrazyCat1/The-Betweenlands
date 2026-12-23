@@ -5,19 +5,16 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityVisuals;
 import thebetweenlands.common.entity.ai.EntityAIFlyRandomly;
 import thebetweenlands.common.entity.movement.FlightMoveHelper;
 
-public class EntityGasCloud extends EntityModelMob {
+public class EntityGasCloud extends EntityFlyingMob {
     public EntityGasCloud(EntityType<? extends EntityGasCloud> type, Level level) {
         super(type, level);
         setNoGravity(true);
-        navigation = new FlyingPathNavigation(this, level);
         moveControl = new FlightMoveHelper(this) {
             @Override
             protected boolean isNotColliding(Vec3 direction, double distance) {

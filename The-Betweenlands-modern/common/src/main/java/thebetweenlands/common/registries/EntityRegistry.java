@@ -90,6 +90,7 @@ import thebetweenlands.common.entity.mobs.EntityWight;
 import thebetweenlands.common.entity.projectiles.EntityBLArrow;
 import thebetweenlands.common.entity.projectiles.EntityChiromawDroppings;
 import thebetweenlands.common.entity.projectiles.EntityPyradFlame;
+import thebetweenlands.common.entity.projectiles.EntitySapSpit;
 import thebetweenlands.common.entity.projectiles.EntitySnailPoisonJet;
 import thebetweenlands.common.entity.projectiles.EntityThrownTarminion;
 
@@ -193,7 +194,8 @@ public final class EntityRegistry {
                 MobCategory.MONSTER, 1.8F, 1.8F, 4, 3, () -> EntitySpiritTreeFaceLarge.createAttributes(600), null));
         SHARED_MODELS.add(EntityRegistry.<EntityTamedSpiritTreeFace>living("tamed_spirit_tree_face", EntityTamedSpiritTreeFace::new,
                 MobCategory.CREATURE, 0.9F, 0.9F, 4, 3, () -> EntityTamedSpiritTreeFace.createAttributes(50), null));
-        object("sap_spit", 0.25F, 0.25F, 4, 20);
+        SHARED_MODELS.add(EntityRegistry.<EntitySapSpit>define("sap_spit", EntitySapSpit::new,
+                MobCategory.MISC, 0.25F, 0.25F, 4, 20));
         object("spike_wave", 1F, 1F, 4, 3);
         object("root_grabber", 2F, 2F, 4, 3);
         object("spirit_tree_face_mask", 1F, 1F, 4, 20);

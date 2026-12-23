@@ -3,17 +3,14 @@ package thebetweenlands.common.entity.mobs;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.level.Level;
-import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.ai.EntityAIFlyingWander;
 import thebetweenlands.common.entity.movement.FlightMoveHelper;
 
-public class EntityChiromaw extends EntityModelMob {
+public class EntityChiromaw extends EntityFlyingMob {
     public EntityChiromaw(EntityType<? extends EntityChiromaw> type, Level level) {
         super(type, level);
         setNoGravity(true);
-        navigation = new FlyingPathNavigation(this, level);
         moveControl = new FlightMoveHelper(this);
     }
 
