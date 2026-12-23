@@ -1,0 +1,82 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "thebetweenlands:entity_property",
+              "property": "anadia_tail_type",
+              "value": 0
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 54
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "thebetweenlands:entity_property",
+              "property": "anadia_tail_type",
+              "value": 1
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 57
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "thebetweenlands:entity_property",
+              "property": "anadia_tail_type",
+              "value": 2
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 51
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

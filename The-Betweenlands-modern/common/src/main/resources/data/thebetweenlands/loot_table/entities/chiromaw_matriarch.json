@@ -1,0 +1,91 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:chirobarb_erupter",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:chiromaw_barb",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 5,
+                "max": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "thebetweenlands:event_active",
+          "event": "thebetweenlands:spook"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:candy_blue",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:candy_red",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:candy_yellow",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "thebetweenlands:event_active",
+          "event": "thebetweenlands:winter"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:mince_pie",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 8
+      },
+      "bonus_rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:sap_ball",
+          "weight": 28,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 12
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:marshmallow_pink",
+          "weight": 26,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 20,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 16
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 41
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 20,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 16
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 42
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:marshmallow",
+          "weight": 26,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:reed_donut",
+          "weight": 20,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:jam_donut",
+          "weight": 20,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 18,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 40
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 12,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 3
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 12,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 7
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 18
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 12,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 7
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:octine_ingot",
+          "weight": 15,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 15,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 11
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 6,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 38
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:lore_scrap",
+          "weight": 8,
+          "quality": 0,
+          "functions": [
+            {
+              "function": "thebetweenlands:set_meta_from_array",
+              "data": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "thebetweenlands:loot/music_disc",
+          "weight": 5,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:bone_wayfinder",
+          "weight": 5,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:gem_singer",
+          "weight": 3,
+          "quality": 0
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 200,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:ring_of_flight",
+          "weight": 4,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:forbidden_fig",
+          "weight": 5,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:explorers_hat",
+          "weight": 4,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:swift_pick",
+          "weight": 6,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:wights_bane",
+          "weight": 8,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:critter_cruncher",
+          "weight": 10,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:hag_hacker",
+          "weight": 10,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:sludge_slicer",
+          "weight": 8,
+          "quality": 0
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:gem_singer",
+          "weight": 10,
+          "quality": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:anadia_meat_raw",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "thebetweenlands:entity_property",
+              "property": "anadia_body_type",
+              "value": 0
+            }
+          ],
+          "functions": [
+            {
+              "function": "thebetweenlands:set_count_from_anadia",
+              "size_start": 0.125,
+              "size_end": 0.95,
+              "min_count": 1,
+              "max_count": 5
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:anadia_meat_raw",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "thebetweenlands:entity_property",
+              "property": "anadia_body_type",
+              "value": 1
+            }
+          ],
+          "functions": [
+            {
+              "function": "thebetweenlands:set_count_from_anadia",
+              "size_start": 0.125,
+              "size_end": 0.95,
+              "min_count": 1,
+              "max_count": 5
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:anadia_meat_raw",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "thebetweenlands:entity_property",
+              "property": "anadia_body_type",
+              "value": 2
+            }
+          ],
+          "functions": [
+            {
+              "function": "thebetweenlands:set_count_from_anadia",
+              "size_start": 0.125,
+              "size_end": 0.95,
+              "min_count": 1,
+              "max_count": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

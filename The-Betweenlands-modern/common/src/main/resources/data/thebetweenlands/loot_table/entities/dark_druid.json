@@ -1,0 +1,196 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 0,
+        "max": 1
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:swamp_talisman",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "condition": "minecraft:killed_by_player"
+                  }
+                },
+                {
+                  "condition": "thebetweenlands:has_talisman_piece",
+                  "piece": 1,
+                  "present": false
+                }
+              ]
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:swamp_talisman",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "condition": "minecraft:killed_by_player"
+                  }
+                },
+                {
+                  "condition": "thebetweenlands:has_talisman_piece",
+                  "piece": 2,
+                  "present": false
+                }
+              ]
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:swamp_talisman",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "condition": "minecraft:killed_by_player"
+                  }
+                },
+                {
+                  "condition": "thebetweenlands:has_talisman_piece",
+                  "piece": 3,
+                  "present": false
+                }
+              ]
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:swamp_talisman",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "condition": "minecraft:killed_by_player"
+                  }
+                },
+                {
+                  "condition": "thebetweenlands:has_talisman_piece",
+                  "piece": 4,
+                  "present": false
+                }
+              ]
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:swamp_talisman",
+          "weight": 1,
+          "conditions": [
+            {
+              "condition": "thebetweenlands:has_talisman_piece",
+              "piece": 1,
+              "present": true
+            },
+            {
+              "condition": "thebetweenlands:has_talisman_piece",
+              "piece": 2,
+              "present": true
+            },
+            {
+              "condition": "thebetweenlands:has_talisman_piece",
+              "piece": 3,
+              "present": true
+            },
+            {
+              "condition": "thebetweenlands:has_talisman_piece",
+              "piece": 4,
+              "present": true
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            },
+            {
+              "function": "thebetweenlands:set_meta_from_array",
+              "data": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

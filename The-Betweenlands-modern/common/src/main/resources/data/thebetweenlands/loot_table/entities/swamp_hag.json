@@ -7,6 +7,7 @@
         {
           "type": "minecraft:item",
           "name": "thebetweenlands:slimy_bone",
+          "weight": 1,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -26,6 +27,62 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "thebetweenlands:event_active",
+          "event": "thebetweenlands:spook"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:candy_blue",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:candy_red",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:candy_yellow",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "thebetweenlands:event_active",
+          "event": "thebetweenlands:winter"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:mince_pie",
+          "weight": 1
         }
       ]
     }

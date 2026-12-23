@@ -1,0 +1,124 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:crimson_middle_gem",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:aqua_middle_gem",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:green_middle_gem",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:chiromaw_barb",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 19
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 41
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 42
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 43
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:dentrothyst_vial",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "thebetweenlands:set_meta_from_array",
+              "data": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:dentrothyst_vial",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:dentrothyst_shard_green",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:dentrothyst_shard_orange",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:explorers_hat",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

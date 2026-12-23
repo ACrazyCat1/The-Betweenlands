@@ -30,6 +30,7 @@ public final class EntityModelMob extends PathfinderMob {
 
     static final byte VOLATILE_PARTICLES = 100;
     private final String modelId;
+    private CompoundTag lootState = new CompoundTag();
     private final ModelMobGoals speciesGoals;
     boolean smallJump;
     private int glowTicks;
@@ -44,6 +45,10 @@ public final class EntityModelMob extends PathfinderMob {
     private float squishAmount;
     private float pulsePhase;
     private float pulseSpeed = 1;
+
+    public CompoundTag lootState() {
+        return lootState;
+    }
 
     public CompoundTag animation() {
         return entityData.get(ANIMATION);
@@ -146,6 +151,7 @@ public final class EntityModelMob extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        lootState = tag.getCompound("BetweenlandsLoot").copy();
         if (speciesGoals != null) speciesGoals.load(tag);
         if (tag.contains("glowStrength", 99)) {
             entityData.set(GLOW, Mth.clamp(tag.getFloat("glowStrength"), 0F, 8F));
@@ -159,6 +165,7 @@ public final class EntityModelMob extends PathfinderMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (!lootState.isEmpty()) tag.put("BetweenlandsLoot", lootState.copy());
         if (speciesGoals != null) speciesGoals.save(tag);
         tag.putInt("Variant", variant());
         if (modelId.equals("firefly") || modelId.equals("draeton_firefly")) {

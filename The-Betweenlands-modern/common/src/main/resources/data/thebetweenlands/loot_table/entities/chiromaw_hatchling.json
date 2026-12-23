@@ -1,0 +1,94 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:anadia_meat_raw",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:silt_crab_claw",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:critter",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{Entity: {id: \"thebetweenlands:dragonfly\"}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:critter",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{Entity: {id: \"thebetweenlands:firefly\"}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:frog_legs_raw",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:critter",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{Entity: {id: \"thebetweenlands:gecko\"}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:items_misc",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_model_data": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:mire_snail_egg",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:snail_flesh_raw",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}
