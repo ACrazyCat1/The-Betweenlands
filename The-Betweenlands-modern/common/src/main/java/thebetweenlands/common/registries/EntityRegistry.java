@@ -36,6 +36,7 @@ import thebetweenlands.common.entity.mobs.EntityChiromawTame;
 import thebetweenlands.common.entity.mobs.EntityCryptCrawler;
 import thebetweenlands.common.entity.mobs.EntityDarkDruid;
 import thebetweenlands.common.entity.mobs.EntityDragonFly;
+import thebetweenlands.common.entity.mobs.EntityDreadfulMummy;
 import thebetweenlands.common.entity.mobs.EntityEmberling;
 import thebetweenlands.common.entity.mobs.EntityEmberlingShaman;
 import thebetweenlands.common.entity.mobs.EntityEmberlingWild;
@@ -97,6 +98,7 @@ import thebetweenlands.common.entity.projectiles.EntityBLArrow;
 import thebetweenlands.common.entity.projectiles.EntityChiromawDroppings;
 import thebetweenlands.common.entity.projectiles.EntityPyradFlame;
 import thebetweenlands.common.entity.projectiles.EntitySapSpit;
+import thebetweenlands.common.entity.projectiles.EntitySludgeBall;
 import thebetweenlands.common.entity.projectiles.EntitySnailPoisonJet;
 import thebetweenlands.common.entity.projectiles.EntityThrownTarminion;
 
@@ -185,8 +187,10 @@ public final class EntityRegistry {
         object("fortress_boss_teleporter", 1F, 1F, 4, 5);
         object("weedwood_rowboat", 2F, 0.9F, 4, 3);
         object("bl_elexir", 0.25F, 0.25F, 4, 20);
-        mob("dreadful_mummy", 1.1F, 2.0F, 4, 1, MobCategory.MONSTER, 550, new Egg(0x000000, 0x591E08));
-        object("sludge_ball", 0.75F, 0.75F, 4, 20);
+        SHARED_MODELS.add(EntityRegistry.<EntityDreadfulMummy>living("dreadful_mummy", EntityDreadfulMummy::new,
+                MobCategory.MONSTER, 1.1F, 2.0F, 4, 1, () -> EntityDreadfulMummy.createAttributes(550), new Egg(0x000000, 0x591E08)));
+        SHARED_MODELS.add(EntityRegistry.<EntitySludgeBall>define("sludge_ball", EntitySludgeBall::new,
+                MobCategory.MISC, 0.75F, 0.75F, 4, 20));
         SHARED_MODELS.add(EntityRegistry.<EntitySporeJet>define("spore_jet", EntitySporeJet::new,
                 MobCategory.MISC, 1.6F, 3.0F, 4, 1));
         SHARED_MODELS.add(EntityRegistry.<EntitySmollSludge>living("smoll_sludge", EntitySmollSludge::new,
