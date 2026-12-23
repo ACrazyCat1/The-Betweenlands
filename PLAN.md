@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Audited legacy networking. Port behavior with each feature. Gecko rustling and Wight bursts already use vanilla events. All three loaders register `AmbienceSnapshot` for nearby locations.
-- **Evidence** — `MessageRegistry` registers 47 message classes in 48 directions (33 clientbound, 15 serverbound, Draeton physics both ways). The Fortress Boss idle send is commented out. `GenericDataManager` supports environment events and locations.
-- **Gaps** — Missing Dark Druid teleport particles at both ends, Mire Snail hatch slime and squish, and Peat Mummy summon particles. Restore altar progress and start effects with the ritual. Source review only. Pillar waterlogging still needs in-game verification.
-- **Next** — Restore Dark Druid teleport effects at both positions and check the original 64-block audience with two players.
+- **Result** — Restored Dark Druid teleport smoke at both ends, Mire Snail hatch slime and squish, and summoned Peat Mummy mud. One clientbound `MobEffectPayload` carries positions so effects survive egg removal and delayed entity tracking.
+- **Evidence** — Compared legacy counts, velocities, sound settings and recipient ranges. Fabric, Forge and NeoForge compiled on JDK 21.
+- **Gaps** — Visuals, audio and multiplayer delivery remain unverified in game. Altar progress and start effects belong with the ritual.
+- **Next** — Check all three effects with two players inside and outside the original ranges (64 blocks for teleport and summon, 32 for hatch).
 
 ## Next steps
 

@@ -32,6 +32,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.projectiles.EntitySludgeBall;
+import thebetweenlands.common.network.clientbound.MobEffectPayload.Effect;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
 
@@ -196,7 +197,7 @@ public class EntityDreadfulMummy extends EntityModelMob {
         mummy.setTarget(getTarget());
         mummy.setHealth(30);
         mummy.lootState().putBoolean("bossMummy", true);
-        level().addFreshEntity(mummy);
+        if (level().addFreshEntity(mummy)) Effect.MUMMY_SUMMON.send(mummy);
         playSound(SoundRegistry.DREADFUL_PEAT_MUMMY_SCREAM, 1, 1);
     }
 

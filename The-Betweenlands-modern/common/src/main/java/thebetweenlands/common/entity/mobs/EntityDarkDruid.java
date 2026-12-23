@@ -14,6 +14,7 @@ import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.ai.EntityAIDruidTeleport;
 import thebetweenlands.common.entity.ai.EntityAIHurtByTargetDruid;
 import thebetweenlands.common.entity.ai.EntityAINearestAttackableTargetDruid;
+import thebetweenlands.common.network.clientbound.MobEffectPayload.Effect;
 import thebetweenlands.common.registries.SoundRegistry;
 
 public class EntityDarkDruid extends EntityModelMob {
@@ -109,10 +110,12 @@ public class EntityDarkDruid extends EntityModelMob {
         int delay = 41 + random.nextInt(81);
         var bounds = getBoundingBox().move(destination.subtract(position()));
         if (!level.noCollision(this, bounds) || level.containsAnyLiquid(bounds)) return;
+        Effect.DRUID_TELEPORT.send(this);
         playSound(SoundRegistry.DRUID_TELEPORT, 1, 1);
         teleportTo(destination.x, destination.y, destination.z);
         lookAt(target, 100, 100);
         attackDelay = delay;
+        Effect.DRUID_TELEPORT.send(this);
         playSound(SoundRegistry.DRUID_TELEPORT, 1, 1);
     }
 

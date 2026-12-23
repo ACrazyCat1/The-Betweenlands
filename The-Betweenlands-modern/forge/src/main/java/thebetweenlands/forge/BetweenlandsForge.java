@@ -4,6 +4,8 @@ import net.minecraftforge.network.ChannelBuilder;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
 import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
+import thebetweenlands.client.network.MobEffectHandler;
+import thebetweenlands.common.network.clientbound.MobEffectPayload;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
@@ -51,6 +53,14 @@ public final class BetweenlandsForge {
                 .consumerMainThread((snapshot, payloadContext) -> AmbienceEnvironment.receive(snapshot))
                 .add()
                 .build();
+        var effectChannel = ChannelBuilder.named(MobEffectPayload.TYPE.id()).networkProtocolVersion(1).simpleChannel()
+                .messageBuilder(MobEffectPayload.class, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(MobEffectPayload::write)
+                .decoder(MobEffectPayload::read)
+                .consumerMainThread((payload, payloadContext) -> MobEffectHandler.receive(payload))
+                .add()
+                .build();
+        MobEffectPayload.registerSender((player, payload) -> effectChannel.send(payload, PacketDistributor.PLAYER.with(player)));
         AmbienceSnapshot.registerSender((player, snapshot) -> ambienceChannel.send(snapshot, PacketDistributor.PLAYER.with(player)));
         Registries.Side side = FMLEnvironment.dist == Dist.CLIENT ? Registries.Side.CLIENT : Registries.Side.SERVER;
         var liquidFactories = FluidRegistry.<FluidType>withFluidTypes(FLUID_TYPES::register,

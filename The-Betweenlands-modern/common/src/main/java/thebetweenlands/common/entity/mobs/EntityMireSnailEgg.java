@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import thebetweenlands.common.entity.EntityAnimalBL;
+import thebetweenlands.common.network.clientbound.MobEffectPayload.Effect;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.ItemRegistry;
 
@@ -43,7 +44,10 @@ public class EntityMireSnailEgg extends EntityAnimalBL {
         if (hatchTicks >= 12000 && level().getBlockState(blockPosition().below()).isFaceSturdy(level(), blockPosition().below(), Direction.UP)) {
             var snail = (EntityMireSnail) BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("mire_snail")).create(level());
             snail.copyPosition(this);
-            if (level().noCollision(this, snail.getBoundingBox()) && level().addFreshEntity(snail)) discard();
+            if (level().noCollision(this, snail.getBoundingBox()) && level().addFreshEntity(snail)) {
+                Effect.SNAIL_HATCH.send(this);
+                discard();
+            }
         }
     }
 
