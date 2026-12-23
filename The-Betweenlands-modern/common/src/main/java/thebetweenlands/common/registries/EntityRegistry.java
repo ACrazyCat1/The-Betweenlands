@@ -23,7 +23,9 @@ import thebetweenlands.common.entity.draeton.EntityPullerFirefly;
 import thebetweenlands.common.entity.mobs.EntityAnadia;
 import thebetweenlands.common.entity.mobs.EntityAngler;
 import thebetweenlands.common.entity.mobs.EntityAshSprite;
+import thebetweenlands.common.entity.mobs.EntityBarrishee;
 import thebetweenlands.common.entity.mobs.EntityBloodSnail;
+import thebetweenlands.common.entity.mobs.EntityBoulderSprite;
 import thebetweenlands.common.entity.mobs.EntityBubblerCrab;
 import thebetweenlands.common.entity.mobs.EntityCaveFish;
 import thebetweenlands.common.entity.mobs.EntityChiromaw;
@@ -31,9 +33,12 @@ import thebetweenlands.common.entity.mobs.EntityChiromawGreeblingRider;
 import thebetweenlands.common.entity.mobs.EntityChiromawHatchling;
 import thebetweenlands.common.entity.mobs.EntityChiromawMatriarch;
 import thebetweenlands.common.entity.mobs.EntityChiromawTame;
+import thebetweenlands.common.entity.mobs.EntityCryptCrawler;
 import thebetweenlands.common.entity.mobs.EntityDarkDruid;
 import thebetweenlands.common.entity.mobs.EntityDragonFly;
 import thebetweenlands.common.entity.mobs.EntityEmberling;
+import thebetweenlands.common.entity.mobs.EntityEmberlingShaman;
+import thebetweenlands.common.entity.mobs.EntityEmberlingWild;
 import thebetweenlands.common.entity.mobs.EntityFirefly;
 import thebetweenlands.common.entity.mobs.EntityFlameJet;
 import thebetweenlands.common.entity.mobs.EntityFortressBoss;
@@ -75,6 +80,7 @@ import thebetweenlands.common.entity.mobs.EntitySpiritTreeFaceLarge;
 import thebetweenlands.common.entity.mobs.EntitySpiritTreeFaceSmall;
 import thebetweenlands.common.entity.mobs.EntitySporeJet;
 import thebetweenlands.common.entity.mobs.EntitySporeling;
+import thebetweenlands.common.entity.mobs.EntityStalker;
 import thebetweenlands.common.entity.mobs.EntitySwampHag;
 import thebetweenlands.common.entity.mobs.EntitySwarm;
 import thebetweenlands.common.entity.mobs.EntityTamedSpiritTreeFace;
@@ -187,7 +193,8 @@ public final class EntityRegistry {
                 MobCategory.MONSTER, 0.7F, 0.7F, 4, 3, () -> EntitySmollSludge.createAttributes(14), new Egg(0x726459, 0x726459)));
         SHARED_MODELS.add(EntityRegistry.<EntityGreebling>living("greebling", EntityGreebling::new,
                 MobCategory.CREATURE, 1F, 0.75F, 4, 3, () -> EntityGreebling.createAttributes(20), new Egg(0x7CB2AA, 0xC3726C)));
-        mob("boulder_sprite", 0.9F, 1.2F, 4, 3, MobCategory.MONSTER, 50, new Egg(0x799679, 0x879231));
+        SHARED_MODELS.add(EntityRegistry.<EntityBoulderSprite>living("boulder_sprite", EntityBoulderSprite::new,
+                MobCategory.MONSTER, 0.9F, 1.2F, 4, 3, () -> EntityBoulderSprite.createAttributes(50), new Egg(0x799679, 0x879231)));
         SHARED_MODELS.add(EntityRegistry.<EntitySpiritTreeFaceSmall>living("spirit_tree_face_small", EntitySpiritTreeFaceSmall::new,
                 MobCategory.MONSTER, 0.9F, 0.9F, 4, 3, () -> EntitySpiritTreeFaceSmall.createAttributes(20), null));
         SHARED_MODELS.add(EntityRegistry.<EntitySpiritTreeFaceLarge>living("spirit_tree_face_large", EntitySpiritTreeFaceLarge::new,
@@ -220,8 +227,10 @@ public final class EntityRegistry {
                 MobCategory.CREATURE, 0.9F, 0.9F, 4, 3, () -> EntityMovingSpawnerHole.createAttributes(20), new Egg(0x6D3D39, 0x301411)));
         SHARED_MODELS.add(EntityRegistry.<EntityWallLivingRoot>living("wall_living_root", EntityWallLivingRoot::new,
                 MobCategory.MONSTER, 0.9F, 0.9F, 4, 3, () -> EntityWallLivingRoot.createAttributes(20), new Egg(0x30251C, 0x67614A)));
-        mob("crypt_crawler", 0.95F, 1F, 4, 3, MobCategory.MONSTER, 20, new Egg(0xD9B88C, 0x8F5F44));
-        mob("barrishee", 2.25F, 1.8F, 4, 3, MobCategory.MONSTER, 200, new Egg(0x604C30, 0xFFD92C));
+        SHARED_MODELS.add(EntityRegistry.<EntityCryptCrawler>living("crypt_crawler", EntityCryptCrawler::new,
+                MobCategory.MONSTER, 0.95F, 1F, 4, 3, () -> EntityCryptCrawler.createAttributes(20), new Egg(0xD9B88C, 0x8F5F44)));
+        SHARED_MODELS.add(EntityRegistry.<EntityBarrishee>living("barrishee", EntityBarrishee::new,
+                MobCategory.MONSTER, 2.25F, 1.8F, 4, 3, () -> EntityBarrishee.createAttributes(200), new Egg(0x604C30, 0xFFD92C)));
         SHARED_MODELS.add(EntityRegistry.<EntityAshSprite>living("ash_sprite", EntityAshSprite::new,
                 MobCategory.MONSTER, 0.4F, 0.8F, 4, 3, () -> EntityAshSprite.createAttributes(14), new Egg(0x1B1F28, 0x721C16)));
         object("decay_pit_target", 5F, 5F, 4, 3);
@@ -233,13 +242,15 @@ public final class EntityRegistry {
         object("sludge_wall_jet", 0.2F, 0.2F, 4, 1);
         mob("splodeshroom", 0.5F, 1F, 4, 3, MobCategory.CREATURE, 5, new Egg(0xC8527D, 0x792B48));
         mob("cc_ground_spawner", 3F, 0.5F, 4, 3, MobCategory.CREATURE, 5);
-        mob("emberling_shaman", 0.9F, 1F, 4, 3, MobCategory.MONSTER, 30, new Egg(0xA43B2E, 0x391211));
+        SHARED_MODELS.add(EntityRegistry.<EntityEmberlingShaman>living("emberling_shaman", EntityEmberlingShaman::new,
+                MobCategory.MONSTER, 0.9F, 1F, 4, 3, () -> EntityEmberlingShaman.createAttributes(30), new Egg(0xA43B2E, 0x391211)));
         SHARED_MODELS.add(EntityRegistry.<EntityFlameJet>living("flame_jet", EntityFlameJet::new,
                 MobCategory.CREATURE, 1F, 2.5F, 4, 1, () -> EntityFlameJet.createAttributes(20), null));
         object("moving_wall", 1F, 1F, 4, 1);
         SHARED_MODELS.add(EntityRegistry.<EntityEmberling>living("emberling", EntityEmberling::new,
                 MobCategory.CREATURE, 0.9F, 0.85F, 4, 3, () -> EntityEmberling.createAttributes(90), null));
-        mob("wild_emberling", 0.9F, 0.85F, 4, 3, MobCategory.MONSTER, 30, new Egg(0xA43B2E, 0x391211));
+        SHARED_MODELS.add(EntityRegistry.<EntityEmberlingWild>living("wild_emberling", EntityEmberlingWild::new,
+                MobCategory.MONSTER, 0.9F, 0.85F, 4, 3, () -> EntityEmberlingWild.createAttributes(30), new Egg(0xA43B2E, 0x391211)));
         object("gallery_frame", 1F, 1F, 4, 3);
         SHARED_MODELS.add(EntityRegistry.<EntitySludgeMenace>living("sludge_menace", EntitySludgeMenace::new,
                 MobCategory.MONSTER, 0.9F, 0.9F, 4, 3, () -> EntitySludgeMenace.createAttributes(600), new Egg(0x726459, 0x726459)));
@@ -274,7 +285,8 @@ public final class EntityRegistry {
         object("greebling_corpse", 0.6F, 0.2F, 5, 20);
         SHARED_MODELS.add(EntityRegistry.<EntityGreeblingCoracle>living("greebling_coracle", EntityGreeblingCoracle::new,
                 MobCategory.CREATURE, 1.0F, 1.0F, 4, 3, () -> EntityGreeblingCoracle.createAttributes(20), new Egg(0x7CB2AA, 0xC3726C)));
-        mob("stalker", 0.85F, 0.85F, 4, 3, MobCategory.MONSTER, 40, new Egg(0xE4DCC9, 0xD58888));
+        SHARED_MODELS.add(EntityRegistry.<EntityStalker>living("stalker", EntityStalker::new,
+                MobCategory.MONSTER, 0.85F, 0.85F, 4, 3, () -> EntityStalker.createAttributes(40), new Egg(0xE4DCC9, 0xD58888)));
         SHARED_MODELS.add(EntityRegistry.<EntitySwarm>living("swarm", EntitySwarm::new,
                 MobCategory.MONSTER, 0.85F, 0.85F, 4, 3, () -> EntitySwarm.createAttributes(30), new Egg(0x292B3B, 0xE2D698)));
         object("fish_bait_item", 0.25F, 0.25F, 4, 3);

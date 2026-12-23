@@ -34,6 +34,13 @@ public class EntityModelMob extends PathfinderMob {
         setPersistenceRequired();
     }
 
+    protected void setAnimationFlag(String key, boolean value) {
+        if (animation().getBoolean(key) == value) return;
+        var pose = animation().copy();
+        pose.putBoolean(key, value);
+        entityData.set(ANIMATION, pose);
+    }
+
     protected void setAnimationValue(String key, float value) {
         if (animation().contains(key) && animation().getFloat(key) == value) return;
         var pose = animation().copy();

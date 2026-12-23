@@ -11,6 +11,9 @@ public class EntitySmollSludge extends EntitySludge {
     }
 
     public static AttributeSupplier.Builder createAttributes(double health) {
-        return createMobAttributes().add(Attributes.MAX_HEALTH, health);
+        return createMobAttributes().add(Attributes.MAX_HEALTH, health)
+                .add(Attributes.MOVEMENT_SPEED, 0.6)
+                .add(Attributes.ATTACK_DAMAGE, 1)
+                .add(Attributes.FOLLOW_RANGE, 16);
     }
 }
