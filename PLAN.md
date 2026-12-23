@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — All 581 legacy IDs are accounted for. [LegacyVariantBlocks](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/LegacyVariantBlocks.java) adds 122 IDs, including 46 that retain fresh, swamp or stagnant water. The existing submerged Goop mapping remains intact. The Blocks tab includes dye and Dentrothyst variants.
-- **Evidence** — All three loaders compiled. Fabric initialized 580 blocks through the EULA prompt. A temporary registry comparison matched all 9,076 added state combinations to selectors. Minecraft parsed the 122 blockstate files and 428 referenced models. The server still reported missing Gecko and Swamp Hag data fixers.
-- **Gaps** — Registration and model coverage only. [Parity checks](BLOCKS_TODO.md#newly-registered-blocks) include special interactions, block entities, shapes, drops, custom rendering and fluid persistence. Client visuals and in-world placement remain unverified.
-- **Next** — Check crab pot and filter placement, bucket pickup, breaking and reload in each supported fluid. Restore the original submerged placement and survival rules alongside bait and catch handling.
+- **Result** — Restored both moss bed halves, tap mounts and fill levels, directional spike trap bases and three rotten support beam models. The rope shared by baubles and hanging lanterns uses cutout rendering. The [block checklist](BLOCKS_TODO.md) records remaining gameplay work.
+- **Evidence** — All three loaders compiled. An isolated Forge client found geometry for all 1,210 affected states, verified cutout layers on the hanging and equipment models and checked six faces per trap. A Fabric GameTest checked bed placement, foot loot, removal and both waterlogged taps through 15 manual fill steps and support loss.
+- **Gaps** — No visual comparison in a placed scene. Check moss bed spawn and reload, tap timing and bucket drops, and spike trap activation. Forge still reported unrelated model warnings including simulacra.
+- **Next** — Compare the three trap tile entities with their base and overlay models before porting activation, cooldown, animation and damage.
 
 ## Next steps
 
@@ -59,7 +59,7 @@ Count active declarations and registration calls in the [legacy registries](The-
 | Fluids | 10 named fluids | Swamp Water, Stagnant Water, Tar and Rubber have source, flowing, block and bucket registrations. Fog, Shallowbreath, Dye Fluid, Drinkable Brew, Clean Water and Fish Oil remain. Check swimming audio, effects and equipment interactions. |
 | Block entities | 66 registrations | `loot_vessel` covers four blocks. `offering_table` and `weedwood_chest` are the other two types. Verify inventory, interaction, rendering, persistence and sync separately. |
 | Recipes and advancements | 516 recipe files plus `_factories.json`, Java recipes and 121 advancement files | No recipe or advancement data yet. Include custom factories, criteria, rewards and unlock conditions. |
-| Loot | 64 entity, 31 general and 2 animator tables | 2 entity and 354 block tables. Review the 226 blocks without tables for Java drops or intentional no-drop rules. `StructurePlacement` assigns keys such as `loot/idol_heads_chest` whose tables are absent. |
+| Loot | 64 entity, 31 general and 2 animator tables | 2 entity and 355 block tables. Review the 225 blocks without tables for Java drops or intentional no-drop rules. `StructurePlacement` assigns keys such as `loot/idol_heads_chest` whose tables are absent. |
 | World generation | 10 biomes, original layers, generators and decorators | All 10 biome IDs, density functions, caves, ravines, ores and surface and underground passes exist. Audit Floating Islands, giant roots and missing decoration passes. |
 | Structures | Biome and Overworld placement, layouts, location state and encounters | 15 `RuinFeatures` entries with configured and placed data, plus a separate giant tree structure. Check per-site placement and interiors. The Sludge Worm light tower covers only part of the dungeon. |
 | Entities | 128 entity registrations | Gecko and Swamp Hag have attributes, AI, renderers and loot tables. All 10 biome spawner maps are empty. No shared legacy population system yet. |

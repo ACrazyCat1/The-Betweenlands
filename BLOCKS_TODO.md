@@ -4,7 +4,7 @@ Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy im
 
 **Source inventory** — 580 of 581 active legacy IDs have matching registrations and blockstate JSON. `glowing_goop_underwater` maps to waterlogged `glowing_goop`. The [122 newest registrations](#newly-registered-blocks) still need gameplay and visual checks.
 
-To refresh the count, compare lowercased active block fields in the original `BlockRegistry` with `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks`, `WorldgenBlocks` (including `data/thebetweenlands/legacy/worldgen_blocks.json`), `LegacyVariantBlocks` and the four liquid blocks. Check blockstates and drops separately. The 354 block loot tables leave 226 IDs to classify against Java drops and intentional no-drop behavior.
+To refresh the count, compare lowercased active block fields in the original `BlockRegistry` with `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks`, `WorldgenBlocks` (including `data/thebetweenlands/legacy/worldgen_blocks.json`), `LegacyVariantBlocks` and the four liquid blocks. Check blockstates and drops separately. The 355 block loot tables leave 225 IDs to classify against Java drops and intentional no-drop behavior.
 
 ## Registered blocks with parity work remaining
 
@@ -84,7 +84,7 @@ Review variant states, subtype items, model geometry, and connections for these 
 - **BlockMudTiles** — `mud_tiles`
 - **BlockRottenBarkCarved** — `log_rotten_bark_carved_1`, `log_rotten_bark_carved_2`, `log_rotten_bark_carved_3`, `log_rotten_bark_carved_4`, `log_rotten_bark_carved_5`, `log_rotten_bark_carved_6`, `log_rotten_bark_carved_7`, `log_rotten_bark_carved_8`, `log_rotten_bark_carved_9`, `log_rotten_bark_carved_10`, `log_rotten_bark_carved_11`, `log_rotten_bark_carved_12`, `log_rotten_bark_carved_13`, `log_rotten_bark_carved_14`, `log_rotten_bark_carved_15`, `log_rotten_bark_carved_16`
 - **BlockTemplePillar** — `betweenstone_pillar`, `pitstone_pillar`, `cragrock_pillar`
-- **BlockWoodenSupportBeam** — `wooden_support_beam_rotten_1`, `wooden_support_beam_rotten_2`, `wooden_support_beam_rotten_3`
+- **BlockWoodenSupportBeam** — `wooden_support_beam_rotten_1`, `wooden_support_beam_rotten_2`, `wooden_support_beam_rotten_3`. Rebuilt all three original beam models without a loader-specific composite. Check wall alignment and top/bottom placement.
 
 ### Dungeon blocks and portals
 
@@ -107,7 +107,7 @@ Review block entities, spawners, traps, multiblock checks, and encounter hooks f
 - **BlockMobSpawnerBetweenlands** — `mob_spawner`. Structures place the block. Port `TileEntityMobSpawnerBetweenlands`, its spawn logic and per-structure settings.
 - **BlockMudLootPot** — `mud_loot_pot`
 - **BlockPossessedBlock** — `possessed_block`
-- **BlockSpikeTrap** — `spike_trap`
+- **BlockSpikeTrap** — `spike_trap`. All three traps use the original six facing selectors and inactive cubes. Restore tile entity triggers, animation, active overlays and damage.
 - **BlockTarBeastSpawner** — `tar_beast_spawner`
 - **BlockTarLootPot** — `tar_loot_pot`
 - **BlockWaystone** — `waystone`. Player-facing placement and random worldgen facing are implemented. Check placement, generation and reload for orientation and the reported white rectangle.
@@ -250,12 +250,12 @@ Port inventory and block-entity data, menus and processing rules, placement and 
 - **BlockInfuser** — `infuser`
 - **BlockItemShelf** — `item_shelf`
 - **BlockMortar** — `mortar`
-- **BlockMossBed** — `moss_bed`
+- **BlockMossBed** — `moss_bed`. Both halves, support checks, item, foot loot and Betweenlands spawn action are ported. Verify spawn after reload and sleeping in other dimensions.
 - **BlockMothHouse** — `moth_house`
 - **BlockPresent** — `present`
 - **BlockPurifier** — `purifier`
 - **BlockRepeller** — `repeller`
-- **BlockRubberTap** — `weedwood_rubber_tap`, `syrmorite_rubber_tap`
+- **BlockRubberTap** — `weedwood_rubber_tap`, `syrmorite_rubber_tap`. Both types mount on natural rubber logs and render 16 levels. Check the 540/260-tick intervals after reload and restore the original bucket variants and harvesting.
 - **BlockSiltGlassJar** — `silt_glass_jar`
 - **BlockSmokingRack** — `smoking_rack`
 - **BlockStandingWeedwoodSign** — `standing_weedwood_sign`
@@ -269,7 +269,7 @@ Port inventory and block-entity data, menus and processing rules, placement and 
 
 Port attachment and orientation, light and extinction rules, particle effects, and traversal interactions.
 
-- **BlockBauble** — `bauble`
+- **BlockBauble** — `bauble`. Forge verified the shared rope cutout on baubles and paper lanterns. Verify tints and hanging alignment in a placed scene.
 - **BlockCavingRopeLight** — `caving_rope_light`
 - **BlockDampTorch** — `damp_torch`
 - **BlockLantern** — `lantern_paper_1`, `lantern_paper_2`, `lantern_paper_3`
