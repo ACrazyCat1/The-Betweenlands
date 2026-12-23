@@ -95,6 +95,10 @@ public class EntityWight extends EntityModelMob {
         level().broadcastEntityEvent(this, VOLATILE_PARTICLES);
     }
 
+    public void setCanTurnVolatile(boolean value) {
+        allowed = value;
+    }
+
     public void setVolatile(boolean value) {
         active = value;
         ticks = 0;

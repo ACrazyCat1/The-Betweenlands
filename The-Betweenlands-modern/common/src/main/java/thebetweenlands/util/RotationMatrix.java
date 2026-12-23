@@ -3,7 +3,7 @@ package thebetweenlands.util;
 import net.minecraft.world.phys.Vec3;
 
 public class RotationMatrix {
-	private float matrix[] = new float[9];
+	private final float[] matrix = {1, 0, 0, 0, 1, 0, 0, 0, 1};
 
 	private float rotG;
 	private float rotB;

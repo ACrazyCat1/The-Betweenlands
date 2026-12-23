@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.BossEvent;
@@ -11,6 +12,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -86,9 +88,13 @@ public class EntityDreadfulMummy extends EntityModelMob {
         } else {
             spewTicks = 0;
         }
-        if (spawningState < 180) {
+        if (spawningState < 180 || spew) {
             if (spawningState == 0) playSound(SoundRegistry.DREADFUL_PEAT_MUMMY_EMERGE, 1.2F, 1);
-            spawningState++;
+            if (spew) {
+                if (spawningState > 108) spawningState--;
+            } else {
+                spawningState++;
+            }
             setAnimationValue("Spawn", getSpawningProgress());
             if (target != null) lookAt(target, 360, 360);
             if (spawningState < 180) return;
@@ -107,6 +113,18 @@ public class EntityDreadfulMummy extends EntityModelMob {
         if (untilSpawnMummy > 0) untilSpawnMummy--;
         if (untilSpawnSludge > 0) untilSpawnSludge--;
         if (currentEatPrey != null) updateEatPrey();
+    }
+
+    @Override
+    protected void tickDeath() {
+        deathTime++;
+        if (!(level() instanceof ServerLevel server)) return;
+        bossInfo.setProgress(0);
+        if (deathTime == 1) playSound(SoundRegistry.DREADFUL_PEAT_MUMMY_DEATH, 1, 1);
+        setDeltaMovement(Vec3.ZERO);
+        if (deathTime > 40 && deathTime % 5 == 0) ExperienceOrb.award(server, getBoundingBox().getCenter(), 100);
+        if (deathTime == 80) ExperienceOrb.award(server, getBoundingBox().getCenter(), 1200);
+        if (deathTime > 120) remove(RemovalReason.KILLED);
     }
 
     public float getSpawningProgress() {
@@ -276,6 +294,7 @@ public class EntityDreadfulMummy extends EntityModelMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putInt("deathTicks", deathTime);
         tag.putInt("spawningState", spawningState);
         tag.putInt("untilSpawnMummy", untilSpawnMummy);
         tag.putInt("untilSpawnSludge", untilSpawnSludge);
@@ -287,6 +306,7 @@ public class EntityDreadfulMummy extends EntityModelMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        if (tag.contains("deathTicks")) deathTime = tag.getInt("deathTicks");
         if (tag.contains("spawningState")) spawningState = tag.getInt("spawningState");
         if (tag.contains("untilSpawnMummy")) untilSpawnMummy = tag.getInt("untilSpawnMummy");
         if (tag.contains("untilSpawnSludge")) untilSpawnSludge = tag.getInt("untilSpawnSludge");

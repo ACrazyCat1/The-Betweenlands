@@ -29,6 +29,7 @@ import thebetweenlands.common.entity.EntityModelObject;
 import thebetweenlands.common.entity.EntityTameableBL;
 import thebetweenlands.common.entity.mobs.EntityChiromawHatchling;
 import thebetweenlands.common.entity.mobs.EntityFirefly;
+import thebetweenlands.common.entity.mobs.EntityFortressBoss;
 import thebetweenlands.common.registries.BlockRegistry;
 
 /** Shared renderer for types that have a ported mesh but no species-specific renderer yet. */
@@ -174,6 +175,10 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
                 case "swarm" -> 0.4F;
                 default -> 1F;
             };
+            if (id.equals("dreadful_mummy")) {
+                MotionInput frame = MotionInput.of(id, entity, partialTick);
+                poses.translate(0, (frame.value("Spawn", 1) - 1) * 3 - Math.max(0, frame.deathTicks() - 60) * 0.05, 0);
+            }
             poses.scale(-scale, -scale, scale);
             float age = entity.tickCount + partialTick;
             if (!id.equals("swarm") && !id.equals("decay_pit_target")) {
@@ -197,7 +202,9 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
                 }
             }
             poses.popPose();
-            if (id.equals("decay_pit_target") && layers(entity).size() == 2) {
+            if (entity instanceof EntityFortressBoss boss) {
+                renderShield(boss, poses, buffers, partialTick);
+            } else if (id.equals("decay_pit_target") && layers(entity).size() == 2) {
                 decayPit(MotionInput.of(id, entity, partialTick), poses, buffers, light);
             } else if (id.equals("firefly") || id.equals("draeton_firefly")) {
                 halo(poses, buffers, ((EntityFirefly) entity).glow(partialTick), age);
@@ -206,6 +213,46 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
             }
         }
         super.render(entity, yaw, partialTick, poses, buffers, light);
+    }
+
+    private void renderShield(EntityFortressBoss boss, PoseStack poses, MultiBufferSource buffers, float partial) {
+        MotionInput frame = MotionInput.of(id, boss, partial);
+        int shields = (int) frame.value("Shields", 0xFFFFF);
+        int removed = 20 - Integer.bitCount(shields);
+        float rotation = frame.value("ShieldRotation", boss.tickCount) + partial;
+        int death = frame.deathTicks();
+        poses.pushPose();
+        poses.translate(0, 1, 0);
+        if (death > 0) {
+            poses.mulPose(Axis.YP.rotationDegrees(rotation * 2));
+        } else {
+            poses.mulPose(Axis.XP.rotationDegrees(rotation * (1.4F + 8F / 20 * removed)));
+            poses.mulPose(Axis.YP.rotationDegrees(rotation * (1 + 6F / 20 * removed)));
+            poses.mulPose(Axis.ZP.rotationDegrees(rotation * (1.6F + 10F / 20 * removed)));
+        }
+        // All regular icosahedron faces have the same distance from the origin.
+        double inradius = Math.sqrt((5 + 2 * Math.sqrt(5)) / 15);
+        double explosion = 0.2 + (death % 16) / 16.0 * death / 60.0;
+        float scale = (float) ((inradius + explosion) / Math.cos(inradius * inradius));
+        poses.scale(scale, scale, scale);
+        float scroll = frame.age() * 0.01F % 1;
+        var vertices = buffers.getBuffer(RenderType.energySwirl(
+                ResourceLocation.withDefaultNamespace("textures/entity/creeper/creeper_armor.png"), scroll, scroll));
+        for (int i = 0; i < EntityFortressBoss.ICOSAHEDRON_INDICES.length; i++) {
+            if ((shields & (1 << i)) == 0) continue;
+            int[] face = EntityFortressBoss.ICOSAHEDRON_INDICES[i];
+            // Duplicate the last corner to submit a triangle to the quad buffer.
+            for (int j = 0; j < 4; j++) {
+                int corner = Math.min(j, 2);
+                double[] point = EntityFortressBoss.ICOSAHEDRON_VERTICES[face[2 - corner]];
+                float x = (float) point[0], y = (float) point[1], z = (float) point[2];
+                vertices.addVertex(poses.last(), x, y, z).setColor(0x808099FF)
+                        .setUv(corner == 0 ? 0 : corner == 1 ? 1 : 0.5F, corner == 2 ? 1 : 0)
+                        .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT)
+                        .setNormal(poses.last(), x, y, z);
+            }
+        }
+        poses.popPose();
     }
 
     private void decayPit(MotionInput frame, PoseStack poses, MultiBufferSource buffers, int light) {

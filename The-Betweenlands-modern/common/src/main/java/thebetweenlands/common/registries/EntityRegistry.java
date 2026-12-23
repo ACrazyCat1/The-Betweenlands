@@ -44,7 +44,9 @@ import thebetweenlands.common.entity.mobs.EntityFirefly;
 import thebetweenlands.common.entity.mobs.EntityFlameJet;
 import thebetweenlands.common.entity.mobs.EntityFortressBoss;
 import thebetweenlands.common.entity.mobs.EntityFortressBossBlockade;
+import thebetweenlands.common.entity.mobs.EntityFortressBossProjectile;
 import thebetweenlands.common.entity.mobs.EntityFortressBossSpawner;
+import thebetweenlands.common.entity.mobs.EntityFortressBossTeleporter;
 import thebetweenlands.common.entity.mobs.EntityFortressBossTurret;
 import thebetweenlands.common.entity.mobs.EntityFreshwaterUrchin;
 import thebetweenlands.common.entity.mobs.EntityFrog;
@@ -181,10 +183,12 @@ public final class EntityRegistry {
                 MobCategory.MONSTER, 0.4F, 0.4F, 4, 20, () -> EntityFortressBossSpawner.createAttributes(30), null));
         SHARED_MODELS.add(EntityRegistry.<EntityFortressBossBlockade>living("fortress_boss_blockade", EntityFortressBossBlockade::new,
                 MobCategory.MONSTER, 1.0F, 0.2F, 4, 20, () -> EntityFortressBossBlockade.createAttributes(20), null));
-        object("fortress_boss_projectile", 0.65F, 0.65F, 4, 5);
+        SHARED_MODELS.add(EntityRegistry.<EntityFortressBossProjectile>define("fortress_boss_projectile", EntityFortressBossProjectile::new,
+                MobCategory.MISC, 0.65F, 0.65F, 4, 5));
         SHARED_MODELS.add(EntityRegistry.<EntityFortressBossTurret>living("fortress_boss_turret", EntityFortressBossTurret::new,
                 MobCategory.MONSTER, 0.4F, 0.4F, 4, 20, () -> EntityFortressBossTurret.createAttributes(20), null));
-        object("fortress_boss_teleporter", 1F, 1F, 4, 5);
+        SHARED_MODELS.add(EntityRegistry.<EntityFortressBossTeleporter>define("fortress_boss_teleporter", EntityFortressBossTeleporter::new,
+                MobCategory.MISC, 1F, 1F, 4, 5));
         object("weedwood_rowboat", 2F, 0.9F, 4, 3);
         object("bl_elexir", 0.25F, 0.25F, 4, 20);
         SHARED_MODELS.add(EntityRegistry.<EntityDreadfulMummy>living("dreadful_mummy", EntityDreadfulMummy::new,
