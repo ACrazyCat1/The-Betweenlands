@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "thebetweenlands:block/pitstone_pillar"
-  }
+  "parent": "thebetweenlands:block/ported/pitstone_pillar"
 }

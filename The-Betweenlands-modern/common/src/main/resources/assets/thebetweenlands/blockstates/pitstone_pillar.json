@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "axis=y": {
       "model": "thebetweenlands:block/ported/pitstone_pillar"
+    },
+    "axis=x": {
+      "model": "thebetweenlands:block/ported/pitstone_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "thebetweenlands:block/ported/pitstone_pillar",
+      "x": 90
     }
   }
 }

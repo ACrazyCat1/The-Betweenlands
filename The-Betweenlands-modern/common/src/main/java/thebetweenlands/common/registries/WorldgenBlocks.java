@@ -186,7 +186,10 @@ final class WorldgenBlocks {
         if (definition.id().equals("stalactite")) return new BlockStalactite(properties.noOcclusion());
         if (definition.id().equals("life_crystal_stalactite")) return new BlockLifeCrystalStalactite(properties);
         if (definition.id().equals("cragrock")) return new BlockCragrock(properties);
-        if (definition.id().equals("betweenstone_pillar")) return new BlockTemplePillar(properties.noOcclusion());
+        if (definition.id().equals("betweenstone_pillar") || definition.id().equals("pitstone_pillar")
+                || definition.id().equals("cragrock_pillar")) {
+            return new BlockTemplePillar(properties.noOcclusion());
+        }
         var shape = definition.shape();
         return switch (shape) {
             case BLOCK -> definition.material() == Material.PLANT && definition.nonSolid()

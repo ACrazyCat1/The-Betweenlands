@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Betweenstone Pillar selection and collision follow its axis. The item uses the upright 3D block model.
-- **Evidence** — Checked all three bounds against the rotated 14 × 16 × 14 model and legacy boxes. Verified the item parent and both textures.
+- **Result** — Pitstone and Cragrock pillars now share Betweenstone's axis-specific selection and collision bounds and use upright 3D items.
+- **Evidence** — Both legacy registrations use BlockTemplePillar. Checked all three model rotations, item parents and texture paths for both blocks.
 - **Gaps** — No build or client check for this change.
-- **Next** — Check all three orientations, collision and inventory rendering in the debug world.
+- **Next** — Verify placement, collision and item rendering for all three pillars in game.
 
 ## Next steps
 
