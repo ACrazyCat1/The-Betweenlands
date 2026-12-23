@@ -54,9 +54,11 @@ The destination is the namespace root for both `blockstates/` and generated `mod
 
 ## Parity Rules
 
-Port the original behavior 1:1. Preserve IDs, values, timing, randomness, progression, and interactions. Translate APIs while retaining mob and boss logic, including AI priorities, targeting, phase transitions, and attacks. Preserve structure placement rules and layouts. Reuse the supplied assets exactly. Adapt resource formats and paths only as required by 1.21.1.
+Preserve original gameplay, code and structure wherever practical. Keep values, timing, randomness, progression, interactions, AI priorities, targeting, phase transitions, attacks, structure placement rules and layouts. Reuse the supplied assets exactly. Adapt resource formats and paths only as required by the target version.
 
-Terrain generation may adapt to modern worldgen while retaining the original atmosphere, scale, biome character, and cave profiles. This exception excludes structure placement. Record unresolved discrepancies in the plan and seek direction before accepting any other deviation.
+Use modern vanilla mechanics when they replace a legacy workaround while preserving its behavior. For example, use waterlogging for dry and submerged forms of the same block. Preserve the contained fluid and any distinct underwater behavior. Keep IDs by default, document intentional mappings to block states and protect existing saves. A legacy ID represented by a modern state needs no duplicate registration solely for parity.
+
+Terrain generation may adapt to modern worldgen while retaining the original atmosphere, scale, biome character, and cave profiles. This exception excludes structure placement. Record unresolved discrepancies in the plan and seek direction before accepting other gameplay changes.
 
 ## One Feature per Session
 

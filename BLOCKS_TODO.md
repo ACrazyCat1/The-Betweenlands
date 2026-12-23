@@ -2,7 +2,7 @@
 
 Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation. See the [port roadmap](PLAN.md) for priorities.
 
-**Source inventory** — 458 of 581 legacy block IDs are registered. All 458 have blockstate JSON. The [123 absent IDs](#unregistered-block-ids) include one underwater variant currently represented by a waterlogged state. The registered section tracks known gaps and checks, so it lists only a subset of the 458.
+**Source inventory** — Of 581 legacy block IDs, 458 are registered with blockstate JSON, one maps to a waterlogged state and [122 remain to review](#unregistered-block-ids). The registered section lists known gaps and checks for a subset of the 458.
 
 To refresh the count, compare lowercased active block fields in the original `BlockRegistry` with `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks`, `WorldgenBlocks` (including `data/thebetweenlands/legacy/worldgen_blocks.json`) and the four liquid blocks. Check blockstates and drops separately. The 354 block loot tables leave 104 IDs to classify against Java drops and intentional no-drop behavior.
 
@@ -30,7 +30,7 @@ To refresh the count, compare lowercased active block fields in the original `Bl
 - **Bog Bean, Golden Club, and Marsh Marigold.** Verify paired placement, harvest, rendering, and ambient particles for `bog_bean_flower`, `bog_bean_stalk`, `golden_club_flower`, `golden_club_stalk`, `marsh_marigold_flower`, and `marsh_marigold_stalk`.
 - **Corals and Water Weeds.** Verify in-world rendering, bucket interactions, and harvest.
 - **Barnacles.** Verify mature drops, attachment, growth, and the rotated models in-game.
-- **Glowing Goop.** The placeable `glowing_goop` block waterlogs. Port the thrown projectile.
+- **Glowing Goop.** Legacy `glowing_goop_underwater` maps to `glowing_goop` with `waterlogged=true`. Keep the single block. Verify facing, light (12 dry, 15 submerged), drops, fluid restoration and reload. Port the thrown projectile separately.
 - **Roots.** The shared `root` supports waterlogging, and `root_underwater` remains registered for existing worlds. Restore procedural wet geometry.
 - **Betweenstone pebble piles.** Verify the rotated model and bucket interactions for `betweenstone_pebble_pile` and the saved `betweenstone_pebble_pile_water` variant.
 
@@ -137,10 +137,9 @@ Review attachment, orientation, and traversal behavior.
 
 ### Fluids and aquatic blocks
 
-Port the remaining fluid-sensitive interactions and special aquatic blocks.
+Check whether a waterlogged state can express each underwater variant. Preserve any distinct mechanics, including traps and fluid changes.
 
 - **BlockAlgae** — `algae`
-- **BlockGlowingGoopUnderwater** — `glowing_goop_underwater`. The port waterlogs the regular Glowing Goop block. Reconcile the missing ID and compare facing, light, water restoration, drops and saved states before closing this entry.
 - **BlockMudTilesWater** — `mud_tiles_water` is a maze trap that collapses into stagnant water.
 - **BlockPuddle** — `puddle`
 - **BlockSludge** — `sludge`
