@@ -10,6 +10,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
+import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
 import thebetweenlands.client.render.sky.BetweenlandsSkyEffects;
 
 import static thebetweenlands.common.world.gen.biome.decorator.DecoratorPositionProvider.CAVE_START;
@@ -19,7 +20,10 @@ public final class BetweenlandsFog {
     private static final float COLOR_INCREMENT = 0.001F;
     private static final MarshFog MARSH_0 = new MarshFog();
     private static final MarshFog MARSH_1 = new MarshFog();
+    private static final FogGenerator DENSE_FOG = new FogGenerator(0L);
     private static ClientLevel level;
+    private static float fade = 1.0F;
+    private static float lastFade = 1.0F;
     private static Fog previous;
     private static Fog current;
     private static boolean linearShaderActive;
@@ -27,9 +31,20 @@ public final class BetweenlandsFog {
     private BetweenlandsFog() {
     }
 
+    public static void tickFade() {
+        lastFade = fade;
+        fade = Mth.approach(fade, AmbienceEnvironment.isActive(level, AmbienceEnvironment.DENSE_FOG)
+                ? 0.0F : 1.0F, 0.002F);
+    }
+
+    public static float getFade(float partialTick) {
+        return fade + (fade - lastFade) * partialTick;
+    }
+
     public static void tick(Minecraft client) {
         if (client.level != level) {
             previous = current = null;
+            fade = lastFade = 1.0F;
             level = client.level;
         }
         if (level == null || !level.dimension().location().equals(BetweenlandsSkyEffects.ID) || client.player == null) {
@@ -72,6 +87,16 @@ public final class BetweenlandsFog {
         if (current == null) {
             // Legacy initialization starts at the ambient range and the unscaled biome RGB.
             current = new Fog(target.start, target.end, biomeFog.red, biomeFog.green, biomeFog.blue);
+        }
+        if (client.player.getY() > CAVE_START && AmbienceEnvironment.isActive(level, AmbienceEnvironment.DENSE_FOG)) {
+            var range = DENSE_FOG.sample(client.player.getX(), client.player.getZ(), 0.2F, 1.0F);
+            float reduction = end > 64.0F ? 1.0F : (64.0F - end) / 64.0F;
+            float denseStart = Math.min(144.0F, start) / Math.max(8.0F * reduction, 1.0F) * range.start();
+            float denseEnd = Math.min(192.0F, end) / Math.max(3.0F * reduction, 1.0F) * range.end();
+            float light = 80.0F / 255.0F;
+            target = new Fog(Math.min(target.start, denseStart), Math.min(target.end, denseEnd),
+                    Mth.lerp(light, target.red, 1.0F), Mth.lerp(light, target.green, 1.0F),
+                    Mth.lerp(light, target.blue, 1.0F));
         }
         previous = current;
         float distanceRate = cave ? 2.0F : 1.0F;

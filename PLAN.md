@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Restored Dark Druid teleport smoke at both ends, Mire Snail hatch slime and squish, and summoned Peat Mummy mud. One clientbound `MobEffectPayload` carries positions so effects survive egg removal and delayed entity tracking.
-- **Evidence** — Compared legacy counts, velocities, sound settings and recipient ranges. Fabric, Forge and NeoForge compiled on JDK 21.
-- **Gaps** — Visuals, audio and multiplayer delivery remain unverified in game. Altar progress and start effects belong with the ritual.
-- **Next** — Check all three effects with two players inside and outside the original ranges (64 blocks for teleport and summon, 32 for hatch).
+- **Result** — Started common.world.event with Dense Fog. Betweenlands SavedData keeps the phase and queued duration. Ambience snapshots carry activation to terrain fog, sky brightness and surface audio. Use matching client/server builds.
+- **Evidence** — Compared legacy timer ranges, fog caps and fade. JDK 21 offline compilation passed on all three loaders.
+- **Gaps** — No live transition or multiplayer checks yet. Timed-event gamerule, remote overrides, Unclouded effect and other environment events remain open.
+- **Next** — Verify step 9 with a short saved countdown, late join, reload, dimension exit and return.
 
 ## Next steps
 

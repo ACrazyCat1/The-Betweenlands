@@ -20,6 +20,9 @@ public abstract class BetweenlandsFogTickMixin {
     private void betweenlandsSkyTick(CallbackInfo callback) {
         if (((Minecraft) (Object) this).level != null) {
             BetweenlandsSkyRenderer.tick();
+            if (!((Minecraft) (Object) this).isPaused()) {
+                BetweenlandsFog.tickFade();
+            }
         }
     }
 }

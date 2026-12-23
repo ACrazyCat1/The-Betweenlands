@@ -6,6 +6,7 @@
   "mixins": [
     "ServerMovementMixin",
     "AmbienceLocationSyncMixin",
+    "EnvironmentEventMixin",
     "LevelChunkMixin",
     "PlayerScentMixin",
     "PlayerScentRestoreMixin",

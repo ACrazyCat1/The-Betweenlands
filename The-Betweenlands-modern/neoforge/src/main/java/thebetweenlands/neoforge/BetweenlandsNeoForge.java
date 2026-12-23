@@ -74,7 +74,7 @@ public final class BetweenlandsNeoForge {
     }
 
     public BetweenlandsNeoForge(IEventBus modBus) {
-        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").playToClient(
+        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("2").playToClient(
                 AmbienceSnapshot.TYPE, AmbienceSnapshot.CODEC, (snapshot, context) -> AmbienceEnvironment.receive(snapshot)));
         modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").playToClient(
                 MobEffectPayload.TYPE, MobEffectPayload.CODEC, (payload, context) -> MobEffectHandler.receive(payload)));

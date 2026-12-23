@@ -1,0 +1,50 @@
+package thebetweenlands.common.world.event;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.RandomSource;
+
+public abstract class TimedEnvironmentEvent {
+    private boolean active;
+    private int ticks;
+    private int startTicks;
+    private int nextDuration;
+
+    protected abstract int getOffTime(RandomSource random);
+
+    protected abstract int getOnTime(RandomSource random);
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void tick(RandomSource random) {
+        if (--ticks <= 0) {
+            active = !active;
+            ticks = startTicks = nextDuration;
+            nextDuration = active ? getOffTime(random) : getOnTime(random);
+        }
+    }
+
+    void load(CompoundTag tag) {
+        RandomSource random = RandomSource.create();
+        active = tag.getBoolean("active");
+        ticks = tag.getInt("ticks");
+        if (ticks <= 0) {
+            ticks = active ? getOnTime(random) : getOffTime(random);
+        }
+        startTicks = Math.max(ticks, tag.getInt("startTicks"));
+        nextDuration = tag.getInt("nextDuration");
+        if (nextDuration <= 0) {
+            nextDuration = active ? getOffTime(random) : getOnTime(random);
+        }
+    }
+
+    CompoundTag save() {
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean("active", active);
+        tag.putInt("ticks", ticks);
+        tag.putInt("startTicks", startTicks);
+        tag.putInt("nextDuration", nextDuration);
+        return tag;
+    }
+}

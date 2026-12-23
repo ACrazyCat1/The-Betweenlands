@@ -11,11 +11,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.world.event.EventDenseFog;
 import thebetweenlands.common.world.storage.location.AmbienceLocations.Location;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 
 public final class AmbienceEnvironment {
-    public static final ResourceLocation DENSE_FOG = BlockRegistry.id("dense_fog");
+    public static final ResourceLocation DENSE_FOG = EventDenseFog.ID;
     public static final ResourceLocation WINTER = BlockRegistry.id("winter");
 
     private static final Map<Level, List<Location>> LOCATIONS = new WeakHashMap<>();
@@ -28,10 +29,10 @@ public final class AmbienceEnvironment {
         ClientLevel level = Minecraft.getInstance().level;
         if (level != null && level.dimension().location().equals(snapshot.dimension())) {
             LOCATIONS.put(level, snapshot.locations());
+            setWeather(level, snapshot.denseFog() ? Set.of(DENSE_FOG) : Set.of(), 0.0F);
         }
     }
 
-    // Called on the client thread by the environment event sync when those events are available.
     public static void setWeather(ClientLevel level, Set<ResourceLocation> activeEvents, float snowStrength) {
         WEATHER.put(level, new Weather(Set.copyOf(activeEvents), snowStrength));
     }

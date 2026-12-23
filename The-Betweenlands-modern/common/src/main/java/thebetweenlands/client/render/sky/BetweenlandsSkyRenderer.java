@@ -22,6 +22,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import thebetweenlands.client.render.fog.BetweenlandsFog;
 import thebetweenlands.client.render.fog.SwampWaterFog;
 
 public final class BetweenlandsSkyRenderer {
@@ -70,6 +71,7 @@ public final class BetweenlandsSkyRenderer {
         float night = Mth.clamp(1.0F - (Mth.cos(CELESTIAL_ANGLE * Mth.TWO_PI) * 2.0F + 0.25F), 0.0F, 1.0F);
         float clear = 1.0F - level.getRainLevel(partialTick);
         float brightness = (night * night * 0.5F + 0.5F) * clear * clear * clear;
+        brightness *= BetweenlandsFog.getFade(partialTick) * 0.95F + 0.05F;
         AbstractTexture texture = client.getTextureManager().getTexture(SKY_TEXTURE);
         RenderSystem.setShaderTexture(0, SKY_TEXTURE);
         RenderSystem.setShaderColor(0.1F, 0.8F, 0.55F, brightness / 1.5F);
