@@ -14,7 +14,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
+import thebetweenlands.common.capability.equipment.EnumEquipmentInventory;
+import thebetweenlands.common.capability.equipment.EquipmentInventory;
 import thebetweenlands.common.entity.mobs.EntityFortressBossBlockade;
 import thebetweenlands.common.item.ItemRingOfRecruitment;
 import thebetweenlands.common.registries.BlockRegistry;
@@ -25,7 +26,6 @@ public final class Puppeteer {
         Puppeteer betweenlands$puppeteer();
     }
 
-    private ItemStack equipped = ItemStack.EMPTY;
     private Mob activating;
     private UUID ringId;
     private int ticks;
@@ -35,9 +35,10 @@ public final class Puppeteer {
         return shield;
     }
 
-    public static void useRing(ServerPlayer player) {
-        var ring = ItemRingOfRecruitment.active(player);
-        if (ring.isEmpty() || player.getCooldowns().isOnCooldown(ring.getItem())) return;
+    public static void useRing(ServerPlayer player, int index) {
+        var ring = EquipmentInventory.of(player).ring(index);
+        if (!(ring.getItem() instanceof ItemRingOfRecruitment)) return;
+        if (player.getCooldowns().isOnCooldown(ring.getItem())) return;
         var level = player.serverLevel();
         var spawned = new HashSet<EntityFortressBossBlockade>();
         for (Mob target : puppets(player)) {
@@ -114,33 +115,31 @@ public final class Puppeteer {
         activating = mob;
         ticks = 0;
         ringId = ItemRingOfRecruitment.identity(ring);
-        player.startUsingItem(InteractionHand.OFF_HAND);
     }
 
     public void tick(ServerPlayer player) {
-        var offhand = player.getOffhandItem();
-        if (equipped != offhand) {
-            if (!equipped.isEmpty() && !ItemStack.isSameItemSameComponents(equipped, offhand)) {
-                ItemRingOfRecruitment.unequip(equipped);
-            }
-            equipped = offhand.getItem() instanceof ItemRingOfRecruitment ? offhand : ItemStack.EMPTY;
-        }
-        if (!equipped.isEmpty()) {
-            ItemRingOfRecruitment.identity(equipped);
+        var equipment = EquipmentInventory.of(player);
+        boolean changed = false;
+        if (!equipment.recruitmentRing().isEmpty()) {
             boolean active = !puppets(player).isEmpty();
-            if (active != equipped.getOrDefault(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false)) {
-                equipped.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, active);
+            for (int i = 0; i < equipment.size(EnumEquipmentInventory.RING); i++) {
+                var equipped = equipment.get(EnumEquipmentInventory.RING, i);
+                if (equipped.getItem() instanceof ItemRingOfRecruitment
+                        && active != equipped.getOrDefault(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false)) {
+                    equipped.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, active);
+                    changed = true;
+                }
             }
         }
+        if (changed) equipment.publish();
         shield.tick(!ItemRingOfRecruitment.active(player).isEmpty());
         if (activating == null) return;
         var ring = ItemRingOfRecruitment.active(player);
         if (ring.isEmpty() || !ringId.equals(ItemRingOfRecruitment.identity(ring))
-                || !player.getMainHandItem().isEmpty() || !player.isUsingItem()
-                || player.getUsedItemHand() != InteractionHand.OFF_HAND || !activating.isAlive()
+                || !player.getMainHandItem().isEmpty() || !activating.isAlive()
                 || activating.level() != player.level() || activating.distanceToSqr(player) > 25
                 || Puppet.of(activating).bound()) {
-            cancel(player);
+            cancel();
             return;
         }
         player.setDeltaMovement(player.getDeltaMovement().multiply(0.05, 1, 0.05));
@@ -150,15 +149,15 @@ public final class Puppeteer {
             if (!ItemRingOfRecruitment.active(player).isEmpty() && ring.getDamageValue() + cost <= ring.getMaxDamage()) {
                 ring.setDamageValue(ring.getDamageValue() + cost);
                 Puppet.of(activating).bind(player, ringId, cost);
+                equipment.publish();
             }
-            cancel(player);
+            cancel();
         }
     }
 
-    private void cancel(ServerPlayer player) {
+    public void cancel() {
         activating = null;
-        if (player.isUsingItem() && player.getUseItem().getItem() instanceof ItemRingOfRecruitment) {
-            player.stopUsingItem();
-        }
+        ticks = 0;
+        ringId = null;
     }
 }

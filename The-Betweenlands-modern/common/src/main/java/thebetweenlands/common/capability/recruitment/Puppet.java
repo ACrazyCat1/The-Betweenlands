@@ -27,6 +27,7 @@ import thebetweenlands.common.entity.ai.puppet.EntityAIGoTo;
 import thebetweenlands.common.entity.ai.puppet.EntityAIGuardHome;
 import thebetweenlands.common.entity.ai.puppet.EntityAIPuppet;
 import thebetweenlands.common.entity.ai.puppet.EntityAIStay;
+import thebetweenlands.common.capability.equipment.EquipmentInventory;
 import thebetweenlands.common.item.ItemRingOfRecruitment;
 
 public final class Puppet {
@@ -104,6 +105,7 @@ public final class Puppet {
         var ring = ItemRingOfRecruitment.active(owner());
         if (!ring.isEmpty() && ringId.equals(ItemRingOfRecruitment.identity(ring))) {
             ring.setDamageValue(Math.max(0, ring.getDamageValue() - cost));
+            EquipmentInventory.of(owner).publish();
         }
         ownerId = ringId = null;
         owner = null;

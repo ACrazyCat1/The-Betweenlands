@@ -3,38 +3,28 @@ package thebetweenlands.common.item;
 import java.util.UUID;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.Level;
+import thebetweenlands.common.capability.equipment.EnumEquipmentInventory;
+import thebetweenlands.common.capability.equipment.EquipmentInventory;
 
-public final class ItemRingOfRecruitment extends Item {
+public final class ItemRingOfRecruitment extends EquipmentItem {
     private static final String UUID_KEY = "ring_of_recruitment.uuid";
 
     public ItemRingOfRecruitment() {
-        super(new Properties().durability(100));
+        super(EnumEquipmentInventory.RING, 100);
+    }
+
+    public static boolean hasIdentity(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().hasUUID(UUID_KEY);
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (hand == InteractionHand.OFF_HAND) return InteractionResultHolder.pass(player.getOffhandItem());
-        var previous = player.getOffhandItem();
-        if (!level.isClientSide) {
-            player.setItemSlot(EquipmentSlot.OFFHAND, player.getMainHandItem());
-            player.setItemSlot(EquipmentSlot.MAINHAND, previous);
-        }
-        return InteractionResultHolder.sidedSuccess(previous, level.isClientSide);
-    }
-
-    @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        return Integer.MAX_VALUE;
+    public void onEquip(ItemStack stack) {
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, data -> data.putUUID(UUID_KEY, UUID.randomUUID()));
     }
 
     public static UUID identity(ItemStack stack) {
@@ -45,7 +35,8 @@ public final class ItemRingOfRecruitment extends Item {
         return id;
     }
 
-    public static void unequip(ItemStack stack) {
+    @Override
+    public void onUnequip(ItemStack stack) {
         if (stack.isEmpty()) return;
         stack.setDamageValue(0);
         stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
@@ -62,8 +53,7 @@ public final class ItemRingOfRecruitment extends Item {
         if (player == null || player.totalExperience <= 0 && player.experienceLevel <= 0 && player.experienceProgress <= 0) {
             return ItemStack.EMPTY;
         }
-        ItemStack stack = player.getOffhandItem();
-        return stack.getItem() instanceof ItemRingOfRecruitment ? stack : ItemStack.EMPTY;
+        return EquipmentInventory.of(player).recruitmentRing();
     }
 
     public static int pay(Player player, int amount) {

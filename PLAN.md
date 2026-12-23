@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Thunderstorm now runs during Heavy Rain. The registered lightning entity warns, strikes, ignites blocks and converts dropped arrows and Chirobarb Erupters. Use matching client and server builds.
-- **Evidence** — All loaders compiled. A temporary Java check covered dry pauses, rain ending, timed transitions, NBT and duration ranges. Field checks covered 246 weather states and 720,000 bolt spawn combinations.
-- **Gaps** — Attraction simulacrums, the airborne strike advancement, loader strike cancellation hooks and shader illumination remain open. Rain and storm behavior still need in-game checks.
-- **Next** — Test late tracking and damage for both warning delays, then check fire rules, item conversions and storm shutdown when rain ends.
+- **Result** — Restored two ring slots, one to three amulet slots, 32 miscellaneous slots, the C wheel and equipment HUD. Recruitment uses equipped rings. Existing offhand recruitment rings with an identity migrate on first load. Use matching builds.
+- **Evidence** — All three loaders passed offline classes tasks. A temporary Fabric GameTest covered slot limits, NBT, migration, cancellation, recruitment, shortcuts, unequipping and death rules. A Fabric client equipped and removed one ring using C, kept a shield in the offhand and charged a shield face with R.
+- **Gaps** — Verify a dedicated reconnect, death and respawn, and Forge/NeoForge input and rendering. Other equipment powers and circle gem combat remain separate features.
+- **Next** — Check two players with different ring orders, a bound puppet across reload, and equipment drops with keepInventory both ways.
 
 ## Next steps
 

@@ -45,6 +45,8 @@ public final class BetweenlandsFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         PlayerActionPayload.registerSender(ClientPlayNetworking::send);
         KeyBindingHelper.registerKeyBinding(RecruitmentKeys.USE_RING);
+        KeyBindingHelper.registerKeyBinding(RecruitmentKeys.SECONDARY);
+        KeyBindingHelper.registerKeyBinding(RecruitmentKeys.MENU);
         ClientPlayNetworking.registerGlobalReceiver(AmbienceSnapshot.TYPE,
                 (payload, context) -> AmbienceEnvironment.receive(payload));
         ClientPlayNetworking.registerGlobalReceiver(MobEffectPayload.TYPE,

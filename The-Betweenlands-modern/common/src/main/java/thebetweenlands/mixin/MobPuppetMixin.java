@@ -15,8 +15,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import thebetweenlands.common.capability.equipment.EnumEquipmentInventory;
+import thebetweenlands.common.capability.equipment.EquipmentInventory;
 import thebetweenlands.common.capability.recruitment.Puppet;
 import thebetweenlands.common.capability.recruitment.Puppeteer;
+import thebetweenlands.common.item.EquipmentItem;
 import thebetweenlands.common.item.ItemRingOfRecruitment;
 
 @Mixin(Mob.class)
@@ -35,12 +38,26 @@ public abstract class MobPuppetMixin implements Puppet.Holder {
 
     @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
     private void betweenlands$interact(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> result) {
+        var target = (Mob) (Object) this;
+        var stack = player.getItemInHand(hand);
+        if (!player.isShiftKeyDown() && stack.getItem() instanceof EquipmentItem item
+                && item.category() == EnumEquipmentInventory.AMULET && EquipmentInventory.of(target).equip(player, stack)) {
+            result.setReturnValue(InteractionResult.sidedSuccess(player.level().isClientSide));
+            return;
+        }
+        if (player.isShiftKeyDown() && stack.isEmpty()) {
+            var equipment = EquipmentInventory.of(target);
+            for (int i = 0; i < equipment.size(EnumEquipmentInventory.AMULET); i++) {
+                if (equipment.unequip(player, EnumEquipmentInventory.AMULET, i)) {
+                    result.setReturnValue(InteractionResult.sidedSuccess(player.level().isClientSide));
+                    return;
+                }
+            }
+        }
         if (hand != InteractionHand.MAIN_HAND || !player.getMainHandItem().isEmpty()
                 || ItemRingOfRecruitment.active(player).isEmpty()) return;
         if (player instanceof ServerPlayer serverPlayer) {
-            Puppeteer.of(serverPlayer).interact(serverPlayer, (Mob) (Object) this);
-        } else {
-            player.startUsingItem(InteractionHand.OFF_HAND);
+            Puppeteer.of(serverPlayer).interact(serverPlayer, target);
         }
         result.setReturnValue(InteractionResult.sidedSuccess(player.level().isClientSide));
     }

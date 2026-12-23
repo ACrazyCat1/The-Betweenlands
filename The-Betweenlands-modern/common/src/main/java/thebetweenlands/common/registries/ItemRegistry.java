@@ -15,6 +15,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
+import thebetweenlands.common.capability.equipment.EnumEquipmentInventory;
+import thebetweenlands.common.item.EquipmentItem;
+import thebetweenlands.common.item.ItemAmuletSlot;
 import thebetweenlands.common.item.ItemChiromawEgg;
 import thebetweenlands.common.item.ItemChiromawTame;
 import thebetweenlands.common.item.ItemCritter;
@@ -191,7 +194,7 @@ public enum ItemRegistry implements Supplier<Item> {
     ANCIENT_BATTLE_AXE(Tab.GEARS, durable(2500)),
     PESTLE(Tab.GEARS, durable(128)),
     NET(Tab.GEARS, ItemNet::new),
-    LURKER_SKIN_POUCH(Tab.GEARS, durable(3)),
+    LURKER_SKIN_POUCH(Tab.GEARS, () -> new EquipmentItem(EnumEquipmentInventory.MISC, 3)),
     CAVING_ROPE(Tab.GEARS, ItemRegistry::plain),
     GRAPPLING_HOOK(Tab.GEARS, durable(16)),
     VOLARKITE(Tab.GEARS, durable(300)),
@@ -272,26 +275,26 @@ public enum ItemRegistry implements Supplier<Item> {
     DENTROTHYST_FLUID_VIAL(Tab.HERBLORE, variants("dentrothyst_fluid_vial", 16)),
     ASPECT_VIAL(Tab.HERBLORE, variants("aspect_vial", 1)),
     GLUE(Tab.HIDDEN, ItemRegistry::plain),
-    AMULET(Tab.SPECIALS, stack(1)),
-    AMULET_SLOT(Tab.SPECIALS, durable(30)),
+    AMULET(Tab.SPECIALS, () -> new EquipmentItem(EnumEquipmentInventory.AMULET, 0)),
+    AMULET_SLOT(Tab.SPECIALS, ItemAmuletSlot::new),
     ROPE_ITEM(Tab.ITEMS, ItemRegistry::plain),
-    RING_OF_POWER(Tab.SPECIALS, durable(1800)),
-    RING_OF_FLIGHT(Tab.SPECIALS, durable(1800)),
+    RING_OF_POWER(Tab.SPECIALS, () -> new EquipmentItem(EnumEquipmentInventory.RING, 1800)),
+    RING_OF_FLIGHT(Tab.SPECIALS, () -> new EquipmentItem(EnumEquipmentInventory.RING, 1800)),
     RING_OF_RECRUITMENT(Tab.SPECIALS, ItemRingOfRecruitment::new),
-    RING_OF_SUMMONING(Tab.SPECIALS, durable(256)),
-    RING_OF_DISPERSION(Tab.SPECIALS, durable(300)),
-    RING_OF_GATHERING(Tab.SPECIALS, stack(1)),
+    RING_OF_SUMMONING(Tab.SPECIALS, () -> new EquipmentItem(EnumEquipmentInventory.RING, 256)),
+    RING_OF_DISPERSION(Tab.SPECIALS, () -> new EquipmentItem(EnumEquipmentInventory.RING, 300)),
+    RING_OF_GATHERING(Tab.SPECIALS, () -> new EquipmentItem(EnumEquipmentInventory.RING, 0)),
     ANGRY_PEBBLE(Tab.ITEMS, ItemRegistry::plain),
     LORE_SCRAP(Tab.SPECIALS, variants("lore_scrap", 1)),
     TAINTED_POTION(Tab.HIDDEN, stack(1)),
     OCTINE_INGOT(Tab.ITEMS, ItemRegistry::plain),
     MUMMY_BAIT(Tab.SPECIALS, ItemRegistry::plain),
     SAP_SPIT(Tab.ITEMS, ItemRegistry::plain),
-    BARK_AMULET(Tab.SPECIALS, durable(14400)),
+    BARK_AMULET(Tab.SPECIALS, () -> new EquipmentItem(EnumEquipmentInventory.MISC, 14400)),
     EMPTY_AMATE_MAP(Tab.SPECIALS, ItemRegistry::plain),
     AMATE_MAP(Tab.SPECIALS, ItemRegistry::plain),
     BONE_WAYFINDER(Tab.SPECIALS, durable(10)),
-    MAGIC_ITEM_MAGNET(Tab.SPECIALS, durable(2048)),
+    MAGIC_ITEM_MAGNET(Tab.SPECIALS, () -> new EquipmentItem(EnumEquipmentInventory.MISC, 2048)),
     GEM_SINGER(Tab.SPECIALS, durable(28)),
     SHAMBLER_TONGUE(Tab.ITEMS, ItemRegistry::plain),
     RUNE_DOOR_KEY(Tab.ITEMS, stack(1)),

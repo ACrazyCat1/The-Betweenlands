@@ -12,5 +12,7 @@ public final class BetweenlandsKeyMappings {
     @SubscribeEvent
     public static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(RecruitmentKeys.USE_RING);
+        event.register(RecruitmentKeys.SECONDARY);
+        event.register(RecruitmentKeys.MENU);
     }
 }
