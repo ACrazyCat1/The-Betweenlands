@@ -13,6 +13,9 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import thebetweenlands.common.block.ConnectedSurfaceBlock;
 import thebetweenlands.common.block.VariantBlock;
+import thebetweenlands.common.block.structure.BlockMossBed;
+import thebetweenlands.common.block.structure.BlockRubberTap;
+import thebetweenlands.common.block.structure.BlockSpikeTrap;
 import thebetweenlands.common.block.plant.ConnectedBushBlock;
 
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.*;
@@ -22,7 +25,6 @@ final class LegacyVariantBlocks {
     private static final VoxelShape MAT = Block.box(0, 0, 0, 16, 2, 16);
     private static final VoxelShape JAR = Block.box(4, 0, 4, 12, 12, 12);
     private static final VoxelShape MACHINE = Block.box(1, 0, 1, 15, 15, 15);
-    private static final IntegerProperty AMOUNT = IntegerProperty.create("amount", 0, 15);
 
     private LegacyVariantBlocks() {}
 
@@ -118,7 +120,7 @@ final class LegacyVariantBlocks {
                 HORIZONTAL_FACING, LIT), "dungeon_wall_candle");
         add(registry, () -> new Block(copy(Blocks.STONE)), "weak_smooth_cragrock", "puffshroom");
         add(registry, () -> dry(copy(Blocks.MUD_BRICKS).noOcclusion(), HORIZONTAL_FACING, flag("urn")), "mud_brick_alcove");
-        add(registry, () -> dry(copy(Blocks.MUD_BRICKS), FACING), "mud_brick_spike_trap", "mud_tiles_spike_trap");
+        add(registry, () -> new BlockSpikeTrap(copy(Blocks.MUD_BRICKS).strength(10, 1200)), "mud_brick_spike_trap", "mud_tiles_spike_trap");
         add(registry, () -> dry(copy(Blocks.OAK_PLANKS), EnumProperty.create("frame_position", Frame.class),
                 flag("x_axis")), "portal_frame");
         add(registry, () -> dry(copy(Blocks.NETHER_PORTAL).lightLevel(s -> 15), HORIZONTAL_AXIS), "tree_portal");
@@ -150,11 +152,12 @@ final class LegacyVariantBlocks {
         add(registry, () -> wet(copy(Blocks.STONE), JAR, HORIZONTAL_FACING), "mortar");
         add(registry, () -> wet(copy(Blocks.GLASS), MACHINE), "grub_hub");
         add(registry, () -> wet(copy(Blocks.IRON_BLOCK), MACHINE, FACING_HOPPER, ENABLED), "syrmorite_hopper");
-        add(registry, () -> dry(copy(Blocks.OAK_PLANKS).noOcclusion(), HORIZONTAL_FACING, BED_PART, OCCUPIED), "moss_bed");
+        add(registry, () -> new BlockMossBed(copy(Blocks.GREEN_BED).strength(0.2F)), "moss_bed");
         add(registry, () -> wet(copy(Blocks.OAK_PLANKS), LegacyVariantBlocks::mothHouseShape, HORIZONTAL_FACING, ON_WALL), "moth_house");
         add(registry, () -> dry(copy(Blocks.WHITE_WOOL).noOcclusion(), EnumProperty.create("color", DyeColor.class)), "present");
         add(registry, () -> dry(copy(Blocks.STONE).noOcclusion(), HORIZONTAL_FACING, HALF), "repeller");
-        add(registry, () -> wet(copy(Blocks.OAK_PLANKS), JAR, HORIZONTAL_FACING, AMOUNT), "weedwood_rubber_tap", "syrmorite_rubber_tap");
+        add(registry, () -> new BlockRubberTap(copy(Blocks.OAK_PLANKS).strength(2), 540), "weedwood_rubber_tap");
+        add(registry, () -> new BlockRubberTap(copy(Blocks.IRON_BLOCK).strength(2), 260), "syrmorite_rubber_tap");
         add(registry, () -> dry(copy(Blocks.OAK_PLANKS).noOcclusion(), HORIZONTAL_FACING, flag("invisible")), "smoking_rack");
         add(registry, () -> wet(copy(Blocks.OAK_SIGN), JAR, ROTATION_16), "standing_weedwood_sign");
         add(registry, () -> wet(copy(Blocks.IRON_BLOCK), MACHINE, HORIZONTAL_FACING, HANGING), "steeping_pot");

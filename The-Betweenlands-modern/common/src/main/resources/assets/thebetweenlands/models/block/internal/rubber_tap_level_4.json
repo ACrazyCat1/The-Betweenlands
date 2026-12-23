@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "skin": "thebetweenlands:block/rubber_still",
+    "particle": "thebetweenlands:block/rubber_still"
+  },
+  "elements": [
+    {"from": [3.6, 4.373333, 7.76], "to": [12.4, 4.373333, 18.88], "faces": {"up": {"texture": "#skin", "uv": [0, 0, 8.8, 11.12]}}}
+  ]
+}

@@ -1,5 +1,29 @@
 {
   "variants": {
+    "facing=south,part=head": {
+      "model": "thebetweenlands:block/internal/moss_bed_head",
+      "y": 0
+    },
+    "facing=west,part=head": {
+      "model": "thebetweenlands:block/internal/moss_bed_head",
+      "y": 90
+    },
+    "facing=north,part=head": {
+      "model": "thebetweenlands:block/internal/moss_bed_head",
+      "y": 180
+    },
+    "facing=east,part=head": {
+      "model": "thebetweenlands:block/internal/moss_bed_head",
+      "y": 270
+    },
+    "facing=south,part=foot": {
+      "model": "thebetweenlands:block/internal/moss_bed",
+      "y": 0
+    },
+    "facing=west,part=foot": {
+      "model": "thebetweenlands:block/internal/moss_bed",
+      "y": 90
+    },
     "facing=north,part=foot": {
       "model": "thebetweenlands:block/internal/moss_bed",
       "y": 180
@@ -7,16 +31,6 @@
     "facing=east,part=foot": {
       "model": "thebetweenlands:block/internal/moss_bed",
       "y": 270
-    },
-    "facing=south,part=foot": {
-      "model": "thebetweenlands:block/internal/moss_bed"
-    },
-    "facing=west,part=foot": {
-      "model": "thebetweenlands:block/internal/moss_bed",
-      "y": 90
-    },
-    "part=head": {
-      "model": "thebetweenlands:block/internal/invisible"
     }
   }
 }

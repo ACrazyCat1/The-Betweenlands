@@ -73,7 +73,6 @@ public final class VariantBlock {
                 state = state.setValue(flag, flag == ENABLED || flag == STANDS || flag.getName().startsWith("is_"));
             }
         }
-        if (state.hasProperty(BED_PART)) state = state.setValue(BED_PART, BedPart.FOOT);
         if (state.hasProperty(TORCH)) state = state.setValue(TORCH, Direction.UP);
         if (state.hasProperty(FACING)) state = state.setValue(FACING, Direction.UP);
         if (state.hasProperty(HALF)) state = state.setValue(HALF, Half.BOTTOM);

@@ -37,8 +37,10 @@ def rounded(values):
     return [round(v, 6) for v in values]
 
 
-def elements(source, *, yaw=0, offset=(8, 24, 8), exclude=()):
+def elements(source, *, yaw=0, offset=(8, 24, 8), exclude=(), texture_size=None):
     _, parts, size = geometry(uncomment(source.read_text()), source.stem)
+    # Some legacy renderers supplied a padded atlas size instead of the ModelBase dimensions.
+    width, height = texture_size or (size["Width"], size["Height"])
 
     def pose(name):
         part = parts[name]
@@ -67,7 +69,7 @@ def elements(source, *, yaw=0, offset=(8, 24, 8), exclude=()):
             if cube.mirror:
                 uv['east'], uv['west'] = uv['west'], uv['east']
                 uv = {k: (c, b, a, e) for k, (a, b, c, e) in uv.items()}
-            scale = [16/size['Width'], 16/size['Height']] * 2
+            scale = [16/width, 16/height] * 2
             faces = {side: {'texture': '#skin', 'uv': rounded(a*b for a, b in zip(rect, scale))}
                      for side, rect in uv.items()}
             element = {'name': name, 'from': lower, 'to': upper, 'faces': faces}

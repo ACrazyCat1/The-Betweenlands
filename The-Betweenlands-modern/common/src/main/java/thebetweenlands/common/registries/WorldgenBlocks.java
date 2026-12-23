@@ -24,6 +24,7 @@ import thebetweenlands.common.block.container.BlockWeedwoodChest;
 import thebetweenlands.common.block.misc.BlockRope;
 import thebetweenlands.common.block.misc.BlockWithBounds;
 import thebetweenlands.common.block.structure.BlockBeamLensSupport;
+import thebetweenlands.common.block.structure.BlockSpikeTrap;
 import thebetweenlands.common.block.structure.BlockBeamRelay;
 import thebetweenlands.common.block.structure.BlockBeamTube;
 import thebetweenlands.common.block.plant.BlockUnderwaterDecoration;
@@ -138,6 +139,7 @@ final class WorldgenBlocks {
         if (definition.id().matches("druid_stone_[1-6]")) return new BlockDruidStone(properties);
         if (definition.id().equals("weedwood_chest")) return new BlockWeedwoodChest(properties.mapColor(MapColor.WOOD));
         switch (definition.id()) {
+            case "spike_trap" -> { return new BlockSpikeTrap(properties); }
             case "bulb_capped_mushroom", "flat_head_mushroom" -> { return new BetweenlandsMushroomBlock(properties); }
             case "edge_leaf", "edge_moss", "edge_shroom" -> { return new EdgePlantBlock(properties); }
             case "sundew", "weeping_blue" -> { return new HarvestDoublePlantBlock(properties, definition.id().equals("weeping_blue")); }

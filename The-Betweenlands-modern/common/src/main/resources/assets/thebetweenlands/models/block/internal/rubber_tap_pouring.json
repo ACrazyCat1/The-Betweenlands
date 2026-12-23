@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "skin": "thebetweenlands:block/rubber_flowing",
+    "particle": "thebetweenlands:block/rubber_flowing"
+  },
+  "elements": [
+    {"name": "flow1", "from": [7.5, 15.724986, 13.966952], "to": [8.5, 16.724986, 19.966952], "faces": {"east": {"texture": "#skin", "uv": [1.5, 1.5, 0.0, 1.75]}, "west": {"texture": "#skin", "uv": [3.25, 1.5, 1.75, 1.75]}, "up": {"texture": "#skin", "uv": [1.5, 1.5, 1.75, 0.0]}, "down": {"texture": "#skin", "uv": [1.75, 0.0, 2.0, 1.5]}, "north": {"texture": "#skin", "uv": [1.75, 1.5, 1.5, 1.75]}, "south": {"texture": "#skin", "uv": [3.5, 1.5, 3.25, 1.75]}}, "rotation": {"origin": [8.0, 16.224986, 16.966952], "axis": "x", "angle": 0, "thebetweenlands:euler_degrees": [-5.22, -0.0, 0.0]}},
+    {"name": "flow2", "from": [7.51, 0.449971, 13.933904], "to": [8.51, 16.449971, 14.933904], "faces": {"east": {"texture": "#skin", "uv": [0.25, 2.25, 0.0, 6.25]}, "west": {"texture": "#skin", "uv": [0.75, 2.25, 0.5, 6.25]}, "up": {"texture": "#skin", "uv": [0.25, 2.25, 0.5, 2.0]}, "down": {"texture": "#skin", "uv": [0.5, 2.0, 0.75, 2.25]}, "north": {"texture": "#skin", "uv": [0.5, 2.25, 0.25, 6.25]}, "south": {"texture": "#skin", "uv": [1.0, 2.25, 0.75, 6.25]}}}
+  ]
+}
