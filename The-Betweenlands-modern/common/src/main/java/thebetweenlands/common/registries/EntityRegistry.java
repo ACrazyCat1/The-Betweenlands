@@ -20,7 +20,10 @@ import thebetweenlands.common.entity.EntityTriggeredFallingBlock;
 import thebetweenlands.common.entity.draeton.EntityPullerChiromaw;
 import thebetweenlands.common.entity.draeton.EntityPullerDragonfly;
 import thebetweenlands.common.entity.draeton.EntityPullerFirefly;
+import thebetweenlands.common.entity.mobs.EntityAnadia;
+import thebetweenlands.common.entity.mobs.EntityAngler;
 import thebetweenlands.common.entity.mobs.EntityAshSprite;
+import thebetweenlands.common.entity.mobs.EntityBloodSnail;
 import thebetweenlands.common.entity.mobs.EntityBubblerCrab;
 import thebetweenlands.common.entity.mobs.EntityCaveFish;
 import thebetweenlands.common.entity.mobs.EntityChiromaw;
@@ -37,34 +40,49 @@ import thebetweenlands.common.entity.mobs.EntityFortressBoss;
 import thebetweenlands.common.entity.mobs.EntityFortressBossBlockade;
 import thebetweenlands.common.entity.mobs.EntityFortressBossSpawner;
 import thebetweenlands.common.entity.mobs.EntityFortressBossTurret;
+import thebetweenlands.common.entity.mobs.EntityFreshwaterUrchin;
 import thebetweenlands.common.entity.mobs.EntityFrog;
 import thebetweenlands.common.entity.mobs.EntityGasCloud;
 import thebetweenlands.common.entity.mobs.EntityGecko;
 import thebetweenlands.common.entity.mobs.EntityGiantToad;
 import thebetweenlands.common.entity.mobs.EntityGreebling;
 import thebetweenlands.common.entity.mobs.EntityGreeblingCoracle;
+import thebetweenlands.common.entity.mobs.EntityGreeblingVolarpadFloater;
 import thebetweenlands.common.entity.mobs.EntityJellyfish;
+import thebetweenlands.common.entity.mobs.EntityJellyfishCave;
+import thebetweenlands.common.entity.mobs.EntityLargeSludgeWorm;
 import thebetweenlands.common.entity.mobs.EntityLeech;
 import thebetweenlands.common.entity.mobs.EntityLurker;
+import thebetweenlands.common.entity.mobs.EntityMireSnail;
 import thebetweenlands.common.entity.mobs.EntityMireSnailEgg;
 import thebetweenlands.common.entity.mobs.EntityMovingSpawnerHole;
+import thebetweenlands.common.entity.mobs.EntityMultipartDummy;
+import thebetweenlands.common.entity.mobs.EntityMummyArm;
+import thebetweenlands.common.entity.mobs.EntityOlm;
 import thebetweenlands.common.entity.mobs.EntityPeatMummy;
 import thebetweenlands.common.entity.mobs.EntityPyrad;
 import thebetweenlands.common.entity.mobs.EntityRockSnot;
+import thebetweenlands.common.entity.mobs.EntityRockSnotTendril;
 import thebetweenlands.common.entity.mobs.EntityRootSprite;
 import thebetweenlands.common.entity.mobs.EntityShambler;
 import thebetweenlands.common.entity.mobs.EntitySiltCrab;
 import thebetweenlands.common.entity.mobs.EntitySludge;
+import thebetweenlands.common.entity.mobs.EntitySludgeJet;
 import thebetweenlands.common.entity.mobs.EntitySludgeMenace;
+import thebetweenlands.common.entity.mobs.EntitySludgeWorm;
 import thebetweenlands.common.entity.mobs.EntitySmollSludge;
 import thebetweenlands.common.entity.mobs.EntitySpiritTreeFaceLarge;
 import thebetweenlands.common.entity.mobs.EntitySpiritTreeFaceSmall;
+import thebetweenlands.common.entity.mobs.EntitySporeJet;
 import thebetweenlands.common.entity.mobs.EntitySporeling;
 import thebetweenlands.common.entity.mobs.EntitySwampHag;
 import thebetweenlands.common.entity.mobs.EntitySwarm;
 import thebetweenlands.common.entity.mobs.EntityTamedSpiritTreeFace;
 import thebetweenlands.common.entity.mobs.EntityTarBeast;
 import thebetweenlands.common.entity.mobs.EntityTarminion;
+import thebetweenlands.common.entity.mobs.EntityTermite;
+import thebetweenlands.common.entity.mobs.EntityTinySludgeWorm;
+import thebetweenlands.common.entity.mobs.EntityTinySludgeWormHelper;
 import thebetweenlands.common.entity.mobs.EntityVolatileSoul;
 import thebetweenlands.common.entity.mobs.EntityWallLamprey;
 import thebetweenlands.common.entity.mobs.EntityWallLivingRoot;
@@ -72,6 +90,7 @@ import thebetweenlands.common.entity.mobs.EntityWight;
 import thebetweenlands.common.entity.projectiles.EntityBLArrow;
 import thebetweenlands.common.entity.projectiles.EntityChiromawDroppings;
 import thebetweenlands.common.entity.projectiles.EntityPyradFlame;
+import thebetweenlands.common.entity.projectiles.EntitySnailPoisonJet;
 import thebetweenlands.common.entity.projectiles.EntityThrownTarminion;
 
 public final class EntityRegistry {
@@ -88,7 +107,8 @@ public final class EntityRegistry {
         // Width, height, tracking range in chunks, update interval in ticks, then mob data.
         SHARED_MODELS.add(EntityRegistry.<EntityDarkDruid>living("dark_druid", EntityDarkDruid::new,
                 MobCategory.MONSTER, 0.9F, 1.9F, 4, 3, () -> EntityDarkDruid.createAttributes(50), new Egg(0x000000, 0xFF0000)));
-        mob("angler", 0.8F, 0.7F, 4, 3, MobCategory.MONSTER, 20, new Egg(0x546332, 0x49FFFF));
+        SHARED_MODELS.add(EntityRegistry.<EntityAngler>living("angler", EntityAngler::new,
+                MobCategory.MONSTER, 0.8F, 0.7F, 4, 3, () -> EntityAngler.createAttributes(20), new Egg(0x546332, 0x49FFFF)));
         SHARED_MODELS.add(EntityRegistry.<EntitySludge>living("sludge", EntitySludge::new,
                 MobCategory.MONSTER, 1.1F, 1.2F, 4, 3, () -> EntitySludge.createAttributes(20), new Egg(0x726459, 0x726459)));
         SHARED_MODELS.add(EntityRegistry.<EntityWight>living("wight", EntityWight::new,
@@ -101,18 +121,23 @@ public final class EntityRegistry {
                 MobCategory.MONSTER, 0.7F, 0.3F, 4, 3, () -> EntityLeech.createAttributes(20), new Egg(0x804E3D, 0x635940)));
         SHARED_MODELS.add(EntityRegistry.<EntityDragonFly>living("dragonfly", EntityDragonFly::new,
                 MobCategory.AMBIENT, 0.9F, 0.5F, 4, 3, () -> EntityDragonFly.createAttributes(10), new Egg(0x356721, 0xC0FFEE)));
-        mob("blood_snail", 0.7F, 0.5F, 4, 3, MobCategory.MONSTER, 5, new Egg(0x8E9456, 0xB3261E));
-        mob("mire_snail", 0.75F, 0.6F, 4, 3, MobCategory.CREATURE, 5, new Egg(0x8E9456, 0xF2FA96));
+        SHARED_MODELS.add(EntityRegistry.<EntityBloodSnail>living("blood_snail", EntityBloodSnail::new,
+                MobCategory.MONSTER, 0.7F, 0.5F, 4, 3, () -> EntityBloodSnail.createAttributes(5), new Egg(0x8E9456, 0xB3261E)));
+        SHARED_MODELS.add(EntityRegistry.<EntityMireSnail>living("mire_snail", EntityMireSnail::new,
+                MobCategory.CREATURE, 0.75F, 0.6F, 4, 3, () -> EntityMireSnail.createAttributes(5), new Egg(0x8E9456, 0xF2FA96)));
         SHARED_MODELS.add(EntityRegistry.<EntityMireSnailEgg>living("mire_snail_egg", EntityMireSnailEgg::new,
                 MobCategory.CREATURE, 0.45F, 0.35F, 4, 3, () -> EntityMireSnailEgg.createAttributes(5), null));
         SHARED_MODELS.add(EntityRegistry.<EntityBLArrow>define("bl_arrow", EntityBLArrow::new, MobCategory.MISC, 0.5F, 0.5F, 4, 20));
-        object("snail_poison_jet", 0.25F, 0.25F, 4, 3);
+        SHARED_MODELS.add(EntityRegistry.<EntitySnailPoisonJet>define("snail_poison_jet", EntitySnailPoisonJet::new,
+                MobCategory.MISC, 0.25F, 0.25F, 4, 3));
         SHARED_MODELS.add(EntityRegistry.<EntityLurker>living("lurker", EntityLurker::new,
                 MobCategory.CREATURE, 1.6F, 0.9F, 4, 3, () -> EntityLurker.createAttributes(55), new Egg(0x283320, 0x827856)));
-        mob("termite", 0.9F, 0.6F, 4, 3, MobCategory.MONSTER, 8, new Egg(0xD9D7A7, 0xD99830));
+        SHARED_MODELS.add(EntityRegistry.<EntityTermite>living("termite", EntityTermite::new,
+                MobCategory.MONSTER, 0.9F, 0.6F, 4, 3, () -> EntityTermite.createAttributes(8), new Egg(0xD9D7A7, 0xD99830)));
         SHARED_MODELS.add(EntityRegistry.<EntityGiantToad>living("toad", EntityGiantToad::new,
                 MobCategory.CREATURE, 1.6F, 1.5F, 4, 3, () -> EntityGiantToad.createAttributes(60), new Egg(0x405C3B, 0x7ABA45)));
-        mob("olm", 0.95F, 0.25F, 4, 3, MobCategory.CREATURE, 8, new Egg(0xE8D8B8, 0xE79B7B));
+        SHARED_MODELS.add(EntityRegistry.<EntityOlm>living("olm", EntityOlm::new,
+                MobCategory.CREATURE, 0.95F, 0.25F, 4, 3, () -> EntityOlm.createAttributes(8), new Egg(0xE8D8B8, 0xE79B7B)));
         SHARED_MODELS.add(EntityRegistry.<EntityChiromaw>living("chiromaw", EntityChiromaw::new,
                 MobCategory.MONSTER, 0.7F, 0.9F, 4, 3, () -> EntityChiromaw.createAttributes(10), new Egg(0x142728, 0x7A4E42)));
         SHARED_MODELS.add(EntityRegistry.<EntityFrog>living("frog", EntityFrog::new,
@@ -138,7 +163,8 @@ public final class EntityRegistry {
         object("rope_node", 0.1F, 0.1F, 4, 1);
         object("grapping_hook_node", 0.1F, 0.1F, 4, 1);
         object("volarkite", 0.6F, 1.8F, 16, 20);
-        mob("mummy_arm", 0.7F, 0.7F, 4, 20, MobCategory.CREATURE, 20);
+        SHARED_MODELS.add(EntityRegistry.<EntityMummyArm>living("mummy_arm", EntityMummyArm::new,
+                MobCategory.CREATURE, 0.7F, 0.7F, 4, 20, () -> EntityMummyArm.createAttributes(20), null));
         object("angry_pebble", 0.25F, 0.25F, 4, 3);
         SHARED_MODELS.add(EntityRegistry.<EntityFortressBoss>living("fortress_boss", EntityFortressBoss::new,
                 MobCategory.MONSTER, 1.9F, 1.9F, 4, 1, () -> EntityFortressBoss.createAttributes(320), new Egg(0x000000, 0x00FFFA)));
@@ -154,7 +180,8 @@ public final class EntityRegistry {
         object("bl_elexir", 0.25F, 0.25F, 4, 20);
         mob("dreadful_mummy", 1.1F, 2.0F, 4, 1, MobCategory.MONSTER, 550, new Egg(0x000000, 0x591E08));
         object("sludge_ball", 0.75F, 0.75F, 4, 20);
-        object("spore_jet", 1.6F, 3.0F, 4, 1);
+        SHARED_MODELS.add(EntityRegistry.<EntitySporeJet>define("spore_jet", EntitySporeJet::new,
+                MobCategory.MISC, 1.6F, 3.0F, 4, 1));
         SHARED_MODELS.add(EntityRegistry.<EntitySmollSludge>living("smoll_sludge", EntitySmollSludge::new,
                 MobCategory.MONSTER, 0.7F, 0.7F, 4, 3, () -> EntitySmollSludge.createAttributes(14), new Egg(0x726459, 0x726459)));
         SHARED_MODELS.add(EntityRegistry.<EntityGreebling>living("greebling", EntityGreebling::new,
@@ -173,11 +200,15 @@ public final class EntityRegistry {
         SHARED_MODELS.add(EntityRegistry.<EntityRootSprite>living("root_sprite", EntityRootSprite::new,
                 MobCategory.CREATURE, 0.3F, 0.55F, 4, 3, () -> EntityRootSprite.createAttributes(5), new Egg(0x5D533D, 0x8F952B)));
         object("predator_arrow_guide", 0.1F, 0.1F, 4, 3);
-        mob("small_sludge_worm", 0.4375F, 0.3125F, 4, 3, MobCategory.MONSTER, 10, new Egg(0x6D3D39, 0x301411));
-        mob("tiny_sludge_worm", 0.3125F, 0.3125F, 4, 3, MobCategory.MONSTER, 4, new Egg(0xDAC2A7, 0x5C4639));
-        mob("large_sludge_worm", 0.8F, 0.8F, 4, 3, MobCategory.MONSTER, 60, new Egg(0x726459, 0xE2DED9));
+        SHARED_MODELS.add(EntityRegistry.<EntitySludgeWorm>living("small_sludge_worm", EntitySludgeWorm::new,
+                MobCategory.MONSTER, 0.4375F, 0.3125F, 4, 3, () -> EntitySludgeWorm.createAttributes(10), new Egg(0x6D3D39, 0x301411)));
+        SHARED_MODELS.add(EntityRegistry.<EntityTinySludgeWorm>living("tiny_sludge_worm", EntityTinySludgeWorm::new,
+                MobCategory.MONSTER, 0.3125F, 0.3125F, 4, 3, () -> EntityTinySludgeWorm.createAttributes(4), new Egg(0xDAC2A7, 0x5C4639)));
+        SHARED_MODELS.add(EntityRegistry.<EntityLargeSludgeWorm>living("large_sludge_worm", EntityLargeSludgeWorm::new,
+                MobCategory.MONSTER, 0.8F, 0.8F, 4, 3, () -> EntityLargeSludgeWorm.createAttributes(60), new Egg(0x726459, 0xE2DED9)));
         mob("tiny_worm_egg_sac", 1F, 0.5F, 4, 3, MobCategory.CREATURE, 5);
-        mob("tiny_sludge_worm_helper", 0.3125F, 0.3125F, 4, 3, MobCategory.MONSTER, 30, new Egg(0xDAC2A7, 0x5C4639));
+        SHARED_MODELS.add(EntityRegistry.<EntityTinySludgeWormHelper>living("tiny_sludge_worm_helper", EntityTinySludgeWormHelper::new,
+                MobCategory.MONSTER, 0.3125F, 0.3125F, 4, 3, () -> EntityTinySludgeWormHelper.createAttributes(30), new Egg(0xDAC2A7, 0x5C4639)));
         object("lurker_skin_raft", 1.25F, 0.25F, 4, 3);
         SHARED_MODELS.add(EntityRegistry.<EntityShambler>living("shambler", EntityShambler::new,
                 MobCategory.MONSTER, 0.95F, 1.25F, 4, 3, () -> EntityShambler.createAttributes(20), new Egg(0x14331C, 0xCD5472)));
@@ -192,7 +223,8 @@ public final class EntityRegistry {
         SHARED_MODELS.add(EntityRegistry.<EntityAshSprite>living("ash_sprite", EntityAshSprite::new,
                 MobCategory.MONSTER, 0.4F, 0.8F, 4, 3, () -> EntityAshSprite.createAttributes(14), new Egg(0x1B1F28, 0x721C16)));
         object("decay_pit_target", 5F, 5F, 4, 3);
-        object("sludge_jet", 1F, 2.5F, 4, 1);
+        SHARED_MODELS.add(EntityRegistry.<EntitySludgeJet>define("sludge_jet", EntitySludgeJet::new,
+                MobCategory.MISC, 1F, 2.5F, 4, 1));
         SHARED_MODELS.add(EntityRegistry.<EntityTriggeredFallingBlock>living("triggered_falling_block", EntityTriggeredFallingBlock::new,
                 MobCategory.CREATURE, 0.5F, 0.5F, 4, 3, () -> EntityTriggeredFallingBlock.createAttributes(5), null));
         mob("triggered_sludge_wall_jet", 0.5F, 0.5F, 4, 3, MobCategory.CREATURE, 5, new Egg(0x604C30, 0xFFD92C));
@@ -214,7 +246,8 @@ public final class EntityRegistry {
         object("lightning", 1F, 1F, 7, 20);
         object("resurrection", 0.1F, 0.1F, 4, 6);
         object("false_xp", 0.5F, 0.5F, 4, 20);
-        object("multipart_dummy", 0F, 0F, 4, 20);
+        SHARED_MODELS.add(EntityRegistry.<EntityMultipartDummy>define("multipart_dummy", EntityMultipartDummy::new,
+                MobCategory.MISC, 0F, 0F, 4, 20));
         object("draeton", 1.5F, 1.5F, 5, 3);
         SHARED_MODELS.add(EntityRegistry.<EntityPullerDragonfly>living("draeton_dragonfly", EntityPullerDragonfly::new,
                 MobCategory.AMBIENT, 0.9F, 0.5F, 5, 3, () -> EntityPullerDragonfly.createAttributes(10), null));
@@ -224,7 +257,8 @@ public final class EntityRegistry {
                 MobCategory.CREATURE, 0.7F, 0.9F, 5, 3, () -> EntityPullerChiromaw.createAttributes(50), null));
         SHARED_MODELS.add(EntityRegistry.<EntityChiromawGreeblingRider>living("chiromaw_greebling_rider", EntityChiromawGreeblingRider::new,
                 MobCategory.MONSTER, 0.7F, 0.9F, 4, 3, () -> EntityChiromawGreeblingRider.createAttributes(10), new Egg(0x142728, 0x7CB2AA)));
-        object("greebling_volarpad_floater", 1F, 1F, 4, 20);
+        SHARED_MODELS.add(EntityRegistry.<EntityGreeblingVolarpadFloater>define("greebling_volarpad_floater", EntityGreeblingVolarpadFloater::new,
+                MobCategory.MISC, 1F, 1F, 4, 20));
         object("betweenstone_pebble", 0.5F, 0.5F, 4, 20);
         mob("worm_ground_spawner", 3F, 0.5F, 4, 3, MobCategory.CREATURE, 5);
         SHARED_MODELS.add(EntityRegistry.<EntityChiromawMatriarch>living("chiromaw_matriarch", EntityChiromawMatriarch::new,
@@ -242,20 +276,24 @@ public final class EntityRegistry {
         SHARED_MODELS.add(EntityRegistry.<EntitySwarm>living("swarm", EntitySwarm::new,
                 MobCategory.MONSTER, 0.85F, 0.85F, 4, 3, () -> EntitySwarm.createAttributes(30), new Egg(0x292B3B, 0xE2D698)));
         object("fish_bait_item", 0.25F, 0.25F, 4, 3);
-        mob("anadia", 0.8F, 0.8F, 4, 3, MobCategory.CREATURE, 5, new Egg(0x5D633A, 0xB53D2F));
+        SHARED_MODELS.add(EntityRegistry.<EntityAnadia>living("anadia", EntityAnadia::new,
+                MobCategory.CREATURE, 0.8F, 0.8F, 4, 3, () -> EntityAnadia.createAttributes(5), new Egg(0x5D633A, 0xB53D2F)));
         object("betweenlands_fish_hook", 0.25F, 0.25F, 4, 3);
         object("fishing_spear", 0.25F, 0.25F, 4, 20);
         object("fishing_tackle_box_seat", 0.0F, 0.0F, 4, 3);
         SHARED_MODELS.add(EntityRegistry.<EntityRockSnot>living("rock_snot", EntityRockSnot::new,
                 MobCategory.CREATURE, 1F, 0.5F, 4, 3, () -> EntityRockSnot.createAttributes(10), new Egg(0xC4B7DB, 0x2D0000)));
-        object("rock_snot_tendril", 0.25F, 0.25F, 4, 20);
+        SHARED_MODELS.add(EntityRegistry.<EntityRockSnotTendril>define("rock_snot_tendril", EntityRockSnotTendril::new,
+                MobCategory.MISC, 0.25F, 0.25F, 4, 20));
         mob("mist_brige", 0.0F, 0.0F, 4, 3, MobCategory.CREATURE, 5);
         SHARED_MODELS.add(EntityRegistry.<EntityJellyfish>living("jellyfish", EntityJellyfish::new,
                 MobCategory.CREATURE, 0.8F, 0.8F, 4, 3, () -> EntityJellyfish.createAttributes(5), new Egg(0xFFEBE5, 0xFF506B)));
-        mob("jellyfish_cave", 0.8F, 0.8F, 4, 3, MobCategory.CREATURE, 5, new Egg(0xE0FFF6, 0x7CFFFF));
+        SHARED_MODELS.add(EntityRegistry.<EntityJellyfishCave>living("jellyfish_cave", EntityJellyfishCave::new,
+                MobCategory.CREATURE, 0.8F, 0.8F, 4, 3, () -> EntityJellyfishCave.createAttributes(5), new Egg(0xE0FFF6, 0x7CFFFF)));
         SHARED_MODELS.add(EntityRegistry.<EntityBubblerCrab>living("bubbler_crab", EntityBubblerCrab::new,
                 MobCategory.MONSTER, 0.7F, 0.5F, 4, 3, () -> EntityBubblerCrab.createAttributes(8), new Egg(0xD8D5CB, 0xC7692C)));
-        mob("freshwater_urchin", 0.6875F, 0.4375F, 4, 3, MobCategory.CREATURE, 3, new Egg(0x612E2E, 0x13363F));
+        SHARED_MODELS.add(EntityRegistry.<EntityFreshwaterUrchin>living("freshwater_urchin", EntityFreshwaterUrchin::new,
+                MobCategory.CREATURE, 0.6875F, 0.4375F, 4, 3, () -> EntityFreshwaterUrchin.createAttributes(3), new Egg(0x612E2E, 0x13363F)));
         object("bubbler_crab_bubble", 0.5F, 0.5F, 4, 1);
         SHARED_MODELS.add(EntityRegistry.<EntityCaveFish>living("cave_fish", EntityCaveFish::new,
                 MobCategory.CREATURE, 0.6F, 0.4F, 4, 3, () -> EntityCaveFish.createAttributes(3), new Egg(0xFF8000, 0xE6E6E6)));

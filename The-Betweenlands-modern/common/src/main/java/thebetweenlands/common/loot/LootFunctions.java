@@ -18,7 +18,7 @@ import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import thebetweenlands.common.entity.EntityModelMob;
+import thebetweenlands.common.entity.mobs.EntityAnadia;
 import thebetweenlands.common.item.LegacyItem;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.ItemRegistry;
@@ -56,7 +56,7 @@ public final class LootFunctions {
         public LootItemFunctionType<Count> getType() { return TYPE; }
 
         public ItemStack apply(ItemStack stack, LootContext context) {
-            if (context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof EntityModelMob fish && end > start) {
+            if (context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof EntityAnadia fish && end > start) {
                 float size = fish.lootState().getFloat("fishSize");
                 int count = min + Mth.floor((Mth.clamp(size, start, end) - start) / (end - start) * (max - min));
                 if (count <= stack.getMaxStackSize()) stack.setCount(count);
@@ -77,7 +77,7 @@ public final class LootFunctions {
             if (!stack.is(ItemRegistry.ANADIA.get())) return stack;
             var level = context.getLevel();
             var id = BlockRegistry.id("anadia");
-            if (!(BuiltInRegistries.ENTITY_TYPE.get(id).create(level) instanceof EntityModelMob fish)) return stack;
+            if (!(BuiltInRegistries.ENTITY_TYPE.get(id).create(level) instanceof EntityAnadia fish)) return stack;
             Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
             fish.setPos(origin == null ? Vec3.ZERO : origin);
             var params = new LootParams.Builder(level).withParameter(LootContextParams.THIS_ENTITY, fish)
@@ -85,21 +85,7 @@ public final class LootFunctions {
             CompoundTag data = fish.lootState();
             data.putString("id", id.toString());
             if (randomize) {
-                var random = context.getRandom();
-                int head = random.nextInt(3);
-                int body = random.nextInt(3);
-                int tail = random.nextInt(3);
-                float size = Math.round(Math.max(0.125F, random.nextFloat()) * 16F) / 16F;
-                data.putByte("headType", (byte) head);
-                data.putByte("bodyType", (byte) body);
-                data.putByte("tailType", (byte) tail);
-                data.putFloat("fishSize", size);
-                var biome = level.getBiome(fish.blockPosition());
-                int color = biome.is(BlockRegistry.id("deep_waters")) ? 3 : biome.is(BlockRegistry.id("patchy_islands")) ? 5
-                        : biome.is(BlockRegistry.id("coarse_islands")) || biome.is(BlockRegistry.id("raised_isles")) ? 4 : 2;
-                data.putByte("fishColour", (byte) color);
-                float stamina = Math.max(Math.round(size * (head + 1) + body + 1 + (tail + 1) * 2F) / 2F, 3.5F);
-                data.putBoolean("isTreasureFish", color == 3 ? stamina >= 4.5F && size >= 0.5F : stamina >= 5 && size >= 0.875F);
+                fish.randomiseAnadiaProperties(context.getRandom());
                 rollPart(context, params, data, "head", "head");
                 rollPart(context, params, data, "body", "body");
                 rollPart(context, params, data, "tail", "tail");
