@@ -25,6 +25,7 @@ import thebetweenlands.common.item.ItemNet;
 import thebetweenlands.common.item.ItemRingOfRecruitment;
 import thebetweenlands.common.item.ItemSkullMask;
 import thebetweenlands.common.item.LegacyItem;
+import thebetweenlands.common.item.tools.ItemBLFishingRod;
 
 // Resolve items after registration so deferred loaders never construct a second instance.
 public enum ItemRegistry implements Supplier<Item> {
@@ -197,7 +198,7 @@ public enum ItemRegistry implements Supplier<Item> {
     SIMPLE_SLINGSHOT(Tab.GEARS, durable(64)),
     CHIROBARB_ERUPTER(Tab.SPECIALS, durable(64)),
     CHIROBARB_SHOCK_ERUPTER(Tab.SPECIALS, durable(64)),
-    WEEDWOOD_FISHING_ROD(Tab.GEARS, durable(256)),
+    WEEDWOOD_FISHING_ROD(Tab.GEARS, ItemBLFishingRod::new),
     FISHING_SPEAR(Tab.GEARS, durable(64)),
     FISHING_SPEAR_AMPHIBIOUS(Tab.GEARS, durable(64)),
     FISHING_SPEAR_AMPHIBIOUS_ROBUST(Tab.GEARS, durable(128)),

@@ -98,6 +98,7 @@ import thebetweenlands.common.entity.mobs.EntityWallLamprey;
 import thebetweenlands.common.entity.mobs.EntityWallLivingRoot;
 import thebetweenlands.common.entity.mobs.EntityWight;
 import thebetweenlands.common.entity.projectiles.EntityBLArrow;
+import thebetweenlands.common.entity.projectiles.EntityBLFishHook;
 import thebetweenlands.common.entity.projectiles.EntityChiromawDroppings;
 import thebetweenlands.common.entity.projectiles.EntityPyradFlame;
 import thebetweenlands.common.entity.projectiles.EntitySapSpit;
@@ -302,7 +303,8 @@ public final class EntityRegistry {
         object("fish_bait_item", 0.25F, 0.25F, 4, 3);
         SHARED_MODELS.add(EntityRegistry.<EntityAnadia>living("anadia", EntityAnadia::new,
                 MobCategory.CREATURE, 0.8F, 0.8F, 4, 3, () -> EntityAnadia.createAttributes(5), new Egg(0x5D633A, 0xB53D2F)));
-        object("betweenlands_fish_hook", 0.25F, 0.25F, 4, 3);
+        SHARED_MODELS.add(EntityRegistry.<EntityBLFishHook>define("betweenlands_fish_hook", EntityBLFishHook::new,
+                MobCategory.MISC, 0.25F, 0.25F, 4, 3));
         object("fishing_spear", 0.25F, 0.25F, 4, 20);
         object("fishing_tackle_box_seat", 0.0F, 0.0F, 4, 3);
         SHARED_MODELS.add(EntityRegistry.<EntityRockSnot>living("rock_snot", EntityRockSnot::new,
