@@ -7,7 +7,6 @@ import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
@@ -31,7 +30,6 @@ import thebetweenlands.common.entity.mobs.EntityGecko;
 import thebetweenlands.common.entity.mobs.EntitySwampHag;
 import thebetweenlands.common.fluid.BetweenlandsLiquid;
 import thebetweenlands.common.registries.BlockRegistry;
-import thebetweenlands.common.registries.CreativeTabRegistry;
 import thebetweenlands.common.registries.EntityRegistry;
 import thebetweenlands.common.registries.ItemRegistry;
 import thebetweenlands.common.registries.WorldgenRegistry;
@@ -88,20 +86,13 @@ public final class BetweenlandsNeoForge {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         CHUNK_GENERATORS.register(modBus);
-        register(Registries.CREATIVE_MODE_TAB, CreativeTabRegistry::register, modBus);
-        register(Registries.ENTITY_TYPE, EntityRegistry::register, modBus);
-        register(Registries.DENSITY_FUNCTION_TYPE, WorldgenRegistry::registerDensityFunctions, modBus);
-        register(Registries.CARVER, WorldgenRegistry::registerCarvers, modBus);
-        register(Registries.FEATURE, WorldgenRegistry::registerFeatures, modBus);
-        register(Registries.STRUCTURE_TYPE, WorldgenRegistry::registerStructures, modBus);
-        register(Registries.STRUCTURE_PIECE, WorldgenRegistry::registerStructurePieces, modBus);
-        register(Registries.BLOCK_ENTITY_TYPE, WorldgenRegistry::registerBlockEntities, modBus);
-    }
-
-    private static <T> void register(ResourceKey<? extends Registry<T>> registry,
-                                     Consumer<WorldgenRegistry.Registrar<T>> entries, IEventBus bus) {
-        DeferredRegister<T> register = DeferredRegister.create(registry, BlockRegistry.MOD_ID);
-        entries.accept((name, factory) -> register.register(name, factory));
-        register.register(bus);
+        thebetweenlands.common.registries.Registries.INSTANCE.init(new WorldgenRegistry.RegistryRegistrar() {
+            @Override
+            public <T> void register(Registry<T> registry, Consumer<WorldgenRegistry.Registrar<T>> entries) {
+                DeferredRegister<T> register = DeferredRegister.create(registry.key(), BlockRegistry.MOD_ID);
+                entries.accept((name, factory) -> register.register(name, factory));
+                register.register(modBus);
+            }
+        });
     }
 }

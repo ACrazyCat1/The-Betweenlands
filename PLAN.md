@@ -2,16 +2,16 @@
 
 ## Current handoff
 
-- **Baseline** — Compared Forge 1.12.2 (`eafac1c21`) with the 1.21.1 source at `f9fbc4a`. The port generates the dimension and has substantial building, plant and client work. Survival entry, natural spawning and progression remain open.
-- **Evidence** — Reconciled block IDs, loader entry points, data, sound files and texture contents. Reviewed selected generation, entity and event paths. Historical play checks are listed [below](#verification-record). This audit ran no game or Gradle build.
-- **Next feature** — Route NeoForge sound registration through the [shared registry list](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/Registries.java). [BetweenlandsNeoForge](The-Betweenlands-modern/neoforge/src/main/java/thebetweenlands/neoforge/BetweenlandsNeoForge.java) enumerates registries independently and skips `SOUND_EVENT`. Check all 355 IDs on each loader, then check playback separately.
+- **Result** — NeoForge now uses the same `Registries.INSTANCE.init` list as Fabric and Forge, including `SOUND_EVENT`. It still binds deferred registers to the mod event bus.
+- **Evidence** — Temporary startup listeners on all three dedicated servers reported exactly the 355 Betweenlands sound IDs in the legacy and shared registries and both `sounds.json` files. Removed the listeners after verification.
+- **Next check** — Join a NeoForge server and confirm playback of a registered sound such as `thebetweenlands:grub_hub_suck`. Server checks cover registration only.
 - **Open discrepancies** — Structure random streams, missing underwater Goop ID, vanilla bedrock floor, language collisions and incomplete loot are tracked below. Keep [reported bugs](BUGS.md) open until their symptoms are checked.
 
 ## Next steps
 
 The proposed first survival milestone is a round trip from a Druid Circle into the Betweenlands, with a working return portal after reload. These steps are in suggested order. Take one feature per session and split larger steps at the listed dependencies.
 
-1. **Align loader registration.** Have NeoForge use the same `Registries.init` sequence as Fabric and Forge. Preserve NeoForge's event bus and deferred registration. Compare the resulting registry keys on dedicated servers and check a registered sound after a client joins. Then reconcile the separate fluid, item and debug generator setup in `preInit`.
+1. **Align loader registration.** Shared sound registration is verified on all three servers. Check client playback, then reconcile NeoForge's separate fluid, item and debug generator setup with shared `preInit`.
 2. **Make language conversion repeatable.** Fix `tools/convert_lang.py` against the modern translation keys. Resolve variant collisions against 1.12.2, retain debug and port-specific entries, then compare two preview runs across all eight languages. Require unique keys and review every lost translation before writing shared assets.
 3. **Restore the dimension floor.** Match [BiomeGenerator](The-Betweenlands/src/main/java/thebetweenlands/common/world/gen/biome/generator/BiomeGenerator.java) in [the noise settings](The-Betweenlands-modern/common/src/main/resources/data/thebetweenlands/worldgen/noise_settings/betweenlands.json). Check fresh bottom layers for `betweenlands_bedrock`, carver protection and tree replacement. Keep existing chunks intact.
 4. **Trace structure placement.** Follow [ChunkGeneratorBetweenlands.populate](The-Betweenlands/src/main/java/thebetweenlands/common/world/gen/ChunkGeneratorBetweenlands.java) through biome decoration. Record the sequence of random draws for a giant tree in `BiomeDecoratorSwamplands`. Compare attempts, coordinates, rejected sites and orientation with [LegacyStructureSites](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/world/gen/feature/structure/LegacyStructureSites.java) and `GiantTreeStructure` under equivalent inputs. Restore the original sequence, including preceding draws. Trace `RuinFeatures` and its Overworld Druid Circle path separately before building its encounter.
