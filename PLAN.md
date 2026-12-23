@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Moved AI and species behavior into the original classes. The [mob checklist](ENTITIES.md#original-mob-class-checklist) distinguishes 34 files with gameplay from 15 with setup only. The AI package matches the 31 original Java paths.
-- **Evidence** — Compiled Fabric, Forge and NeoForge. A temporary Fabric GameTest checked registered classes and NBT round trips for all 78 living types, puppet pathing, selected combat goals, taming, scent timers and possession. Registration data matched the previous dimensions, category, tracking, health and egg colors.
-- **Gaps** — 26 living types still use the shared preview body. Client rendering, multiplayer and full species parity remain unverified. Recruitment still uses the offhand and lacks the original equipment slot, blockade input and HUD.
-- **Next** — Compare EntityDarkDruid with its original implementation, including casting, teleport timing and particles. Update the checklist and verify the encounter in game.
+- **Result** — Removed nine invisible rope pieces that could render as a white panel over the inactive Menhir's stone side.
+- **Evidence** — All 114 remaining faces sample opaque pixels from the original inactive texture.
+- **Gaps** — In-game appearance remains unverified.
+- **Next** — Check all four Menhir orientations in Fabric after a resource reload.
 
 ## Next steps
 

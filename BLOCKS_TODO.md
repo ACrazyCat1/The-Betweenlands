@@ -110,7 +110,7 @@ Review block entities, spawners, traps, multiblock checks, and encounter hooks f
 - **BlockSpikeTrap** — `spike_trap`. All three traps use the original six facing selectors and inactive cubes. Restore tile entity triggers, animation, active overlays and damage.
 - **BlockTarBeastSpawner** — `tar_beast_spawner`
 - **BlockTarLootPot** — `tar_loot_pot`
-- **BlockWaystone** — `waystone`. Player-facing placement and random worldgen facing are implemented. Check placement, generation and reload for orientation and the reported white rectangle.
+- **BlockWaystone** — `waystone`. Player-facing placement and random worldgen facing are implemented. Inactive models omit transparent ropes. Verify the stone side and orientation after placement, generation and reload.
 - **BlockWormDungeonPillar** — `worm_dungeon_pillar`
 
 ### Workstations, storage, and interactive blocks
