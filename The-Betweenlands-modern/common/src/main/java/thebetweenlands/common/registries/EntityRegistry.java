@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityModelObject;
+import thebetweenlands.common.entity.EntityTinyWormEggSac;
 import thebetweenlands.common.entity.EntityTriggeredFallingBlock;
 import thebetweenlands.common.entity.draeton.EntityPullerChiromaw;
 import thebetweenlands.common.entity.draeton.EntityPullerDragonfly;
@@ -223,7 +224,8 @@ public final class EntityRegistry {
                 MobCategory.MONSTER, 0.3125F, 0.3125F, 4, 3, () -> EntityTinySludgeWorm.createAttributes(4), new Egg(0xDAC2A7, 0x5C4639)));
         SHARED_MODELS.add(EntityRegistry.<EntityLargeSludgeWorm>living("large_sludge_worm", EntityLargeSludgeWorm::new,
                 MobCategory.MONSTER, 0.8F, 0.8F, 4, 3, () -> EntityLargeSludgeWorm.createAttributes(60), new Egg(0x726459, 0xE2DED9)));
-        mob("tiny_worm_egg_sac", 1F, 0.5F, 4, 3, MobCategory.CREATURE, 5);
+        SHARED_MODELS.add(EntityRegistry.<EntityTinyWormEggSac>living("tiny_worm_egg_sac", EntityTinyWormEggSac::new,
+                MobCategory.CREATURE, 1F, 0.5F, 4, 3, () -> EntityTinyWormEggSac.createAttributes(5), null));
         SHARED_MODELS.add(EntityRegistry.<EntityTinySludgeWormHelper>living("tiny_sludge_worm_helper", EntityTinySludgeWormHelper::new,
                 MobCategory.MONSTER, 0.3125F, 0.3125F, 4, 3, () -> EntityTinySludgeWormHelper.createAttributes(30), new Egg(0xDAC2A7, 0x5C4639)));
         object("lurker_skin_raft", 1.25F, 0.25F, 4, 3);
