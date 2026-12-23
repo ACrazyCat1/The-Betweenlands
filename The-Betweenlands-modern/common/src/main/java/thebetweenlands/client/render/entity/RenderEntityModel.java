@@ -171,7 +171,7 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
             };
             poses.scale(-scale, -scale, scale);
             float age = entity.tickCount + partialTick;
-            if (!id.equals("swarm")) {
+            if (!id.equals("swarm") && !id.equals("decay_pit_target")) {
                 poses.mulPose(Axis.YP.rotationDegrees(180 + yaw));
             }
             for (Layer layer : layers(entity)) {
@@ -192,13 +192,35 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
                 }
             }
             poses.popPose();
-            if (id.equals("firefly") || id.equals("draeton_firefly")) {
+            if (id.equals("decay_pit_target") && layers(entity).size() == 2) {
+                decayPit(MotionInput.of(id, entity, partialTick), poses, buffers, light);
+            } else if (id.equals("firefly") || id.equals("draeton_firefly")) {
                 halo(poses, buffers, ((EntityModelMob) entity).glow(partialTick), age);
             } else if (id.equals("chiromaw_hatchling")) {
                 food(MotionInput.of(id, entity, partialTick), poses, buffers, light);
             }
         }
         super.render(entity, yaw, partialTick, poses, buffers, light);
+    }
+
+    private void decayPit(MotionInput frame, PoseStack poses, MultiBufferSource buffers, int light) {
+        EntityBeam.chains(frame, entityRenderDispatcher.camera, poses, buffers);
+        Layer shield = variants.get(1).getFirst();
+        float ticks = frame.value("AnimationTicks", frame.age() % 360);
+        for (int i = 0; i < 16; i++) {
+            // Shield eight has a half-degree offset in EntityDecayPitTarget.
+            float offset = i == 7 ? 157 : i * 22.5F;
+            int direction = (i & 1) == 0 ? 1 : -1;
+            float angle = direction * ticks + offset;
+            float radians = angle * Mth.DEG_TO_RAD;
+            float wobble = Math.max(0, direction * Mth.sin(angle * 0.14F) * 1.2F);
+            poses.pushPose();
+            poses.translate(-Mth.sin(radians) * 2.825, 4.5 + wobble, Mth.cos(radians) * 2.825);
+            poses.scale(-1, -1, 1);
+            poses.mulPose(Axis.YP.rotationDegrees(angle + 180));
+            shield.draw(frame, poses, buffers, light);
+            poses.popPose();
+        }
     }
 
     private void food(MotionInput frame, PoseStack poses, MultiBufferSource buffers, int light) {

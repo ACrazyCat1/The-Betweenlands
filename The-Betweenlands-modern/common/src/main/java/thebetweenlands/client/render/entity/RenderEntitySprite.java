@@ -46,6 +46,10 @@ final class RenderEntitySprite extends EntityRenderer<Entity> {
     @Override
     public void render(Entity entity, float yaw, float partialTick, PoseStack poses, MultiBufferSource buffers, int light) {
         if (!entity.isInvisible()) {
+            if (id.equals("predator_arrow_guide") && guide(entity, partialTick, poses, buffers)) {
+                super.render(entity, yaw, partialTick, poses, buffers, light);
+                return;
+            }
             if (id.equals("volatile_soul")) {
                 trail((EntityModelObject) entity, partialTick, poses, buffers);
                 light = LightTexture.FULL_BRIGHT;
@@ -88,6 +92,17 @@ final class RenderEntitySprite extends EntityRenderer<Entity> {
             poses.popPose();
         }
         super.render(entity, yaw, partialTick, poses, buffers, light);
+    }
+
+    private boolean guide(Entity entity, float partial, PoseStack poses, MultiBufferSource buffers) {
+        var channels = MotionInput.channels(entity);
+        if (!channels.contains("TargetId", 99)) return false;
+        Entity target = entity.level().getEntity(channels.getInt("TargetId"));
+        if (target == null || target == entity) return false;
+        Vec3 end = target.getEyePosition(partial).subtract(entity.getPosition(partial));
+        EntityBeam.draw(entityRenderDispatcher.camera, poses.last(), buffers.getBuffer(RenderType.eyes(texture)),
+                end, Vec3.ZERO, 0.05F, 0, 2, 0xFF23506E);
+        return true;
     }
 
     private void trail(EntityModelObject entity, float partial, PoseStack poses, MultiBufferSource buffers) {
