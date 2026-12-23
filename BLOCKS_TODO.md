@@ -2,9 +2,9 @@
 
 Each ID uses the `thebetweenlands` namespace. Class names refer to the legacy implementation. See the [port roadmap](PLAN.md) for priorities.
 
-**Source inventory** — Of 581 legacy block IDs, 458 are registered with blockstate JSON, one maps to a waterlogged state and [122 remain to review](#unregistered-block-ids). The registered section lists known gaps and checks for a subset of the 458.
+**Source inventory** — 580 of 581 active legacy IDs have matching registrations and blockstate JSON. `glowing_goop_underwater` maps to waterlogged `glowing_goop`. The [122 newest registrations](#newly-registered-blocks) still need gameplay and visual checks.
 
-To refresh the count, compare lowercased active block fields in the original `BlockRegistry` with `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks`, `WorldgenBlocks` (including `data/thebetweenlands/legacy/worldgen_blocks.json`) and the four liquid blocks. Check blockstates and drops separately. The 354 block loot tables leave 104 IDs to classify against Java drops and intentional no-drop behavior.
+To refresh the count, compare lowercased active block fields in the original `BlockRegistry` with `BetweenlandsBlocks`, `PlantBlocks`, `TreeBlocks`, `WorldgenBlocks` (including `data/thebetweenlands/legacy/worldgen_blocks.json`), `LegacyVariantBlocks` and the four liquid blocks. Check blockstates and drops separately. The 354 block loot tables leave 226 IDs to classify against Java drops and intentional no-drop behavior.
 
 ## Registered blocks with parity work remaining
 
@@ -133,7 +133,11 @@ Review attachment, orientation, and traversal behavior.
 
 - **BlockRope** — `rope`
 
-## Unregistered block IDs
+## Newly registered blocks
+
+All IDs below have block items, models and blockstates. Fabric exposed 9,076 state combinations for these IDs, all covered by selectors. Check gameplay against each original class before treating it as complete. Static poses replace several legacy renderers for now. Verify connected textures, tints, orientation, multipart assembly and collision shapes, especially rune doors, signs and equipment. Restore animated and inventory-dependent rendering with the block entities.
+
+46 IDs use `waterlogged` and `water_type`, including panes, lattice, slopes, stairs, mats, panels, lanterns, pots and filters. Test source retention, pickup, fluid ticks, breaking and reload with fresh, swamp and stagnant water. Puddles and algae remain surface blocks. Mud Tiles Water retains its separate trap ID.
 
 ### Fluids and aquatic blocks
 
@@ -173,7 +177,7 @@ Port growth, substrate checks, state variants, color providers, and sickle and s
 
 ### Building variants and decorative shapes
 
-Port variant states, subtype items, model geometry, and render layers. The unregistered stairs require the Cragrock or Carved Mud Brick state.
+Check creative dye and crystal variants, rotated panel placement, slope corners and render layers. The four decayed stairs use their decay textures over the shared carved mud brick base. Check the base again when carved brick variants are restored.
 
 - **BlockAmatePaperPane** — `amate_paper_pane_1`, `amate_paper_pane_2`, `amate_paper_pane_3`
 - **BlockBLColored** — `samite`
@@ -236,8 +240,8 @@ Port inventory and block-entity data, menus and processing rules, placement and 
 - **BlockBarrel** — `weedwood_barrel`, `syrmorite_barrel`
 - **BlockCenser** — `censer`
 - **BlockCompostBin** — `compost_bin`
-- **BlockCrabPot** — `crab_pot`. Port waterlogging, bait, and catch behavior.
-- **BlockCrabPotFilter** — `crab_pot_filter`. Port waterlogging and filtering behavior.
+- **BlockCrabPot** — `crab_pot`. Verify waterlogging and restore bait and catch behavior.
+- **BlockCrabPotFilter** — `crab_pot_filter`. Verify waterlogging and restore filtering behavior.
 - **BlockFilteredSiltGlassJar** — `filtered_silt_glass_jar`
 - **BlockFishTrimmingTable** — `fish_trimming_table`
 - **BlockFishingTackleBox** — `fishing_tackle_box`

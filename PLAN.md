@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — [Registry comparison](#registry-parity) covers all 20 original classes, the 13 shared classes and the three loader entry points at `a7dbeb1`. All loaders share `init`. NeoForge still duplicates `preInit`.
-- **Evidence** — Traced source declarations, callers and block item factories. Earlier dedicated server checks found the same 355 sound IDs on each loader. Client playback of `thebetweenlands:grub_hub_suck` on NeoForge remains open.
-- **Next feature** — Adapt [BetweenlandsNeoForge](The-Betweenlands-modern/neoforge/src/main/java/thebetweenlands/neoforge/BetweenlandsNeoForge.java) to the shared `preInit` path. Keep the current IDs and behavior stable during that change.
-- **Decision** — Waterlogging replaces separate submerged blocks where it preserves gameplay. Glowing Goop uses one block. Check facing, light, drops and retained fluid on reload. Keep existing saved variants compatible.
+- **Result** — All 581 legacy IDs are accounted for. [LegacyVariantBlocks](The-Betweenlands-modern/common/src/main/java/thebetweenlands/common/registries/LegacyVariantBlocks.java) adds 122 IDs, including 46 that retain fresh, swamp or stagnant water. The existing submerged Goop mapping remains intact. The Blocks tab includes dye and Dentrothyst variants.
+- **Evidence** — All three loaders compiled. Fabric initialized 580 blocks through the EULA prompt. A temporary registry comparison matched all 9,076 added state combinations to selectors. Minecraft parsed the 122 blockstate files and 428 referenced models. The server still reported missing Gecko and Swamp Hag data fixers.
+- **Gaps** — Registration and model coverage only. [Parity checks](BLOCKS_TODO.md#newly-registered-blocks) include special interactions, block entities, shapes, drops, custom rendering and fluid persistence. Client visuals and in-world placement remain unverified.
+- **Next** — Check crab pot and filter placement, bucket pickup, breaking and reload in each supported fluid. Restore the original submerged placement and survival rules alongside bait and catch handling.
 
 ## Next steps
 
@@ -54,12 +54,12 @@ Count active declarations and registration calls in the [legacy registries](The-
 
 | Area | 1.12.2 reference | 1.21.1 source and remaining work |
 | --- | --- | --- |
-| Blocks | 581 active IDs | 458 match by ID and have blockstates. `glowing_goop_underwater` maps to waterlogged `glowing_goop`. [122 IDs remain to review](BLOCKS_TODO.md#unregistered-block-ids). Check the 128 [catalog entries](The-Betweenlands-modern/common/src/main/resources/data/thebetweenlands/legacy/worldgen_blocks.json) in `WorldgenBlocks.create` for missing behavior. |
+| Blocks | 581 active IDs | 580 match by ID and have blockstates. `glowing_goop_underwater` maps to waterlogged `glowing_goop`. [122 newly registered blocks need gameplay checks](BLOCKS_TODO.md#newly-registered-blocks). Check the 128 [catalog entries](The-Betweenlands-modern/common/src/main/resources/data/thebetweenlands/legacy/worldgen_blocks.json) in `WorldgenBlocks.create` for missing behavior. |
 | Items and tabs | 290 item fields before block items and metadata variants | 19 explicit entries in `ItemRegistry` and `PlantItems`, including two aliases. Automatic block items and buckets are separate. Preserve subtype identity, e.g. Slimy Bone came from `EnumItemMisc`. Six tabs exist with temporary icons and an empty Specials tab. |
 | Fluids | 10 named fluids | Swamp Water, Stagnant Water, Tar and Rubber have source, flowing, block and bucket registrations. Fog, Shallowbreath, Dye Fluid, Drinkable Brew, Clean Water and Fish Oil remain. Check swimming audio, effects and equipment interactions. |
 | Block entities | 66 registrations | `loot_vessel` covers four blocks. `offering_table` and `weedwood_chest` are the other two types. Verify inventory, interaction, rendering, persistence and sync separately. |
 | Recipes and advancements | 516 recipe files plus `_factories.json`, Java recipes and 121 advancement files | No recipe or advancement data yet. Include custom factories, criteria, rewards and unlock conditions. |
-| Loot | 64 entity, 31 general and 2 animator tables | 2 entity and 354 block tables. Review the 104 blocks without tables for Java drops or intentional no-drop rules. `StructurePlacement` assigns keys such as `loot/idol_heads_chest` whose tables are absent. |
+| Loot | 64 entity, 31 general and 2 animator tables | 2 entity and 354 block tables. Review the 226 blocks without tables for Java drops or intentional no-drop rules. `StructurePlacement` assigns keys such as `loot/idol_heads_chest` whose tables are absent. |
 | World generation | 10 biomes, original layers, generators and decorators | All 10 biome IDs, density functions, caves, ravines, ores and surface and underground passes exist. Audit Floating Islands, giant roots and missing decoration passes. |
 | Structures | Biome and Overworld placement, layouts, location state and encounters | 15 `RuinFeatures` entries with configured and placed data, plus a separate giant tree structure. Check per-site placement and interiors. The Sludge Worm light tower covers only part of the dungeon. |
 | Entities | 128 entity registrations | Gecko and Swamp Hag have attributes, AI, renderers and loot tables. All 10 biome spawner maps are empty. No shared legacy population system yet. |
