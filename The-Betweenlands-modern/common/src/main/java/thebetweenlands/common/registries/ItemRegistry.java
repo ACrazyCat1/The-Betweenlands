@@ -18,6 +18,7 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import thebetweenlands.common.block.terrain.BlockLifeCrystalStalactite;
 import thebetweenlands.common.capability.equipment.EnumEquipmentInventory;
 import thebetweenlands.common.item.EquipmentItem;
+import thebetweenlands.common.item.InventoryItemOpener;
 import thebetweenlands.common.item.ItemAmuletSlot;
 import thebetweenlands.common.item.ItemChiromawEgg;
 import thebetweenlands.common.item.ItemChiromawTame;
@@ -129,10 +130,10 @@ public enum ItemRegistry implements Supplier<Item> {
     ANCIENT_CHESTPLATE(Tab.GEARS, durable(560)),
     ANCIENT_LEGGINGS(Tab.GEARS, durable(525)),
     ANCIENT_BOOTS(Tab.GEARS, durable(455)),
-    AMPHIBIOUS_HELMET(Tab.GEARS, durable(132)),
-    AMPHIBIOUS_CHESTPLATE(Tab.GEARS, durable(192)),
-    AMPHIBIOUS_LEGGINGS(Tab.GEARS, durable(180)),
-    AMPHIBIOUS_BOOTS(Tab.GEARS, durable(156)),
+    AMPHIBIOUS_HELMET(Tab.GEARS, () -> new InventoryItemOpener(132, true)),
+    AMPHIBIOUS_CHESTPLATE(Tab.GEARS, () -> new InventoryItemOpener(192, true)),
+    AMPHIBIOUS_LEGGINGS(Tab.GEARS, () -> new InventoryItemOpener(180, true)),
+    AMPHIBIOUS_BOOTS(Tab.GEARS, () -> new InventoryItemOpener(156, true)),
     RUBBER_BOOTS(Tab.GEARS, durable(130)),
     MARSH_RUNNER_BOOTS(Tab.GEARS, durable(130)),
     SKULL_MASK(Tab.SPECIALS, ItemSkullMask::new),
@@ -319,7 +320,7 @@ public enum ItemRegistry implements Supplier<Item> {
     DYE(Tab.ITEMS, variants("dye", 64)),
     ITEM_FRAME(Tab.ITEMS, variants("item_frame", 64)),
     PHEROMONE_THORAX(Tab.ITEMS, ItemRegistry::plain),
-    SILK_BUNDLE(Tab.GEARS, durable(1)),
+    SILK_BUNDLE(Tab.GEARS, () -> new InventoryItemOpener(1, false)),
     SILK_FILTER(Tab.ITEMS, durable(2000)),
     MOSS_FILTER(Tab.ITEMS, durable(400)),
     SILKY_PEBBLE(Tab.ITEMS, ItemRegistry::plain);

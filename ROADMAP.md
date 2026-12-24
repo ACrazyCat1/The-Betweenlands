@@ -40,7 +40,7 @@ After each feature, update its row with the remaining gap and evidence. Split ro
 | Items and fluids | Partial · [Registry repair order](PLAN.md#registry-repair-order) | Restore custom and absent block items starting with barnacles. Check placement, pick block, creative visibility and old stacks. Compare bucket eligibility including Fog and Shallowbreath, fluid retention and tag compatibility. |
 | Crafting and smelting | Partial · [Recipe inventory](RECIPES.md) lists 516 fixed, 23 special and 52 furnace recipes | Compare inputs, variants, remainders, output counts and fuel behavior. Trace the 279 workstation registration sites separately, including generated and configurable recipes. |
 | Workstations and storage | Partial · Chest, offering and loot vessel IDs have changed | Check saved inventories before any migration. Connect machine recipes, processing timers, automation and menus. Verify interruption, chunk reload and simultaneous access preserve contents and progress. |
-| Menus | Partial · Fabric screen previews used sample data. Menu wiring is in progress | Start with amphibious armor. Check three and five slots, filters, durability, shift-click and persistence on the server. Repeat with real workstation inventories, pouches and Draeton storage. Check Weedwood and Draeton crafting. |
+| Menus | Partial · [23 menu and 11 slot classes ported](PLAN.md#inventory-menu-checks). Silk bundle and armor screens registered | Start with amphibious armor. Check three and five slots, filters, durability, shift-click and persistence on the server. Repeat with real workstation inventories, pouches and Draeton storage. Check Weedwood and Draeton crafting. |
 
 ## 4. Players, creatures and encounters
 

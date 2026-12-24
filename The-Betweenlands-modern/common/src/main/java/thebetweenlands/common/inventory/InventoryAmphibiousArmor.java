@@ -126,7 +126,7 @@ public final class InventoryAmphibiousArmor extends InventoryItem {
         if (!current.isEmpty() && (!ItemStack.isSameItemSameComponents(current, stack)
                 || data(stack).getInt(PREFIX + "upgrade_damage") != 0)) return false;
         if (useUpgradeFilter) {
-            var filter = ItemStack.parseOptional(registries, data(getInventoryItemStack()).getCompound(PREFIX + "upgrade_filters." + slot));
+            var filter = filter(slot);
             if (!filter.isEmpty()) {
                 var copy = stack.copyWithCount(1);
                 clearStoredDamage(copy);
@@ -175,6 +175,44 @@ public final class InventoryAmphibiousArmor extends InventoryItem {
         }
         CustomData.update(DataComponents.CUSTOM_DATA, getInventoryItemStack(), tag -> tag.put(PREFIX + "upgrades", counts));
         super.setChanged();
+    }
+
+    public ItemStack filter(int slot) {
+        return ItemStack.parseOptional(registries, data(getInventoryItemStack()).getCompound(PREFIX + "upgrade_filters." + slot));
+    }
+
+    public int damage(int slot) {
+        return data(getInventoryItemStack()).getCompound(PREFIX + "damage." + slot).getInt("damage");
+    }
+
+    public float damageFraction(int slot) {
+        var value = data(getInventoryItemStack()).getCompound(PREFIX + "damage." + slot);
+        return value.getInt("damage") / (float) Math.max(1, value.getInt("maxDamage"));
+    }
+
+    public ItemStack damagedUpgrade(int slot) {
+        var result = getItem(slot).copyWithCount(1);
+        var upgrade = upgrade(result);
+        int damage = damage(slot);
+        if (upgrade != null && damage > 0) {
+            CustomData.update(DataComponents.CUSTOM_DATA, result, tag -> {
+                tag.putInt(PREFIX + "upgrade_damage", damage);
+                tag.putInt(PREFIX + "upgrade_max_damage", upgrade.maxDamage);
+                tag.putLong(PREFIX + "upgrade_damage_uid", java.util.concurrent.ThreadLocalRandom.current().nextLong());
+            });
+        }
+        return result;
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int count) {
+        int available = getItem(slot).getCount();
+        if (available == 0 || count <= 0 || damage(slot) == 0) return super.removeItem(slot, count);
+        if (available > 1) return super.removeItem(slot, Math.min(count, available - 1));
+        var result = damagedUpgrade(slot);
+        CustomData.update(DataComponents.CUSTOM_DATA, getInventoryItemStack(), tag -> tag.remove(PREFIX + "damage." + slot));
+        super.removeItem(slot, 1);
+        return result;
     }
 
     public void setPauseUpgradeDamageUpdates(boolean pause) {

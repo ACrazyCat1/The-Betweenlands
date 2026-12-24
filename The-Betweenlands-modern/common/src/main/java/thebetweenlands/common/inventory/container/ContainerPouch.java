@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import thebetweenlands.common.inventory.InventoryPouch;
 
 // The vanilla chest screen matches GuiPouch's texture, rows and player slot positions.
-public final class ContainerPouch extends ChestMenu {
+public class ContainerPouch extends ChestMenu {
     private final ItemStack pouch;
 
     public static void open(Player player, ItemStack pouch) {
@@ -21,7 +21,7 @@ public final class ContainerPouch extends ChestMenu {
                 new ContainerPouch(id, inventory, pouch, contents, rows), contents.getName()));
     }
 
-    private ContainerPouch(int id, Inventory inventory, ItemStack pouch, InventoryPouch contents, int rows) {
+    protected ContainerPouch(int id, Inventory inventory, ItemStack pouch, InventoryPouch contents, int rows) {
         super(switch (rows) {
             case 1 -> MenuType.GENERIC_9x1;
             case 2 -> MenuType.GENERIC_9x2;

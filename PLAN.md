@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Wired the animated title and terrain backgrounds, lore reader, held-item naming, pouch and swarm HUD. The fishing HUD already existed. The title retains loader controls and defaults on, with `-Dthebetweenlands.blMainMenu=false` to disable. Layer zero uses its texture aspect to avoid the original division by zero.
-- **Evidence** — All three loaders compiled offline on JDK 21. A temporary Fabric harness rendered the 16 custom inventory screens with sample data, the empty gallery, naming dialog and lore reader. Reviewed title, armor, naming and lore captures. The harness is outside normal builds.
-- **Gaps** — The 16 screens need container registration, synchronized views and server actions. Use vanilla crafting screens for Draeton and Weedwood once their menus exist. The gallery needs a catalog, frame interaction and selection sync. Menu music, gallery submission links, JEI hints, swarm damage and bush exposure remain open. Test actual interactions, travel, swarm effects, multiplayer and both other clients.
-- **Next** — Connect `GuiAmphibiousArmor` to `InventoryAmphibiousArmor` through a registered menu. Verify three and five slots, filters, durability and server persistence.
+- **Result** — Ported all 23 legacy menu classes and 11 slot classes. Registered silk bundle and amphibious armor menus for both hands. Machine and Draeton menus accept backing inventories from separate station and vehicle work.
+- **Evidence** — [Inventory menu checks](#inventory-menu-checks) cover source comparison and all three loader compiles.
+- **Gaps** — Live interaction, equipment effects, advancement triggers, custom recipe lists, machine processing, vehicle integration and multiplayer persistence remain unverified or incomplete.
+- **Next** — In survival, sneak-use three- and five-slot armor, remove a damaged upgrade, shift-click it back and check filters and damage after reload. Repeat with both hands and a four-slot silk bundle.
 
 ## Next steps
 
@@ -88,6 +88,10 @@ Keep a milestone open until its behavior has been verified. Follow [block work](
 4. **Prove the next target before expanding it.** Reuse the same feature checks on each supported version and loader. Start with registration, one block and its saved state, a synced payload, a rendered entity and dimension travel. Compare IDs, state round trips and identical gameplay inputs with the original. Document incompatible save changes and migrations before claiming compatibility.
 
 ## Verification record
+
+### Inventory menu checks
+
+Compared 23 menu and 11 slot filenames, layouts, transfer routes, upgrade damage handling and steeping ingredients with 1.12.2. Corrected the single furnace transfer bounds to cover all 36 player slots. JDK 21 offline compile passed for Fabric, Forge and NeoForge using an isolated source snapshot without concurrent station edits. No runtime checks yet.
 
 Earlier checks apply to the features and revisions named here. Refresh them when the relevant code changes. Use [the wrapper and launch instructions](AGENTS.md#modern-build) from `The-Betweenlands-modern/` for the smallest check that resolves an open question.
 
