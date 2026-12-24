@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Registered all five legacy commands at permission level 2. `/blevent` controls the registered events and persists disablement. `/setDecay` accepts legacy integer values. `/aspectDiscovery` updates Herblore books and `/resetAspects confirm` regenerates saved assignments after a prompt.
-- **Evidence** — JDK 21 offline compile passed on Fabric, Forge and NeoForge. A temporary Java check verified repeatability for 62 ingredients across 200 seeds.
-- **Gaps** — `/blReloadRecipes` reloads active data pack recipes and syncs clients. The ten legacy machine recipe loaders for config recipes.json, Rift event and Herblore find-all criterion remain missing. Command execution and multiplayer persistence need runtime checks.
-- **Next** — Compare held and all discovery across two books against 1.12.2 with the same seed, then verify saved event disablement after restart.
+- **Result** — Restored the Forbidden Fig hunger requirement and restricted decay rendering to base skin and the empty main hand.
+- **Evidence** — Fabric survival checks against the 1.12.2 source covered health, slowness, walking, damage, water, stagnant water, rain with and without shelter, rot smell, all three foods, Ripening, blDecay, dimension exit, respawn and reload. Reviewed HUD and player captures. All three loaders compiled offline on JDK 21.
+- **Gaps** — Used an isolated decay revision with the fixes during concurrent edits. No live 1.12.2 comparison, dedicated multiplayer or Forge and NeoForge playtest. Configuration overrides, armor upgrades, censers, food sickness, elixir items and Wall Lamprey attacks remain open.
+- **Next** — Check decay sync on a dedicated server with two players, including a late join and respawn.
 
 ## Next steps
 
@@ -74,7 +74,7 @@ Keep a milestone open until its behavior has been verified. Follow [block work](
 - [ ] **Shared foundation and survival entry** — Complete steps 1–7. Verify the same journey on Fabric, Forge and NeoForge in singleplayer and with a dedicated server. Include save, reload and return travel.
 - [ ] **Living dimension** — Complete steps 8–9, then the remaining biome decorators, location producers, weather and lighting. Check terrain scale, water levels, cave profiles and sightlines. Only terrain may adapt to modern generation. The current per-feature seed salt in `LegacyStructureSites.random` differs from the original shared population stream and remains unresolved.
 - [ ] **Content and progression** — Finish block families, drops, items, fluids and block entities with the recipes that consume them. Restore tools, fuel, workstations, farming, storage, menus and container synchronization. Follow legacy crafting, smelting, animator and other custom recipe paths.
-- [ ] **Player systems** — Default decay implemented pending runtime checks and integrations. Trace `CapabilityRegistry`, handlers, gamerules and messages for equipment, decay, rot smell, food sickness, corrosion, gems, aspects and herblore. Preserve death, respawn, dimension transfer, HUD and multiplayer behavior.
+- [ ] **Player systems** — Default decay checked in Fabric survival. Multiplayer and integrations remain open. Trace `CapabilityRegistry`, handlers, gamerules and messages for equipment, decay, rot smell, food sickness, corrosion, gems, aspects and herblore. Preserve death, respawn, dimension transfer, HUD and multiplayer behavior.
 - [ ] **Creatures and transport** — All 85 original mob files have modern counterparts. Resolve the [gameplay gaps](ENTITIES.md#original-mob-class-checklist) and finish the custom renderers. Connect Gecko’s Sap Spit item to the projectile. Verify Hag worm throws, helper arrows and Peat Mummy riding. Verify Wight possession and Hag mounting in combat. Continue by biome and encounter, including projectiles, spawn eggs, mounts, rowboats and Draeton physics.
 - [ ] **Structures and bosses** — Compare each generator from eligibility through saved completion. Finish dungeon shared loot and restore guards, traps, runes, spawners and bosses for Cragrock Tower, Wight Fortress, Spirit Tree, Chiromaw Nest and the full Sludge Worm Dungeon and Pit of Decay. Check neighboring chunks, repeat visits and multiple players.
 - [ ] **Client and integration** — Finish effects, shaders, particles, models, GUI, input, missing ambience triggers, entity music with each entity and menu music with the custom title screen. Audit commands, configuration, API, data fixes, compatibility hooks and original integrations (JEI, Hwyla and TMG). Record unavailable dependencies before choosing replacements.

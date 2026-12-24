@@ -30,6 +30,16 @@ public final class DecayLayer extends RenderLayer<AbstractClientPlayer, PlayerMo
     public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player,
                        float swing, float amount, float partial, float age, float yaw, float pitch) {
         int color = tint(player);
-        if (color != 0) getParentModel().renderToBuffer(pose, buffers.getBuffer(SKIN), light, OverlayTexture.NO_OVERLAY, color);
+        if (color == 0) return;
+
+        // The original excludes the hat, jacket, sleeves and trouser overlays.
+        var model = getParentModel();
+        var buffer = buffers.getBuffer(SKIN);
+        model.head.render(pose, buffer, light, OverlayTexture.NO_OVERLAY, color);
+        model.body.render(pose, buffer, light, OverlayTexture.NO_OVERLAY, color);
+        model.rightArm.render(pose, buffer, light, OverlayTexture.NO_OVERLAY, color);
+        model.leftArm.render(pose, buffer, light, OverlayTexture.NO_OVERLAY, color);
+        model.rightLeg.render(pose, buffer, light, OverlayTexture.NO_OVERLAY, color);
+        model.leftLeg.render(pose, buffer, light, OverlayTexture.NO_OVERLAY, color);
     }
 }

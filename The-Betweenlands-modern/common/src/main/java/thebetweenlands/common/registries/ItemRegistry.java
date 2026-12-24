@@ -80,7 +80,7 @@ public enum ItemRegistry implements Supplier<Item> {
     SWAMP_REED_ITEM(Tab.PLANTS),
     SWAMP_KELP_ITEM(Tab.PLANTS),
     FRIED_SWAMP_KELP(Tab.ITEMS, food(4, 0.6F)),
-    FORBIDDEN_FIG(Tab.ITEMS, () -> new DecayFoodItem(20, 0.6F, 20)),
+    FORBIDDEN_FIG(Tab.ITEMS, DecayFoodItem::forbiddenFig),
     CANDY_BLUE(Tab.ITEMS, food(4, 1.0F)),
     CANDY_RED(Tab.ITEMS, food(4, 1.0F)),
     CANDY_YELLOW(Tab.ITEMS, food(4, 1.0F)),

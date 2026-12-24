@@ -23,11 +23,20 @@ public final class DecayFoodItem extends Item {
     private final int heal;
     private final int nutrition;
 
+    public static DecayFoodItem forbiddenFig() {
+        return new DecayFoodItem(new Properties().rarity(Rarity.RARE), new FoodProperties.Builder()
+                .nutrition(20).saturationModifier(0.6F).build(), 20);
+    }
+
     public DecayFoodItem(int nutrition, float saturation, int heal) {
-        super(new Properties().food(new FoodProperties.Builder().nutrition(nutrition)
-                .saturationModifier(saturation).alwaysEdible().build()).rarity(heal == 20 ? Rarity.RARE : Rarity.COMMON));
+        this(new Properties(), new FoodProperties.Builder().nutrition(nutrition)
+                .saturationModifier(saturation).alwaysEdible().build(), heal);
+    }
+
+    private DecayFoodItem(Properties properties, FoodProperties food, int heal) {
+        super(properties.food(food));
         this.heal = heal;
-        this.nutrition = nutrition;
+        this.nutrition = food.nutrition();
     }
 
     @Override
