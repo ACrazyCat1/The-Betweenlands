@@ -1,5 +1,9 @@
 package thebetweenlands.mixin;
 
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,15 +17,41 @@ import thebetweenlands.common.capability.decay.DecayStats;
 public abstract class PlayerDecayMixin implements DecayStats.Holder {
     @Unique private final DecayStats betweenlands$decay = new DecayStats();
 
+    // -1 hides the bar when server rules disable decay.
+    @Unique private static final EntityDataAccessor<Integer> BETWEENLANDS_DECAY =
+            SynchedEntityData.defineId(Player.class, EntityDataSerializers.INT);
+
+    @Inject(method = "defineSynchedData", at = @At("TAIL"))
+    private void betweenlands$defineDecay(SynchedEntityData.Builder builder, CallbackInfo ci) {
+        builder.define(BETWEENLANDS_DECAY, -1);
+    }
+
     @Override
     public DecayStats betweenlands$decay() {
+        Player player = (Player) (Object) this;
+        if (player.level().isClientSide) betweenlands$decay.setLevel(player.getEntityData().get(BETWEENLANDS_DECAY), -1);
         return betweenlands$decay;
     }
 
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(method = "tick", at = @At("HEAD"))
     private void betweenlands$tickDecay(CallbackInfo ci) {
         Player player = (Player) (Object) this;
-        if (!player.level().isClientSide) betweenlands$decay.tick(player);
+        if (!player.level().isClientSide) {
+            betweenlands$decay.tick(player);
+            player.getEntityData().set(BETWEENLANDS_DECAY, DecayStats.isDecayEnabled(player) ? betweenlands$decay.level() : -1);
+        }
+    }
+
+    @Inject(method = "actuallyHurt", at = @At("HEAD"))
+    private void betweenlands$hurtDecay(CallbackInfo ci) {
+        Player player = (Player) (Object) this;
+        if (!player.level().isClientSide) betweenlands$decay.hurt(player);
+    }
+
+    @Inject(method = "getFlyingSpeed", at = @At("RETURN"), cancellable = true)
+    private void betweenlands$airControl(CallbackInfoReturnable<Float> ci) {
+        int decay = betweenlands$decay().level();
+        if (decay >= 13) ci.setReturnValue(decay >= 16 ? 0.001F : 0.002F);
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))

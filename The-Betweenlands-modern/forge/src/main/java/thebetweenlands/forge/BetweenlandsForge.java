@@ -1,5 +1,7 @@
 package thebetweenlands.forge;
 
+import net.minecraft.world.level.GameRules;
+import thebetweenlands.common.capability.decay.DecayStats;
 import net.minecraftforge.network.ChannelBuilder;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
@@ -47,6 +49,8 @@ public final class BetweenlandsForge {
     private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(net.minecraft.core.registries.Registries.FLUID, BlockRegistry.MOD_ID);
 
     public BetweenlandsForge(FMLJavaModLoadingContext context) {
+        DecayStats.decayRule = GameRules.register(
+                "blDecay", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
         var ambienceChannel = ChannelBuilder.named(AmbienceSnapshot.TYPE.id()).networkProtocolVersion(5).simpleChannel()
                 .messageBuilder(AmbienceSnapshot.class, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(AmbienceSnapshot::write)

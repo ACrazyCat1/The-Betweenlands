@@ -1,6 +1,10 @@
 package thebetweenlands.common.block.terrain;
 
 import java.util.function.Supplier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.effect.MobEffectInstance;
+import thebetweenlands.common.capability.decay.DecayStats;
+import thebetweenlands.common.herblore.elixir.ElixirEffectRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
@@ -38,6 +42,9 @@ public final class BetweenlandsLiquidBlock extends PlatformLiquidBlock {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (liquid == BetweenlandsLiquid.STAGNANT_WATER && !level.isClientSide && entity instanceof Player player) {
+            var decay = BuiltInRegistries.MOB_EFFECT.getHolderOrThrow(ElixirEffectRegistry.EFFECT_DECAY);
+            if (!player.hasEffect(decay)) player.addEffect(new MobEffectInstance(decay, 60, 3));
+            DecayStats.of(player).addDecayAcceleration(0.1F);
             PlayerScent.of(player).expose(level.getGameTime());
         }
         if (liquid.isWater()) return;

@@ -1,5 +1,6 @@
 package thebetweenlands.common.registries;
 
+import thebetweenlands.common.item.food.DecayFoodItem;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -70,7 +71,7 @@ public enum ItemRegistry implements Supplier<Item> {
     CRAB_STICK(Tab.ITEMS, food(5, 0.9F)),
     SLUDGE_JELLO(Tab.ITEMS, food(4, 0.9F)),
     MIDDLE_FRUIT_JELLO(Tab.ITEMS, food(8, 1.0F)),
-    SAP_JELLO(Tab.ITEMS, food(4, 0.9F)),
+    SAP_JELLO(Tab.ITEMS, () -> new DecayFoodItem(4, 0.9F, 4)),
     MARSHMALLOW(Tab.ITEMS, food(4, 0.3F)),
     MARSHMALLOW_PINK(Tab.ITEMS, food(4, 0.3F)),
     FLAT_HEAD_MUSHROOM_ITEM(Tab.ITEMS),
@@ -79,7 +80,7 @@ public enum ItemRegistry implements Supplier<Item> {
     SWAMP_REED_ITEM(Tab.PLANTS),
     SWAMP_KELP_ITEM(Tab.PLANTS),
     FRIED_SWAMP_KELP(Tab.ITEMS, food(4, 0.6F)),
-    FORBIDDEN_FIG(Tab.ITEMS, food(20, 0.6F)),
+    FORBIDDEN_FIG(Tab.ITEMS, () -> new DecayFoodItem(20, 0.6F, 20)),
     CANDY_BLUE(Tab.ITEMS, food(4, 1.0F)),
     CANDY_RED(Tab.ITEMS, food(4, 1.0F)),
     CANDY_YELLOW(Tab.ITEMS, food(4, 1.0F)),

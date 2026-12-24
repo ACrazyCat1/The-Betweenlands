@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Ported Blood Sky timing, save and sync, Aurora interruption, opening roar, delayed ambience, pulsing light shafts, fallback fog and Splodeshroom riders on Sporelings. See the [sky checklist](SKY_ATMOSPHERE_PLAN.md).
-- **Evidence** — Isolated JDK 21 compilation passed on all three loaders. Temporary checks covered timer persistence, conflicts and 5,248 packet combinations. Fabric showed the red sky behind walls, a mounted Splodeshroom and mask release after fade-out.
-- **Gaps** — Natural spawn weights, brightness, attribute boosts and cleanup depend on WorldMobSpawner. Splodeshroom proximity behavior remains open. Verify audio, late joins, fallback fog and Forge and NeoForge rendering in game.
-- **Next** — Port Spoopy and its interactions with Auroras and Blood Sky.
+- **Result** — Ported default player decay, blDecay, /setDecay, food recovery, Ripening, stagnant water, HUD and skin overlays. Existing modern saves retain their decay fields.
+- **Evidence** — JDK 21 offline compile passed on all three loaders. Temporary Java assertions covered the strict acceleration threshold, cap, saturation depletion and all three food recovery amounts.
+- **Gaps** — Legacy configuration overrides, amphibious upgrades, censer recipes, food sickness, elixir item use and Wall Lamprey attacks still need integration. In-game rendering, movement, saves and multiplayer are unverified.
+- **Next** — In Betweenlands survival, compare /setDecay @s 13 0 with 1.12.2, eat sap, then check dimension exit, reconnect and death.
 
 ## Next steps
 
@@ -74,7 +74,7 @@ Keep a milestone open until its behavior has been verified. Follow [block work](
 - [ ] **Shared foundation and survival entry** — Complete steps 1–7. Verify the same journey on Fabric, Forge and NeoForge in singleplayer and with a dedicated server. Include save, reload and return travel.
 - [ ] **Living dimension** — Complete steps 8–9, then the remaining biome decorators, location producers, weather and lighting. Check terrain scale, water levels, cave profiles and sightlines. Only terrain may adapt to modern generation. The current per-feature seed salt in `LegacyStructureSites.random` differs from the original shared population stream and remains unresolved.
 - [ ] **Content and progression** — Finish block families, drops, items, fluids and block entities with the recipes that consume them. Restore tools, fuel, workstations, farming, storage, menus and container synchronization. Follow legacy crafting, smelting, animator and other custom recipe paths.
-- [ ] **Player systems** — Trace `CapabilityRegistry`, handlers, gamerules and messages for equipment, decay, rot smell, food sickness, corrosion, gems, aspects and herblore. Preserve death, respawn, dimension transfer, HUD and multiplayer behavior.
+- [ ] **Player systems** — Default decay implemented pending runtime checks and integrations. Trace `CapabilityRegistry`, handlers, gamerules and messages for equipment, decay, rot smell, food sickness, corrosion, gems, aspects and herblore. Preserve death, respawn, dimension transfer, HUD and multiplayer behavior.
 - [ ] **Creatures and transport** — All 85 original mob files have modern counterparts. Resolve the [gameplay gaps](ENTITIES.md#original-mob-class-checklist) and finish the custom renderers. Connect Gecko’s Sap Spit item to the projectile. Verify Hag worm throws, helper arrows and Peat Mummy riding. Verify Wight possession and Hag mounting in combat. Continue by biome and encounter, including projectiles, spawn eggs, mounts, rowboats and Draeton physics.
 - [ ] **Structures and bosses** — Compare each generator from eligibility through saved completion. Finish dungeon shared loot and restore guards, traps, runes, spawners and bosses for Cragrock Tower, Wight Fortress, Spirit Tree, Chiromaw Nest and the full Sludge Worm Dungeon and Pit of Decay. Check neighboring chunks, repeat visits and multiple players.
 - [ ] **Client and integration** — Finish effects, shaders, particles, models, GUI, input, missing ambience triggers, entity music with each entity and menu music with the custom title screen. Audit commands, configuration, API, data fixes, compatibility hooks and original integrations (JEI, Hwyla and TMG). Record unavailable dependencies before choosing replacements.

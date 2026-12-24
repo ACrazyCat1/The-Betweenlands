@@ -1,5 +1,7 @@
 package thebetweenlands.neoforge;
 
+import net.minecraft.world.level.GameRules;
+import thebetweenlands.common.capability.decay.DecayStats;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
@@ -76,6 +78,8 @@ public final class BetweenlandsNeoForge {
     }
 
     public BetweenlandsNeoForge(IEventBus modBus) {
+        DecayStats.decayRule = GameRules.register(
+                "blDecay", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
         modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("5").playToClient(
                 AmbienceSnapshot.TYPE, AmbienceSnapshot.CODEC, (snapshot, context) -> AmbienceEnvironment.receive(snapshot)));
         modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").playToClient(

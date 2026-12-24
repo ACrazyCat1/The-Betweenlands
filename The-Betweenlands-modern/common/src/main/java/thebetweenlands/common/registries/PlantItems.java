@@ -1,5 +1,6 @@
 package thebetweenlands.common.registries;
 
+import thebetweenlands.common.item.food.DecayFoodItem;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
@@ -66,8 +67,7 @@ public final class PlantItems {
                 return true;
             }
         });
-        registrar.accept("sap_ball", () -> new Item(new Item.Properties()
-                .food(new FoodProperties.Builder().alwaysEdible().build())));
+        registrar.accept("sap_ball", () -> new DecayFoodItem(0, 0, 2));
         registrar.accept("sickle", () -> new SickleItem(new Item.Properties().durability(2500)));
         registrar.accept("syrmorite_shears", () -> new ShearsItem(new Item.Properties().durability(238)));
         registrar.accept("silt_crab_claw", () -> new SiltCrabClawItem(new Item.Properties()
