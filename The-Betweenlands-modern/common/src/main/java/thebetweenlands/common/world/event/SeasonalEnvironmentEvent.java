@@ -1,9 +1,10 @@
 package thebetweenlands.common.world.event;
 
 import java.util.concurrent.TimeUnit;
+import net.minecraft.util.RandomSource;
 import net.minecraft.nbt.CompoundTag;
 
-public abstract class SeasonalEnvironmentEvent {
+public abstract class SeasonalEnvironmentEvent implements EnvironmentEvent {
     private final long startDate;
     private final int durationDays;
     private boolean active;
@@ -16,6 +17,11 @@ public abstract class SeasonalEnvironmentEvent {
 
     public boolean isActive() {
         return active;
+    }
+
+    @Override
+    public void setActive(boolean active, RandomSource random) {
+        this.active = active;
     }
 
     void updateSeason(long now, boolean enabled) {

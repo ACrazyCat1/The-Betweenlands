@@ -3,7 +3,7 @@ package thebetweenlands.common.world.event;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 
-public abstract class TimedEnvironmentEvent {
+public abstract class TimedEnvironmentEvent implements EnvironmentEvent {
     private boolean active;
     private int ticks;
     private int startTicks;
@@ -15,6 +15,22 @@ public abstract class TimedEnvironmentEvent {
 
     public boolean isActive() {
         return active;
+    }
+
+    protected boolean canActivate() {
+        return true;
+    }
+
+    @Override
+    public void setActive(boolean active, RandomSource random) {
+        if (!active) {
+            resetInactive(random);
+        } else if (canActivate()) {
+            this.active = true;
+            onActivate(random);
+            ticks = startTicks = getOnTime(random);
+            nextDuration = getOffTime(random);
+        }
     }
 
     protected void limitRemainingTicks(int limit) {

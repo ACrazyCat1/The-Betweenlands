@@ -51,6 +51,11 @@ public final class EventSnowfall extends TimedEnvironmentEvent {
     }
 
     @Override
+    protected boolean canActivate() {
+        return winter.isActive();
+    }
+
+    @Override
     public void tick(RandomSource random) {
         if (isActive() || winter.isActive()) super.tick(random);
         if (isActive() && !winter.isActive()) resetInactive(random);

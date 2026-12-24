@@ -32,11 +32,20 @@ public final class EventHeavyRain extends TimedEnvironmentEvent {
     }
 
     @Override
+    protected boolean canActivate() {
+        return !winter.isActive();
+    }
+
+    @Override
     public void tick(RandomSource random) {
         super.tick(random);
         if (winter.isActive()) {
             resetInactive(random);
         }
+        updateStrength(random);
+    }
+
+    void updateStrength(RandomSource random) {
         strength = isActive() ? Math.min(40, strength + 1) : Math.max(0, strength - 1);
         seedPuddles = isActive() && random.nextInt(20) == 0;
     }

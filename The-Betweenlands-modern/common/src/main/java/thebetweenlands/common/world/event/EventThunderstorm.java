@@ -32,6 +32,11 @@ public final class EventThunderstorm extends TimedEnvironmentEvent {
     }
 
     @Override
+    protected boolean canActivate() {
+        return heavyRain.isActive();
+    }
+
+    @Override
     public void tick(RandomSource random) {
         if (isActive() || heavyRain.isActive()) {
             super.tick(random);

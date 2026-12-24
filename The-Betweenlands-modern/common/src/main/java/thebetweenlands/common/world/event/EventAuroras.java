@@ -7,10 +7,10 @@ import thebetweenlands.common.registries.BlockRegistry;
 
 public final class EventAuroras extends TimedEnvironmentEvent {
     public static final ResourceLocation ID = BlockRegistry.id("auroras");
-    private final TimedEnvironmentEvent[] conflicts;
+    private final EnvironmentEvent[] conflicts;
     private int auroraType;
 
-    EventAuroras(TimedEnvironmentEvent... conflicts) {
+    EventAuroras(EnvironmentEvent... conflicts) {
         this.conflicts = conflicts;
     }
 
@@ -34,14 +34,16 @@ public final class EventAuroras extends TimedEnvironmentEvent {
     }
 
     @Override
-    public void tick(RandomSource random) {
-        boolean blocked = false;
+    protected boolean canActivate() {
         for (var event : conflicts) {
-            if (event.isActive()) {
-                blocked = true;
-                break;
-            }
+            if (event.isActive()) return false;
         }
+        return true;
+    }
+
+    @Override
+    public void tick(RandomSource random) {
+        boolean blocked = !canActivate();
         if (isActive() || !blocked) super.tick(random);
         // The original caps both the active countdown and the paused wait before activation.
         if (blocked) limitRemainingTicks(500);
