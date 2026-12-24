@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thebetweenlands.client.render.fog.BetweenlandsFog;
 import thebetweenlands.client.render.sky.BetweenlandsSkyRenderer;
+import thebetweenlands.client.render.sky.BloodSkyRenderer;
 
 @Mixin(Minecraft.class)
 public abstract class BetweenlandsFogTickMixin {
@@ -22,6 +23,7 @@ public abstract class BetweenlandsFogTickMixin {
             BetweenlandsSkyRenderer.tick();
             if (!((Minecraft) (Object) this).isPaused()) {
                 BetweenlandsFog.tickFade();
+                BloodSkyRenderer.tick(((Minecraft) (Object) this).level);
             }
         }
     }

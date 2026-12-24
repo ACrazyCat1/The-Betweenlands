@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thebetweenlands.client.render.entity.RecruitmentRenderer;
+import thebetweenlands.client.render.sky.BloodSkyRenderer;
 import thebetweenlands.common.capability.recruitment.RecruitmentData;
 
 @Mixin(net.minecraft.client.renderer.LevelRenderer.class)
@@ -33,5 +34,6 @@ abstract class UtilityRenderMixin {
         }
         thebetweenlands.util.RenderUtils.onRenderTick();
         thebetweenlands.util.GLUProjection.capture(view, projection);
+        BloodSkyRenderer.render(view, projection, ticks.getGameTimeDeltaPartialTick(false));
     }
 }

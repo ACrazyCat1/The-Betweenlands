@@ -1,15 +1,21 @@
 package thebetweenlands.common.entity.mobs;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.ai.EntityAIFollowTarget;
 import thebetweenlands.common.entity.ai.EntityAIJumpRandomly;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.world.event.BLEnvironmentEventRegistry;
 
 public class EntitySporeling extends EntityModelMob {
     private boolean smallJump;
@@ -21,6 +27,24 @@ public class EntitySporeling extends EntityModelMob {
     public static AttributeSupplier.Builder createAttributes(double health) {
         return createMobAttributes().add(Attributes.MAX_HEALTH, health)
                 .add(Attributes.MOVEMENT_SPEED, 0.49);
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
+                                        MobSpawnType reason, SpawnGroupData group) {
+        var result = super.finalizeSpawn(level, difficulty, reason, group);
+        if (isAlive() && BLEnvironmentEventRegistry.isBloodSky(level.getLevel())) {
+            var type = BuiltInRegistries.ENTITY_TYPE.get(BlockRegistry.id("splodeshroom"));
+            if (type.create(level.getLevel()) instanceof Mob shroom) {
+                shroom.moveTo(getX(), getY(), getZ(), level.getRandom().nextFloat() * 360, 0);
+                if (!level.containsAnyLiquid(shroom.getBoundingBox()) && level.noCollision(shroom)) {
+                    shroom.finalizeSpawn(level, difficulty, reason, null);
+                    // The spawning caller adds the Sporeling together with its passengers.
+                    shroom.startRiding(this, true);
+                }
+            }
+        }
+        return result;
     }
 
     @Override

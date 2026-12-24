@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Extended the 14 partial mob ports. All 85 original filenames still match. The [entity checklist](ENTITIES.md#original-mob-class-checklist) records 11 moved to Gameplay and three movement adaptations still marked Partial.
-- **Evidence** — All three loaders compiled offline with JDK 21. A temporary Fabric server GameTest covered 78 living and 17 additional entity save round trips, fishing, shocks, sludge, worms, urns, ambushes, bridges, tower guards, teleportation and both blockade modes. Normal Fabric outputs exclude the test harness.
-- **Gaps** — Compare Boulder Sprite entry and rebound, Dreadful Mummy routes and Stalker cave pursuit with 1.12.2. Client effects, HUD, multiplayer grabs and full generated encounters remain unverified. Tower guards apply to newly placed towers. Decay covers mob effects here, with broader survival systems still pending.
-- **Next** — Compare the three movement cases in matched terrain, then verify a generated Wight Fortress through reload and completion.
+- **Result** — Ported Blood Sky timing, save and sync, Aurora interruption, opening roar, delayed ambience, pulsing light shafts, fallback fog and Splodeshroom riders on Sporelings. See the [sky checklist](SKY_ATMOSPHERE_PLAN.md).
+- **Evidence** — Isolated JDK 21 compilation passed on all three loaders. Temporary checks covered timer persistence, conflicts and 5,248 packet combinations. Fabric showed the red sky behind walls, a mounted Splodeshroom and mask release after fade-out.
+- **Gaps** — Natural spawn weights, brightness, attribute boosts and cleanup depend on WorldMobSpawner. Splodeshroom proximity behavior remains open. Verify audio, late joins, fallback fog and Forge and NeoForge rendering in game.
+- **Next** — Port Spoopy and its interactions with Auroras and Blood Sky.
 
 ## Next steps
 

@@ -10,10 +10,13 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.registries.SoundRegistry;
 import thebetweenlands.common.world.event.BLEnvironmentEventRegistry;
+import thebetweenlands.common.world.event.EventBloodSky;
 import thebetweenlands.common.world.event.EventAuroras;
 import thebetweenlands.common.world.event.EventDenseFog;
 import thebetweenlands.common.world.event.EventThunderstorm;
@@ -46,6 +49,15 @@ public final class AmbienceEnvironment {
                 active.add(WINTER);
                 if (!isActive(level, WINTER)) {
                     Minecraft.getInstance().gui.setOverlayMessage(Component.translatable("chat.event.winter"), false);
+                }
+            }
+            if ((weather & BLEnvironmentEventRegistry.BLOOD_SKY) != 0) {
+                active.add(EventBloodSky.ID);
+                // Joining an already active event skips the opening roar.
+                var player = Minecraft.getInstance().player;
+                if (player != null && WEATHER.containsKey(level) && !isActive(level, EventBloodSky.ID)) {
+                    level.playLocalSound(player.getX(), player.getY(), player.getZ(),
+                            SoundRegistry.AMBIENT_BLOOD_SKY_ROAR, SoundSource.AMBIENT, 100, 1, false);
                 }
             }
             int strength = (weather >> BLEnvironmentEventRegistry.RAIN_SHIFT) & BLEnvironmentEventRegistry.RAIN_MASK;

@@ -17,6 +17,7 @@ import thebetweenlands.client.audio.ambience.list.WaterAmbienceType;
 import thebetweenlands.client.audio.ambience.list.WindAmbienceType;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
+import thebetweenlands.common.world.event.EventBloodSky;
 import thebetweenlands.common.world.storage.location.AmbienceLocations.Kind;
 
 public final class AmbienceRegistry {
@@ -92,7 +93,7 @@ public final class AmbienceRegistry {
         manager.registerAmbience(new SpiritTreeAmbienceType());
 
         manager.registerAmbience(new EventAmbienceType(BlockRegistry.id("spook"), SoundRegistry.AMBIENT_SPOOPY, 0, 0));
-        manager.registerAmbience(new EventAmbienceType(BlockRegistry.id("blood_sky"), SoundRegistry.AMBIENT_BLOOD_SKY, 1, 140));
+        manager.registerAmbience(new EventAmbienceType(EventBloodSky.ID, SoundRegistry.AMBIENT_BLOOD_SKY, 1, 140));
         manager.registerAmbience(new FrostyAmbienceType());
         manager.registerAmbience(new SnowFallAmbienceType());
         manager.registerAmbience(new PresentAmbienceType());

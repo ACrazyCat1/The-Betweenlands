@@ -21,11 +21,13 @@ public final class BLEnvironmentEventRegistry extends SavedData {
     private final EventSnowfall snowfall = new EventSnowfall(winter);
     private final EventHeavyRain heavyRain = new EventHeavyRain(winter);
     private final EventThunderstorm thunderstorm = new EventThunderstorm(heavyRain);
-    private final EventAuroras auroras = new EventAuroras(denseFog, heavyRain, thunderstorm);
+    private final EventBloodSky bloodSky = new EventBloodSky();
+    private final EventAuroras auroras = new EventAuroras(denseFog, heavyRain, thunderstorm, bloodSky);
 
     private BLEnvironmentEventRegistry(CompoundTag tag) {
         winter.load(tag.getCompound(EventWinter.ID.toString()));
         auroras.load(tag.getCompound(EventAuroras.ID.toString()));
+        bloodSky.load(tag.getCompound(EventBloodSky.ID.toString()));
         snowfall.load(tag.getCompound(EventSnowfall.ID.toString()));
         thunderstorm.load(tag.getCompound(EventThunderstorm.ID.toString()));
         heavyRain.load(tag.getCompound(EventHeavyRain.ID.toString()));
@@ -48,6 +50,10 @@ public final class BLEnvironmentEventRegistry extends SavedData {
         return isBetweenlands(level) && get(level).winter.isActive();
     }
 
+    public static boolean isBloodSky(ServerLevel level) {
+        return isBetweenlands(level) && get(level).bloodSky.isActive();
+    }
+
     public static final int DENSE_FOG = 1;
     public static final int HEAVY_RAIN = 2;
     public static final int THUNDERSTORM = 4;
@@ -55,6 +61,7 @@ public final class BLEnvironmentEventRegistry extends SavedData {
     public static final int RAIN_SHIFT = 4;
     public static final int RAIN_MASK = 0x3F;
     public static final int AURORA_SHIFT = RAIN_SHIFT + 6;
+    public static final int BLOOD_SKY = 1 << (AURORA_SHIFT + 2);
 
     public static float snowTarget(ServerLevel level) {
         return isBetweenlands(level) ? get(level).snowfall.targetStrength() : 0;
@@ -67,6 +74,7 @@ public final class BLEnvironmentEventRegistry extends SavedData {
                 | (events.heavyRain.isActive() ? HEAVY_RAIN : 0)
                 | (events.thunderstorm.isActive() ? THUNDERSTORM : 0)
                 | (events.winter.isActive() ? WINTER : 0)
+                | (events.bloodSky.isActive() ? BLOOD_SKY : 0)
                 | (events.heavyRain.strength() << RAIN_SHIFT)
                 | ((events.auroras.isActive() ? events.auroras.getAuroraType() + 1 : 0) << AURORA_SHIFT);
     }
@@ -89,6 +97,7 @@ public final class BLEnvironmentEventRegistry extends SavedData {
             events.snowfall.tick(level.random);
             events.heavyRain.tick(level.random);
             events.thunderstorm.tick(level.random);
+            events.bloodSky.tick(level.random);
             events.auroras.tick(level.random);
             level.setThunderLevel(events.thunderstorm.isActive() ? 1.0F : 0.0F);
             level.setRainLevel(events.heavyRain.strength() * 0.0125F);
@@ -100,6 +109,7 @@ public final class BLEnvironmentEventRegistry extends SavedData {
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put(EventWinter.ID.toString(), winter.save());
         tag.put(EventAuroras.ID.toString(), auroras.save());
+        tag.put(EventBloodSky.ID.toString(), bloodSky.save());
         tag.put(EventSnowfall.ID.toString(), snowfall.save());
         tag.put(EventThunderstorm.ID.toString(), thunderstorm.save());
         tag.put(EventHeavyRain.ID.toString(), heavyRain.save());

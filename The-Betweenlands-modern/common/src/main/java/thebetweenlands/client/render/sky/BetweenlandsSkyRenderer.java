@@ -164,6 +164,7 @@ public final class BetweenlandsSkyRenderer {
 
     public static void releaseBuffers() {
         AURORAS.release();
+        BloodSkyRenderer.release();
         if (flatSky != null) {
             flatSky.close();
             flatSky = null;

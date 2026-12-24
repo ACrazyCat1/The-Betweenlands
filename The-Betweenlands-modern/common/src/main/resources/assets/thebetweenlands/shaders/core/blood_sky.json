@@ -1,0 +1,14 @@
+{
+    "vertex": "position_tex",
+    "fragment": "thebetweenlands:blood_sky",
+    "attributes": ["Position", "UV0"],
+    "samplers": [{"name": "Sampler0"}],
+    "uniforms": [
+        {"name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+        {"name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+        {"name": "InverseViewProjection", "type": "matrix4x4", "count": 16, "values": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]},
+        {"name": "MaskPass", "type": "int", "count": 1, "values": [0]},
+        {"name": "RayPosition", "type": "float", "count": 2, "values": [0, 0]},
+        {"name": "RayParams", "type": "float", "count": 3, "values": [0, 0, 0]}
+    ]
+}

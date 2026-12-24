@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import thebetweenlands.client.render.sky.BetweenlandsSkyEffects;
 import thebetweenlands.client.render.sky.BetweenlandsSkyRenderer;
+import thebetweenlands.client.render.sky.BloodSkyRenderer;
 
 public final class BetweenlandsFabricSky implements ClientModInitializer {
     @Override
@@ -26,6 +27,8 @@ public final class BetweenlandsFabricSky implements ClientModInitializer {
                 DefaultVertexFormat.POSITION_TEX, BetweenlandsSkyRenderer::setSkyFogShader));
         CoreShaderRegistrationCallback.EVENT.register(context -> context.register(BetweenlandsSkyRenderer.AURORA_SHADER,
                 DefaultVertexFormat.POSITION_TEX_COLOR, BetweenlandsSkyRenderer::setAuroraShader));
+        CoreShaderRegistrationCallback.EVENT.register(context -> context.register(BloodSkyRenderer.SHADER,
+                DefaultVertexFormat.POSITION_TEX, BloodSkyRenderer::setShader));
         ClientWorldEvents.AFTER_CLIENT_WORLD_CHANGE.register((client, world) -> BetweenlandsSkyRenderer.releaseBuffers());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> BetweenlandsSkyRenderer.releaseBuffers());
     }

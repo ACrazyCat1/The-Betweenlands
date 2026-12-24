@@ -14,6 +14,7 @@ import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 import thebetweenlands.client.render.sky.BetweenlandsSkyEffects;
 import thebetweenlands.client.render.sky.BetweenlandsSkyRenderer;
+import thebetweenlands.client.render.sky.BloodSkyRenderer;
 import thebetweenlands.common.registries.BlockRegistry;
 
 import java.io.IOException;
@@ -31,6 +32,8 @@ public final class BetweenlandsForgeSky extends BetweenlandsSkyEffects {
                 DefaultVertexFormat.POSITION_TEX), BetweenlandsSkyRenderer::setSkyFogShader);
         event.registerShader(new ShaderInstance(event.getResourceProvider(), BetweenlandsSkyRenderer.AURORA_SHADER,
                 DefaultVertexFormat.POSITION_TEX_COLOR), BetweenlandsSkyRenderer::setAuroraShader);
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), BloodSkyRenderer.SHADER,
+                DefaultVertexFormat.POSITION_TEX), BloodSkyRenderer::setShader);
     }
 
     @Override
