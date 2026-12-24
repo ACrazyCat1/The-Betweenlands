@@ -1,6 +1,7 @@
 package thebetweenlands.common.registries;
 import thebetweenlands.common.tile.TileEntityGeckoCage;
 import thebetweenlands.common.tile.TileEntityWisp;
+import thebetweenlands.common.tile.TileEntityStation;
 import com.mojang.serialization.MapCodec;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -92,6 +93,11 @@ public final class WorldgenRegistry {
     }
 
     public static void registerBlockEntities(Registrar<BlockEntityType<?>> blockEntities) {
+        blockEntities.register("station", () -> BlockEntityType.Builder.of(TileEntityStation::new,
+                block("weedwood_workbench"), block("druid_altar"), block("sulfur_furnace"), block("sulfur_furnace_dual"),
+                block("sulfur_furnace_active"), block("sulfur_furnace_dual_active"), block("animator"), block("purifier"),
+                block("mortar"), block("smoking_rack"), block("censer"), block("crab_pot_filter"), block("fishing_tackle_box"),
+                block("fish_trimming_table"), block("weedwood_barrel"), block("syrmorite_barrel")).build(null));
         blockEntities.register("wisp", () -> BlockEntityType.Builder.of(TileEntityWisp::new, block("wisp")).build(null));
         blockEntities.register("gecko_cage", () -> BlockEntityType.Builder.of(TileEntityGeckoCage::new, block("gecko_cage")).build(null));
         blockEntities.register("present", () -> BlockEntityType.Builder.of(TileEntityLootVessel::present, block("present")).build(null));

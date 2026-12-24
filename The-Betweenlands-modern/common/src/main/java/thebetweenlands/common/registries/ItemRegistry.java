@@ -303,7 +303,7 @@ public enum ItemRegistry implements Supplier<Item> {
     LURKER_SKIN_PATCH(Tab.ITEMS, stack(16)),
     DRAETON_BALLOON(Tab.ITEMS, ItemRegistry::plain),
     DRAETON_BURNER(Tab.ITEMS, ItemRegistry::plain),
-    DRAETON(Tab.ITEMS, stack(1)),
+    DRAETON(Tab.ITEMS, thebetweenlands.common.item.ItemDraeton::new),
     DRAETON_UPGRADE_FURNACE(Tab.ITEMS, stack(1)),
     DRAETON_UPGRADE_ANCHOR(Tab.ITEMS, stack(1)),
     DRAETON_UPGRADE_CRAFTING(Tab.ITEMS, stack(1)),

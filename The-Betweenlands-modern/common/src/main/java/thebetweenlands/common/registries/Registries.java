@@ -49,6 +49,7 @@ public final class Registries {
     public void init(WorldgenRegistry.RegistryRegistrar registrar) {
         LootTableRegistry.register(registrar);
         registrar.register(BuiltInRegistries.MENU, MenuRegistry::register);
+        registrar.register(BuiltInRegistries.MENU, thebetweenlands.common.inventory.container.StationMenu::register);
         registrar.register(BuiltInRegistries.RECIPE_SERIALIZER, RecipeRegistry::register);
         registrar.register(BuiltInRegistries.CREATIVE_MODE_TAB, CreativeTabRegistry::register);
         registrar.register(BuiltInRegistries.MOB_EFFECT, ElixirEffectRegistry::register);

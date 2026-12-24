@@ -36,7 +36,12 @@ public final class ContainerDraetonUpgrades extends BetweenlandsMenu {
         var upgrades = List.of(new ItemStack(ItemRegistry.DRAETON_UPGRADE_CRAFTING.get()),
                 new ItemStack(ItemRegistry.DRAETON_UPGRADE_FURNACE.get()), new ItemStack(ItemRegistry.LURKER_SKIN_POUCH.get()));
         for (int i = 0; i < 4; i++) {
-            addSlot(new SlotRestrictionListNoMeta(contents, i, 52 + 62 * (i % 2), 53 + 57 * (i / 2), upgrades, 1));
+            addSlot(new SlotRestrictionListNoMeta(contents, i, 52 + 62 * (i % 2), 53 + 57 * (i / 2), upgrades, 1) {
+                @Override
+                public boolean mayPickup(Player player) {
+                    return !draeton.storageInUse(getContainerSlot()) && super.mayPickup(player);
+                }
+            });
         }
         addSlot(new SlotRestrictionNoMeta(contents, 4, 83, 81, new ItemStack(ItemRegistry.DRAETON_UPGRADE_ANCHOR.get()), 1));
         addSlot(new Slot(contents, 5, 83, 35));

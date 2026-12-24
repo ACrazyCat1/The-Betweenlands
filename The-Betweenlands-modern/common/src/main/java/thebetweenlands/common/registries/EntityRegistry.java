@@ -24,6 +24,7 @@ import thebetweenlands.common.entity.EntityTinyWormEggSac;
 import thebetweenlands.common.entity.EntityTriggeredFallingBlock;
 import thebetweenlands.common.entity.draeton.EntityPullerChiromaw;
 import thebetweenlands.common.entity.draeton.EntityPullerDragonfly;
+import thebetweenlands.common.entity.draeton.EntityDraeton;
 import thebetweenlands.common.entity.draeton.EntityPullerFirefly;
 import thebetweenlands.common.entity.mobs.EntityAnadia;
 import thebetweenlands.common.entity.mobs.EntityAngler;
@@ -284,7 +285,7 @@ public final class EntityRegistry {
         object("false_xp", 0.5F, 0.5F, 4, 20);
         SHARED_MODELS.add(EntityRegistry.<EntityMultipartDummy>define("multipart_dummy", EntityMultipartDummy::new,
                 MobCategory.MISC, 0F, 0F, 4, 20));
-        object("draeton", 1.5F, 1.5F, 5, 3);
+        SHARED_MODELS.add(EntityRegistry.<EntityModelObject>define("draeton", EntityDraeton::new, MobCategory.MISC, 1.5F, 1.5F, 5, 3));
         SHARED_MODELS.add(EntityRegistry.<EntityPullerDragonfly>living("draeton_dragonfly", EntityPullerDragonfly::new,
                 MobCategory.AMBIENT, 0.9F, 0.5F, 5, 3, () -> EntityPullerDragonfly.createAttributes(10), null));
         SHARED_MODELS.add(EntityRegistry.<EntityPullerFirefly>living("draeton_firefly", EntityPullerFirefly::new,

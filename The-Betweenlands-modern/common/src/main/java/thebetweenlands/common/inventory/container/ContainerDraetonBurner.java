@@ -17,6 +17,16 @@ public final class ContainerDraetonBurner extends BetweenlandsMenu {
     }
 
     @Override
+    public boolean clickMenuButton(Player player, int button) {
+        if (button != 0 || player.level().isClientSide || !stillValid(player)) return false;
+        if (!(contents instanceof StationInventory burner)) return false;
+        burner.set(0, 0);
+        burner.set(1, 0);
+        broadcastChanges();
+        return true;
+    }
+
+    @Override
     public boolean stillValid(Player player) {
         return draeton.inReach(player);
     }

@@ -190,6 +190,7 @@ final class WorldgenBlocks {
                 || definition.id().equals("cragrock_pillar")) {
             return new BlockTemplePillar(properties.noOcclusion());
         }
+        if (definition.id().equals("druid_altar")) return thebetweenlands.common.block.container.BlockStation.dry(properties);
         var shape = definition.shape();
         return switch (shape) {
             case BLOCK -> definition.material() == Material.PLANT && definition.nonSolid()

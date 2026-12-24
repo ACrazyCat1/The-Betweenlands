@@ -30,20 +30,16 @@ public final class ContainerFishTrimmingTable extends BetweenlandsMenu {
         addSlot(new SlotRestrictionListNoMeta(contents, 0, 80, 27, inputs, 1));
         for (int i = 1; i <= 4; i++) {
             addSlot(new SlotOutput(contents, i, i == 4 ? 8 : 8 + i * 36, i == 4 ? 113 : 77) {
-                private int previous = getItem().getCount();
-
-                @Override
-                public void setChanged() {
-                    super.setChanged();
-                    int removed = previous - getItem().getCount();
-                    previous = getItem().getCount();
-                    if (getContainerSlot() != 4 && removed > 0) contents.removeItem(4, removed);
-                }
-
                 @Override
                 public void onTake(Player player, ItemStack stack) {
                     if (getContainerSlot() == 4) {
                         for (int part = 1; part <= 3; part++) contents.setItem(part, ItemStack.EMPTY);
+                    } else {
+                        // All viewers share these outputs. Recompute the alternative from the remaining parts.
+                        int remaining = 0;
+                        for (int part = 1; part <= 3; part++) remaining += contents.getItem(part).getCount();
+                        int excess = contents.getItem(4).getCount() - remaining;
+                        if (excess > 0) contents.removeItem(4, excess);
                     }
                     super.onTake(player, stack);
                 }

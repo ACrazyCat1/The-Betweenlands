@@ -2,6 +2,8 @@ package thebetweenlands.fabric;
 
 import net.minecraft.client.gui.screens.MenuScreens;
 import thebetweenlands.common.registries.MenuRegistry;
+import thebetweenlands.common.inventory.container.StationMenu;
+import thebetweenlands.client.gui.inventory.StationScreens;
 import thebetweenlands.client.gui.inventory.ItemInventoryScreens;
 import thebetweenlands.client.gui.inventory.GuiSilkBundle;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -47,6 +49,9 @@ import thebetweenlands.common.registries.BlockRegistry;
 public final class BetweenlandsFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        for (var station : StationMenu.values()) {
+            MenuScreens.register(station.type(), StationScreens::create);
+        }
         for (var menu : MenuRegistry.values()) {
             if (menu.armor) MenuScreens.register(menu.type(), ItemInventoryScreens::armor);
             else MenuScreens.register(menu.type(), GuiSilkBundle::new);

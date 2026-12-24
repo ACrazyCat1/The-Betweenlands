@@ -11,6 +11,7 @@ public interface DraetonStorage {
     Container pullers();
     boolean isPuller(ItemStack stack);
     void onPullerSlotChanged(int index);
+    boolean storageInUse(int index);
     void openStorage(Player player, int index);
     void closeStorage(Player player, int index);
 

@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import thebetweenlands.common.block.BlockBauble;
 import thebetweenlands.common.block.container.BlockPresent;
+import thebetweenlands.common.block.container.BlockStation;
 import thebetweenlands.common.block.terrain.BlockBlackIce;
 import thebetweenlands.common.block.ConnectedSurfaceBlock;
 import thebetweenlands.common.block.VariantBlock;
@@ -141,18 +142,22 @@ final class LegacyVariantBlocks {
     }
 
     private static void equipment(BlockRegistry.Registrar registry) {
-        add(registry, () -> dry(copy(Blocks.FURNACE).lightLevel(s -> 0), HORIZONTAL_FACING), "sulfur_furnace", "sulfur_furnace_dual");
-        add(registry, () -> dry(copy(Blocks.FURNACE).lightLevel(s -> 13), HORIZONTAL_FACING),
+        add(registry, () -> BlockStation.dry(copy(Blocks.FURNACE).lightLevel(s -> 0), HORIZONTAL_FACING), "sulfur_furnace", "sulfur_furnace_dual");
+        add(registry, () -> BlockStation.dry(copy(Blocks.FURNACE).lightLevel(s -> 13), HORIZONTAL_FACING),
                 "sulfur_furnace_active", "sulfur_furnace_dual_active");
-        add(registry, () -> dry(copy(Blocks.BARREL), HORIZONTAL_FACING), "weedwood_barrel", "syrmorite_barrel");
-        add(registry, () -> dry(copy(Blocks.STONE).noOcclusion(), HORIZONTAL_FACING), "alembic", "animator", "infuser", "purifier");
-        add(registry, () -> dry(copy(Blocks.STONE).noOcclusion(), HORIZONTAL_FACING, ENABLED), "censer");
+        add(registry, () -> BlockStation.dry(copy(Blocks.BARREL), HORIZONTAL_FACING), "weedwood_barrel", "syrmorite_barrel");
+        add(registry, () -> dry(copy(Blocks.STONE).noOcclusion(), HORIZONTAL_FACING), "alembic", "infuser");
+        add(registry, () -> BlockStation.dry(copy(Blocks.STONE).noOcclusion(), HORIZONTAL_FACING), "animator", "purifier");
+        add(registry, () -> BlockStation.dry(copy(Blocks.STONE).noOcclusion(), HORIZONTAL_FACING, ENABLED), "censer");
         add(registry, () -> wet(copy(Blocks.OAK_PLANKS), MACHINE, HORIZONTAL_FACING),
-                "compost_bin", "fish_trimming_table", "fishing_tackle_box", "item_shelf");
-        add(registry, () -> wet(copy(Blocks.OAK_PLANKS).strength(0.5F, 5), MACHINE), "crab_pot", "crab_pot_filter", "water_filter");
+                "compost_bin", "item_shelf");
+        add(registry, () -> BlockStation.wet(copy(Blocks.OAK_PLANKS), MACHINE, HORIZONTAL_FACING),
+                "fish_trimming_table", "fishing_tackle_box");
+        add(registry, () -> wet(copy(Blocks.OAK_PLANKS).strength(0.5F, 5), MACHINE), "crab_pot", "water_filter");
+        add(registry, () -> BlockStation.wet(copy(Blocks.OAK_PLANKS).strength(0.5F, 5), MACHINE), "crab_pot_filter");
         add(registry, () -> wet(copy(Blocks.GLASS), JAR, CRYSTAL, flag("random_position")), "aspect_vial_block");
         add(registry, () -> wet(copy(Blocks.GLASS), Block.box(3, 0, 3, 13, 16, 13)), "filtered_silt_glass_jar", "silt_glass_jar");
-        add(registry, () -> wet(copy(Blocks.STONE), JAR, HORIZONTAL_FACING), "mortar");
+        add(registry, () -> BlockStation.wet(copy(Blocks.STONE), JAR, HORIZONTAL_FACING), "mortar");
         add(registry, () -> wet(copy(Blocks.GLASS), MACHINE), "grub_hub");
         add(registry, () -> wet(copy(Blocks.IRON_BLOCK), MACHINE, FACING_HOPPER, ENABLED), "syrmorite_hopper");
         add(registry, () -> new BlockMossBed(copy(Blocks.GREEN_BED).strength(0.2F)), "moss_bed");
@@ -161,11 +166,11 @@ final class LegacyVariantBlocks {
         add(registry, () -> dry(copy(Blocks.STONE).noOcclusion(), HORIZONTAL_FACING, HALF), "repeller");
         add(registry, () -> new BlockRubberTap(copy(Blocks.OAK_PLANKS).strength(2), 540), "weedwood_rubber_tap");
         add(registry, () -> new BlockRubberTap(copy(Blocks.IRON_BLOCK).strength(2), 260), "syrmorite_rubber_tap");
-        add(registry, () -> dry(copy(Blocks.OAK_PLANKS).noOcclusion(), HORIZONTAL_FACING, flag("invisible")), "smoking_rack");
+        add(registry, () -> BlockStation.dry(copy(Blocks.OAK_PLANKS).noOcclusion(), HORIZONTAL_FACING, BlockStation.INVISIBLE), "smoking_rack");
         add(registry, () -> wet(copy(Blocks.OAK_SIGN), JAR, ROTATION_16), "standing_weedwood_sign");
         add(registry, () -> wet(copy(Blocks.IRON_BLOCK), MACHINE, HORIZONTAL_FACING, HANGING), "steeping_pot");
         add(registry, () -> dry(copy(Blocks.JUKEBOX), HAS_RECORD), "weedwood_jukebox");
-        add(registry, () -> new Block(copy(Blocks.CRAFTING_TABLE)), "weedwood_workbench");
+        add(registry, () -> BlockStation.dry(copy(Blocks.CRAFTING_TABLE)), "weedwood_workbench");
         add(registry, () -> wet(copy(Blocks.OAK_PLANKS).noCollission(), JAR), "wind_chime");
         add(registry, () -> new BlockBauble(copy(Blocks.GLASS)), "bauble");
         add(registry, () -> new Block(copy(Blocks.AIR).lightLevel(s -> 6)), "caving_rope_light");

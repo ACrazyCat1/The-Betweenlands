@@ -66,7 +66,7 @@ public final class VariantBlock {
     public static final BooleanProperty ON_WALL = BooleanProperty.create("on_wall");
     public static final IntegerProperty TURN = IntegerProperty.create("rotation", 0, 7);
 
-    private static BlockState initial(BlockState state) {
+    public static BlockState initial(BlockState state) {
         for (Property<?> property : state.getProperties()) {
             if (property instanceof BooleanProperty flag) {
                 state = state.setValue(flag, flag == ENABLED || flag.getName().startsWith("is_"));
@@ -78,7 +78,7 @@ public final class VariantBlock {
         return state;
     }
 
-    private static BlockState orient(BlockState state, BlockPlaceContext context) {
+    public static BlockState orient(BlockState state, BlockPlaceContext context) {
         Direction face = context.getClickedFace();
         if (state.hasProperty(HORIZONTAL_FACING)) {
             state = state.setValue(HORIZONTAL_FACING, context.getHorizontalDirection().getOpposite());
