@@ -19,6 +19,7 @@ Use JDK 21 and run these commands from `The-Betweenlands-modern/`.
 
 - `./gradlew --version` checks the wrapper and JVM.
 - `./gradlew build` builds all three loader JARs. Each module writes its JAR to `build/libs/`.
+- Select **Build Betweenlands Release** and press ▶ in IntelliJ, or run `./gradlew :releaseBuild`. The task refreshes `build/release/` with the Fabric, Forge and NeoForge distribution JARs. Keep other files outside this directory.
 - `./gradlew :forge:runClient`, `./gradlew :neoforge:runClient`, and `./gradlew :fabric:runClient` launch the development clients.
 - `./gradlew :forge:runServer`, `./gradlew :neoforge:runServer`, and `./gradlew :fabric:runServer` launch the development dedicated servers.
 

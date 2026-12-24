@@ -27,3 +27,13 @@ subprojects {
         }
     }
 }
+
+tasks.register('releaseBuild', Sync) {
+    group = 'build'
+    description = 'Build all three loaders and collect their distributable JARs.'
+    dependsOn ':fabric:build', ':forge:build', ':neoforge:build'
+    into layout.buildDirectory.dir('release')
+    from project(':fabric').tasks.named('remapJar').flatMap { it.archiveFile }
+    from project(':forge').tasks.named('jar').flatMap { it.archiveFile }
+    from project(':neoforge').tasks.named('jar').flatMap { it.archiveFile }
+}
