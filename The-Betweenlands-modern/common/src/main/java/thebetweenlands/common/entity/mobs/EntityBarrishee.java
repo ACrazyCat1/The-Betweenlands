@@ -18,10 +18,9 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import thebetweenlands.common.block.container.BlockMudBrickAlcove;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityShockwaveBlock;
 import thebetweenlands.common.entity.EntityVisuals;
@@ -84,7 +83,7 @@ public class EntityBarrishee extends EntityModelMob {
         setAnimationValue("Standing", standingAngle);
         setAnimationFlag("Screaming", screamTimer > 0 && !slamming);
         setAnimationFlag("Slamming", slamming);
-        setAnimationFlag("ScreamingBeam", screamingBeam);
+        setAnimationFlag("ScreamingBeam", screamingBeam && screamTimer >= 25);
         setAnimationValue("ScreamTicks", screamTimer);
     }
 
@@ -201,14 +200,9 @@ public class EntityBarrishee extends EntityModelMob {
             var state = level().getBlockState(pos);
             if (state.isAir()) continue;
             var id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-            if (id.equals(BlockRegistry.id("mud_brick_alcove"))) {
-                for (var property : state.getProperties()) {
-                    if (property instanceof BooleanProperty urn && urn.getName().equals("urn") && state.getValue(urn)) {
-                        spawnAshSpriteMinion(pos.relative(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
-                        level().levelEvent(2001, pos, net.minecraft.world.level.block.Block.getId(state));
-                        level().setBlock(pos, state.setValue(urn, false), 2);
-                    }
-                }
+            if (state.getBlock() instanceof BlockMudBrickAlcove alcove && state.getValue(BlockMudBrickAlcove.HAS_URN)) {
+                alcove.emptyUrn(state, level(), pos, null);
+                spawnAshSpriteMinion(pos.relative(state.getValue(BlockMudBrickAlcove.FACING)));
             }
             if (state.getDestroySpeed(level(), pos) < 0) continue;
             if (id.equals(BlockRegistry.id("loot_urn"))) spawnAshSpriteMinion(pos);

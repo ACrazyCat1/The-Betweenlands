@@ -96,7 +96,8 @@ public final class WorldgenRegistry {
         blockEntities.register("gecko_cage", () -> BlockEntityType.Builder.of(TileEntityGeckoCage::new, block("gecko_cage")).build(null));
         blockEntities.register("present", () -> BlockEntityType.Builder.of(TileEntityLootVessel::present, block("present")).build(null));
         blockEntities.register("loot_vessel", () -> BlockEntityType.Builder.of(TileEntityLootVessel::new,
-                block("loot_pot"), block("loot_urn"), block("mud_loot_pot"), block("tar_loot_pot")).build(null));
+                block("loot_pot"), block("loot_urn"), block("mud_loot_pot"), block("tar_loot_pot"),
+                block("mud_brick_alcove")).build(null));
         blockEntities.register("offering_table", () -> BlockEntityType.Builder.of(TileEntityOfferingTable::new,
                 block("offering_table")).build(null));
         blockEntities.register("weedwood_chest", () -> BlockEntityType.Builder.of(TileEntityWeedwoodChest::new,

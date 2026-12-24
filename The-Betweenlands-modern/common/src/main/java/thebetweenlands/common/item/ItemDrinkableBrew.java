@@ -11,16 +11,18 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import thebetweenlands.common.capability.PlayerScent;
+import thebetweenlands.common.capability.mud_walker.MudWalkerCapability;
 import thebetweenlands.common.entity.mobs.EntityTinySludgeWormHelper;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.ItemRegistry;
 
 public final class ItemDrinkableBrew extends LegacyItem {
     private static final int PHEROMONE_EXTRACT = 2;
+    private static final int SHELL_STOCK = 8;
     private static final int WORM_BREW = 10;
 
     private static boolean isDrinkable(ItemStack stack) {
-        return metadata(stack) == PHEROMONE_EXTRACT || metadata(stack) == WORM_BREW;
+        return metadata(stack) == SHELL_STOCK || metadata(stack) == PHEROMONE_EXTRACT || metadata(stack) == WORM_BREW;
     }
 
     public ItemDrinkableBrew(Properties properties, List<Variant> variants) {
@@ -56,6 +58,9 @@ public final class ItemDrinkableBrew extends LegacyItem {
                 helper.setOwnerId(player.getUUID());
                 level.addFreshEntity(helper);
             }
+        } else if (!level.isClientSide && metadata(stack) == SHELL_STOCK) {
+            var mudWalker = MudWalkerCapability.of(player);
+            if (!mudWalker.isActive()) mudWalker.setActive(400);
         } else if (!level.isClientSide) PlayerScent.of(player).drinkPheromones(level.getGameTime());
         var bowl = setMetadata(new ItemStack(ItemRegistry.ITEMS_MISC.get()), 22);
         return ItemUtils.createFilledResult(stack, player, bowl);

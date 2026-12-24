@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import thebetweenlands.common.entity.EntityShock;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.registries.SoundRegistry;
 
 public class EntityJellyfishCave extends EntityJellyfish {
     public EntityJellyfishCave(EntityType<? extends EntityJellyfishCave> type, Level level) {
@@ -30,7 +32,11 @@ public class EntityJellyfishCave extends EntityJellyfish {
 
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(0, new MeleeAttackGoal(this, 0.5, false));
+        goalSelector.addGoal(0, new MeleeAttackGoal(this, 0.5, false) {
+            @Override protected void checkAndPerformAttack(LivingEntity enemy) {
+                // Pursue the target. Contact stings and the shock handle damage.
+            }
+        });
         goalSelector.addGoal(1, new MoveTowardsRestrictionGoal(this, 0.4));
         goalSelector.addGoal(2, new RandomSwimmingGoal(this, 0.5, 20));
         targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Player.class, true));
@@ -50,6 +56,7 @@ public class EntityJellyfishCave extends EntityJellyfish {
             if (shock != null) {
                 shock.start(this, this, (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.75F, true);
                 level().addFreshEntity(shock);
+                playSound(SoundRegistry.JELLYFISH_ZAP, 1, 0.8F + random.nextFloat());
             }
         }
     }

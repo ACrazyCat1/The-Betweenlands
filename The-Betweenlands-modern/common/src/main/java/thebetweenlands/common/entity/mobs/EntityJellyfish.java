@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.mobs;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
@@ -54,7 +55,8 @@ public class EntityJellyfish extends EntityModelMob {
         else if (onGround() && level().getGameTime() % 20 == 0) hurt(damageSources().drown(), 0.5F);
         if (level().getDifficulty() != Difficulty.PEACEFUL) {
             for (LivingEntity victim : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.25))) {
-                if (!(victim instanceof EntityJellyfish) && victim.tickCount % 10 == 0 && canAttack(victim)) {
+                if (victim.tickCount % 10 == 0 && !BuiltInRegistries.ENTITY_TYPE
+                        .getKey(victim.getType()).getNamespace().equals("thebetweenlands")) {
                     victim.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
                 }
             }

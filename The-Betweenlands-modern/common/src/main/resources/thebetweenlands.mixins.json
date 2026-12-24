@@ -12,6 +12,7 @@
     "LocationGuardedMixin",
     "GuardedExplosionMixin",
     "PlayerDecayMixin",
+    "MudWalkerMixin",
     "PlayerScentMixin",
     "PlayerScentRestoreMixin",
     "JumpInvoker",

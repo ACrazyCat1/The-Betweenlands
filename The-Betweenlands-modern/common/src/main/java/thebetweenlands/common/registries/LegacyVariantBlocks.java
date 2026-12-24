@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlimeBlock;
+import thebetweenlands.common.block.container.BlockMudBrickAlcove;
 import thebetweenlands.common.block.terrain.BlockSnowBetweenlands;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
@@ -121,7 +122,7 @@ final class LegacyVariantBlocks {
         add(registry, () -> dry(copy(Blocks.TORCH).lightLevel(s -> s.getValue(LIT) ? 13 : 0),
                 HORIZONTAL_FACING, LIT), "dungeon_wall_candle");
         add(registry, () -> new Block(copy(Blocks.STONE)), "weak_smooth_cragrock", "puffshroom");
-        add(registry, () -> dry(copy(Blocks.MUD_BRICKS).noOcclusion(), HORIZONTAL_FACING, flag("urn")), "mud_brick_alcove");
+        add(registry, () -> new BlockMudBrickAlcove(copy(Blocks.MUD_BRICKS).noOcclusion()), "mud_brick_alcove");
         add(registry, () -> new BlockSpikeTrap(copy(Blocks.MUD_BRICKS).strength(10, 1200)), "mud_brick_spike_trap", "mud_tiles_spike_trap");
         add(registry, () -> dry(copy(Blocks.OAK_PLANKS), EnumProperty.create("frame_position", Frame.class),
                 flag("x_axis")), "portal_frame");
