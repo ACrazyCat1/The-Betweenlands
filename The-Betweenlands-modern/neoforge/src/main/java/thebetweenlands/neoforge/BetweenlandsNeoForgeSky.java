@@ -13,6 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import org.joml.Matrix4f;
 import thebetweenlands.client.render.sky.BetweenlandsSkyEffects;
 import thebetweenlands.client.render.sky.BetweenlandsSkyRenderer;
+import thebetweenlands.client.gui.menu.GuiMainMenuBackground;
 import thebetweenlands.client.render.sky.BloodSkyRenderer;
 import thebetweenlands.common.registries.BlockRegistry;
 
@@ -33,6 +34,8 @@ public final class BetweenlandsNeoForgeSky extends BetweenlandsSkyEffects {
                 DefaultVertexFormat.POSITION_TEX_COLOR), BetweenlandsSkyRenderer::setAuroraShader);
         event.registerShader(new ShaderInstance(event.getResourceProvider(), BloodSkyRenderer.SHADER,
                 DefaultVertexFormat.POSITION_TEX), BloodSkyRenderer::setShader);
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), GuiMainMenuBackground.SHADER,
+                DefaultVertexFormat.POSITION_TEX), GuiMainMenuBackground::setShader);
     }
 
     @Override
