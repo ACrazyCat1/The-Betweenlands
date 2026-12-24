@@ -1841,7 +1841,7 @@
   "command.aspectdiscovery.usage": "Использование: /aspectDiscovery <игрок> <сбросить|изучить> <удерживаемый|все>",
   "command.aspectdiscovery.book.none": "Нет книги травоведения для записи",
   "command.aspectdiscovery.held.null": "Предмет должен содержать аспект",
-  "command.aspectdiscovery.discover.held": "Результат: %s Аспект: %d",
+  "command.aspectdiscovery.discover.held": "Результат: %s Аспект: %s",
   "command.aspectdiscovery.discover.all": "Изучены все аспекты во всех предметах",
   "command.aspectdiscovery.reset.held": "Изученые аспекты были сброшены с предмета",
   "command.aspectdiscovery.reset.all": "Изученные аспекты были сброшенны со всех предметов",

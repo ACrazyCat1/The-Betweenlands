@@ -2033,7 +2033,7 @@
   "command.aspectdiscovery.usage": "Usage: /aspectDiscovery <player> <reset|discover> <held|all>",
   "command.aspectdiscovery.book.none": "There's no Herblore Book to write to",
   "command.aspectdiscovery.held.null": "Held item must not be null",
-  "command.aspectdiscovery.discover.held": "Result: %s Aspect: %d",
+  "command.aspectdiscovery.discover.held": "Result: %s Aspect: %s",
   "command.aspectdiscovery.discover.all": "Discovered all aspects of all items",
   "command.aspectdiscovery.reset.held": "Removed discovered aspects",
   "command.aspectdiscovery.reset.all": "Removed discovered aspects from all items",

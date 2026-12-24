@@ -12,7 +12,7 @@
     "LocationGuardedMixin",
     "GuardedExplosionMixin",
     "PlayerDecayMixin",
-    "DecayCommandMixin",
+    "CommandsMixin",
     "MudWalkerMixin",
     "PlayerScentMixin",
     "SwarmedPlayerMixin",

@@ -1093,7 +1093,7 @@
   "command.aspectdiscovery.usage": "指令格式: /aspectDiscovery <玩家> <reset|discover> <held|all>",
   "command.aspectdiscovery.book.none": "沒有藥學手冊可供書寫。",
   "command.aspectdiscovery.held.null": "你必須拿著一個物品。",
-  "command.aspectdiscovery.discover.held": "結果: %s 要素: %d",
+  "command.aspectdiscovery.discover.held": "結果: %s 要素: %s",
   "command.aspectdiscovery.discover.all": "發現所有物品的所有要素。",
   "command.aspectdiscovery.reset.held": "清除所有已經發現的要素。",
   "command.aspectdiscovery.reset.all": "清除所有物品的已發現要素。",

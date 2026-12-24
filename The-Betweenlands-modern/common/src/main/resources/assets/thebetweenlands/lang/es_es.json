@@ -1393,7 +1393,7 @@
   "command.aspectdiscovery.usage": "Usage: /aspectDiscovery <Jugador> <reset|discover> <held|all>",
   "command.aspectdiscovery.book.none": "No hay un libro de Herbologia donde escribir",
   "command.aspectdiscovery.held.null": "Debes tener el objeto en la mano",
-  "command.aspectdiscovery.discover.held": "Resultado: %s Esencia: %d",
+  "command.aspectdiscovery.discover.held": "Resultado: %s Esencia: %s",
   "command.aspectdiscovery.discover.all": "Descubiertas todas las Esencias de todos los objetos.",
   "command.aspectdiscovery.reset.held": "Esencias descubiertas eliminadas",
   "command.aspectdiscovery.reset.all": "Se eliminaron las Esencias descubiertas de todos los objetos.",

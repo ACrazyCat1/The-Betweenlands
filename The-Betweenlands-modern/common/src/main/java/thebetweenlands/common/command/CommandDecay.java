@@ -1,22 +1,18 @@
-package thebetweenlands.mixin;
+package thebetweenlands.common.command;
 
+import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thebetweenlands.common.capability.decay.DecayStats;
 
-@Mixin(Commands.class)
-abstract class DecayCommandMixin {
-    @Inject(method = "<init>", at = @At("TAIL"))
-    private void betweenlands$registerDecay(CallbackInfo ci) {
-        ((Commands) (Object) this).getDispatcher().register(Commands.literal("setDecay")
+final class CommandDecay {
+    static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("setDecay")
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.argument("player", EntityArgument.player())
-                        .then(Commands.argument("decay", IntegerArgumentType.integer(0, 20))
+                        .then(Commands.argument("decay", IntegerArgumentType.integer())
                                 .executes(context -> {
                                     DecayStats.of(EntityArgument.getPlayer(context, "player"))
                                             .setLevel(IntegerArgumentType.getInteger(context, "decay"), -1);

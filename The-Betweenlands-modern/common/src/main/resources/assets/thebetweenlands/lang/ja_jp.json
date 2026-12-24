@@ -1424,7 +1424,7 @@
   "command.aspectdiscovery.usage": "記法：/aspectDiscovery <player> <reset|discover> <held|all>",
   "command.aspectdiscovery.book.none": "書き込む薬草学の本がありません",
   "command.aspectdiscovery.held.null": "heldアイテムはnullにはできません",
-  "command.aspectdiscovery.discover.held": "結果：%s アスペクト：%d",
+  "command.aspectdiscovery.discover.held": "結果：%s アスペクト：%s",
   "command.aspectdiscovery.discover.all": "全てのアイテムの全てのアスペクトを発見しました",
   "command.aspectdiscovery.reset.held": "発見したアスペクトを削除",
   "command.aspectdiscovery.reset.all": "全てのアイテムから発見したアスペクトを削除",
