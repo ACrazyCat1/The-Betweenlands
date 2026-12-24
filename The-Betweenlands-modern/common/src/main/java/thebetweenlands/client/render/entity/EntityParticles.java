@@ -31,6 +31,11 @@ final class EntityParticles {
         ClientLevel level = (ClientLevel) entity.level();
         RandomSource random = level.random;
         switch (id) {
+            case "sonic_scream" -> {
+                float ticks = MotionInput.channels(entity).getFloat("ScreamTicks");
+                double height = ticks < 25 ? 0.8 + ticks * 0.0125 : 1.25 - (25 - ticks) * 0.025;
+                add(level, Kind.SONIC, entity.position().add(0, height, 0), entity.getLookAngle().scale(0.6));
+            }
             case "lightning" -> ParticleLightningArc.warn((EntityBLLightningBolt) entity);
             case "lightning_strike" -> ParticleLightningArc.strike((EntityBLLightningBolt) entity);
             case "triggered_falling_block" -> {
@@ -109,7 +114,7 @@ final class EntityParticles {
         }
     }
 
-    private enum Kind { SPORE, GAS, SPIKE, DRIP }
+    private enum Kind { SONIC, SPORE, GAS, SPIKE, DRIP }
 
     private static void add(ClientLevel level, Kind kind, Vec3 pos, Vec3 velocity) {
         Minecraft.getInstance().particleEngine.add(new Effect(level, kind, pos, velocity));
@@ -126,6 +131,14 @@ final class EntityParticles {
             friction = 0.98F;
             rotation = random.nextBoolean() ? 0.015F : -0.015F;
             switch (kind) {
+                case SONIC -> {
+                    sprite(BlockRegistry.id("particle/sonic_scream"));
+                    lifetime = 30;
+                    friction = 1;
+                    hasPhysics = false;
+                    quadSize = 0;
+                    setColor(1, 0.9F, 0.8F);
+                }
                 case GAS -> {
                     sprite(BlockRegistry.id("particle/gas_cloud"));
                     lifetime = 60;
@@ -172,6 +185,10 @@ final class EntityParticles {
             super.tick();
             oRoll = roll;
             switch (kind) {
+                case SONIC -> {
+                    quadSize = 2F * age / lifetime;
+                    alpha = 1 - (float) age / lifetime;
+                }
                 case GAS -> {
                     roll += rotation;
                     alpha = 170F / 255 * Mth.clamp(Math.min(age, lifetime - age) / 15F, 0, 1);
@@ -194,7 +211,7 @@ final class EntityParticles {
 
         @Override
         protected int getLightColor(float partialTick) {
-            return kind == Kind.SPORE ? LightTexture.FULL_BRIGHT : super.getLightColor(partialTick);
+            return kind == Kind.SPORE || kind == Kind.SONIC ? LightTexture.FULL_BRIGHT : super.getLightColor(partialTick);
         }
 
         @Override

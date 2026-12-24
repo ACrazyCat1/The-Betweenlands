@@ -29,6 +29,7 @@ import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
+import thebetweenlands.common.world.storage.location.LocationGuarded;
 import thebetweenlands.util.RotationMatrix;
 
 public class EntityFortressBoss extends EntityModelMob {
@@ -296,7 +297,7 @@ public class EntityFortressBoss extends EntityModelMob {
         setAnimationValue("Shields", shields);
         if (deathTicks > 100 && deathTicks % 5 == 0) ExperienceOrb.award(server, getBoundingBox().getCenter(), 800);
         if (deathTicks > 130) {
-            if (anchor != null) thebetweenlands.common.world.storage.location.LocationGuarded.clearTower(server, anchor);
+            if (anchor != null) LocationGuarded.clearTower(server, anchor);
             ExperienceOrb.award(server, getBoundingBox().getCenter(), 3000);
             for (int c = 0; c < 4; c++) shootRing(6, (c - 2) / 2.0, 0.5);
             remove(RemovalReason.KILLED);

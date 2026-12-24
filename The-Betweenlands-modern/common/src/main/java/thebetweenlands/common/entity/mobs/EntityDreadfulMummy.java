@@ -1,11 +1,12 @@
 package thebetweenlands.common.entity.mobs;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,19 +28,24 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.Node;
+import net.minecraft.world.level.pathfinder.PathFinder;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.projectiles.EntitySludgeBall;
 import thebetweenlands.common.network.clientbound.MobEffectPayload.Effect;
 import thebetweenlands.common.registries.BlockRegistry;
-import thebetweenlands.common.world.storage.location.LocationGuarded;
-import net.minecraft.world.level.pathfinder.PathType;
 import thebetweenlands.common.registries.SoundRegistry;
+import thebetweenlands.common.world.storage.location.LocationGuarded;
 
 public class EntityDreadfulMummy extends EntityModelMob {
     private final ServerBossEvent bossInfo = new ServerBossEvent(getDisplayName(),
@@ -207,6 +213,36 @@ public class EntityDreadfulMummy extends EntityModelMob {
         setAnimationFlag("Spew", spew);
     }
 
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        var navigation = new GroundPathNavigation(this, level) {
+            @Override
+            protected PathFinder createPathFinder(int limit) {
+                nodeEvaluator = new WalkNodeEvaluator() {
+                    @Override
+                    protected Node findAcceptedNode(int x, int y, int z, int steps, double floor, Direction side, PathType previous) {
+                        Node normal = super.findAcceptedNode(x, y, z, steps, floor, side, previous);
+                        if (normal != null && normal.y >= y && normal.costMalus >= 0) return normal;
+                        if (!level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return normal;
+                        BlockPos pos = new BlockPos(x, y, z);
+                        PathType type = getPathType(mob, pos);
+                        boolean bridge = type == PathType.OPEN && isBridgableSpot(pos.below());
+                        if (!bridge && (type != PathType.BLOCKED || level.getBlockState(pos).getDestroySpeed(level, pos) < 0
+                                || LocationGuarded.isLocationGuarded(level, pos))) return normal;
+                        var node = getNode(x, y, z);
+                        node.type = type;
+                        node.costMalus = bridge ? 2 : 10;
+                        return node;
+                    }
+                };
+                nodeEvaluator.setCanPassDoors(true);
+                return new PathFinder(nodeEvaluator, limit);
+            }
+        };
+        navigation.setCanFloat(true);
+        return navigation;
+    }
+
     protected boolean isTargetOutOfAttackRange(LivingEntity target) {
         if (target.getY() <= getBoundingBox().maxY - 0.25) return distanceTo(target) > 24;
         var path = getNavigation().getPath();
@@ -343,6 +379,8 @@ public class EntityDreadfulMummy extends EntityModelMob {
         double direction = Math.toRadians(yBodyRot);
         prey.setPos(getX() - Math.sin(direction) * 1.7, getY() + 0.25, getZ() + Math.cos(direction) * 1.7);
         prey.setYRot(yBodyRot + 180);
+        prey.yRotO = prey.yHeadRotO = prey.yHeadRot = yBodyRot + 180;
+        prey.setXRot(0);
         prey.fallDistance = 0;
     }
 
@@ -356,7 +394,7 @@ public class EntityDreadfulMummy extends EntityModelMob {
         positionPrey(currentEatPrey);
         if (tickCount % 10 == 0) {
             currentEatPrey.hurt(damageSources().mobAttack(this), 3);
-            playSound(SoundRegistry.DREADFUL_PEAT_MUMMY_BITE, 1, 1);
+            playSound(SoundRegistry.DREADFUL_PEAT_MUMMY_BITE, 1, 0.7F + random.nextFloat() * 0.6F);
             playSound(SoundRegistry.DREADFUL_PEAT_MUMMY_LICK, 1, 1);
         }
     }

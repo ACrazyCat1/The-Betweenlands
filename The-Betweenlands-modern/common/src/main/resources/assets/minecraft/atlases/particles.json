@@ -3,6 +3,7 @@
     { "type": "minecraft:single", "resource": "thebetweenlands:particle/spawner" },
     { "type": "minecraft:single", "resource": "thebetweenlands:particle/particle_beam" },
     { "type": "minecraft:single", "resource": "thebetweenlands:particle/gas_cloud" },
+    { "type": "minecraft:single", "resource": "thebetweenlands:particle/sonic_scream" },
     { "type": "minecraft:single", "resource": "thebetweenlands:entity/urchin_spike" },
     {
       "type": "minecraft:unstitch",

@@ -1,7 +1,11 @@
 package thebetweenlands.common.entity.mobs;
 
+import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
@@ -15,7 +19,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 public class EntityTinySludgeWormHelper extends EntityTinySludgeWorm {
-    private UUID owner;
+    private static final EntityDataAccessor<Optional<UUID>> OWNER_UNIQUE_ID =
+            SynchedEntityData.defineId(EntityTinySludgeWormHelper.class, EntityDataSerializers.OPTIONAL_UUID);
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(OWNER_UNIQUE_ID, Optional.empty());
+    }
 
     public EntityTinySludgeWormHelper(EntityType<? extends EntityTinySludgeWormHelper> type, Level level) {
         super(type, level);
@@ -38,16 +49,22 @@ public class EntityTinySludgeWormHelper extends EntityTinySludgeWorm {
     }
 
     public void setOwnerId(UUID id) {
-        owner = id;
+        entityData.set(OWNER_UNIQUE_ID, Optional.ofNullable(id));
+        if (id != null && getTarget() != null && id.equals(getTarget().getUUID())) setTarget(null);
+    }
+
+    public UUID getOwnerId() {
+        return entityData.get(OWNER_UNIQUE_ID).orElse(null);
     }
 
     public Player getOwner() {
+        UUID owner = getOwnerId();
         return owner == null ? null : level().getPlayerByUUID(owner);
     }
 
     @Override
     public boolean canAttack(LivingEntity target) {
-        return !(target instanceof EntityTinySludgeWormHelper) && !target.getUUID().equals(owner) && super.canAttack(target);
+        return !(target instanceof EntityTinySludgeWormHelper) && !target.getUUID().equals(getOwnerId()) && super.canAttack(target);
     }
 
     @Override
@@ -58,13 +75,13 @@ public class EntityTinySludgeWormHelper extends EntityTinySludgeWorm {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        if (owner != null) tag.putUUID("OwnerUUID", owner);
+        if (getOwnerId() != null) tag.putUUID("OwnerUUID", getOwnerId());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        owner = tag.hasUUID("OwnerUUID") ? tag.getUUID("OwnerUUID") : null;
+        UUID owner = tag.hasUUID("OwnerUUID") ? tag.getUUID("OwnerUUID") : null;
         String legacy = tag.getString("OwnerUUID");
         if (owner == null && !legacy.isEmpty()) {
             try {
@@ -73,5 +90,6 @@ public class EntityTinySludgeWormHelper extends EntityTinySludgeWorm {
                 owner = null;
             }
         }
+        setOwnerId(owner);
     }
 }

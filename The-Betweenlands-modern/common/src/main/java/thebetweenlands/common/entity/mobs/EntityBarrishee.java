@@ -1,9 +1,6 @@
 package thebetweenlands.common.entity.mobs;
 
 import java.util.EnumSet;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import thebetweenlands.common.world.storage.location.LocationGuarded;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
@@ -21,12 +18,16 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.EntityModelMob;
 import thebetweenlands.common.entity.EntityShockwaveBlock;
+import thebetweenlands.common.entity.EntityVisuals;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
+import thebetweenlands.common.world.storage.location.LocationGuarded;
 
 public class EntityBarrishee extends EntityModelMob {
     private int actionCooldown;
@@ -63,7 +64,11 @@ public class EntityBarrishee extends EntityModelMob {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide || !isAlive()) return;
+        if (!isAlive()) return;
+        if (level().isClientSide) {
+            if (animation().getBoolean("ScreamingBeam")) EntityVisuals.tick("sonic_scream", this);
+            return;
+        }
         if (actionCooldown > 0) actionCooldown--;
         boolean ambush = animation().getBoolean("Ambush");
         if (slamming) {
@@ -79,6 +84,7 @@ public class EntityBarrishee extends EntityModelMob {
         setAnimationValue("Standing", standingAngle);
         setAnimationFlag("Screaming", screamTimer > 0 && !slamming);
         setAnimationFlag("Slamming", slamming);
+        setAnimationFlag("ScreamingBeam", screamingBeam);
         setAnimationValue("ScreamTicks", screamTimer);
     }
 

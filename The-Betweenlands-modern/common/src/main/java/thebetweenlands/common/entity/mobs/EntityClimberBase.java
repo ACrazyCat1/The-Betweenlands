@@ -3,6 +3,7 @@ package thebetweenlands.common.entity.mobs;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.level.Level;
 import thebetweenlands.common.entity.EntityModelMob;
@@ -13,7 +14,11 @@ public abstract class EntityClimberBase extends EntityModelMob {
 
     protected EntityClimberBase(EntityType<? extends EntityClimberBase> type, Level level) {
         super(type, level);
-        navigation = new WallClimberNavigation(this, level);
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        return new WallClimberNavigation(this, level);
     }
 
     @Override
@@ -23,7 +28,7 @@ public abstract class EntityClimberBase extends EntityModelMob {
         if (isNoAi()) return;
         Direction next = Direction.DOWN;
         if (!dropping && !onGround() && !isInWater()) {
-            BlockPos ceiling = BlockPos.containing(getX(), getBoundingBox().maxY + 0.05, getZ());
+            BlockPos ceiling = BlockPos.containing(getX(), getBoundingBox().maxY + 0.25, getZ());
             if (level().getBlockState(ceiling).isFaceSturdy(level(), ceiling, Direction.DOWN)) {
                 next = Direction.UP;
             } else {
@@ -40,14 +45,7 @@ public abstract class EntityClimberBase extends EntityModelMob {
         setNoGravity(next == Direction.UP);
         if (next != Direction.DOWN) {
             fallDistance = 0;
-            if (next == Direction.UP) {
-                var motion = getDeltaMovement().multiply(1, 0, 1);
-                if (getTarget() != null && !getNavigation().isDone()) {
-                    var offset = getTarget().position().subtract(position()).multiply(1, 0, 1);
-                    motion = offset.lengthSqr() < 0.25 ? motion.scale(0.5) : offset.normalize().scale(getSpeed());
-                }
-                setDeltaMovement(motion);
-            }
+            if (next == Direction.UP) setDeltaMovement(getDeltaMovement().multiply(1, 0, 1));
             else if (horizontalCollision) setDeltaMovement(getDeltaMovement().add(0, 0.2, 0));
         }
         setAnimationValue("AttachedSide", next.get3DDataValue());

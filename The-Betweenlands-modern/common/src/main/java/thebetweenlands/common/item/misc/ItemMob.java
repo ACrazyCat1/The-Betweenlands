@@ -43,7 +43,7 @@ public class ItemMob extends Item {
             var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompound("Entity");
             if (!tag.isEmpty()) entity.load(tag);
             entity.setPos(Vec3.atBottomCenterOf(pos));
-            if (entity instanceof EntityTinySludgeWormHelper helper && !tag.hasUUID("OwnerUUID") && context.getPlayer() != null) {
+            if (entity instanceof EntityTinySludgeWormHelper helper && helper.getOwnerId() == null && context.getPlayer() != null) {
                 helper.setOwnerId(context.getPlayer().getUUID());
             }
             if (!level.noCollision(entity) || !level.addFreshEntity(entity)) return InteractionResult.FAIL;

@@ -1,19 +1,19 @@
 package thebetweenlands.common.entity.mobs;
 
+import java.util.ArrayDeque;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.LightLayer;
-import thebetweenlands.common.herblore.elixir.ElixirEffectRegistry;
-import thebetweenlands.common.registries.SoundRegistry;
-import thebetweenlands.common.world.storage.location.LocationGuarded;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -24,17 +24,30 @@ import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.pathfinder.FlyNodeEvaluator;
+import net.minecraft.world.level.pathfinder.Node;
+import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.phys.Vec3;
+import thebetweenlands.common.herblore.elixir.ElixirEffectRegistry;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.registries.SoundRegistry;
+import thebetweenlands.common.world.gen.biome.decorator.DecoratorPositionProvider;
+import thebetweenlands.common.world.storage.location.LocationGuarded;
 
 public class EntityStalker extends EntityClimberBase {
     private boolean canCallAllies = true;
     private int screechingTicks;
     private int scurryingCooldown;
-    private boolean stalking;
+    private boolean stalking = true;
+    private boolean restrictToPitstone, fleeingFromView, canStalkerBeSeen;
+    private int inViewTimer, checkSeenTimer = 20;
 
     public EntityStalker(EntityType<? extends EntityStalker> type, Level level) {
         super(type, level);
@@ -46,6 +59,64 @@ public class EntityStalker extends EntityClimberBase {
                 .add(Attributes.ATTACK_DAMAGE, 10)
                 .add(Attributes.FOLLOW_RANGE, 40)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1);
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData group) {
+        restrictToPitstone = getY() < DecoratorPositionProvider.PITSTONE_HEIGHT + 3
+                && level.getLevel().dimension().location().equals(BlockRegistry.id("betweenlands"));
+        return super.finalizeSpawn(level, difficulty, reason, group);
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        return new FlyingPathNavigation(this, level) {
+            @Override
+            protected PathFinder createPathFinder(int limit) {
+                nodeEvaluator = new FlyNodeEvaluator() {
+                    @Override
+                    protected Node findAcceptedNode(int x, int y, int z) {
+                        var pos = new BlockPos(x, y, z);
+                        if (!isPathNodeAllowed(pos)) return null;
+                        var node = super.findAcceptedNode(x, y, z);
+                        if (node != null) node.costMalus = mob.getPathfindingMalus(node.type) + getPathingMalus(pos);
+                        return node;
+                    }
+                };
+                return new PathFinder(nodeEvaluator, limit);
+            }
+
+            @Override protected boolean canMoveDirectly(Vec3 start, Vec3 end) { return false; }
+        };
+    }
+
+    private boolean isPathNodeAllowed(BlockPos pos) {
+        if (restrictToPitstone && getY() <= DecoratorPositionProvider.PITSTONE_HEIGHT + 3
+                && pos.getY() >= DecoratorPositionProvider.PITSTONE_HEIGHT + 2) return false;
+        var target = getTarget();
+        if (stalking && target != null && target.distanceToSqr(Vec3.atCenterOf(pos)) <= 16
+                && (!fleeingFromView || target.distanceToSqr(Vec3.atCenterOf(pos)) <= distanceToSqr(target))) return false;
+        for (var side : Direction.values()) {
+            var support = pos.relative(side);
+            if (level().getBlockState(support).isFaceSturdy(level(), support, side.getOpposite())) return true;
+        }
+        return false;
+    }
+
+    private float getPathingMalus(BlockPos pos) {
+        if (!stalking) return 0;
+        int height = 1;
+        while (height < 6 && level().isEmptyBlock(pos.below(height))) height++;
+        float penalty = (6 - height) * 0.1F;
+        var target = getTarget();
+        if (target != null) {
+            var look = target.getLookAngle();
+            var delta = Vec3.atCenterOf(pos).subtract(target.getEyePosition());
+            double angle = Math.toDegrees(Math.acos(Math.clamp(look.dot(delta.add(look).normalize()), -1, 1)));
+            penalty += Math.max(0, 65 - angle) / 65 * 2 + Math.max(0, 90 - angle) / 25;
+            penalty += 8 - Math.clamp(delta.length(), 4, 8);
+        }
+        return penalty;
     }
 
     @Override
@@ -68,7 +139,46 @@ public class EntityStalker extends EntityClimberBase {
         super.tick();
         if (level().isClientSide || !isAlive()) return;
         var target = getTarget();
-        stalking = !dropping && target != null && distanceToSqr(target) > 16 && getLastHurtByMob() == null && getHealth() > getMaxHealth() / 2;
+        boolean wasFleeing = fleeingFromView;
+        fleeingFromView = false;
+        if (target == null) stalking = true;
+        if (stalking && target != null) {
+            Vec3 look = target.getLookAngle();
+            Vec3 direction = position().subtract(target.getEyePosition().subtract(look)).normalize();
+            if (look.dot(direction) > Math.cos(Math.toRadians(65))) {
+                if (checkSeenTimer++ >= 20) {
+                    checkSeenTimer = 0;
+                    canStalkerBeSeen = target.hasLineOfSight(this);
+                }
+                fleeingFromView = canStalkerBeSeen;
+                if (fleeingFromView && getNavigation().isDone() && tickCount % 10 == 0) {
+                    Vec3 right = look.cross(new Vec3(0, 1, 0));
+                    Vec3 up = right.cross(look);
+                    double angle = random.nextFloat() * Math.PI * 2;
+                    Vec3 escape = position().add(right.scale(Math.cos(angle) * 8)).add(up.scale(Math.sin(angle) * 8)).subtract(look.scale(4));
+                    getNavigation().moveTo(escape.x, escape.y, escape.z, 1);
+                }
+            } else checkSeenTimer = 20;
+        }
+        if (wasFleeing && !fleeingFromView) getNavigation().stop();
+        if (fleeingFromView && target != null && hasLineOfSight(target)) {
+            if (++inViewTimer > 200) {
+                stalking = false;
+                if (distanceTo(target) < 16) useParalysisAttack(target);
+            }
+        } else inViewTimer = Math.max(0, inViewTimer - 3);
+
+        var path = getNavigation().getPath();
+        if (!dropping && path != null && !path.isDone() && !isInWater()) {
+            Vec3 next = path.getNextEntityPos(this);
+            var motion = next.subtract(position());
+            if (attachedSide == Direction.UP && Math.abs(motion.y) < 0.5) motion = motion.multiply(1, 0, 1);
+            if (attachedSide != Direction.DOWN || motion.y > 0.5 && isPathNodeAllowed(blockPosition().above())) {
+                double speed = getAttributeValue(Attributes.MOVEMENT_SPEED) + (fleeingFromView ? 0.25 : 0);
+                setDeltaMovement(motion.normalize().scale(Math.min(motion.length(), speed)));
+                fallDistance = 0;
+            }
+        }
         if (scurryingCooldown > 0) scurryingCooldown--;
         setAnimationValue("ScreechTicks", screechingTicks);
     }
@@ -76,9 +186,12 @@ public class EntityStalker extends EntityClimberBase {
     @Override
     public boolean hurt(DamageSource source, float damage) {
         if (!super.hurt(source, damage)) return false;
+        if (source.getEntity() == getTarget() && getTarget() != null) stalking = false;
         if (damage >= 5) screechingTicks = 0;
         return true;
     }
+
+    @Override public boolean causeFallDamage(float distance, float multiplier, DamageSource source) { return false; }
 
     public void useParalysisAttack(LivingEntity target) {
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 3));
@@ -88,15 +201,20 @@ public class EntityStalker extends EntityClimberBase {
     }
 
     private class AIDropAttack extends Goal {
-        private int dropTimer, waitingTimer;
+        private int dropTimer, waitingTimer, lastCheck;
         private boolean attacked;
 
         AIDropAttack() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
         @Override public boolean canUse() {
             var target = getTarget();
+            int elapsed = Math.clamp(tickCount - lastCheck, 1, 3);
+            lastCheck = tickCount;
             if (target != null && hasLineOfSight(target) && target.getY() <= getY() - 3
-                    && target.position().subtract(position()).horizontalDistanceSqr() <= 25) return dropTimer++ >= 40;
-            dropTimer = Math.max(0, dropTimer - 1);
+                    && target.position().subtract(position()).horizontalDistanceSqr() <= 25) {
+                dropTimer += elapsed;
+                return dropTimer > 40;
+            }
+            dropTimer = Math.max(0, dropTimer - elapsed);
             return false;
         }
         @Override public boolean requiresUpdateEveryTick() { return true; }
@@ -124,20 +242,52 @@ public class EntityStalker extends EntityClimberBase {
     }
 
     private class AIScurry extends Goal {
-        private int waitingTimer;
+        private final ArrayDeque<BlockPos> pathMemory = new ArrayDeque<>();
+        private Vec3 scurryingStart;
+        private double lastDistance;
+
         AIScurry() { setFlags(EnumSet.of(Flag.MOVE)); }
         @Override public boolean canUse() {
+            var path = getNavigation().getPath();
+            if (path != null && !path.isDone()) {
+                BlockPos point = path.getNextNodePos();
+                if (!point.equals(pathMemory.peekLast())) {
+                    if (pathMemory.size() >= 32) pathMemory.removeFirst();
+                    pathMemory.addLast(point);
+                }
+            }
             var target = getTarget();
-            return stalking && scurryingCooldown == 0 && target != null && target.hasLineOfSight(EntityStalker.this)
-                    && target.getLookAngle().dot(position().subtract(target.position()).normalize()) > Math.cos(Math.toRadians(5));
+            return !stalking && scurryingCooldown == 0 && target != null
+                    && target.getLookAngle().dot(getEyePosition().subtract(target.getEyePosition()).normalize()) > Math.cos(Math.toRadians(5));
         }
         @Override public void start() {
-            waitingTimer = 0;
-            Vec3 away = position().subtract(getTarget().position()).normalize().scale(8);
-            getNavigation().moveTo(getX() + away.x, getY(), getZ() + away.z, 1.75);
+            scurryingStart = getTarget().position();
+            scurryingCooldown = 40;
+            var farthest = pathMemory.stream().max(java.util.Comparator.comparingDouble(p -> p.distToCenterSqr(scurryingStart))).orElse(null);
+            var path = farthest == null ? null : getNavigation().createPath(farthest, 0);
+            for (int i = 0; i < 3 && (path == null || path.getNodeCount() < 6
+                    || path.getEndNode().asBlockPos().distToCenterSqr(scurryingStart) < 36); i++) {
+                var away = position().subtract(scurryingStart).subtract(getLookAngle().scale(0.25)).normalize();
+                var right = away.cross(new Vec3(0, 1, 0));
+                var up = right.cross(away);
+                var destination = position().add(away.scale(32)).add(right.scale((random.nextFloat() - 0.5) * 16))
+                        .add(up.scale((random.nextFloat() - 0.5) * 16));
+                path = getNavigation().createPath(BlockPos.containing(destination), 0);
+            }
+            if (path != null) getNavigation().moveTo(path, 1.75);
+            playSound(SoundRegistry.STALKER_LIVING, 1, 1);
         }
-        @Override public boolean canContinueToUse() { return getTarget() != null && waitingTimer++ < 80 && !getNavigation().isDone(); }
-        @Override public void stop() { scurryingCooldown = 40; }
+        @Override public boolean canContinueToUse() {
+            double distance = scurryingStart.distanceTo(position());
+            if (distance < lastDistance - 1) return false;
+            lastDistance = Math.max(lastDistance, distance);
+            return !getNavigation().isDone();
+        }
+        @Override public void stop() {
+            lastDistance = 0;
+            pathMemory.clear();
+            getNavigation().stop();
+        }
     }
 
     private class AIScreech extends Goal {
@@ -165,6 +315,7 @@ public class EntityStalker extends EntityClimberBase {
             ally.moveTo(pos, getYRot(), 0);
             if (!level().noCollision(ally)) return;
             ally.canCallAllies = false;
+            ally.stalking = false;
             ally.setTarget(getTarget());
             if (level().addFreshEntity(ally)) allies--;
         }
@@ -175,6 +326,7 @@ public class EntityStalker extends EntityClimberBase {
         private BlockPos light;
         AIBreakLightSources() { setFlags(EnumSet.of(Flag.MOVE)); }
         private int failures;
+        private int lastLightCheck;
 
         private boolean isTargetLightSource(BlockPos pos) {
             var target = getTarget();
@@ -212,7 +364,8 @@ public class EntityStalker extends EntityClimberBase {
         }
 
         @Override public boolean canUse() {
-            if (!stalking || tickCount % 10 != 0 || !level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return false;
+            if (!stalking || tickCount / 10 == lastLightCheck || !level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return false;
+            lastLightCheck = tickCount / 10;
             Vec3 ray = new Vec3(random.nextFloat() - 0.5, random.nextFloat() - 0.5, random.nextFloat() - 0.5).normalize();
             for (int step = 0; step <= 64; step++) {
                 var pos = BlockPos.containing(getEyePosition().add(ray.scale(step * 0.5)));
@@ -228,7 +381,7 @@ public class EntityStalker extends EntityClimberBase {
             return false;
         }
         @Override public boolean canContinueToUse() {
-            return light != null && failures <= 5 && isTargetLightSource(light)
+            return stalking && light != null && failures <= 5 && isTargetLightSource(light)
                     && level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
         }
         @Override public void tick() {
@@ -250,12 +403,14 @@ public class EntityStalker extends EntityClimberBase {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putBoolean("restrictToPitstone", restrictToPitstone);
         tag.putBoolean("canCallAllies", canCallAllies);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        restrictToPitstone = tag.getBoolean("restrictToPitstone");
         if (tag.contains("canCallAllies")) canCallAllies = tag.getBoolean("canCallAllies");
     }
 }

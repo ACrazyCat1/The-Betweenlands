@@ -10,6 +10,7 @@
     "LevelChunkMixin",
     "ItemEntityMixin",
     "LocationGuardedMixin",
+    "GuardedExplosionMixin",
     "PlayerDecayMixin",
     "PlayerScentMixin",
     "PlayerScentRestoreMixin",
