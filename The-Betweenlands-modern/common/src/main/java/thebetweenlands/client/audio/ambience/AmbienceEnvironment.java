@@ -17,6 +17,7 @@ import thebetweenlands.common.world.event.BLEnvironmentEventRegistry;
 import thebetweenlands.common.world.event.EventDenseFog;
 import thebetweenlands.common.world.event.EventThunderstorm;
 import thebetweenlands.common.world.event.EventHeavyRain;
+import thebetweenlands.common.world.event.EventSnowfall;
 import thebetweenlands.common.world.event.EventWinter;
 import thebetweenlands.common.world.storage.location.AmbienceLocations.Location;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
@@ -47,12 +48,16 @@ public final class AmbienceEnvironment {
                 }
             }
             int strength = weather >> BLEnvironmentEventRegistry.RAIN_SHIFT;
-            setWeather(level, active, 0.0F, strength * 0.0125F);
+            if (snapshot.snowTarget() > 0) active.add(EventSnowfall.ID);
+            WEATHER.put(level, new Weather(Set.copyOf(active), snowfall(level), snapshot.snowTarget(), strength * 0.0125F));
         }
     }
 
-    public static void setWeather(ClientLevel level, Set<ResourceLocation> activeEvents, float snowStrength, float rainStrength) {
-        WEATHER.put(level, new Weather(Set.copyOf(activeEvents), snowStrength, rainStrength));
+    public static void tickSnowfall(ClientLevel level) {
+        var weather = WEATHER.get(level);
+        if (weather != null && weather.snowStrength != weather.snowTarget) {
+            weather.snowStrength = EventSnowfall.approachStrength(weather.snowStrength, weather.snowTarget);
+        }
     }
 
     public static List<Location> locations(Level level) {
@@ -61,17 +66,17 @@ public final class AmbienceEnvironment {
 
     public static boolean isActive(Level level, ResourceLocation event) {
         Weather weather = WEATHER.get(level);
-        return weather != null && weather.activeEvents().contains(event);
+        return weather != null && weather.activeEvents.contains(event);
     }
 
     public static float rain(Level level) {
         Weather weather = WEATHER.get(level);
-        return weather == null ? 0.0F : weather.rainStrength();
+        return weather == null ? 0.0F : weather.rainStrength;
     }
 
     public static float snowfall(Level level) {
         Weather weather = WEATHER.get(level);
-        return weather == null ? 0.0F : weather.snowStrength();
+        return weather == null ? 0.0F : weather.snowStrength;
     }
 
     public static boolean isEntity(Entity entity, String name) {
@@ -82,6 +87,17 @@ public final class AmbienceEnvironment {
         return isEntity(entity, "volarkite") || isEntity(entity, "draeton");
     }
 
-    private record Weather(Set<ResourceLocation> activeEvents, float snowStrength, float rainStrength) {
+    private static final class Weather {
+        final Set<ResourceLocation> activeEvents;
+        final float snowTarget;
+        final float rainStrength;
+        float snowStrength;
+
+        Weather(Set<ResourceLocation> activeEvents, float snowStrength, float snowTarget, float rainStrength) {
+            this.activeEvents = activeEvents;
+            this.snowStrength = snowStrength;
+            this.snowTarget = snowTarget;
+            this.rainStrength = rainStrength;
+        }
     }
 }

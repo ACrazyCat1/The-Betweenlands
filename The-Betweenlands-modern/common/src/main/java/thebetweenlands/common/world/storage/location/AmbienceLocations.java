@@ -126,7 +126,8 @@ public final class AmbienceLocations extends SavedData {
         var data = level.getDataStorage().computeIfAbsent(FACTORY, STORAGE_ID);
         var area = player.getBoundingBox().inflate(96);
         var nearby = data.locations.stream().filter(location -> location.kind != Kind.CRAGROCK_TOWER && location.bounds().intersects(area)).toList();
-        return new AmbienceSnapshot(level.dimension().location(), nearby, BLEnvironmentEventRegistry.weather(level));
+        return new AmbienceSnapshot(level.dimension().location(), nearby, BLEnvironmentEventRegistry.weather(level),
+                BLEnvironmentEventRegistry.snowTarget(level));
     }
 
     private void add(Location location) {

@@ -47,7 +47,7 @@ public final class BetweenlandsForge {
     private static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(net.minecraft.core.registries.Registries.FLUID, BlockRegistry.MOD_ID);
 
     public BetweenlandsForge(FMLJavaModLoadingContext context) {
-        var ambienceChannel = ChannelBuilder.named(AmbienceSnapshot.TYPE.id()).networkProtocolVersion(3).simpleChannel()
+        var ambienceChannel = ChannelBuilder.named(AmbienceSnapshot.TYPE.id()).networkProtocolVersion(4).simpleChannel()
                 .messageBuilder(AmbienceSnapshot.class, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(AmbienceSnapshot::write)
                 .decoder(AmbienceSnapshot::read)

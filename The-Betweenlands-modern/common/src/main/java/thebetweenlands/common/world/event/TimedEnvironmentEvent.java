@@ -23,9 +23,13 @@ public abstract class TimedEnvironmentEvent {
         nextDuration = getOnTime(random);
     }
 
+    protected void onActivate(RandomSource random) {
+    }
+
     public void tick(RandomSource random) {
         if (--ticks <= 0) {
             active = !active;
+            if (active) onActivate(random);
             ticks = startTicks = nextDuration;
             nextDuration = active ? getOffTime(random) : getOnTime(random);
         }

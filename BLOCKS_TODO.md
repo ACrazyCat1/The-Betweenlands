@@ -161,7 +161,7 @@ Port state variants, tick and collision behavior, tool and equipment checks, and
 - **BlockShadowWalker** — `shadow_walker`
 - **BlockSilt** — `filtered_silt`
 - **BlockSlimyGrass** — `slimy_grass`
-- **BlockSnowBetweenlands** — `snow` loses one layer per random tick outside Winter or above block light 11. Verify placement and melting with Snowfall.
+- **BlockSnowBetweenlands** — `snow` loses one layer per random tick outside Winter or above block light 11. Snowfall deepens it to five layers only when all four neighbors are loaded and each eligible neighbor is at least as deep. Isolated layer checks passed. Verify placement and melting in game.
 
 ### Trees and plants
 

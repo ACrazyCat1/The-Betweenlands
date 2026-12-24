@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Added saved Winter state, rain suppression, surface freezing, baubles, seeded presents, seasonal loot, ambience, fog and frosty Wights. Use matching builds for the changed ambience packet.
-- **Evidence** — Offline JDK 21 compilation passed on all loaders. Temporary Java checks covered calendar boundaries, NBT, shutdown of rain and storms, 656 packet round trips, and isolated construction of the four seasonal block types.
-- **Gaps** — Check seasonal transitions, gifts, ice, tints and sound in game. The legacy 0.1 biome temperature override is pending. Winter reads a server JVM property pending shared configuration.
-- **Next** — Port Snowfall against the Winter state, then check snow depth, light-driven melting and precipitation priority.
+- **Result** — Snowfall now depends on Winter. Its saved target drives the 0.01-per-tick ramp, accumulation, fog, ambience and snow rendering ahead of rain. Use matching client and server builds.
+- **Evidence** — Offline JDK 21 compilation passed on all three loaders. Temporary Java checks covered the calendar dependency, timing, target persistence, 2,624 payload round trips and heightmap and neighbor behavior across all eight snow states.
+- **Gaps** — No live weather session yet. Check visual and audio transitions, late join, loaded chunk coverage and light-driven melting. The Winter temperature hook and shared seasonal configuration remain open.
+- **Next** — Verify snowfall in a Winter world with a short countdown. Compare exposed ground, roofs, ice, uneven snow and block light 11 versus 12, then exit Winter during snowfall.
 
 ## Next steps
 
