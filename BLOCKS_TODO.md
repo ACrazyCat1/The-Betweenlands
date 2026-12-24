@@ -230,7 +230,7 @@ Port block entities, spawners, traps, multiblock checks, encounter hooks, and po
 
 ### Workstations, storage, and interactive blocks
 
-Port inventory and block-entity data, menus and processing rules, placement and item interactions, and associated renderers.
+The [station menu pass](PLAN.md#inventory-menu-checks) connects 16 block IDs to persistent inventories or tanks. Finish processing, active furnace visuals, automation, placement rules, special drops and renderers. Check the remaining non-menu blocks separately.
 
 - **BlockAlembic** — `alembic`
 - **BlockAnimator** — `animator`

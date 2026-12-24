@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Ported all 23 legacy menu classes and 11 slot classes. Registered silk bundle and amphibious armor menus for both hands. Machine and Draeton menus accept backing inventories from separate station and vehicle work.
-- **Evidence** — [Inventory menu checks](#inventory-menu-checks) cover source comparison and all three loader compiles.
-- **Gaps** — Live interaction, equipment effects, advancement triggers, custom recipe lists, machine processing, vehicle integration and multiplayer persistence remain unverified or incomplete.
-- **Next** — In survival, sneak-use three- and five-slot armor, remove a damaged upgrade, shift-click it back and check filters and damage after reload. Repeat with both hands and a four-slot silk bundle.
+- **Result** — The 23 inventory menus and 11 slot classes now connect to handheld, workstation and Draeton screens. Added persistent station storage, shared Weedwood crafting, bucket transfers and sulfur furnace processing.
+- **Evidence** — [Inventory menu checks](#inventory-menu-checks) cover three loader compiles and 21 Fabric screen openings.
+- **Gaps** — Non-furnace recipes and timers, active furnace visuals, automation, armor effects and advancements remain incomplete. Draeton uses approximate interaction zones pending multipart physics, burner consumption and puller deployment.
+- **Next** — Test simultaneous viewers on a dedicated server. Start with Weedwood crafting, alternative fish outputs and removing an occupied Draeton pouch. Check contents after chunk reload.
 
 ## Next steps
 
@@ -77,7 +77,7 @@ Keep a milestone open until its behavior has been verified. Follow [block work](
 - [ ] **Player systems** — Default decay checked in Fabric survival. Multiplayer and integrations remain open. Trace `CapabilityRegistry`, handlers, gamerules and messages for equipment, decay, rot smell, food sickness, corrosion, gems, aspects and herblore. Preserve death, respawn, dimension transfer, HUD and multiplayer behavior.
 - [ ] **Creatures and transport** — All 85 original mob files have modern counterparts. Resolve the [gameplay gaps](ENTITIES.md#original-mob-class-checklist) and finish the custom renderers. Connect Gecko’s Sap Spit item to the projectile. Verify Hag worm throws, helper arrows and Peat Mummy riding. Verify Wight possession and Hag mounting in combat. Continue by biome and encounter, including projectiles, spawn eggs, mounts, rowboats and Draeton physics.
 - [ ] **Structures and bosses** — Compare each generator from eligibility through saved completion. Finish dungeon shared loot and restore guards, traps, runes, spawners and bosses for Cragrock Tower, Wight Fortress, Spirit Tree, Chiromaw Nest and the full Sludge Worm Dungeon and Pit of Decay. Check neighboring chunks, repeat visits and multiple players.
-- [ ] **Client and integration** — Finish effects, shaders, particles, models, [GUI container and gallery connections](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/gui/), input, missing ambience triggers, entity music with each entity and menu music with the custom title screen. Audit commands, configuration, API, data fixes, compatibility hooks and original integrations (JEI, Hwyla and TMG). Record unavailable dependencies before choosing replacements.
+- [ ] **Client and integration** — Finish effects, shaders, particles, models, [GUI interaction checks and gallery connections](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/gui/), input, missing ambience triggers, entity music with each entity and menu music with the custom title screen. Audit commands, configuration, API, data fixes, compatibility hooks and original integrations (JEI, Hwyla and TMG). Record unavailable dependencies before choosing replacements.
 - [ ] **Full parity review** — Reconcile IDs and their modern state mappings, assets, recipes, loot, advancements and handlers. Play the full progression on all three loaders, including dedicated joins, reconnects and saved-world upgrades. Check [reported bugs](BUGS.md) and follow the [parity rules](AGENTS.md#parity-rules) for unresolved differences.
 
 ## Keeping the original code across loaders and versions
@@ -91,7 +91,9 @@ Keep a milestone open until its behavior has been verified. Follow [block work](
 
 ### Inventory menu checks
 
-Compared 23 menu and 11 slot filenames, layouts, transfer routes, upgrade damage handling and steeping ingredients with 1.12.2. Corrected the single furnace transfer bounds to cover all 36 player slots. JDK 21 offline compile passed for Fabric, Forge and NeoForge using an isolated source snapshot without concurrent station edits. No runtime checks yet.
+Compared 23 menu and 11 slot filenames, layouts, transfer routes, upgrade damage handling and steeping ingredients with 1.12.2. Corrected the single furnace transfer bounds to cover all 36 player slots. JDK 21 offline compilation passed for Fabric, Forge and NeoForge with station and vehicle integration.
+
+A temporary Fabric singleplayer check invoked block use for 16 IDs, opened burner and upgrades through a Draeton storage adapter, and opened silk bundle, offhand helmet and chestplate through the handheld registry. All 21 screens matched server slot counts. Both sulfur furnace chambers smelted raw iron in 200 ticks and the second output survived block entity serialization. A Weedwood barrel accepted 1,000 mB of swamp water. Physical vehicle targeting, survival transfers, multiplayer, Forge and NeoForge runtime remain unchecked.
 
 Earlier checks apply to the features and revisions named here. Refresh them when the relevant code changes. Use [the wrapper and launch instructions](AGENTS.md#modern-build) from `The-Betweenlands-modern/` for the smallest check that resolves an open question.
 
