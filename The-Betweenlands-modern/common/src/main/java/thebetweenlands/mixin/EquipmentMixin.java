@@ -56,6 +56,11 @@ abstract class EquipmentMixin implements EquipmentInventory.Holder {
         }
     }
 
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void betweenlands$tickEquipment(CallbackInfo callback) {
+        if (betweenlands$inventory != null) betweenlands$equipment().tick();
+    }
+
     @Inject(method = "dropEquipment", at = @At("HEAD"))
     private void betweenlands$dropEquipment(CallbackInfo callback) {
         if (betweenlands$inventory != null) betweenlands$inventory.dropOnDeath();

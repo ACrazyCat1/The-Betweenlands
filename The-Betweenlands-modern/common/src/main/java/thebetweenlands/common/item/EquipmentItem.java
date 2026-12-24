@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import thebetweenlands.common.inventory.InventoryEquipment;
 import thebetweenlands.common.capability.equipment.EnumEquipmentInventory;
 import thebetweenlands.common.capability.equipment.EquipmentInventory;
 import thebetweenlands.common.capability.recruitment.Puppet;
@@ -39,6 +40,8 @@ public class EquipmentItem extends Item {
     public EnumEquipmentInventory category() {
         return category;
     }
+
+    public void onEquipmentTick(ItemStack stack, LivingEntity owner, InventoryEquipment inventory) {}
 
     public void onEquip(ItemStack stack) {}
 

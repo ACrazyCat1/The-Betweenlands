@@ -13,6 +13,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.GameRules;
+import thebetweenlands.common.inventory.InventoryEquipment;
+import thebetweenlands.common.inventory.InventoryEquipmentAmulets;
 import thebetweenlands.common.item.EquipmentItem;
 import thebetweenlands.common.item.ItemRingOfRecruitment;
 
@@ -26,12 +28,17 @@ public final class EquipmentInventory {
     private final LivingEntity owner;
     private final EnumMap<EnumEquipmentInventory, NonNullList<ItemStack>> inventories =
             new EnumMap<>(EnumEquipmentInventory.class);
+    private final EnumMap<EnumEquipmentInventory, InventoryEquipment> views = new EnumMap<>(EnumEquipmentInventory.class);
     private int amuletSlots = 1;
 
     public EquipmentInventory(LivingEntity owner) {
         this.owner = owner;
         for (var type : EnumEquipmentInventory.values()) {
-            inventories.put(type, NonNullList.withSize(type.maxSize, ItemStack.EMPTY));
+            var items = NonNullList.withSize(type.maxSize, ItemStack.EMPTY);
+            inventories.put(type, items);
+            views.put(type, type == EnumEquipmentInventory.AMULET
+                    ? new InventoryEquipmentAmulets(items, this::publish, () -> amuletSlots)
+                    : new InventoryEquipment(items, this::publish));
         }
     }
 
@@ -39,12 +46,22 @@ public final class EquipmentInventory {
         return ((Holder) entity).betweenlands$equipment();
     }
 
+    public InventoryEquipment inventory(EnumEquipmentInventory type) {
+        return views.get(type);
+    }
+
+    public void tick() {
+        boolean changed = false;
+        for (var view : views.values()) changed |= view.update(owner);
+        if (changed) publish();
+    }
+
     public int size(EnumEquipmentInventory type) {
-        return type == EnumEquipmentInventory.AMULET ? amuletSlots : type.maxSize;
+        return inventory(type).getContainerSize();
     }
 
     public ItemStack get(EnumEquipmentInventory type, int slot) {
-        return slot < 0 || slot >= size(type) ? ItemStack.EMPTY : inventories.get(type).get(slot);
+        return inventory(type).getItem(slot);
     }
 
     // Keybinds count equipped rings, skipping holes after an unequip.
@@ -156,7 +173,7 @@ public final class EquipmentInventory {
     }
 
     public void publish() {
-        ((Holder) owner).betweenlands$publishEquipment(save());
+        if (!owner.level().isClientSide) ((Holder) owner).betweenlands$publishEquipment(save());
     }
 
     public CompoundTag save() {

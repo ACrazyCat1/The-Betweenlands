@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Ported Spoopy (thebetweenlands:spook) with seasonal scheduling, persistence, sync, Aurora conflicts, loot, status text, ambience, Sludge pumpkins, sky overlay, fog and shared light shafts.
-- **Evidence** — JDK 21 offline compilation passed on all three loaders in isolation and in the shared workspace. Temporary checks covered date boundaries, save and reload, Aurora conflicts and 10,496 weather packet combinations. Fabric showed the pumpkin sky on Fancy and Fast, then released the shader mask after fade-out.
-- **Gaps** — Seasonal block models remain open alongside Winter. Verify Sludge pumpkins, loot, audio, late joins, fallback fog and Blood Sky overlap in game. See the [sky checklist](SKY_ATMOSPHERE_PLAN.md).
-- **Next** — Port EventRift state and activation timing, keeping it compatible with Auroras.
+- **Result** — Ported the eight classes directly in `common.inventory`. Pouch menus and equipment use the new inventories with existing component and entity save formats.
+- **Evidence** — Compared legacy slot limits, 19 armor upgrades, 12-tick equipment checks and shared crafting notifications. JDK 21 offline compile passed on Fabric, Forge and NeoForge.
+- **Gaps** — Silk bundle and armor menus, armor effects and removal damage transfer, equipment event consumers, and the Weedwood workbench block entity and menu remain open. In-game saves and multiplayer are unverified. The separate container and slot packages still need their own passes.
+- **Next** — Connect the four-slot silk bundle to its item and menu. Check one item per slot, disallowed items, shift-click and reopening after reload.
 
 ## Next steps
 
