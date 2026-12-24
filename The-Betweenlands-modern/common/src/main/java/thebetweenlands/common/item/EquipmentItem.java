@@ -23,6 +23,7 @@ import thebetweenlands.common.entity.mobs.EntityEmberling;
 import thebetweenlands.common.entity.mobs.EntityGiantToad;
 import thebetweenlands.common.entity.mobs.EntityTamedSpiritTreeFace;
 import thebetweenlands.common.entity.mobs.EntityTarminion;
+import thebetweenlands.common.inventory.container.ContainerPouch;
 import thebetweenlands.common.registries.ItemRegistry;
 
 public class EquipmentItem extends Item {
@@ -54,7 +55,11 @@ public class EquipmentItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (this == ItemRegistry.LURKER_SKIN_POUCH.get()) return InteractionResultHolder.pass(stack);
+        if (this == ItemRegistry.LURKER_SKIN_POUCH.get()) {
+            if (player.isShiftKeyDown()) return InteractionResultHolder.pass(stack);
+            if (!level.isClientSide) ContainerPouch.open(player, stack);
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
         if (this == ItemRegistry.RING_OF_GATHERING.get() && !player.isShiftKeyDown()
                 && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getByte("GatheringRingCountSync") > 0) {
             return InteractionResultHolder.pass(stack);
