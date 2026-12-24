@@ -19,6 +19,7 @@ import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
 import thebetweenlands.common.world.event.EventBloodSky;
 import thebetweenlands.common.world.storage.location.AmbienceLocations.Kind;
+import thebetweenlands.common.world.event.EventSpoopy;
 
 public final class AmbienceRegistry {
     public static final AmbienceLayer BASE_LAYER = new AmbienceLayer(BlockRegistry.id("base_layer"));
@@ -92,7 +93,7 @@ public final class AmbienceRegistry {
         });
         manager.registerAmbience(new SpiritTreeAmbienceType());
 
-        manager.registerAmbience(new EventAmbienceType(BlockRegistry.id("spook"), SoundRegistry.AMBIENT_SPOOPY, 0, 0));
+        manager.registerAmbience(new EventAmbienceType(EventSpoopy.ID, SoundRegistry.AMBIENT_SPOOPY, 0, 0));
         manager.registerAmbience(new EventAmbienceType(EventBloodSky.ID, SoundRegistry.AMBIENT_BLOOD_SKY, 1, 140));
         manager.registerAmbience(new FrostyAmbienceType());
         manager.registerAmbience(new SnowFallAmbienceType());

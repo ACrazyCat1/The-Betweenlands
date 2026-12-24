@@ -25,6 +25,7 @@ import thebetweenlands.common.world.event.EventSnowfall;
 import thebetweenlands.common.world.event.EventWinter;
 import thebetweenlands.common.world.storage.location.AmbienceLocations.Location;
 import thebetweenlands.common.world.storage.location.AmbienceSnapshot;
+import thebetweenlands.common.world.event.EventSpoopy;
 
 public final class AmbienceEnvironment {
     public static final ResourceLocation DENSE_FOG = EventDenseFog.ID;
@@ -45,6 +46,12 @@ public final class AmbienceEnvironment {
             if ((weather & BLEnvironmentEventRegistry.DENSE_FOG) != 0) active.add(DENSE_FOG);
             if ((weather & BLEnvironmentEventRegistry.HEAVY_RAIN) != 0) active.add(EventHeavyRain.ID);
             if ((weather & BLEnvironmentEventRegistry.THUNDERSTORM) != 0) active.add(EventThunderstorm.ID);
+            if ((weather & BLEnvironmentEventRegistry.SPOOPY) != 0) {
+                active.add(EventSpoopy.ID);
+                if (!isActive(level, EventSpoopy.ID)) {
+                    Minecraft.getInstance().gui.setOverlayMessage(Component.translatable("chat.event.spook"), false);
+                }
+            }
             if ((weather & BLEnvironmentEventRegistry.WINTER) != 0) {
                 active.add(WINTER);
                 if (!isActive(level, WINTER)) {

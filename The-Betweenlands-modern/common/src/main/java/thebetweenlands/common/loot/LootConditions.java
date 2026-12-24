@@ -2,9 +2,6 @@ package thebetweenlands.common.loot;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.Calendar;
-import java.util.GregorianCalendar;
-import java.util.concurrent.TimeUnit;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -99,12 +96,7 @@ public final class LootConditions {
         public boolean test(LootContext context) {
             if (!context.getLevel().dimension().location().equals(BlockRegistry.id("betweenlands"))) return false;
             if (event.equals("thebetweenlands:winter")) return BLEnvironmentEventRegistry.isWinter(context.getLevel());
-            if (!event.equals("thebetweenlands:spook")) return false;
-            Calendar now = Calendar.getInstance();
-            Calendar start = new GregorianCalendar(now.get(Calendar.YEAR),
-                    Calendar.OCTOBER, 23);
-            long days = TimeUnit.MILLISECONDS.toDays(now.getTimeInMillis() - start.getTimeInMillis());
-            return days >= 0 && days <= 8;
+            return event.equals("thebetweenlands:spook") && BLEnvironmentEventRegistry.isSpoooopy(context.getLevel());
         }
     }
 

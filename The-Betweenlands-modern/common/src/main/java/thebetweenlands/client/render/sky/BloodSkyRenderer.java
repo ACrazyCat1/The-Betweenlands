@@ -17,6 +17,7 @@ import org.joml.Matrix4f;
 import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
 import thebetweenlands.common.world.event.EventBloodSky;
 import thebetweenlands.util.GLUProjection;
+import thebetweenlands.common.world.event.EventSpoopy;
 
 public final class BloodSkyRenderer {
     public static final ResourceLocation SHADER = BetweenlandsSkyEffects.ID.withPath("blood_sky");
@@ -25,6 +26,8 @@ public final class BloodSkyRenderer {
     private static WeakReference<ClientLevel> world = new WeakReference<>(null);
     private static float previous;
     private static float transparency;
+    private static float previousSpoopy;
+    private static float spoopy;
     private static ShaderInstance shader;
     private static TextureTarget mask;
     private static VertexBuffer quad;
@@ -47,13 +50,17 @@ public final class BloodSkyRenderer {
         previous = transparency;
         transparency = Mth.approach(transparency, AmbienceEnvironment.isActive(level, EventBloodSky.ID) ? 1 : 0, 0.003F);
         if (transparency == 0 || transparency == 1) previous = transparency;
-        if (transparency == 0 && mask != null) release();
+        previousSpoopy = spoopy;
+        spoopy = Mth.approach(spoopy, AmbienceEnvironment.isActive(level, EventSpoopy.ID) ? 1 : 0, 0.003F);
+        if (spoopy == 0 || spoopy == 1) previousSpoopy = spoopy;
+        if (transparency == 0 && spoopy == 0 && mask != null) release();
         // Initialize before the render hook captures this frame's projection.
-        if (transparency > 0) GLUProjection.getInstance();
+        if (transparency > 0 || spoopy > 0) GLUProjection.getInstance();
     }
 
     public static void render(Matrix4f view, Matrix4f projection, float partialTick) {
-        float strength = transparency + (transparency - previous) * partialTick;
+        float blood = transparency + (transparency - previous) * partialTick;
+        float strength = Math.min(1, blood + (spoopy + (spoopy - previousSpoopy) * partialTick) * 0.5F);
         if (strength <= 0.01F) return;
         var client = Minecraft.getInstance();
         if (client.level == null || client.level != world.get() || client.player == null || !available()) return;
@@ -67,7 +74,7 @@ public final class BloodSkyRenderer {
         float y = 1 - (float) (ray.getY() / window.getGuiScaledHeight());
         float rawY = (float) (raw.getY() / window.getGuiScaledWidth());
         float attenuation = attenuation(client.player.getViewVector(partialTick), projector.getFovX() / 2, rawY);
-        float density = (0.1F + beat(System.nanoTime())) * 1.5F;
+        float density = (0.1F + (blood > 0.01F ? beat(System.nanoTime()) : 0)) * 1.5F;
 
         var main = client.getMainRenderTarget();
         int texture = RenderSystem.getShaderTexture(0);
@@ -93,7 +100,7 @@ public final class BloodSkyRenderer {
             RenderSystem.defaultBlendFunc();
             shader.safeGetUniform("MaskPass").set(0);
             shader.safeGetUniform("RayPosition").set(x, y);
-            shader.safeGetUniform("RayParams").set(density, attenuation, Math.min(1, strength) / 2.5F);
+            shader.safeGetUniform("RayParams").set(density, attenuation, strength / 2.5F);
             RenderSystem.setShaderTexture(0, mask.getColorTextureId());
             quad.drawWithShader(IDENTITY, IDENTITY, shader);
         } finally {
@@ -139,7 +146,7 @@ public final class BloodSkyRenderer {
         if (quad != null) quad.close();
         mask = null;
         quad = null;
-        transparency = previous = 0;
+        transparency = previous = spoopy = previousSpoopy = 0;
         world.clear();
     }
 }

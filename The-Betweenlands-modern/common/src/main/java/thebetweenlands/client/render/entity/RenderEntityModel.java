@@ -20,6 +20,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.level.block.Blocks;
 import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
 import thebetweenlands.client.render.model.animation.EntityMotions;
 import thebetweenlands.client.render.model.animation.ModelMotion;
@@ -31,7 +32,9 @@ import thebetweenlands.common.entity.EntityTameableBL;
 import thebetweenlands.common.entity.mobs.EntityChiromawHatchling;
 import thebetweenlands.common.entity.mobs.EntityFirefly;
 import thebetweenlands.common.entity.mobs.EntityFortressBoss;
+import thebetweenlands.common.entity.mobs.EntitySludge;
 import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.world.event.EventSpoopy;
 
 /** Shared renderer for types that have a ported mesh but no species-specific renderer yet. */
 final class RenderEntityModel extends EntityRenderer<Entity> {
@@ -194,6 +197,23 @@ final class RenderEntityModel extends EntityRenderer<Entity> {
                 } else {
                     poses.pushPose();
                     EntityModelEffects.body(id, frame, poses);
+                    if (id.equals("sludge") || id.equals("smoll_sludge")) {
+                        boolean small = id.equals("smoll_sludge");
+                        boolean spoopy = AmbienceEnvironment.isActive(entity.level(), EventSpoopy.ID);
+                        layer.root().getChild(small ? "skullbase" : "head2").visible = !spoopy;
+                        if (spoopy) {
+                            float width = 1 / (1 + ((EntitySludge) entity).squish(partialTick) / 1.5F);
+                            float size = small ? 0.35F : 0.65F;
+                            float offset = small ? 0.185F : 0.37F;
+                            poses.pushPose();
+                            poses.mulPose(Axis.YP.rotationDegrees(90));
+                            poses.translate(offset, small ? -0.065F : -0.13F, offset);
+                            poses.scale(-width * size, -size / width, width * size);
+                            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(Blocks.JACK_O_LANTERN.defaultBlockState(),
+                                    poses, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                            poses.popPose();
+                        }
+                    }
                     poses.translate(0, -layer.origin(), layer.z());
                     EntityModelEffects.model(frame, poses);
                     if (id.equals("lurker_skin_raft") && layer.origin() == 0.375F) {

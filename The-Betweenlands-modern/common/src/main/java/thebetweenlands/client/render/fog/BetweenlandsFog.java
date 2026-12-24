@@ -14,6 +14,7 @@ import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
 import thebetweenlands.client.render.sky.BetweenlandsSkyEffects;
 import thebetweenlands.client.render.sky.BloodSkyRenderer;
 import thebetweenlands.common.world.event.EventBloodSky;
+import thebetweenlands.common.world.event.EventSpoopy;
 
 import static thebetweenlands.common.world.gen.biome.decorator.DecoratorPositionProvider.CAVE_START;
 import static thebetweenlands.common.world.gen.biome.decorator.DecoratorPositionProvider.PITSTONE_HEIGHT;
@@ -92,9 +93,10 @@ public final class BetweenlandsFog {
         }
         float colorRate = COLOR_INCREMENT;
         boolean bloodSky = AmbienceEnvironment.isActive(level, EventBloodSky.ID);
+        boolean spoopy = AmbienceEnvironment.isActive(level, EventSpoopy.ID);
         boolean winter = AmbienceEnvironment.isActive(level, AmbienceEnvironment.WINTER);
-        if (bloodSky && !winter && !BloodSkyRenderer.available()) {
-            target = new Fog(target.start, target.end, 0.74F, 0.18F, 0.08F);
+        if ((bloodSky || spoopy) && !winter && !BloodSkyRenderer.available()) {
+            target = new Fog(target.start, target.end, bloodSky ? 0.74F : 0.4F, bloodSky ? 0.18F : 0.22F, 0.08F);
         }
         if (winter) {
             // Winter's low-priority handler starts from ambient fog, superseding Dense Fog.
@@ -112,7 +114,7 @@ public final class BetweenlandsFog {
             float reduction = end > 64.0F ? 1.0F : (64.0F - end) / 64.0F;
             float denseStart = Math.min(144.0F, start) / Math.max(8.0F * reduction, 1.0F) * range.start();
             float denseEnd = Math.min(192.0F, end) / Math.max(3.0F * reduction, 1.0F) * range.end();
-            float light = bloodSky && BloodSkyRenderer.available() ? 0 : 80.0F / 255.0F;
+            float light = (bloodSky || spoopy) && BloodSkyRenderer.available() ? 0 : 80.0F / 255.0F;
             target = new Fog(Math.min(target.start, denseStart), Math.min(target.end, denseEnd),
                     Mth.lerp(light, target.red, 1.0F), Mth.lerp(light, target.green, 1.0F),
                     Mth.lerp(light, target.blue, 1.0F));

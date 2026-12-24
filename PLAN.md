@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Ported default player decay, blDecay, /setDecay, food recovery, Ripening, stagnant water, HUD and skin overlays. Existing modern saves retain their decay fields.
-- **Evidence** — JDK 21 offline compile passed on all three loaders. Temporary Java assertions covered the strict acceleration threshold, cap, saturation depletion and all three food recovery amounts.
-- **Gaps** — Legacy configuration overrides, amphibious upgrades, censer recipes, food sickness, elixir item use and Wall Lamprey attacks still need integration. In-game rendering, movement, saves and multiplayer are unverified.
-- **Next** — In Betweenlands survival, compare /setDecay @s 13 0 with 1.12.2, eat sap, then check dimension exit, reconnect and death.
+- **Result** — Ported Spoopy (thebetweenlands:spook) with seasonal scheduling, persistence, sync, Aurora conflicts, loot, status text, ambience, Sludge pumpkins, sky overlay, fog and shared light shafts.
+- **Evidence** — JDK 21 offline compilation passed on all three loaders in isolation and in the shared workspace. Temporary checks covered date boundaries, save and reload, Aurora conflicts and 10,496 weather packet combinations. Fabric showed the pumpkin sky on Fancy and Fast, then released the shader mask after fade-out.
+- **Gaps** — Seasonal block models remain open alongside Winter. Verify Sludge pumpkins, loot, audio, late joins, fallback fog and Blood Sky overlap in game. See the [sky checklist](SKY_ATMOSPHERE_PLAN.md).
+- **Next** — Port EventRift state and activation timing, keeping it compatible with Auroras.
 
 ## Next steps
 

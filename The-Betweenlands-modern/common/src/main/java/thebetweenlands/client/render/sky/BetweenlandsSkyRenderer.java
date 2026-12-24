@@ -22,10 +22,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import org.lwjgl.opengl.GL12;
+import thebetweenlands.client.audio.ambience.AmbienceEnvironment;
 import thebetweenlands.client.render.fog.BetweenlandsFog;
 import thebetweenlands.client.render.fog.SwampWaterFog;
+import thebetweenlands.common.world.event.EventSpoopy;
 
 public final class BetweenlandsSkyRenderer {
+    private static final ResourceLocation SPOOPY_TEXTURE =
+            BetweenlandsSkyEffects.ID.withPath("textures/sky/spoopy.png");
     private static final ResourceLocation SKY_TEXTURE =
             BetweenlandsSkyEffects.ID.withPath("textures/sky/sky_texture.png");
     public static final ResourceLocation SKY_FOG_SHADER = BetweenlandsSkyEffects.ID.withPath("sky_fog");
@@ -37,6 +42,8 @@ public final class BetweenlandsSkyRenderer {
     private static final float CELESTIAL_ANGLE = 0.8F;
     private static final double DOME_RADIUS = 55.0D;
 
+    private static VertexBuffer spoopyDome;
+    private static VertexBuffer spoopyFlat;
     private static VertexBuffer flatSky;
     private static VertexBuffer skyDome;
     private static ShaderInstance skyFogShader;
@@ -60,12 +67,12 @@ public final class BetweenlandsSkyRenderer {
         Matrix4f view = positionMatrix;
         if (fancy) {
             if (skyDome == null) {
-                skyDome = createDome();
+                skyDome = createDome(1);
             }
             sky = skyDome;
         } else {
             if (flatSky == null) {
-                flatSky = createFlatSky();
+                flatSky = createFlatSky(0, 1);
             }
             sky = flatSky;
             view = new Matrix4f(positionMatrix).rotate(Axis.XP.rotationDegrees(180.0F));
@@ -88,6 +95,18 @@ public final class BetweenlandsSkyRenderer {
             }
             sky.bind();
             sky.drawWithShader(view, projectionMatrix, GameRenderer.getPositionTexShader());
+            if (AmbienceEnvironment.isActive(level, EventSpoopy.ID)) {
+                // Legacy texture matrix scales UVs by two around the center of the sky.
+                if (fancy && spoopyDome == null) spoopyDome = createDome(2);
+                if (!fancy && spoopyFlat == null) spoopyFlat = createFlatSky(-0.5F, 1.5F);
+                VertexBuffer overlay = fancy ? spoopyDome : spoopyFlat;
+                RenderSystem.setShaderTexture(0, SPOOPY_TEXTURE);
+                client.getTextureManager().getTexture(SPOOPY_TEXTURE).bind();
+                GlStateManager._texParameter(GL12.GL_TEXTURE_2D, GL12.GL_TEXTURE_WRAP_S, GL12.GL_CLAMP_TO_EDGE);
+                GlStateManager._texParameter(GL12.GL_TEXTURE_2D, GL12.GL_TEXTURE_WRAP_T, GL12.GL_CLAMP_TO_EDGE);
+                overlay.bind();
+                overlay.drawWithShader(view, projectionMatrix, GameRenderer.getPositionTexShader());
+            }
         } finally {
             VertexBuffer.unbind();
             if (fancy) {
@@ -163,6 +182,9 @@ public final class BetweenlandsSkyRenderer {
     }
 
     public static void releaseBuffers() {
+        if (spoopyDome != null) spoopyDome.close();
+        if (spoopyFlat != null) spoopyFlat.close();
+        spoopyDome = spoopyFlat = null;
         AURORAS.release();
         BloodSkyRenderer.release();
         if (flatSky != null) {
@@ -175,35 +197,35 @@ public final class BetweenlandsSkyRenderer {
         }
     }
 
-    private static VertexBuffer createFlatSky() {
+    private static VertexBuffer createFlatSky(float min, float max) {
         BufferBuilder vertices = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-        vertices.addVertex(-90.0F, -50.0F, -90.0F).setUv(0.0F, 0.0F);
-        vertices.addVertex(-90.0F, -50.0F, 90.0F).setUv(0.0F, 1.0F);
-        vertices.addVertex(90.0F, -50.0F, 90.0F).setUv(1.0F, 1.0F);
-        vertices.addVertex(90.0F, -50.0F, -90.0F).setUv(1.0F, 0.0F);
+        vertices.addVertex(-90.0F, -50.0F, -90.0F).setUv(min, min);
+        vertices.addVertex(-90.0F, -50.0F, 90.0F).setUv(min, max);
+        vertices.addVertex(90.0F, -50.0F, 90.0F).setUv(max, max);
+        vertices.addVertex(90.0F, -50.0F, -90.0F).setUv(max, min);
         return upload(vertices);
     }
 
-    private static VertexBuffer createDome() {
+    private static VertexBuffer createDome(int uvScale) {
         BufferBuilder vertices = Tesselator.getInstance().begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX);
         for (int x = -12; x < 12; x++) {
             for (int z = -12; z < 12; z++) {
-                addDomeVertex(vertices, x, z);
-                addDomeVertex(vertices, x + 1, z + 1);
-                addDomeVertex(vertices, x, z + 1);
-                addDomeVertex(vertices, x + 1, z + 1);
-                addDomeVertex(vertices, x, z);
-                addDomeVertex(vertices, x + 1, z);
+                addDomeVertex(vertices, uvScale, x, z);
+                addDomeVertex(vertices, uvScale, x + 1, z + 1);
+                addDomeVertex(vertices, uvScale, x, z + 1);
+                addDomeVertex(vertices, uvScale, x + 1, z + 1);
+                addDomeVertex(vertices, uvScale, x, z);
+                addDomeVertex(vertices, uvScale, x + 1, z);
             }
         }
         return upload(vertices);
     }
 
-    private static void addDomeVertex(BufferBuilder vertices, int tileX, int tileZ) {
+    private static void addDomeVertex(BufferBuilder vertices, int uvScale, int tileX, int tileZ) {
         Vec3 point = new Vec3(tileX * 5.0D, 20.0D, tileZ * 5.0D).normalize().scale(DOME_RADIUS);
         vertices.addVertex((float) point.x, (float) (point.y - 18.0D), (float) point.z)
-                .setUv((float) (point.x / (DOME_RADIUS * 2.0D) + 0.5D),
-                        (float) (1.0D - (point.z / (DOME_RADIUS * 2.0D) + 0.5D)));
+                .setUv((float) (point.x * uvScale / (DOME_RADIUS * 2.0D) + 0.5D),
+                        (float) (1.0D - (point.z * uvScale / (DOME_RADIUS * 2.0D) + 0.5D)));
     }
 
     private static VertexBuffer upload(BufferBuilder vertices) {
