@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Ported the eight classes directly in `common.inventory`. Pouch menus and equipment use the new inventories with existing component and entity save formats.
-- **Evidence** — Compared legacy slot limits, 19 armor upgrades, 12-tick equipment checks and shared crafting notifications. JDK 21 offline compile passed on Fabric, Forge and NeoForge.
-- **Gaps** — Silk bundle and armor menus, armor effects and removal damage transfer, equipment event consumers, and the Weedwood workbench block entity and menu remain open. In-game saves and multiplayer are unverified. The separate container and slot packages still need their own passes.
-- **Next** — Connect the four-slot silk bundle to its item and menu. Check one item per slot, disallowed items, shift-click and reopening after reload.
+- **Result** — Registered all five legacy commands at permission level 2. `/blevent` controls the registered events and persists disablement. `/setDecay` accepts legacy integer values. `/aspectDiscovery` updates Herblore books and `/resetAspects confirm` regenerates saved assignments after a prompt.
+- **Evidence** — JDK 21 offline compile passed on Fabric, Forge and NeoForge. A temporary Java check verified repeatability for 62 ingredients across 200 seeds.
+- **Gaps** — `/blReloadRecipes` reloads active data pack recipes and syncs clients. The ten legacy machine recipe loaders for config recipes.json, Rift event and Herblore find-all criterion remain missing. Command execution and multiplayer persistence need runtime checks.
+- **Next** — Compare held and all discovery across two books against 1.12.2 with the same seed, then verify saved event disablement after restart.
 
 ## Next steps
 
