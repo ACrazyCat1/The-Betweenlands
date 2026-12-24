@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Snowfall now depends on Winter. Its saved target drives the 0.01-per-tick ramp, accumulation, fog, ambience and snow rendering ahead of rain. Use matching client and server builds.
-- **Evidence** — Offline JDK 21 compilation passed on all three loaders. Temporary Java checks covered the calendar dependency, timing, target persistence, 2,624 payload round trips and heightmap and neighbor behavior across all eight snow states.
-- **Gaps** — No live weather session yet. Check visual and audio transitions, late join, loaded chunk coverage and light-driven melting. The Winter temperature hook and shared seasonal configuration remain open.
-- **Next** — Verify snowfall in a Winter world with a short countdown. Compare exposed ground, roofs, ice, uneven snow and block light 11 versus 12, then exit Winter during snowfall.
+- **Result** — Auroras now persist and synchronize their active palette. The sky renderer draws the three legacy gradients after sky fog. Use matching builds because the weather flags changed.
+- **Evidence** — Offline JDK 21 compilation passed on all three loaders. GLSL linked against Minecraft’s vertex shader. Temporary Java checks covered conflict timers, NBT, 2,624 weather packets, gradient meshes, spawn spacing, fade and removal.
+- **Gaps** — Live appearance, late join, dimension exit and resource reload remain unverified. Include Blood Sky and Spoopy as Aurora conflicts when porting them. Winter and Snowfall still need in-game checks.
+- **Next** — Compare the three Aurora palettes in Fast and Fancy graphics at short and long view distances, then check a transition into Dense Fog.
 
 ## Next steps
 

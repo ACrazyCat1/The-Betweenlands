@@ -29,6 +29,8 @@ public final class BetweenlandsForgeSky extends BetweenlandsSkyEffects {
     public static void registerShaders(RegisterShadersEvent event) throws IOException {
         event.registerShader(new ShaderInstance(event.getResourceProvider(), BetweenlandsSkyRenderer.SKY_FOG_SHADER,
                 DefaultVertexFormat.POSITION_TEX), BetweenlandsSkyRenderer::setSkyFogShader);
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), BetweenlandsSkyRenderer.AURORA_SHADER,
+                DefaultVertexFormat.POSITION_TEX_COLOR), BetweenlandsSkyRenderer::setAuroraShader);
     }
 
     @Override

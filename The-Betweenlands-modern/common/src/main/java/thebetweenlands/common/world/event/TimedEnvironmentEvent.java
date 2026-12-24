@@ -17,6 +17,10 @@ public abstract class TimedEnvironmentEvent {
         return active;
     }
 
+    protected void limitRemainingTicks(int limit) {
+        ticks = Math.min(ticks, limit);
+    }
+
     protected void resetInactive(RandomSource random) {
         active = false;
         ticks = startTicks = getOffTime(random);

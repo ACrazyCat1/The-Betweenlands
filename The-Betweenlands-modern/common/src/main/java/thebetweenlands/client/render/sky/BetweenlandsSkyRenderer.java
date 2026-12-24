@@ -29,6 +29,9 @@ public final class BetweenlandsSkyRenderer {
     private static final ResourceLocation SKY_TEXTURE =
             BetweenlandsSkyEffects.ID.withPath("textures/sky/sky_texture.png");
     public static final ResourceLocation SKY_FOG_SHADER = BetweenlandsSkyEffects.ID.withPath("sky_fog");
+    public static final ResourceLocation AURORA_SHADER = BetweenlandsSkyEffects.ID.withPath("aurora");
+    private static final AuroraRenderer AURORAS = new AuroraRenderer();
+    private static ShaderInstance auroraShader;
     private static final ResourceLocation FOG_TEXTURE =
             BetweenlandsSkyEffects.ID.withPath("textures/sky/fog_texture.png");
     private static final float CELESTIAL_ANGLE = 0.8F;
@@ -98,6 +101,11 @@ public final class BetweenlandsSkyRenderer {
         if (fancy && skyFogShader != null) {
             renderFog(client, level, camera, partialTick, positionMatrix, projectionMatrix);
         }
+        AURORAS.render(level, camera.getPosition(), partialTick, positionMatrix, projectionMatrix, auroraShader);
+    }
+
+    public static void setAuroraShader(ShaderInstance shader) {
+        auroraShader = shader;
     }
 
     public static void setSkyFogShader(ShaderInstance shader) {
@@ -106,6 +114,7 @@ public final class BetweenlandsSkyRenderer {
 
     public static void tick() {
         ticks++;
+        AURORAS.tick(Minecraft.getInstance());
     }
 
     private static void renderFog(Minecraft client, ClientLevel level, Camera camera, float partialTick,
@@ -154,6 +163,7 @@ public final class BetweenlandsSkyRenderer {
     }
 
     public static void releaseBuffers() {
+        AURORAS.release();
         if (flatSky != null) {
             flatSky.close();
             flatSky = null;

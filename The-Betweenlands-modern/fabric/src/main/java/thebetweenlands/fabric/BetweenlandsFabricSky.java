@@ -24,6 +24,8 @@ public final class BetweenlandsFabricSky implements ClientModInitializer {
                 Minecraft.getInstance().gui.getBossOverlay().shouldCreateWorldFog()));
         CoreShaderRegistrationCallback.EVENT.register(context -> context.register(BetweenlandsSkyRenderer.SKY_FOG_SHADER,
                 DefaultVertexFormat.POSITION_TEX, BetweenlandsSkyRenderer::setSkyFogShader));
+        CoreShaderRegistrationCallback.EVENT.register(context -> context.register(BetweenlandsSkyRenderer.AURORA_SHADER,
+                DefaultVertexFormat.POSITION_TEX_COLOR, BetweenlandsSkyRenderer::setAuroraShader));
         ClientWorldEvents.AFTER_CLIENT_WORLD_CHANGE.register((client, world) -> BetweenlandsSkyRenderer.releaseBuffers());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> BetweenlandsSkyRenderer.releaseBuffers());
     }
