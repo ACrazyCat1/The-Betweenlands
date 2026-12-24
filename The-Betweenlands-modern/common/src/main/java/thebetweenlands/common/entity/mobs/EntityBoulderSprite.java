@@ -5,10 +5,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -21,6 +24,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.common.entity.EntityModelMob;
+import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.world.storage.location.LocationGuarded;
 
 public class EntityBoulderSprite extends EntityModelMob {
@@ -72,9 +76,14 @@ public class EntityBoulderSprite extends EntityModelMob {
         if (hidden) {
             getNavigation().stop();
             setDeltaMovement(Vec3.ZERO);
-            setPos(Vec3.atBottomCenterOf(hideout));
+            Vec3 offset = Vec3.atBottomCenterOf(hideout).subtract(position());
+            double step = getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.8;
+            setPos(position().add(offset.length() <= step ? offset : offset.normalize().scale(step)));
         }
         setAnimationFlag("Hidden", hidden);
+        var attack = getAttribute(Attributes.ATTACK_DAMAGE);
+        var modifierId = BlockRegistry.id("rolling_attack");
+        attack.removeModifier(modifierId);
         if (rollingTicks > 0) {
             int elapsed = rollingDuration - rollingTicks;
             double progress = Math.min(1, Math.min(elapsed / (double) acceleration, rollingTicks / (double) deceleration));
@@ -83,13 +92,16 @@ public class EntityBoulderSprite extends EntityModelMob {
             setAnimationValue("Roll", roll += (float) speed);
             setAnimationValue("RollWeight", (float) progress);
             setAnimationValue("AirWeight", onGround() ? 0 : 1);
-            for (var other : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.1))) {
+            attack.addTransientModifier(new AttributeModifier(modifierId, Math.min(speed * 20, 10), AttributeModifier.Operation.ADD_VALUE));
+            for (var other : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(0.35, 0, 0.35))) {
                 if (other == this || !canAttack(other) || other.invulnerableTime > 0) continue;
+                double dot = rollDir.dot(other.position().subtract(position()));
+                if (dot < -0.5 || dot > getBbWidth() * 0.5) continue;
                 if (doHurtTarget(other)) other.knockback(speed * 3, -rollDir.x, -rollDir.z);
             }
             if (horizontalCollision) {
-                boolean cx = Math.abs(getX() - xo - before.x) > 1.0E-5 && Math.abs(before.x) > 1.0E-5;
-                boolean cz = Math.abs(getZ() - zo - before.z) > 1.0E-5 && Math.abs(before.z) > 1.0E-5;
+                boolean cx = Math.abs(getX() - xo) < Math.abs(before.x) / 2;
+                boolean cz = Math.abs(getZ() - zo) < Math.abs(before.z) / 2;
                 onRollIntoWall(cx, cz, Math.clamp(before.x, -4, 4), Math.clamp(before.z, -4, 4));
                 rollingTicks = 1;
             }
@@ -172,14 +184,19 @@ public class EntityBoulderSprite extends EntityModelMob {
 
     private class AIRollTowardsTarget extends Goal {
         private int cooldown = 18;
-        AIRollTowardsTarget() { setFlags(EnumSet.of(Flag.MOVE)); }
+        AIRollTowardsTarget() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
         @Override public boolean canUse() {
-            return rollingTicks == 0 && !hidden && getTarget() != null && onGround() && --cooldown <= 0 && hasLineOfSight(getTarget());
+            return cooldown-- <= 0 && rollingTicks == 0 && !hidden && getTarget() != null && onGround() && hasLineOfSight(getTarget());
         }
         @Override public void start() {
             startRolling(160, 35, 15, getTarget().position().subtract(position()), 1.8);
         }
-        @Override public boolean canContinueToUse() { return rollingTicks > 0; }
+        @Override public boolean canContinueToUse() {
+            if (rollingTicks <= 0) return false;
+            if (getTarget() != null && rollDir.dot(position().subtract(getTarget().position())) >= 2)
+                rollingTicks = Math.min(deceleration, rollingTicks);
+            return true;
+        }
         @Override public void stop() { cooldown = 20 + random.nextInt(26); }
     }
 
@@ -194,7 +211,14 @@ public class EntityBoulderSprite extends EntityModelMob {
     @Override
     public boolean hurt(DamageSource source, float damage) {
         if (hidden && source.is(DamageTypes.IN_WALL)) return false;
+        if (source.getDirectEntity() instanceof LivingEntity attacker && attacker.getMainHandItem().is(ItemTags.PICKAXES))
+            damage *= 3;
         return super.hurt(source, damage);
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        return !hidden && !isInWall() && super.doHurtTarget(target);
     }
 
     protected boolean isValidHideoutBlock(BlockPos pos) {
@@ -240,7 +264,7 @@ public class EntityBoulderSprite extends EntityModelMob {
     private class AIMoveToHideout extends Goal {
         AIMoveToHideout() { setFlags(EnumSet.of(Flag.MOVE)); }
         @Override public boolean canUse() {
-            return !hidden && hideout != null && distanceToSqr(Vec3.atBottomCenterOf(hideout.relative(entrance))) > 0.64;
+            return !hidden && hideout != null && distanceToSqr(Vec3.atCenterOf(hideout.relative(entrance))) > 0.33;
         }
         @Override public void start() {
             var pos = hideout.relative(entrance);
@@ -248,12 +272,23 @@ public class EntityBoulderSprite extends EntityModelMob {
             else getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.5);
         }
         @Override public boolean canContinueToUse() { return canUse() && !getNavigation().isDone(); }
+        @Override public void tick() {
+            if (hideout == null) return;
+            var target = Vec3.atBottomCenterOf(hideout.relative(entrance));
+            double distance = distanceToSqr(target);
+            double range = getSpeed() * 25;
+            if (distance < range) {
+                double decay = (range - distance) / range * 0.33;
+                double approach = getSpeed() * (1 - decay) + 0.15 * decay;
+                getNavigation().setSpeedModifier(approach / getAttributeValue(Attributes.MOVEMENT_SPEED));
+            }
+        }
     }
 
     private class AIHide extends Goal {
         AIHide() { setFlags(EnumSet.of(Flag.MOVE)); }
         @Override public boolean canUse() {
-            return hidden || hideout != null && distanceToSqr(Vec3.atBottomCenterOf(hideout.relative(entrance))) <= 0.64;
+            return hidden || hideout != null && distanceToSqr(Vec3.atCenterOf(hideout.relative(entrance))) <= 0.33;
         }
         @Override public void start() { hidden = true; }
         @Override public boolean canContinueToUse() { return hidden; }
