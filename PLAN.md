@@ -2,10 +2,10 @@
 
 ## Current handoff
 
-- **Result** — Restored the Forbidden Fig hunger requirement and restricted decay rendering to base skin and the empty main hand.
-- **Evidence** — Fabric survival checks against the 1.12.2 source covered health, slowness, walking, damage, water, stagnant water, rain with and without shelter, rot smell, all three foods, Ripening, blDecay, dimension exit, respawn and reload. Reviewed HUD and player captures. All three loaders compiled offline on JDK 21.
-- **Gaps** — Used an isolated decay revision with the fixes during concurrent edits. No live 1.12.2 comparison, dedicated multiplayer or Forge and NeoForge playtest. Configuration overrides, armor upgrades, censers, food sickness, elixir items and Wall Lamprey attacks remain open.
-- **Next** — Check decay sync on a dedicated server with two players, including a late join and respawn.
+- **Result** — Wired the animated title and terrain backgrounds, lore reader, held-item naming, pouch and swarm HUD. The fishing HUD already existed. The title retains loader controls and defaults on, with `-Dthebetweenlands.blMainMenu=false` to disable. Layer zero uses its texture aspect to avoid the original division by zero.
+- **Evidence** — All three loaders compiled offline on JDK 21. A temporary Fabric harness rendered the 16 custom inventory screens with sample data, the empty gallery, naming dialog and lore reader. Reviewed title, armor, naming and lore captures. The harness is outside normal builds.
+- **Gaps** — The 16 screens need container registration, synchronized views and server actions. Use vanilla crafting screens for Draeton and Weedwood once their menus exist. The gallery needs a catalog, frame interaction and selection sync. Menu music, gallery submission links, JEI hints, swarm damage and bush exposure remain open. Test actual interactions, travel, swarm effects, multiplayer and both other clients.
+- **Next** — Connect `GuiAmphibiousArmor` to `InventoryAmphibiousArmor` through a registered menu. Verify three and five slots, filters, durability and server persistence.
 
 ## Next steps
 
@@ -77,7 +77,7 @@ Keep a milestone open until its behavior has been verified. Follow [block work](
 - [ ] **Player systems** — Default decay checked in Fabric survival. Multiplayer and integrations remain open. Trace `CapabilityRegistry`, handlers, gamerules and messages for equipment, decay, rot smell, food sickness, corrosion, gems, aspects and herblore. Preserve death, respawn, dimension transfer, HUD and multiplayer behavior.
 - [ ] **Creatures and transport** — All 85 original mob files have modern counterparts. Resolve the [gameplay gaps](ENTITIES.md#original-mob-class-checklist) and finish the custom renderers. Connect Gecko’s Sap Spit item to the projectile. Verify Hag worm throws, helper arrows and Peat Mummy riding. Verify Wight possession and Hag mounting in combat. Continue by biome and encounter, including projectiles, spawn eggs, mounts, rowboats and Draeton physics.
 - [ ] **Structures and bosses** — Compare each generator from eligibility through saved completion. Finish dungeon shared loot and restore guards, traps, runes, spawners and bosses for Cragrock Tower, Wight Fortress, Spirit Tree, Chiromaw Nest and the full Sludge Worm Dungeon and Pit of Decay. Check neighboring chunks, repeat visits and multiple players.
-- [ ] **Client and integration** — Finish effects, shaders, particles, models, GUI, input, missing ambience triggers, entity music with each entity and menu music with the custom title screen. Audit commands, configuration, API, data fixes, compatibility hooks and original integrations (JEI, Hwyla and TMG). Record unavailable dependencies before choosing replacements.
+- [ ] **Client and integration** — Finish effects, shaders, particles, models, [GUI container and gallery connections](The-Betweenlands-modern/common/src/main/java/thebetweenlands/client/gui/), input, missing ambience triggers, entity music with each entity and menu music with the custom title screen. Audit commands, configuration, API, data fixes, compatibility hooks and original integrations (JEI, Hwyla and TMG). Record unavailable dependencies before choosing replacements.
 - [ ] **Full parity review** — Reconcile IDs and their modern state mappings, assets, recipes, loot, advancements and handlers. Play the full progression on all three loaders, including dedicated joins, reconnects and saved-world upgrades. Check [reported bugs](BUGS.md) and follow the [parity rules](AGENTS.md#parity-rules) for unresolved differences.
 
 ## Keeping the original code across loaders and versions
